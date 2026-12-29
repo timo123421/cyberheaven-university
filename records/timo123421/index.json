@@ -1,11 +1,23 @@
 {
-  "certificates": [],
+  "certificates": [
+    {
+      "certificate_id": "chu-2026-mth-121-timo123421-ebf40aef",
+      "code": "MTH-121",
+      "issued_at": "2026-12-29T05:32:13Z",
+      "json_path": "certificates/chu-2026-mth-121-timo123421-ebf40aef.json",
+      "kind": "course",
+      "status_index": 0,
+      "svg_path": "certificates/chu-2026-mth-121-timo123421-ebf40aef.svg",
+      "title": "MTH-121: Number Theory, Abstract Algebra & Applied Crypto Math",
+      "verify_url": "https://timo123421.github.io/cyberheaven-university/campus/verify/?id=chu-2026-mth-121-timo123421-ebf40aef"
+    }
+  ],
   "courses": {
     "MTH-121": {
-      "assignment_accepted": false,
+      "assignment_accepted": true,
       "best_score_pct": 100,
-      "certificate_id": null,
-      "completed": false,
+      "certificate_id": "chu-2026-mth-121-timo123421-ebf40aef",
+      "completed": true,
       "course_code": "MTH-121",
       "course_title": "Number Theory, Abstract Algebra & Applied Crypto Math",
       "exam_passed": true
@@ -14,5 +26,5 @@
   "display_name": "CHU Self-Test",
   "github_login": "timo123421",
   "schema_version": 1,
-  "updated_at": "2026-12-29T05:30:57Z"
+  "updated_at": "2026-12-29T05:32:14Z"
 }

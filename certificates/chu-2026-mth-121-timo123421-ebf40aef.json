@@ -1,0 +1,67 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+  ],
+  "credentialStatus": {
+    "id": "https://raw.githubusercontent.com/timo123421/cyberheaven-university/main/certificates/status.json#0",
+    "statusListCredential": "https://raw.githubusercontent.com/timo123421/cyberheaven-university/main/certificates/status.json",
+    "statusListIndex": "0",
+    "statusPurpose": "revocation",
+    "type": "BitstringStatusListEntry"
+  },
+  "credentialSubject": {
+    "achievement": {
+      "achievementType": "CourseCompletion",
+      "code": "MTH-121",
+      "criteria": {
+        "narrative": "Passed the automated Open Campus graded exam (>=70%) and completed the verified public GitHub repository assignment deliverables and five-phase report."
+      },
+      "description": "Completed CyberHeaven University Open Curriculum course MTH-121 (Number Theory, Abstract Algebra & Applied Crypto Math).",
+      "ectsReference": 5,
+      "id": "https://timo123421.github.io/cyberheaven-university/campus/courses/mth-121/",
+      "name": "MTH-121: Number Theory, Abstract Algebra & Applied Crypto Math",
+      "type": [
+        "Achievement"
+      ]
+    },
+    "assessmentSummary": {
+      "assignmentCommit": "9a858f6be36868f809e2a4efb8359c86c8669ac1",
+      "assignmentRepo": "https://github.com/timo123421/chu-selftest-mth121-temp",
+      "examScorePercent": 100,
+      "passMarkPercent": 70
+    },
+    "certificateId": "chu-2026-mth-121-timo123421-ebf40aef",
+    "credentialKind": "course",
+    "githubLogin": "timo123421",
+    "id": "urn:uuid:c1edec1f-e7bd-595e-9842-af6102c2f55e",
+    "name": "CHU Self-Test",
+    "openCampusDisclaimer": "Certificate of Completion — CyberHeaven University Open Curriculum. Attests successful completion of this course's online assessment. Not an accredited academic degree or official academic credit.",
+    "type": [
+      "AchievementSubject"
+    ]
+  },
+  "id": "https://timo123421.github.io/cyberheaven-university/campus/verify/?id=chu-2026-mth-121-timo123421-ebf40aef",
+  "issuer": {
+    "id": "did:web:timo123421.github.io:cyberheaven-university",
+    "name": "CyberHeaven University (CHU) Open Curriculum",
+    "type": [
+      "Profile"
+    ],
+    "url": "https://timo123421.github.io/cyberheaven-university/"
+  },
+  "name": "CyberHeaven University Open Curriculum — MTH-121: Number Theory, Abstract Algebra & Applied Crypto Math",
+  "proof": {
+    "created": "2026-12-29T05:32:13Z",
+    "cryptosuite": "eddsa-jcs-2022",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2D6682lSBiteZqzZu8oOJvhUs4iKXioG4JlOBLEYoaAS1azkUgYs5xlsPjXUrknn6v7HtVsFMiv_qOZARWx3Ag",
+    "type": "DataIntegrityProof",
+    "verificationMethod": "did:web:timo123421.github.io:cyberheaven-university#key-1"
+  },
+  "type": [
+    "VerifiableCredential",
+    "OpenBadgeCredential"
+  ],
+  "validFrom": "2026-12-29T05:32:13Z"
+}
