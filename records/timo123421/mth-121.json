@@ -21,12 +21,20 @@
         "score_pct": 0,
         "timestamp": "2026-12-29T05:29:58Z",
         "total": 20
+      },
+      {
+        "correct": 20,
+        "issue_number": 2,
+        "passed": true,
+        "score_pct": 100,
+        "timestamp": "2026-12-29T05:30:57Z",
+        "total": 20
       }
     ],
-    "best_score_pct": 0,
+    "best_score_pct": 100,
     "pass_mark_pct": 70,
-    "passed": false,
-    "passed_at": null
+    "passed": true,
+    "passed_at": "2026-12-29T05:30:57Z"
   },
   "github_login": "timo123421",
   "schema_version": 1
