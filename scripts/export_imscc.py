@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -32,6 +33,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = REPO_ROOT / "registry" / "courses.yaml"
 SRC_DIR = REPO_ROOT / "assessments" / "src"
+PUBLIC_DATA_DIR = REPO_ROOT / "docs" / "campus" / "data"
 OUT_PATH = REPO_ROOT / "dist" / "chu-open-campus.imscc"
 SITE_BASE = "https://timo123421.github.io/cyberheaven-university"
 NS_IMSC = {"imscp": "http://www.imsglobal.org/xsd/imsccv1p3/imscp_v1p1"}
@@ -273,14 +275,26 @@ def main() -> int:
             loaded_sources.append((c, src))
     else:
         for c in courses:
-            src_p = SRC_DIR / f"{c['code'].lower()}.yaml"
-            if not src_p.exists():
+            slug = c["code"].lower()
+            src_p = SRC_DIR / f"{slug}.yaml"
+            pub_p = PUBLIC_DATA_DIR / f"{slug}.json"
+            if src_p.exists():
+                try:
+                    src = yaml.safe_load(src_p.read_text(encoding="utf-8"))
+                except yaml.YAMLError as exc:
+                    parse_errors.append(f"YAML parse error in {src_p.relative_to(REPO_ROOT)}: {exc}")
+                    continue
+            elif pub_p.exists():
+                # Public-branch fallback: docs/campus/data/<code>.json already carries the practice quiz
+                # (answers are public by design), the assignment spec and answer-free exam prompts, which is
+                # everything the cartridge needs. Exam keys never exist in this file.
+                try:
+                    src = json.loads(pub_p.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as exc:
+                    parse_errors.append(f"JSON parse error in {pub_p.relative_to(REPO_ROOT)}: {exc}")
+                    continue
+            else:
                 missing.append(c["code"])
-                continue
-            try:
-                src = yaml.safe_load(src_p.read_text(encoding="utf-8"))
-            except yaml.YAMLError as exc:
-                parse_errors.append(f"YAML parse error in {src_p.relative_to(REPO_ROOT)}: {exc}")
                 continue
             grouped[group_name(c)].append((c, src))
             loaded_sources.append((c, src))

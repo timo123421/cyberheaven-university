@@ -1,0 +1,17 @@
+{
+  "_comment": "INACTIVE EXAMPLE. Copy to .agents/hooks.json to enable a final-turn verification gate for coding agents working on this repository. Do NOT create hooks.json while many agents are editing in parallel: it would block their turns until every gate is green.",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/verify_goal.py",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

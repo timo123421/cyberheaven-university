@@ -68,7 +68,7 @@ node -e "const v=require('./docs/javascripts/verify.js'),fs=require('fs'),r=p=>J
 Or use the Python reference CLI: `python tools/shadow-transcript/cli.py verify --public-key <pub.pem> --vc <cert.json> --status-list <status.json>`.
 
 ### How does certificate revocation work?
-Every certificate carries a `statusListIndex` pointing to a single bit inside the signed 131,072-bit W3C Bitstring Status List at `certificates/status.json`. Repository maintainers (`ADMIN` / `MAINTAIN`) can flip a compromised or retracted credential's bit to `1` via the `campus-revoke` workflow, causing all online and offline verifiers to display **REVOKED** immediately without affecting any other learner's certificate.
+Every certificate carries a `statusListIndex` pointing to a single bit inside the signed 131,072-bit W3C Bitstring Status List at `certificates/status.json`. Repository maintainers (`ADMIN` / `MAINTAIN`) can flip a compromised or retracted credential's bit to `1` via the `campus-revoke` workflow, causing all online and offline verifiers to display **REVOKED** as soon as they fetch the updated status list (the GitHub Contents API reflects a new revocation immediately, while `raw.githubusercontent.com` CDN caches can take up to ~5 minutes to propagate it) without affecting any other learner's certificate.
 
 ### Are CyberHeaven Open Campus certificates accredited university credit?
 **No.** CyberHeaven University is an open-source founding curriculum blueprint and Open Campus platform; it is not yet an accredited university and does not award state-accredited degrees. Every certificate explicitly states that it is a *Certificate of Completion — CyberHeaven University Open Curriculum* and not an accredited academic degree or official academic credit.
