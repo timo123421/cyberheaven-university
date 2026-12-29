@@ -7,7 +7,10 @@
       "github_login": "timo123421",
       "issued_at": "2026-12-29T05:32:13Z",
       "kind": "course",
-      "revoked": false,
+      "revoked": true,
+      "revoked_at": "2026-12-29T05:36:01Z",
+      "revoked_by": "timo123421",
+      "revoked_reason": "Live E2E self-test: revoking throwaway CHU Self-Test certificate",
       "status_index": 0,
       "title": "MTH-121: Number Theory, Abstract Algebra & Applied Crypto Math",
       "verify_url": "https://timo123421.github.io/cyberheaven-university/campus/verify/?id=chu-2026-mth-121-timo123421-ebf40aef"
