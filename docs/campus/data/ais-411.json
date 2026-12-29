@@ -55,7 +55,7 @@
       "prompt": "What empirical result from **VeriContest** (Zichen Xie et al., `arXiv:2605.08553`, May 2026) explains why an autonomous Cyber Reasoning System must NEVER rely solely on an LLM to author both a security patch and the formal specification verifying that patch?",
       "options": [
         "VeriContest showed coverage-guided fuzzing is obsolete whenever an LLM emits inline Rust documentation comments",
-        "LLMs hit 92.18% on CodeGen but fell to 48.31% SpecGen and 13.95% ProofGen, risking spec-gaming without non-LLM oracles",
+        "Strongest model hit 97.51% on CodeGen but fell to 57.16% SpecGen and 13.82% ProofGen, risking spec-gaming without non-LLM oracles",
         "Frontier foundation models remain unable to emit syntactically valid C, Rust, or Java source files for network parsers",
         "Frontier LLMs scored 100% pass@1 on ProofGen and 0% on CodeGen, proving that automated fuzzing and unit tests are obsolete for security patch validation"
       ],
@@ -280,10 +280,10 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "Why does CHU's Curriculum-CI continuously audit referenced **MITRE ATLAS** technique IDs against live STIX bundles (e.g., `MITRE ATLAS v2026.10`)?",
+        "prompt": "Why does CHU's Curriculum-CI continuously audit referenced **MITRE ATLAS** technique IDs against live STIX bundles (e.g., `MITRE ATLAS v2026.12`)?",
         "options": [
           "Because MITRE ATLAS focuses primarily on physical maritime piracy rather than enterprise ML threat techniques",
-          "ATLAS evolves rapidly (63 techniques added in 2026) and silently removed legacy IDs without deprecation markers, breaking static rules",
+          "ATLAS evolves rapidly (dozens of techniques added across 2026 releases) and silently removed legacy IDs without deprecation markers, breaking static rules",
           "Because MITRE ATLAS licensing restricts referencing STIX technique identifiers inside accredited university syllabi",
           "Because MITRE ATLAS froze its technique catalog permanently in 2023 and legally prohibits citing ATLAS technique identifiers inside European university curricula"
         ]
@@ -318,7 +318,7 @@
       {
         "id": "e17",
         "type": "numeric",
-        "prompt": "On **VeriContest** (`arXiv:2605.08553`, May 2026), frontier LLM `pass@1` reached \\(92.18\\%\\) on CodeGen but fell to \\(13.95\\%\\) on ProofGen. Compute the exact percentage-point gap (`CodeGen - ProofGen`)."
+        "prompt": "On **VeriContest v2** (`arXiv:2605.08553v2`, `1,006` problems), the strongest evaluated LLM reached \\(97.51\\%\\) on CodeGen (`nl2code`) but fell to \\(13.82\\%\\) on ProofGen. Compute the exact percentage-point gap (`CodeGen - ProofGen`)."
       },
       {
         "id": "e18",

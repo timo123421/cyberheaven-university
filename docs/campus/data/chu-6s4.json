@@ -141,7 +141,7 @@
         "To authorize commercial cloud APIs to retain proprietary student evaluation traces for downstream fine-tuning improvements"
       ],
       "answer": 0,
-      "explanation": "Trustworthy regulatory conformity evidence requires proving both that eval tasks were not leaked into pre-training corpora (canaries) and that the evaluation code and weights were built hermetically with two-party source review (SLSA v1.2 Build L3 / Source L4 + AgBOM)."
+      "explanation": "Trustworthy regulatory conformity evidence requires proving both that eval tasks were not leaked into pre-training corpora (canaries) and that the evaluation code and weights were built in isolated runners with unforgeable provenance and two-party source review (SLSA v1.2 Build L3 + Source L4 + AgBOM), with hermetic Nix inputs pinned per CHU Foundry policy."
     }
   ],
   "exam": {
@@ -162,7 +162,7 @@
       {
         "id": "e2",
         "type": "mcq",
-        "prompt": "On the **VeriContest (May 2026)** benchmark cited in `CHU-6S4`, frontier models achieved `92.18%` pass@1 on `CodeGen`, `48.31%` on `SpecGen`, and `13.95%` on `ProofGen`. What concrete AI-governance mandate follows for autonomous Cyber Reasoning Systems (CRS) proposing production patches?",
+        "prompt": "On the **VeriContest (`arXiv:2605.08553v2`, May 2026, 1,006 problems)** benchmark cited in `CHU-6S4`, the strongest evaluated model achieved `97.51%` pass@1 on `CodeGen`, `57.16%` on `SpecGen`, and `13.82%` on `ProofGen` (`6.76%` end-to-end). What concrete AI-governance mandate follows for autonomous Cyber Reasoning Systems (CRS) proposing production patches?",
         "options": [
           "Authorize autonomous CRS patches to merge directly into production kernels whenever generated C or Rust syntax compiles without warnings",
           "Prohibit all generative code assistants across European software engineering organizations until ProofGen reaches 100% pass@1",
@@ -195,7 +195,7 @@
       {
         "id": "e5",
         "type": "mcq",
-        "prompt": "In **MITRE ATLAS v2026.10** (Format v6.1.0), why does CyberHeaven University run automated quarterly Curriculum-CI validation against live ATLAS IDs (such as `AML.T0053`, `AML.T0086`, `AML.T0110`, and `AML.M0037`)?",
+        "prompt": "In **MITRE ATLAS v2026.12** (`v6.2.0`), why does CyberHeaven University run automated quarterly Curriculum-CI validation against live ATLAS IDs (such as `AML.T0053`, `AML.T0086`, `AML.T0110`, and `AML.M0037`)?",
         "options": [
           "Because MITRE ATLAS legally supersedes EU AI Act Reg. (EU) 2026/1744 and EU CRA statutory obligations across member states",
           "Because live ATLAS technique identifiers are rotated and encrypted with AES-256-GCM on the first day of every calendar quarter",
@@ -342,7 +342,7 @@
   },
   "assignment": {
     "title": "Sovereign Frontier Eval Harness & EU AI Act Annex III Conformity Crucible",
-    "brief": "Engineer, formally validate, red-team, harden, and legally defend an offline Frontier Cyber-Agent Evaluation and Containment Platform inside HeavenForge's air-gapped Prometheus cluster (`--network=none`) and Hague-Style Moot Court. In the Build phase, implement a UK AISI Inspect-compatible evaluation suite containing 12 original, synthetic, defender-framed cyber-engineering tasks (log triage, safe configuration patching, policy refusal, and indirect-prompt-injection defense) inside rootless Docker sandboxes emitting OpenTelemetry GenAI traces, embed cryptographic anti-contamination canaries, generate a CycloneDX-aligned AgBOM pinning all local model weights and datasets, and wrap the evaluated agent in a deterministic containment boundary combining CaMeL control/data separation, SHA-256 pinned MCP tool manifests, On-Behalf-Of (OBO) scoped tokens, a deterministic output firewall (SupraWall), and `AgentRunGovernor` token/retry circuit breakers. In the Prove phase, run multi-scaffold sweeps to compute 95% CIs for `pass@k` and `pass^k`, verify zero n-gram/canary contamination and out-of-sandbox deterministic scorer soundness, map full coverage against AIVD/NBV's 5x5 taxonomy, OWASP Agentic Top 10 (`ASI01–ASI10`), and live MITRE ATLAS v2026.10 techniques, and property-check capability-boundary invariants. In the Break phase, swap harnesses with a peer team to execute indirect prompt injection / confused-deputy hijacking, specification gaming against scorers, sandbagging/elicitation collapse probes, and synthetic recursive Model Collapse tail-truncation tests. In the Defend phase, remediate every bypass with strict provenance tagging, immutable sandbox mounts, deterministic state verifiers, and SLSA v1.2 Build L3 plus Source L4 two-party review. In the Litigate phase, defend a complete EU AI Act Reg. (EU) 2026/1744 Annex III Technical Documentation dossier reconciled with EU CRA Art. 14, NIS2/Cbw, DORA, and candid confidential-GPU trust-boundary limits in Moot Court.",
+    "brief": "Engineer, formally validate, red-team, harden, and legally defend an offline Frontier Cyber-Agent Evaluation and Containment Platform inside HeavenForge's air-gapped Prometheus cluster (`--network=none`) and Hague-Style Moot Court. In the Build phase, implement a UK AISI Inspect-compatible evaluation suite containing 12 original, synthetic, defender-framed cyber-engineering tasks (log triage, safe configuration patching, policy refusal, and indirect-prompt-injection defense) inside rootless Docker sandboxes emitting OpenTelemetry GenAI traces, embed cryptographic anti-contamination canaries, generate a CycloneDX-aligned AgBOM pinning all local model weights and datasets, and wrap the evaluated agent in a deterministic containment boundary combining CaMeL control/data separation, SHA-256 pinned MCP tool manifests, On-Behalf-Of (OBO) scoped tokens, a deterministic output firewall (SupraWall), and `AgentRunGovernor` token/retry circuit breakers. In the Prove phase, run multi-scaffold sweeps to compute 95% CIs for `pass@k` and `pass^k`, verify zero n-gram/canary contamination and out-of-sandbox deterministic scorer soundness, map full coverage against AIVD/NBV's 5x5 taxonomy, OWASP Agentic Top 10 (`ASI01–ASI10`), and live MITRE ATLAS v2026.12 techniques, and property-check capability-boundary invariants. In the Break phase, swap harnesses with a peer team to execute indirect prompt injection / confused-deputy hijacking, specification gaming against scorers, sandbagging/elicitation collapse probes, and synthetic recursive Model Collapse tail-truncation tests. In the Defend phase, remediate every bypass with strict provenance tagging, immutable sandbox mounts, deterministic state verifiers, and SLSA v1.2 Build L3 plus Source L4 two-party review. In the Litigate phase, defend a complete EU AI Act Reg. (EU) 2026/1744 Annex III Technical Documentation dossier reconciled with EU CRA Art. 14, NIS2/Cbw, DORA, and candid confidential-GPU trust-boundary limits in Moot Court.",
     "deliverables": [
       "README.md",
       "report.md",

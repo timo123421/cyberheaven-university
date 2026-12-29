@@ -26,7 +26,7 @@
     {
       "id": "p2",
       "type": "mcq",
-      "prompt": "Suppose `AS 65001` publishes a valid **RPKI ROA** authorizing `AS 65001` to originate `203.0.113.0/24` with `maxLength /24`. Why does pure **RPKI Route Origin Validation (ROV, RFC 8210)** stop naive origin hijacks and `/25` sub-prefix hijacks, yet still FAIL to stop a forged-origin path-spoofing attack?",
+      "prompt": "Suppose `AS 65001` publishes a valid **RPKI ROA** authorizing `AS 65001` to originate `203.0.113.0/24` with `maxLength /24`. Why does pure **RPKI Route Origin Validation (ROV, RFC 6811)** stop naive origin hijacks and `/25` sub-prefix hijacks, yet still FAIL to stop a forged-origin path-spoofing attack?",
       "options": [
         "Because ROV checks only the rightmost origin ASN and prefix/maxLength; a rogue `AS 65099` can announce `203.0.113.0/24` with forged path `65099 65001`, passing ROV unless path validation (BGPsec RFC 8205 / ASPA) is deployed",
         "Because BGP-4 ignores prefix lengths shorter than `/30`, so a valid ROA with `maxLength /24` is skipped and the validator falls back to accepting any origin for the prefix, a limitation the RTR protocol was introduced to remove between caches and routers",
@@ -60,7 +60,7 @@
         "Because `0-RTT` early data is encrypted under a resumed PSK before fresh server randomness enters the handshake, enabling an active on-path adversary to capture and replay the transfer request across edge nodes"
       ],
       "answer": 3,
-      "explanation": "TLS 1.3 `0-RTT` sacrifices single-use replay protection for latency; RFC 8446 strictly limits `0-RTT` to idempotent, side-effect-free requests unless strong application-level anti-replay tokens exist."
+      "explanation": "TLS 1.3 `0-RTT` sacrifices single-use replay protection for latency; RFC 8446 (now obsoleted by RFC 9846) strictly limits `0-RTT` to idempotent, side-effect-free requests unless strong application-level anti-replay tokens exist."
     },
     {
       "id": "p5",
@@ -99,7 +99,7 @@
         "DNS Security and DNS Abuse are legally identical synonyms in the OECD taxonomy, differing only in whether the speaker is a registrar or a registry"
       ],
       "answer": 0,
-      "explanation": "OECD No. 331 separates infrastructure integrity (DNS Security—including registrar hijacking campaigns like DNSpionage/Sea Turtle and ~6M open resolvers) from misuse of healthy DNS, warning against conflating protocol availability with content governance."
+      "explanation": "OECD No. 331 separates infrastructure integrity (DNS Security—including registrar hijacking campaigns like DNSpionage/Sea Turtle and millions of open resolvers) from misuse of healthy DNS, warning against conflating protocol availability with content governance."
     },
     {
       "id": "p8",

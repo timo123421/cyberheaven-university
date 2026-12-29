@@ -39,7 +39,7 @@
     {
       "id": "p3",
       "type": "mcq",
-      "prompt": "Why does mandatory OS kernel code signing alone fail to prevent Bring-Your-Own-Vulnerable-Driver (BYOVD) abuse such as the historical `CVE-2021-21551` (`DBUtil`) and `CVE-2024-21338` classes?",
+      "prompt": "Why does mandatory OS kernel code signing alone fail to prevent Bring-Your-Own-Vulnerable-Driver (BYOVD) abuse such as the historical `CVE-2021-21551` (`DBUtil`) and `CVE-2024-21338` (`appid.sys` Windows kernel EoP) classes?",
       "options": [
         "Kernel loaders never verify signatures on driver images, so unsigned and signed drivers load through the same path and signing carries no security meaning at all",
         "Signed drivers are always sandboxed in user mode by the loader",

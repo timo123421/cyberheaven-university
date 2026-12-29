@@ -16,12 +16,12 @@
       "prompt": "How does **3GPP Release 19** (regenerative NTN payloads placing a gNB base station onboard the satellite) fundamentally shift the **3GPP TS 33.501** trust boundary compared to **Release 17/18** transparent payloads?",
       "options": [
         "Release 19 disables Access Stratum encryption on LEO downlinks to compensate for Ka-band Doppler jitter",
-        "Rel-17/18 bent-pipe relays kept `AS` on the ground; Rel-19 terminates `AS` and stores `$K_{gNB}$` on radiation-stressed orbital hardware",
+        "Rel-17/18 bent-pipe relays kept `AS` on the ground; Rel-19 terminates `AS` and stores \\(K_{gNB}\\) on radiation-stressed orbital hardware",
         "Release 17/18 already deployed the complete 5G Core AUSF and UDM databases inside every transparent CubeSat",
         "Release 19 replaces 5G-AKA mutual authentication with unauthenticated 2G GSM A5/1 ciphering over space links"
       ],
       "answer": 1,
-      "explanation": "Moving the gNB into orbit places Access Stratum key material (`$K_{gNB}$`), radio scheduling, and inter-satellite link routing on spacecraft exposed to firmware flaws, radiation SEUs, and remote interception—while NAS credentials (`$K_{AMF}$`/`$K_{NAS}$`) stay anchored in the terrestrial core."
+      "explanation": "Moving the gNB into orbit places Access Stratum key material (\\(K_{gNB}\\)), radio scheduling, and inter-satellite link routing on spacecraft exposed to firmware flaws, radiation SEUs, and remote interception—while NAS credentials (\\(K_{AMF}\\)/\\(K_{NAS}\\)) stay anchored in the terrestrial core."
     },
     {
       "id": "p2",
@@ -172,9 +172,9 @@
         "type": "mcq",
         "prompt": "In a 3GPP Release 19 regenerative NTN architecture where an onboard orbital gNB is compromised via a flight-software defect, why does proper 3GPP TS 33.501 NAS/AS key separation prevent the compromised satellite from decrypting Non-Access Stratum (NAS) control messages or pivoting into unrelated terrestrial core slices?",
         "options": [
-          "`$K_{NAS}$` stays in the terrestrial core (`$K_{AMF}$`), never on the gNB, while SBA mTLS isolates slices",
+          "\\(K_{NAS}\\) stays in the terrestrial core (\\(K_{AMF}\\)), never on the gNB, while SBA mTLS isolates slices",
           "Because 3GPP TS 33.501 transmits all Non-Access Stratum control messages unencrypted over UHF beacons",
-          "Because every regenerative satellite in a LEO constellation shares one identical static `$K_{gNB}$` root session key",
+          "Because every regenerative satellite in a LEO constellation shares one identical static \\(K_{gNB}\\) root session key",
           "Because Release 19 regenerative orbital gNBs lack IP routing stacks to reach core networks"
         ]
       },
@@ -241,7 +241,7 @@
           "Because Release 17/18 transparent satellites relay Wi-Fi frames rather than 3GPP 5G New Radio channels",
           "5G-AKA and NAS/AS still end at terrestrial gateways, though wide beams expand passive/location exposure",
           "Because bent-pipe RF transponders are physically immune to uplink wideband noise jamming",
-          "Because Release 17 transparent satellites terminate `$K_{NAS}$` onboard while delegating `$K_{gNB}$` groundside"
+          "Because Release 17 transparent satellites terminate \\(K_{NAS}\\) onboard while delegating \\(K_{gNB}\\) groundside"
         ]
       },
       {

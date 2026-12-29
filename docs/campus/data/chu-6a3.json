@@ -291,9 +291,9 @@
       {
         "id": "e14",
         "type": "mcq",
-        "prompt": "How should an ACS telemetry pipeline validate its mappings to **MITRE ATLAS v2026.10** (`16` tactics, `129` techniques, `92` subtechniques) inside CI/CD?",
+        "prompt": "How should an ACS telemetry pipeline validate its mappings to **MITRE ATLAS v2026.12** (`17` tactics, `240` techniques, `44` mitigations, `85` case studies; superseding `v2026.10`) inside CI/CD?",
         "options": [
-          "Validate all referenced IDs against a pinned ATLAS STIX bundle in CI, failing on removed IDs (`AML.T0019`, `AML.T0024.002`)",
+          "Validate all referenced IDs against a pinned ATLAS v2026.12 STIX bundle in CI, failing on removed IDs (`AML.T0019`, `AML.T0024.002`)",
           "Hardcode legacy technique identifiers permanently and ignore upstream STIX schema releases to preserve dashboard continuity across audits",
           "Strip all structured threat-taxonomy tags from OpenTelemetry agent logs before forwarding to Aegis Commons",
           "Generate random synthetic technique IDs at runtime whenever an unfamiliar agent policy violation occurs"

@@ -69,10 +69,10 @@ Ethical engineering encompasses how organizations treat defenders as well as how
 
 ## 4. Bibliography & Legal References
 
-- Algemene Inlichtingen- en Veiligheidsdienst (AIVD) / NBV. (2023). *AI-systemen: ontwikkel ze veilig*. Ministry of the Interior and Kingdom Relations (BZK), The Hague.
+- Algemene Inlichtingen- en Veiligheidsdienst (AIVD) / Nationaal Bureau voor Verbindingsbeveiliging (NBV). (2023, February). *AI-systemen: ontwikkel ze veilig*. Ministry of the Interior and Kingdom Relations (BZK), The Hague.
 - Cappelli, D. M., Moore, A. P., & Trzeciak, R. F. (2012). *The CERT Guide to Insider Threats*. Addison-Wesley / Carnegie Mellon SEI.
 - European Parliament and Council of the European Union. (2013). *Directive 2013/40/EU on attacks against information systems*. Official Journal of the European Union.
-- European Parliament and Council of the European Union. (2021). *Regulation (EU) 2021/821 (EU Dual-Use Regulation)*, including Annex I replacement effective 20 November 2026. Official Journal of the European Union.
+- European Parliament and Council of the European Union. (2021). *Regulation (EU) 2021/821 (EU Dual-Use Regulation)*, including Annex I replacement via *Commission Delegated Regulation (EU) 2026/2288* (in force 20 November 2026). Official Journal of the European Union.
 - European Parliament and Council of the European Union. (2024). *Regulation (EU) 2024/2847 (Cyber Resilience Act — CRA)*, Articles 14 and 24(3). Official Journal of the European Union.
 - Heuer, R. J., Jr. (1999). *Psychology of Intelligence Analysis*. Center for the Study of Intelligence, Central Intelligence Agency, Washington, DC.
 - ISC2. (2026, December). *ISC2 Cybersecurity Workforce Study 2026*. Clearwater, FL.

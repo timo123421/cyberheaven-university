@@ -71,7 +71,7 @@
       "prompt": "What key empirical finding did Yasemin Acar et al. (IEEE S&P 2016) uncover regarding developer information sources and secure coding, and how does it generalize to 2026–2031 AI coding assistants?",
       "options": [
         "Developers using Stack Overflow wrote slower but 100% memory-safe and constant-time Android code compared to peers reading official documentation",
-        "Copy-paste Q&A snippets yielded faster functional code yet more security flaws—mirroring LLM over-trust in insecure compiling snippets",
+        "Copy-paste Q&A snippets yielded more functional code yet more security flaws—mirroring LLM over-trust in insecure compiling snippets",
         "Information-source ergonomics showed zero statistically measurable effect on cryptographic API misuse across controlled developer trials",
         "Professional developers never copy external code snippets under time constraints once they complete annual secure-coding awareness training"
       ],

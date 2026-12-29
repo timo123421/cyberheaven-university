@@ -96,10 +96,10 @@
       "type": "mcq",
       "prompt": "On a 1 Gbps Ethernet link, a minimum frame occupies 84 wire bytes (672 bits) including preamble and inter-frame gap. What time and packet rate does this give per frame?",
       "options": [
-        "336 ns per frame, about 2.98 million frames per second on the link",
-        "1344 ns per frame, about 0.74 million frames per second on the link",
-        "672 ns per frame, about 1.49 million frames per second, the per-packet budget an XDP program must meet",
-        "84 ns per frame, about 11.9 million frames per second on the link"
+        "336 ns transmission time, yielding roughly 2.98 million frames per second",
+        "1344 ns per packet interval, corresponding to about 0.74 Mpps line rate",
+        "672 ns per frame (672 bits / 1 Gbps), giving roughly 1.49 Mpps XDP budget",
+        "84 ns wire serialization delay, permitting 11.9 million frames per second"
       ],
       "answer": 2,
       "explanation": "672 bits / 1 Gbps = 672 ns, which corresponds to about 1.49 million packets per second. The same arithmetic at higher link speeds sets the per-packet budget of a scrubber."

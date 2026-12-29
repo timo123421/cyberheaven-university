@@ -280,7 +280,7 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "Why does CHU's Curriculum-CI run quarterly STIX verification checks against **MITRE ATLAS v2026.10** (format v6.1.0, October 28, 2026)?",
+        "prompt": "Why does CHU's Curriculum-CI run quarterly STIX verification checks against **MITRE ATLAS v2026.12** (format v6.2.0, December 23, 2026)?",
         "options": [
           "Because STIX 2.1 JSON schemas cannot be deserialized deterministically in Python without custom C-extension parsers",
           "Because MITRE ATLAS focuses exclusively on physical data-center tampering and omits LLM or autonomous-agent threat classes",
@@ -328,7 +328,7 @@
       {
         "id": "e19",
         "type": "numeric",
-        "prompt": "MITRE ATLAS v2026.10 (October 28, 2026) catalogs `129` techniques and `92` subtechniques across `16` tactics. Compute the exact combined count (`techniques + subtechniques`)."
+        "prompt": "MITRE ATLAS v2026.12 (format v6.2.0, December 23, 2026) catalogs `17` tactics, `240` techniques (and subtechniques), and `44` mitigations. Compute the exact combined count (`tactics + techniques + mitigations`)."
       },
       {
         "id": "e20",

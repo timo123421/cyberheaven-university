@@ -280,7 +280,7 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "Under EU Dual-Use Regulation (EU) 2021/821 (with Annex I replaced November 20, 2026), which activity in a university hardware fault-injection laboratory requires formal Internal Compliance Programme (ICP) screening for Intangible Technology Transfers (ITT)?",
+        "prompt": "Under EU Dual-Use Regulation (EU) 2021/821 (with Annex I replaced November 20, 2026 via Commission Delegated Regulation (EU) 2026/2288), which activity in a university hardware fault-injection laboratory requires formal Internal Compliance Programme (ICP) screening for Intangible Technology Transfers (ITT)?",
         "options": [
           "Electronically transferring controlled non-public FI tooling or firmware to restricted non-EU actors",
           "Publishing basic scientific silicon fault research in open peer-reviewed international academic proceedings",
@@ -304,10 +304,10 @@
         "type": "mcq",
         "prompt": "Under EUCC (Commission Implementing Regulation (EU) 2024/482), which assurance tier and vulnerability-analysis level corresponds to resisting high-attack-potential physical fault manipulation?",
         "options": [
-          "EUCC Substantial (`AVA_VAN.3`)",
-          "EUCC Basic (`AVA_VAN.1` / `2`)",
+          "EUCC Substantial (`AVA_VAN.1` / `2`, basic attack potential)",
+          "A CSA Basic-level self-assessment with no `AVA_VAN` claim",
           "EUCC High (`AVA_VAN.5`)",
-          "EUCC High (`AVA_VAN.3` baseline)"
+          "EUCC High (`AVA_VAN.3` only, moderate attack potential)"
         ]
       },
       {

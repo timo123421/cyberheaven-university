@@ -225,11 +225,11 @@
       {
         "id": "e8",
         "type": "mcq",
-        "prompt": "What empirical overhead range has the CHERI Alliance reported for CHERIoT embedded compartmentalization on microcontroller targets?",
+        "prompt": "What empirical silicon-area overhead range has the CHERIoT project reported for CHERIoT embedded compartmentalization on microcontroller SoC targets?",
         "options": [
           "Roughly 12%–18% execution slowdown from tag-check pipeline stalls",
           "Roughly 25%–35% execution slowdown on embedded control loops",
-          "Less than 3% (`<3%`) overhead",
+          "Approximately 3% (`≈3%`) silicon-area overhead",
           "Zero hardware area and zero cycle overhead across all workloads"
         ]
       },

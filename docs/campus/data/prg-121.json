@@ -125,7 +125,7 @@
         "A compromised compiler binary can self-reproduce a hidden backdoor into both compiled applications and future compiler builds even when zero malicious lines appear in source code"
       ],
       "answer": 3,
-      "explanation": "Compilers and linkers sit inside every program's Trusted Computing Base (TCB), motivating diverse double-compiling, hermetic builds, SLSA v1.2 Build L3 isolation, and Source L4 two-party review."
+      "explanation": "Compilers and linkers sit inside every program's Trusted Computing Base (TCB), motivating diverse double-compiling, CHU hermetic Nix builds, SLSA v1.2 Build L3 isolated provenance, and Source L4 two-party review."
     },
     {
       "id": "p10",

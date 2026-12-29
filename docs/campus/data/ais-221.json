@@ -65,7 +65,7 @@
     {
       "id": "p5",
       "type": "mcq",
-      "prompt": "In the MITRE ATLAS `v2026.10` framework, which live technique ID corresponds to inserting malicious instructions inside untrusted external data (such as retrieved web pages or emails) to hijack an LLM agent's tool calls or outputs?",
+      "prompt": "In the MITRE ATLAS `v2026.12` framework, which live technique ID corresponds to inserting malicious instructions inside untrusted external data (such as retrieved web pages or emails) to hijack an LLM agent's tool calls or outputs?",
       "options": [
         "`AML.T0020` (Poison Training Data during offline pre-training only, with no inference-time path)",
         "`AML.T0040` (ML Model Inference API Access used to query a deployed model repeatedly)",
@@ -73,7 +73,7 @@
         "`AML.T0016` (Obtain Capabilities such as downloading adversarial tooling from public repositories)"
       ],
       "answer": 2,
-      "explanation": "`AML.T0051` in MITRE ATLAS `v2026.10` captures direct and indirect LLM prompt injection where untrusted data blurs the data/instruction boundary and redirects model behavior."
+      "explanation": "`AML.T0051` in MITRE ATLAS `v2026.12` captures direct and indirect LLM prompt injection where untrusted data blurs the data/instruction boundary and redirects model behavior."
     },
     {
       "id": "p6",
@@ -280,7 +280,7 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "Which MITRE ATLAS `v2026.10` technique represents crafting adversarial perturbations to cause a deployed malware detector or network intrusion classifier to misclassify malicious input as benign?",
+        "prompt": "Which MITRE ATLAS `v2026.12` technique represents crafting adversarial perturbations to cause a deployed malware detector or network intrusion classifier to misclassify malicious input as benign?",
         "options": [
           "`AML.T0043` (Craft Adversarial Data) paired with `AML.T0015` (Evade ML Model)",
           "`AML.T0054` (LLM Jailbreak) exclusively",
@@ -302,7 +302,7 @@
       {
         "id": "e15",
         "type": "numeric",
-        "prompt": "MITRE ATLAS `v2026.10` catalogs `129` parent techniques and `92` sub-techniques. Compute the total number of technique entries in the `v2026.10` taxonomy."
+        "prompt": "MITRE ATLAS `v2026.12` (data tag `v6.2.0`, December 23, 2026) catalogs `17` tactics and `240` techniques. Compute the combined total of tactics plus techniques in the `v2026.12` taxonomy."
       },
       {
         "id": "e16",
@@ -339,7 +339,7 @@
   },
   "assignment": {
     "title": "Prometheus Adversarial ML Crucible: PGD/C&W Audit, Randomized Smoothing, DP-SGD & ATLAS Mapping",
-    "brief": "In this capstone Open Campus assignment, you will execute an end-to-end adversarial machine learning evaluation and defense pipeline on a strictly local, isolated synthetic dataset and small neural classifier inside the Prometheus sandbox (no external APIs or real production models). First (Build), train a clean PyTorch baseline classifier on a standard local benchmark or synthetic tabular/image dataset, export weights strictly in `safetensors` format (verifying zero unsafe `pickle` deserialization), and log baseline clean accuracy and confidence calibration. Second (Prove), implement and mathematically verify three foundational properties: (a) the exact linear \\(\\ell_\\infty\\) FGSM score-shift bound \\(\\varepsilon \\|w\\|_1\\), (b) the DP-SGD mini-batch \\(\\ell_2\\) sensitivity \\(C/B\\) and Rényi DP privacy budget \\((\\varepsilon, \\delta)\\), and (c) Cohen et al.'s randomized-smoothing certified \\(\\ell_2\\) robustness radius \\(R\\). Third (Break), run three controlled synthetic red-team evaluations against your local baseline model: multi-step PGD \\(\\ell_\\infty\\) evasion (`AML.T0043` / `AML.T0015`), a toy clean-label or trigger backdoor poisoning probe (`AML.T0020`), and a loss/LiRA membership-inference audit measuring TPR at `1%` FPR. Fourth (Defend), apply PGD adversarial training, randomized smoothing, DP-SGD, and activation-clustering poison filtering, then re-evaluate with an adaptive adversary to verify zero gradient obfuscation and report the clean-accuracy vs. robustness/privacy Pareto frontier. Fifth (Litigate), map every tested attack and control to MITRE ATLAS `v2026.10`, the AIVD/NBV 5×5 Secure-by-Design AI framework, and EU AI Act Article 15 / Digital Omnibus (`Reg. (EU) 2026/1744`) conformity documentation (`2 December 2027` Annex III / `2 August 2028` Annex I).",
+    "brief": "In this capstone Open Campus assignment, you will execute an end-to-end adversarial machine learning evaluation and defense pipeline on a strictly local, isolated synthetic dataset and small neural classifier inside the Prometheus sandbox (no external APIs or real production models). First (Build), train a clean PyTorch baseline classifier on a standard local benchmark or synthetic tabular/image dataset, export weights strictly in `safetensors` format (verifying zero unsafe `pickle` deserialization), and log baseline clean accuracy and confidence calibration. Second (Prove), implement and mathematically verify three foundational properties: (a) the exact linear \\(\\ell_\\infty\\) FGSM score-shift bound \\(\\varepsilon \\|w\\|_1\\), (b) the DP-SGD mini-batch \\(\\ell_2\\) sensitivity \\(C/B\\) and Rényi DP privacy budget \\((\\varepsilon, \\delta)\\), and (c) Cohen et al.'s randomized-smoothing certified \\(\\ell_2\\) robustness radius \\(R\\). Third (Break), run three controlled synthetic red-team evaluations against your local baseline model: multi-step PGD \\(\\ell_\\infty\\) evasion (`AML.T0043` / `AML.T0015`), a toy clean-label or trigger backdoor poisoning probe (`AML.T0020`), and a loss/LiRA membership-inference audit measuring TPR at `1%` FPR. Fourth (Defend), apply PGD adversarial training, randomized smoothing, DP-SGD, and activation-clustering poison filtering, then re-evaluate with an adaptive adversary to verify zero gradient obfuscation and report the clean-accuracy vs. robustness/privacy Pareto frontier. Fifth (Litigate), map every tested attack and control to MITRE ATLAS `v2026.12`, the AIVD/NBV 5×5 Secure-by-Design AI framework, and EU AI Act Article 15 / Digital Omnibus (`Reg. (EU) 2026/1744`) conformity documentation (`2 December 2027` Annex III / `2 August 2028` Annex I).",
     "deliverables": [
       "README.md",
       "report.md",
@@ -373,7 +373,7 @@
         "weight": 25
       },
       {
-        "criterion": "Litigate: Accurate MITRE ATLAS v2026.10, AIVD/NBV 5x5, and EU AI Act Art. 15 / Reg. (EU) 2026/1744 dossier",
+        "criterion": "Litigate: Accurate MITRE ATLAS v2026.12, AIVD/NBV 5x5, and EU AI Act Art. 15 / Reg. (EU) 2026/1744 dossier",
         "weight": 15
       }
     ]

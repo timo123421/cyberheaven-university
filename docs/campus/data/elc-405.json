@@ -283,7 +283,7 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "A financial entity under DORA classifies an ICT incident as major. What are the two limbs of the initial-notification deadline in Delegated Regulation (EU) 2025/301 Art. 4(1)(a)?",
+        "prompt": "A financial entity under DORA classifies an ICT incident as major. What are the two limbs of the initial-notification deadline in Delegated Regulation (EU) 2025/301 Art. 5(1)(a)?",
         "options": [
           "Within 72 hours of the incident and within 30 days of the final report, as for personal data breaches under the GDPR",
           "Within 4 hours from the classification as major and no later than 24 hours from becoming aware of the incident",

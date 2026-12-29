@@ -138,7 +138,7 @@
         "Auditors run automated network vulnerability scanners across campus production Wi-Fi subnets during Week 3"
       ],
       "answer": 1,
-      "explanation": "`SEC-421` enforces written pre-engagement Rules of Engagement (aligned with Dutch OCW / TIBER-NL governance), air-gapped Tartarus/Foundry isolation, and zero unauthorized external testing under the CHU Adversarial Covenant."
+      "explanation": "`SEC-421` enforces written pre-engagement Rules of Engagement (aligned with Dutch CIP / Ministry of the Interior [BZK] *Whitepaper Red teaming in de praktijk* and TIBER-NL governance), air-gapped Tartarus/Foundry isolation, and zero unauthorized external testing under the CHU Adversarial Covenant."
     }
   ],
   "exam": {
@@ -170,7 +170,7 @@
       {
         "id": "e3",
         "type": "mcq",
-        "prompt": "Under Dutch public-sector threat-led testing governance (**OCW Whitepaper Red Teaming** / **TIBER-NL** alignment), which five governance elements MUST appear in a signed Rules of Engagement charter before an audit begins?",
+        "prompt": "Under Dutch public-sector threat-led testing governance (**CIP / Ministry of the Interior [BZK] Whitepaper Red Teaming** / **TIBER-NL** alignment), which five governance elements MUST appear in a signed Rules of Engagement charter before an audit begins?",
         "options": [
           "A blanket liability waiver authorizing unlimited collateral disruption across adjacent third-party cloud customer tenants",
           "A formal confidentiality exemption relieving the audit team from recording UTC timestamps or chain-of-custody evidence",
@@ -345,7 +345,7 @@
   },
   "assignment": {
     "title": "Authorized Synthetic Security Audit: SARIF v2.1.0, Benign PoV Suite, Patch & CVD Dossier",
-    "brief": "Conduct a strictly authorized, defender-framed independent security audit and coordinated disclosure exercise modeling `SEC-421` exclusively against a self-contained, intentionally flawed **synthetic educational service** you build and mirror inside an isolated local sandbox (zero external or production targets). First, construct a small synthetic multi-tenant API or protocol parser containing four realistic, conceptual root-cause defects (e.g., broken object-level authorization, unchecked integer/buffer boundary, subtle time-of-check/time-of-use concurrency flaw, and missing cryptographic signature validation) alongside an automated static check and property/fuzzing harness emitting schema-valid **OASIS SARIF v2.1.0** JSON. Second, document a complete Rules of Engagement charter (aligned with OCW / TIBER-NL safe-testing governance) and a negative-coverage map proving which components and invariants were inspected cleanly. Third, construct minimal, deterministic, strictly benign Proof-of-Vulnerability (PoV) unit/property regression tests proving each root cause inside your isolated sandbox—zero harmful post-exploitation code. Fourth, engineer minimal, idiomatic defensive patches fixing each root-cause vulnerability class (never brittle input-specific band-aids), verify that every PoV test fails before patching and passes cleanly afterward, and supply an accompanying defensive detection signature (audit-log/Sigma rule). Finally, author a complete ISO/IEC 29147 / 30111 and Linux Foundation CVD dossier in `report.md` featuring SSVC four-signal triage, an OpenVEX/CSAF advisory draft, EU CRA Art. 14 / 24(3) mapping, and EU Dual-Use Reg. (EU) 2021/821 compliance verification.",
+    "brief": "Conduct a strictly authorized, defender-framed independent security audit and coordinated disclosure exercise modeling `SEC-421` exclusively against a self-contained, intentionally flawed **synthetic educational service** you build and mirror inside an isolated local sandbox (zero external or production targets). First, construct a small synthetic multi-tenant API or protocol parser containing four realistic, conceptual root-cause defects (e.g., broken object-level authorization, unchecked integer/buffer boundary, subtle time-of-check/time-of-use concurrency flaw, and missing cryptographic signature validation) alongside an automated static check and property/fuzzing harness emitting schema-valid **OASIS SARIF v2.1.0** JSON. Second, document a complete Rules of Engagement charter (aligned with CIP-BZK / TIBER-NL safe-testing governance) and a negative-coverage map proving which components and invariants were inspected cleanly. Third, construct minimal, deterministic, strictly benign Proof-of-Vulnerability (PoV) unit/property regression tests proving each root cause inside your isolated sandbox—zero harmful post-exploitation code. Fourth, engineer minimal, idiomatic defensive patches fixing each root-cause vulnerability class (never brittle input-specific band-aids), verify that every PoV test fails before patching and passes cleanly afterward, and supply an accompanying defensive detection signature (audit-log/Sigma rule). Finally, author a complete ISO/IEC 29147 / 30111 and Linux Foundation CVD dossier in `report.md` featuring SSVC four-signal triage, an OpenVEX/CSAF advisory draft, EU CRA Art. 14 / 24(3) mapping, and EU Dual-Use Reg. (EU) 2021/821 compliance verification.",
     "deliverables": [
       "README.md",
       "report.md",

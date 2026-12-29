@@ -56,17 +56,35 @@ automatically when the private packs are present).
 | :--- | :--- | :--- |
 | Registry, DAG, 115 pages, hygiene | `python scripts/validate.py --strict` | exit 0 (0 registry / 0 DAG / 0 hygiene / 115 pages, 0 errors) |
 | Images | `python scripts/image_audit.py` | exit 0 (144 rasters referenced and in manifest, 6 SVG charts valid) |
-| Navigation | `python scripts/check_nav.py` | exit 0 (171 nav entries, 0 missing, 0 duplicate, 0 dead; 115 generated campus pages audited) |
+| Navigation | `python scripts/check_nav.py` | exit 0 (172 nav entries, 0 missing, 0 duplicate, 0 dead; 115 generated campus pages audited) |
 | Tests | `python -m pytest -q labs tests` | 52 passed on the private branch (51 passed, 1 skipped on public `main`, where the private packs are absent) |
 | Cartridge | `python scripts/export_imscc.py --check` | exit 0 (115 courses, valid ZIP / manifest / QTI XML, 0 exam leaks) |
 | Public export privacy | `python scripts/check_public_export.py --git-tracked` | exit 0 (0 forbidden paths, 0 secrets, 0 personal or local-path leaks, 0 matches against the private source inventory, 0 exam-key leaks) |
 | Site build | `python -m mkdocs build --strict` | exit 0 (0 warnings) |
-| Assessment packs (private branch only) | `python scripts/validate_assessments.py` | exit 0 across 115 YAML packs: 1,150 practice and 2,300 exam items, 585 numeric problems each independently re-solved, answer-position balance and anti-cueing caps enforced |
+| Assessment packs (private branch only) | `python scripts/validate_assessments.py` | exit 0 across 115 YAML packs: 1,150 practice and 2,300 exam items, 586 numeric problems each independently re-solved, answer-position balance and anti-cueing caps enforced |
 
 Assessment quality controls enforced mechanically: 10 practice MCQs and 20 exam items per unit, pass mark 70%,
 the correct option is the longest option in at most 4 of 10 practice and 6 exam MCQs (and the shortest in at
 most 12), no throwaway distractors, no example numbers that reveal a graded answer, and no `answer` or
 `tolerance` field in any public JSON.
+
+### Exhaustive Forensic Content & Primary-Source Audit (`2026-12-29`)
+
+Following the v1.0.0 launch, a full-corpus forensic audit (`FORENSIC_MISTAKES_AND_SOURCES_LEDGER.md` /
+`docs/verification/forensic-audit.md`) verified all `115` curriculum syllabi, `56` institutional/program/lab/campus
+pages, `115` YAML assessment packs (`3,450` items + `115` 5-phase assignments), `10` Python labs, `5` source-only
+reference stacks, `6` quantitative models, `1,385` bibliography entries, `44` IETF RFCs, `8` CVEs, `28` explicit
+CrossRef DOIs (`+ 275` queries), `49` unique deduplicated verified arXiv preprints, `19` GitHub repositories, and
+`335` external URLs against primary standards and statutory texts:
+
+| Category | Prefix | Fixes Logged | Summary of Primary-Source Remediations |
+| :--- | :-: | :-: | :--- |
+| Bibliography & Identifiers | `[BIB]` | **116** | Corrected DOIs, arXiv IDs, dead/stale URLs, author/year/publisher metadata, and RFC/CVE annotations |
+| Primary Standards & Statutes | `[STD]` | **229** | Aligned DORA RTS `Del. Reg. (EU) 2025/301` `Art. 5(1)(a)` (`4h`/`24h`), SLSA v1.2 Build `L0–L3` vs. Source `L1–L4`, EU CRA (`Reg. 2024/2847`) `Annex VII`/`Art. 14`/`Art. 24`, Digital Omnibus (`Reg. 2026/1744`), Dual-Use (`Del. Reg. 2026/2288`), NIST `FIPS 203/206` & `IR 8547 Final`, Rocq `9.3.0`, OWASP `2026`, MITRE ATLAS `v2026.12`, VeriContest v2 / Rust-Prover / CaMeL, and seL4 `ExecSpec` |
+| Mathematics & Derivations | `[MATH]` | **34** | Verified Viva Q&A derivations, syllabus equations, and numeric exam alignment/precision margins |
+| Assessments & Rendering | `[EXAM]` | **40** | Fixed practice/exam MCQ explanations, distractors, anti-cueing option diversity, and inline LaTeX delimiters |
+| Code, Labs & Diagrams | `[CODE]` | **10** | Verified Lean 4, Rocq `9.3.0`, TLA+, runnable Python labs, models, Mermaid diagrams, and UI templates |
+| **Total** | **All** | **429** | Full itemized record published in `docs/verification/forensic-audit.md` (with zero graded exam keys or tolerances disclosed) |
 
 ## 3. Live deployment evidence
 

@@ -13,7 +13,7 @@
     {
       "id": "p1",
       "type": "mcq",
-      "prompt": "In seL4's multi-layer Isabelle/HOL refinement chain (\\(\\mathrm{Binary} \\le \\mathrm{C99} \\le \\mathrm{DSpec} \\le \\mathrm{ASpec}\\)), what does the refinement relation guarantee about observable behaviors as one moves downward from the abstract specification to the compiled machine binary?",
+      "prompt": "In seL4's multi-layer Isabelle/HOL refinement chain (\\(\\mathrm{Binary} \\le \\mathrm{C99} \\le \\mathrm{ExecSpec} \\le \\mathrm{ASpec}\\)), what does the refinement relation guarantee about observable behaviors as one moves downward from the abstract specification to the compiled machine binary?",
       "options": [
         "Nondeterminism expands downward so the compiled binary may exhibit behaviors absent from the abstract model",
         "Every concrete execution trace is an allowed behavior of the abstract specification (trace inclusion)",
@@ -262,7 +262,7 @@
         "options": [
           "80.0 examiner-hours/year; prohibited under EU AI Act Art. 50(2)",
           "62.7 examiner-hours/year; prohibited under EU CRA Art. 14",
-          "80.0 examiner-hours/year; prohibited under DORA Art. 4(1)(a)",
+          "80.0 examiner-hours/year; prohibited under DORA Art. 5(1)(a)",
           "62.7 examiner-hours/year; prohibited under EU AI Act Art. 5"
         ]
       },
@@ -280,9 +280,9 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "In `CHU-6D1`'s Foundry provenance pipeline, how does canonical SLSA v1.2 govern hermetic Isabelle/HOL proof builds and human review of changes to TCB assembly stubs?",
+        "prompt": "In `CHU-6D1`'s Foundry provenance pipeline, how does canonical SLSA v1.2 govern Isabelle/HOL proof builds and human review of changes to TCB assembly stubs?",
         "options": [
-          "SLSA v1.2 Build L3 enforces hermetic provenance; Source L4 requires two-party source review",
+          "SLSA v1.2 Build L3 requires isolated builds with unforgeable provenance; Source L4 requires two-party review",
           "SLSA v1.2 Build L4 mandates two-party build review and replaces Isabelle/HOL proof-kernel verification",
           "SLSA v1.2 Source L3 mandates two-party human code review while Build L3 was retired in the v1.2 release",
           "SLSA v1.2 applies exclusively to cloud JavaScript frontends and excludes C99 kernels"

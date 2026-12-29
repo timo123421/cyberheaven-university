@@ -1,6 +1,7 @@
-"""RFC 6962-style tamper-evident append-only Merkle transparency log (PRG-211).
+"""RFC 6962 / RFC 9162 domain-separated append-only Merkle transparency log (PRG-211).
 
-Implements domain-separated SHA-256 hashing (0x00 leaves / 0x01 internal nodes),
+Implements domain-separated SHA-256 hashing (0x00 leaves / 0x01 internal nodes;
+RFC 6962 was obsoleted by RFC 9162, which retains identical domain separation),
 logarithmic inclusion proofs, append-only consistency proofs, and standalone verifiers.
 """
 from __future__ import annotations
@@ -11,12 +12,12 @@ from typing import Sequence
 
 
 def hash_leaf(data: bytes) -> bytes:
-    """Domain-separated RFC 6962 leaf digest: SHA-256(0x00 || data)."""
+    """Domain-separated RFC 6962 / RFC 9162 leaf digest: SHA-256(0x00 || data)."""
     return hashlib.sha256(b"\x00" + data).digest()
 
 
 def hash_node(left: bytes, right: bytes) -> bytes:
-    """Domain-separated RFC 6962 internal node digest: SHA-256(0x01 || left || right)."""
+    """Domain-separated RFC 6962 / RFC 9162 internal node digest: SHA-256(0x01 || left || right)."""
     return hashlib.sha256(b"\x01" + left + right).digest()
 
 
@@ -93,7 +94,7 @@ class MerkleTransparencyLog:
         return self._inclusion_path(m - k, start + k, end) + [self._mth(start, start + k)]
 
     def inclusion_proof(self, index: int, tree_size: int | None = None) -> InclusionProof:
-        """Generate RFC 6962 inclusion proof for leaf at index under tree_size."""
+        """Generate RFC 6962 / RFC 9162 inclusion proof for leaf at index under tree_size."""
         n = len(self._entries) if tree_size is None else tree_size
         if not (0 < n <= len(self._entries)):
             raise ValueError("tree_size must be in 1..len(log)")
@@ -117,7 +118,7 @@ class MerkleTransparencyLog:
         return self._subproof(m - k, start + k, end, False) + [self._mth(start, start + k)]
 
     def consistency_proof(self, first_size: int, second_size: int | None = None) -> ConsistencyProof:
-        """Generate RFC 6962 append-only consistency proof from first_size to second_size."""
+        """Generate RFC 6962 / RFC 9162 append-only consistency proof from first_size to second_size."""
         n = len(self._entries) if second_size is None else second_size
         if not (1 <= first_size <= n <= len(self._entries)):
             raise ValueError(f"Require 1 <= first_size ({first_size}) <= second_size ({n}) <= {len(self._entries)}")
@@ -138,7 +139,7 @@ def verify_inclusion_proof(
     audit_path: Sequence[bytes],
     expected_root: bytes,
 ) -> bool:
-    """Verify RFC 6962 inclusion proof for entry at leaf_index against expected_root."""
+    """Verify RFC 6962 / RFC 9162 inclusion proof for entry at leaf_index against expected_root."""
     if tree_size <= 0 or not (0 <= leaf_index < tree_size):
         return False
     fn = leaf_index
@@ -166,7 +167,7 @@ def verify_consistency_proof(
     second_root: bytes,
     proof_hashes: Sequence[bytes],
 ) -> bool:
-    """Verify RFC 6962 consistency proof confirming append-only history extension."""
+    """Verify RFC 6962 / RFC 9162 consistency proof confirming append-only history extension."""
     if first_size <= 0 or second_size < first_size:
         return False
     if first_size == second_size:

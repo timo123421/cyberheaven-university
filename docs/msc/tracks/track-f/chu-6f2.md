@@ -255,7 +255,7 @@ During the 25-minute **Tier 0 Hague-Style Oral Defence**, judges and examiners c
 ### Primary International-Law Treatises & Official Instruments
 1. **Michael N. Schmitt (General Editor)**, *Tallinn Manual 2.0 on the International Law Applicable to Cyber Operations* (Cambridge University Press, 2017) — Authoritative treatise on sovereignty, non-intervention, due diligence, state responsibility, countermeasures, and IHL in cyberspace.
 2. **Council of the European Union**, *Council Decision (CFSP) 2019/797 of 17 May 2019 Concerning Restrictive Measures Against Cyber-Attacks Threatening the Union or Its Member States* & **EU Cyber Diplomacy Toolbox Conclusions** — [https://eur-lex.europa.eu/eli/dec/2019/797/oj](https://eur-lex.europa.eu/eli/dec/2019/797/oj).
-3. **United Nations General Assembly**, *Group of Governmental Experts (GGE) & Open-Ended Working Group (OEWG) Reports on Advancing Responsible State Behaviour in Cyberspace* (11 Voluntary Non-Binding Norms) — [https://disarmament.unoda.org/ict-security/](https://disarmament.unoda.org/ict-security/).
+3. **United Nations General Assembly**, *Group of Governmental Experts (GGE) & Open-Ended Working Group (OEWG) Reports on Advancing Responsible State Behaviour in Cyberspace* (11 Voluntary Non-Binding Norms) — [https://meetings.unoda.org/open-ended-working-group-on-information-and-communication-technologies-2021](https://meetings.unoda.org/open-ended-working-group-on-information-and-communication-technologies-2021).
 4. **International Law Commission (ILC)**, *Draft Articles on Responsibility of States for Internationally Wrongful Acts* (United Nations, 2001) — Core Articles 4, 8, 11, 25, and 49–54.
 
 ### Books, Empirical Diplomacy Studies & Strategic Case Literature

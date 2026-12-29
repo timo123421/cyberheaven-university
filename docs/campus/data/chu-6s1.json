@@ -109,9 +109,9 @@
       "type": "mcq",
       "prompt": "In Christian Collberg and Todd Proebsting's landmark 2016 repeatability study of 601 computer systems papers, approximately what fraction of papers could be built and executed within thirty minutes out of the box?",
       "options": [
-        "Approximately 91.4% (549 of 601 systems papers)",
-        "Approximately 74.2% (446 of 601 systems papers)",
-        "Approximately 4.8% (29 of 601 systems papers)",
+        "Roughly 91.4% (549 out of 601 systems papers built cleanly)",
+        "About 74.2% (446 of 601 systems papers)",
+        "Only 4.8% (29 of 601 evaluated artifacts)",
         "Approximately 32.3% (194 of 601 systems papers)"
       ],
       "answer": 3,
@@ -133,15 +133,15 @@
     {
       "id": "p10",
       "type": "mcq",
-      "prompt": "Under VeriContest (May 2026) empirical results cited in `CHU-6S1`, what pattern characterizes frontier LLM performance across `CodeGen`, `SpecGen`, and `ProofGen`, and what governance rule follows for Tier 1 replication scripts?",
+      "prompt": "Under VeriContest (`arXiv:2605.08553v2`, May 2026, 1,006 problems) empirical results cited in `CHU-6S1`, what pattern characterizes the strongest evaluated frontier LLM's performance across `CodeGen`, `SpecGen`, and `ProofGen`, and what governance rule follows for Tier 1 replication scripts?",
       "options": [
-        "Frontier models achieve 92.18% on formal ProofGen while dropping to 13.95% on CodeGen, requiring human-written boilerplate around AI-synthesized proofs",
+        "The strongest model achieves 97.51% on formal ProofGen while dropping to 13.82% on CodeGen, requiring human-written boilerplate around AI-synthesized proofs",
         "Frontier models achieve uniformly above 85% across CodeGen, SpecGen, and ProofGen, allowing audited Tier 1 workflows to skip deterministic test harnesses",
-        "High CodeGen (92.18%) drops sharply on SpecGen (48.31%) and ProofGen (13.95%), requiring signed Tier 1 audit logs and independent deterministic verification",
-        "Frontier models score identically (48.31%) across all three verification tiers, proving that single-attempt prompting suffices for formal specification auditing"
+        "High CodeGen (97.51%) drops sharply on SpecGen (57.16%) and ProofGen (13.82%), requiring signed Tier 1 audit logs and independent deterministic verification",
+        "The strongest model scores identically (57.16%) across all three verification tiers, proving that single-attempt prompting suffices for formal specification auditing"
       ],
       "answer": 2,
-      "explanation": "VeriContest (May 2026) revealed a steep cliff from single-attempt CodeGen (92.18%) to SpecGen (48.31%) and ProofGen (13.95%). Consequently, `CHU-6S1` mandates signed prompt provenance and independent deterministic verification for all Tier 1 AI-assisted harnesses."
+      "explanation": "VeriContest (arXiv:2605.08553v2, May 2026) revealed a steep cliff from single-attempt CodeGen (97.51%) to SpecGen (57.16%), ProofGen (13.82%), and end-to-end verified synthesis (6.76%). Consequently, `CHU-6S1` mandates signed prompt provenance and independent deterministic verification for all Tier 1 AI-assisted harnesses."
     }
   ],
   "exam": {
@@ -241,8 +241,8 @@
         "type": "mcq",
         "prompt": "Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847), on what exact dates do Art. 14 mandatory vulnerability reporting and Art. 24(3) open-source software steward / full CE conformity obligations take effect?",
         "options": [
-          "Art. 14 on 2 August 2026; full CE conformity and Art. 24(3) open-source steward duties on 2 December 2027",
-          "Art. 14 on 15 August 2026; full CE conformity and Art. 24(3) open-source steward duties on 2 August 2028",
+          "Art. 14 reporting on 2 August 2026; Art. 24(3) steward and CE duties on 2 December 2027",
+          "Art. 14 mandatory notices from 15 August 2026; full CE conformity starting 2 August 2028",
           "Art. 14 on 11 September 2026; CE conformity and Art. 24(3) on 11 December 2027",
           "Both Art. 14 vulnerability notifications and Art. 24(3) stewardship duties entered into full effect on 17 January 2025"
         ]

@@ -135,10 +135,10 @@
       "type": "mcq",
       "prompt": "Under the EU AI Act, what is the training-compute threshold above which a general-purpose AI model is presumed to have high-impact capabilities and systemic risk?",
       "options": [
-        "10^15 floating-point operations",
-        "10^20 floating-point operations",
-        "10^25 floating-point operations",
-        "10^30 floating-point operations"
+        "10^15 FLOPs, typical of small academic fine-tuning runs on single workstations",
+        "10^20 FLOPs, the baseline reporting floor for open-weight edge models",
+        "10^25 FLOPs, the Article 51 presumption threshold for systemic risk",
+        "10^30 FLOPs, a threshold reserved solely for multi-datacenter sovereign clusters"
       ],
       "answer": 2,
       "explanation": "Article 51 presumes systemic risk for a general-purpose model trained with more than 10^25 floating-point operations, which triggers additional evaluation, incident-reporting and cybersecurity duties for the provider."

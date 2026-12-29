@@ -45,12 +45,12 @@
       "prompt": "As verified in December 2026, which statement accurately summarizes the NIST Post-Quantum Cryptography standardization pipeline across **FIPS 203**, **FIPS 204**, **FIPS 205**, **HQC (`NIST IR 8545`)**, and **FIPS 206 (`FN-DSA`)**?",
       "options": [
         "Only FIPS 203 (ML-KEM) reached final approval, while FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) were withdrawn during Round 4 review",
-        "FIPS 203/204/205 finalized 13 Aug 2024; HQC selected 11 Mar 2025 (NIST IR 8545); FIPS 206 in draft mid-2026",
+        "FIPS 203/204/205 finalized 13 Aug 2024; HQC selected 11 Mar 2025 (NIST IR 8545); FIPS 206 forthcoming / in development",
         "All five standards including code-based HQC and floating-point FN-DSA were finalized simultaneously on 13 August 2024",
         "Code-based HQC formally replaced ML-KEM in 2025 after Euclidean lattice problems were broken in polynomial time on classical servers"
       ],
       "answer": 1,
-      "explanation": "NIST finalized ML-KEM, ML-DSA, and SLH-DSA on August 13, 2024, then selected code-based HQC on March 11, 2025 for mathematical diversity beyond Euclidean lattices while FN-DSA continued through draft standardization."
+      "explanation": "NIST finalized ML-KEM, ML-DSA, and SLH-DSA on August 13, 2024, then selected code-based HQC on March 11, 2025 for mathematical diversity beyond Euclidean lattices while FN-DSA (FIPS 206) remained forthcoming / in development."
     },
     {
       "id": "p4",
@@ -120,7 +120,7 @@
     {
       "id": "p9",
       "type": "mcq",
-      "prompt": "Under **NIST IR 8547** (*Transition to Post-Quantum Cryptography Standards*), what are the proposed transition dates for deprecating and disallowing quantum-vulnerable classical public-key algorithms (e.g., RSA, ECDSA, ECDH)?",
+      "prompt": "Under **NIST IR 8547 (Final, October 2026)** (*Transition to Post-Quantum Cryptography Standards*), what are the transition dates for deprecating and disallowing quantum-vulnerable classical public-key algorithms (e.g., RSA, ECDSA, ECDH)?",
       "options": [
         "Deprecated after 2026 and disallowed across all federal systems after 2028",
         "Deprecated after 2030 and disallowed after 2035",
@@ -128,7 +128,7 @@
         "Deprecated immediately on 13 August 2024 and disallowed on 11 March 2025"
       ],
       "answer": 1,
-      "explanation": "NIST IR 8547 proposes deprecating 112-bit / quantum-vulnerable classical public-key cryptography after 2030 and disallowing it after 2035, driving immediate CBOM inventory and hybrid migration planning."
+      "explanation": "NIST IR 8547 (Final, October 2026) sets deprecation of 112-bit / quantum-vulnerable classical public-key cryptography after 2030 and disallowance after 2035, driving immediate CBOM inventory and hybrid migration planning."
     },
     {
       "id": "p10",
@@ -151,7 +151,7 @@
       {
         "id": "e1",
         "type": "mcq",
-        "prompt": "In **RFC 8446 (TLS 1.3)**, what exact protocol mechanism prevents an active network man-in-the-middle from silently downgrading two TLS 1.3-capable endpoints to TLS 1.2?",
+        "prompt": "In **RFC 8446 (TLS 1.3; obsoleted by RFC 9846)**, what exact protocol mechanism prevents an active network man-in-the-middle from silently downgrading two TLS 1.3-capable endpoints to TLS 1.2?",
         "options": [
           "TLS 1.3 removes `ServerHello.random` completely and requires every server to authenticate handshakes with an ML-DSA-65 signature",
           "A TLS 1.3 server negotiating TLS 1.2 writes a signed 8-byte sentinel in `ServerHello.random`, caught by TLS 1.3 clients",
@@ -195,7 +195,7 @@
       {
         "id": "e5",
         "type": "mcq",
-        "prompt": "What specific implementation and standardization complexity distinguishes **FIPS 206 (FN-DSA / FALCON)** from **FIPS 204 (ML-DSA)** and **FIPS 205 (SLH-DSA)**?",
+        "prompt": "What specific implementation and standardization complexity distinguishes forthcoming **FIPS 206 (FN-DSA / FALCON)** from **FIPS 204 (ML-DSA)** and **FIPS 205 (SLH-DSA)**?",
         "options": [
           "FN-DSA relies exclusively on stateless SHA-256 Merkle hash trees yielding signatures larger than 17 kilobytes per message",
           "FN-DSA produces strictly larger public keys and signatures than SLH-DSA-256s in exchange for single-cycle signing latency",
@@ -222,7 +222,7 @@
           "Because 32-byte X25519 public keys cannot be fragmented or retransmitted over standard IPv4 TCP streams",
           "A 1216-byte share splits ClientHello across TCP segments, breaking legacy DPI/firewalls expecting one packet",
           "Because FIPS 203 ML-KEM-768 mandates encapsulating TLS handshakes exclusively over UDP port 53 DNS payloads",
-          "Because RFC 8446 strictly forbids TLS 1.3 ClientHello handshake records exceeding 512 bytes on Ethernet links"
+          "Because RFC 8446 (now obsoleted by RFC 9846) strictly forbids TLS 1.3 ClientHello handshake records exceeding 512 bytes on Ethernet links"
         ]
       },
       {
@@ -331,7 +331,7 @@
       {
         "id": "e19",
         "type": "numeric",
-        "prompt": "Under Michele Mosca's Harvest-Now-Decrypt-Later (HNDL) inequality \\(x + y > z\\), suppose diplomatic telemetry requires \\(x = 12\\) years of post-capture secrecy and an enterprise's full PQC migration requires \\(y = 4\\) years. Treating NIST IR 8547's proposed `2035` classical disallowance milestone as a conservative planning horizon (\\(z = 9\\) years from `2026`), by how many years does \\(x + y\\) exceed \\(z\\) (compute \\((x + y) - z\\))? Enter an exact integer."
+        "prompt": "Under Michele Mosca's Harvest-Now-Decrypt-Later (HNDL) inequality \\(x + y > z\\), suppose diplomatic telemetry requires \\(x = 12\\) years of post-capture secrecy and an enterprise's full PQC migration requires \\(y = 4\\) years. Treating NIST IR 8547's (Final, October 2026) `2035` classical disallowance milestone as a conservative planning horizon (\\(z = 9\\) years from `2026`), by how many years does \\(x + y\\) exceed \\(z\\) (compute \\((x + y) - z\\))? Enter an exact integer."
       },
       {
         "id": "e20",

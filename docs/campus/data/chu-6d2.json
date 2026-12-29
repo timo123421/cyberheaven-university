@@ -269,7 +269,7 @@
       {
         "id": "e12",
         "type": "mcq",
-        "prompt": "In `CHU-6D2`'s Litigate phase, an engineering organization deploys a Verus- and RefinedRust-verified IPC broker in an EU digital product and needs source-control governance over pull requests touching `unsafe`, `#[verifier::external_body]`, or formal specifications. Which canonical SLSA v1.2 control enforces mandatory dual human sign-off on those diffs?",
+        "prompt": "In `CHU-6D2`'s Litigate phase, an engineering organization deploys a Verus- and RefinedRust-verified IPC broker in an EU digital product and needs source-control governance over pull requests touching `unsafe`, `#[verifier::external_body]`, or formal specifications. Which canonical SLSA v1.2 control enforces two-party human agreement on those diffs?",
         "options": [
           "SLSA v1.2 Build L4 (Two-party hermetic build review) with Source L2 tracking",
           "SLSA v1.2 Source L2 (Version-controlled commit history without dual sign-off)",

@@ -80,7 +80,7 @@ flowchart TB
 
 1. **Strict Dutch & EU Spectrum Compliance:** Any external transmission from the rooftop ground station requires an active frequency authorization from the Dutch **Rijksinspectie Digitale Infrastructuur (RDI)** and ITU satellite coordination. Unauthorized radiation outside the Faraday chamber is physically prevented by air-gapped RF routing, door-interlocked amplifier cutoffs, and continuous exterior spectrum-leakage monitors.
 2. **Zero Active Interference Against Real Satellites or Cellular Networks:** All active jamming-resilience, rogue-base-station, and GNSS-spoofing labs are **strictly prohibited** from connecting to external antennas and occur exclusively over shielded coaxial cables or inside the locked anechoic chamber.
-3. **EU Dual-Use Screening (`Reg. (EU) 2021/821`):** High-performance wideband SDR firmware, space-qualified cryptographic telecommand modules, and phased-array beamforming software touch **Annex I Categories 5, 7, and 9**; all international collaborations and visiting researchers undergo pre-entry screening under CHU's [Dual-Use Export Compliance ICP](export-compliance.md).
+3. **EU Dual-Use Screening (`Reg. (EU) 2021/821` & `Del. Reg. (EU) 2026/2288`):** High-performance wideband SDR firmware, space-qualified cryptographic telecommand modules, and phased-array beamforming software touch **Annex I Categories 5, 7, and 9**; all international collaborations and visiting researchers undergo pre-entry screening under CHU's [Dual-Use Export Compliance ICP](export-compliance.md).
 
 ---
 
@@ -90,5 +90,5 @@ flowchart TB
 - Liyanage, M., Ahmad, I., Abro, A. B., Gurtov, A., & Ylianttila, M. (Eds.). (2018). *A Comprehensive Guide to 5G Security*. John Wiley & Sons, Hoboken, NJ.
 - Kühnapfel, N., Preußler, S., Noppel, M., Schneider, T., Rieck, K., & Wressnegger, C. (2021). *LaserShark: Establishing Fast Bidirectional Communication into Air-Gapped Systems*. *Proceedings of the 37th Annual Computer Security Applications Conference (ACSAC '21)*, pp. 796–811. DOI: `10.1145/3485832.3485911`.
 - Sauter, M. (2021). *From GSM to LTE-Advanced Pro and 5G: An Introduction to Mobile Networks and Mobile Broadband* (4th ed.). John Wiley & Sons, Chichester, UK.
-- Consultative Committee for Space Data Systems (CCSDS). (2022). *Space Data Link Security Protocol — Extended Procedures* (CCSDS 355.1-B-1). CCSDS Secretariat, Washington, DC.
-- Zheng, J., & Jamalipour, A. (2009). *Wireless Sensor Networks: A Networking Perspective*. Wiley-IEEE Press, Hoboken, NJ.
+- Consultative Committee for Space Data Systems (CCSDS). (2020, February). *Space Data Link Security Protocol — Extended Procedures* (CCSDS 355.1-B-1). CCSDS Secretariat, Washington, DC.
+- Zheng, J., & Jamalipour, A. (2009). *Wireless Sensor Networks: A Networking Perspective*. Wiley-IEEE Press, Hoboken, NJ. ISBN `978-0-470-16763-2`.

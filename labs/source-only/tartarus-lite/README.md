@@ -12,7 +12,7 @@ Tartarus-Lite is a miniature, single-node reproducible blueprint of CyberHeaven 
 
 1. **Zero External Routing:** `main.tf` enforces `allow_external_egress = false` via OpenTofu validation and `lifecycle.precondition`, configures `libvirt_network` bridges with `mode = "none"`, and restricts DNS to `local_only = true`. `flake.nix` independently enforces `ip_forward = 0` and rejects all non-`10.240.0.0/16` egress at the VM firewall layer.
 2. **Zero-Trust Cryptographic Workload Identity:** `k8s-zero-trust.yaml` enforces the Kubernetes `restricted` Pod Security Standard, drops all Linux capabilities (`drop: [ALL]`), mounts a read-only root filesystem, enforces a namespace-wide `default-deny-all` `NetworkPolicy`, and binds workload identities via SPIFFE/SPIRE X.509-SVIDs (`spiffe://tartarus-lite.chu.internal/...`).
-3. **Strict Dual-Use & Legal Boundary:** All targets deployed inside Tartarus-Lite are synthetic educational services. In alignment with **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced November 20, 2026) and the **CHU Adversarial Covenant**, zero weaponized tooling, real third-party software targets, or internet-reachable hosts are ever provisioned.
+3. **Strict Dual-Use & Legal Boundary:** All targets deployed inside Tartarus-Lite are synthetic educational services. In alignment with **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced by *Commission Delegated Regulation (EU) 2026/2288*, effective November 20, 2026) and the **CHU Adversarial Covenant**, zero weaponized tooling, real third-party software targets, or internet-reachable hosts are ever provisioned.
 
 ---
 

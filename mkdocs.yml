@@ -303,4 +303,5 @@ nav:
 
   - Verification & Assets:
       - Validation Report: verification/report.md
+      - Forensic Audit & Mistakes Ledger: verification/forensic-audit.md
       - Visual Style Guide: assets/style-guide.md

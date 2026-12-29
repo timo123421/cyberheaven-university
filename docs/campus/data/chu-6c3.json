@@ -130,7 +130,7 @@
     {
       "id": "p10",
       "type": "mcq",
-      "prompt": "Why can an NVIDIA blog report up to `98%` near-native GPU-CC throughput while an independent academic benchmark (such as Khan, Asad, and Grunseid, `arXiv:2608.26575`) observes markedly higher overhead on specific `B200 + TDX` workloads?",
+      "prompt": "Why can an NVIDIA blog report up to `98%` near-native GPU-CC throughput while an independent academic benchmark (such as Asad and Grunseid, `arXiv:2608.26575`) observes markedly higher overhead on specific `B200 + TDX` workloads?",
       "options": [
         "NVIDIA Hopper and Blackwell GPUs use different AES-GCM key lengths, making Blackwell strictly slower on all sizes",
         "Intel TDX enforces a uniform 50% CPU/GPU clock-frequency throttle across every CUDA kernel regardless of batch size",
@@ -247,7 +247,7 @@
       {
         "id": "e10",
         "type": "mcq",
-        "prompt": "Under DORA (`Reg. (EU) 2022/2554`) and `Del. Reg. (EU) 2025/301` Art. 4(1)(a), if a European financial entity suffers a major ICT incident affecting its sovereign confidential AI inference cluster, which initial notification deadline legally governs?",
+        "prompt": "Under DORA (`Reg. (EU) 2022/2554`) and `Del. Reg. (EU) 2025/301` Art. 5(1)(a), if a European financial entity suffers a major ICT incident affecting its sovereign confidential AI inference cluster, which initial notification deadline legally governs?",
         "options": [
           "Within 24 hours early warning and 72 hours formal notification from awareness, with no 4-hour limb",
           "Within 72 hours from becoming aware, mirroring GDPR data-breach rules with no classification clock",

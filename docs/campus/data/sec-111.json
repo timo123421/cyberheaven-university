@@ -236,7 +236,7 @@
       {
         "id": "e9",
         "type": "mcq",
-        "prompt": "In MITRE Engenuity's Center for Threat-Informed Defense (CTID) methodology, what is the core purpose of mapping architectural controls and telemetry against live MITRE ATT&CK and MITRE ATLAS v2026.10 techniques?",
+        "prompt": "In MITRE Engenuity's Center for Threat-Informed Defense (CTID) methodology, what is the core purpose of mapping architectural controls and telemetry against live MITRE ATT&CK and MITRE ATLAS v2026.12 techniques?",
         "options": [
           "To prove mathematically that zero exploitable vulnerabilities remain in the codebase once every mapped ATT&CK technique has an associated alert and then certify the software for regulatory release",
           "To systematically quantify defensive prevention and detection coverage against observed adversary behaviors and expose unmonitored telemetry blind spots",
@@ -302,10 +302,10 @@
       {
         "id": "e15",
         "type": "mcq",
-        "prompt": "Which statement accurately reflects MITRE ATLAS v2026.10 curriculum-CI hygiene enforced across CyberHeaven University?",
+        "prompt": "Which statement accurately reflects MITRE ATLAS v2026.12 curriculum-CI hygiene enforced across CyberHeaven University?",
         "options": [
           "Legacy IDs `AML.T0019` and `AML.T0024.002` remain mandatory primary references for every curriculum page regardless of the ATLAS release",
-          "Only live, active ATLAS v2026.10 techniques and mitigations may be cited, preventing silent reference rot from removed STIX IDs",
+          "Only live, active ATLAS v2026.12 techniques and mitigations may be cited, preventing silent reference rot from removed STIX IDs",
           "ATLAS publishes updates only once every five years, so curriculum pages must pin the 2021 snapshot until the next major release",
           "MITRE ATLAS covers only classical BGP routing attacks, so ML-specific techniques must be cited from a separate NIST taxonomy"
         ]
@@ -333,7 +333,7 @@
       {
         "id": "e20",
         "type": "numeric",
-        "prompt": "MITRE ATLAS v2026.10 (format v6.1.0, October 28, 2026) catalogs \\(129\\) techniques and \\(92\\) sub-techniques. Compute the exact combined total of techniques plus sub-techniques. Enter the exact integer."
+        "prompt": "MITRE ATLAS v2026.12 (data tag v6.2.0, December 23, 2026) catalogs \\(17\\) tactics, \\(240\\) techniques, and \\(44\\) mitigations. Compute the exact combined total of tactics, techniques, and mitigations. Enter the exact integer."
       }
     ]
   },

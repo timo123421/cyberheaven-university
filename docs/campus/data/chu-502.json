@@ -17,11 +17,11 @@
       "options": [
         "Frontier reasoning models consistently scored higher on interactive Rocq and Verus proof generation than on executable systems code generation across benchmarks",
         "Executable Rust and C code generation accuracy collapsed below `10%` pass@1 once benchmarks introduced memory-alignment and integer-overflow preconditions",
-        "GPT-5.5 hit `92.18%` on CodeGen, but fell to `48.31%` on SpecGen and `13.95%` on ProofGen",
+        "Strongest model hit `97.51%` on CodeGen, dropped to `57.16%` on SpecGen, and fell to `13.82%` on ProofGen (`6.76%` end-to-end)",
         "Portfolio SMT solvers automatically synthesized complete loop invariants without LLM assistance, closing the formal-specification bottleneck across both studies"
       ],
       "answer": 2,
-      "explanation": "VeriContest exposed a massive reliability cliff between generating plausible executable code and synthesizing accurate formal specifications (`48.31%`) or machine-checked proofs (`13.95%`), proving why independent human specification science is indispensable."
+      "explanation": "VeriContest v2 (`arXiv:2605.08553`, 1,006 problems) exposed a massive reliability cliff between generating plausible executable code (`97.51%`) and synthesizing accurate formal specifications (`57.16%`) or machine-checked proofs (`13.82%` `ProofGen`, `6.76%` end-to-end), proving why independent human specification science is indispensable."
     },
     {
       "id": "p2",
@@ -272,7 +272,7 @@
         "prompt": "Which statement accurately summarizes the canonical **SLSA v1.2** dual-track structure verified on `slsa.dev` (Erratum (b))?",
         "options": [
           "SLSA v1.2 defines a single five-tier Build Track `L1–L5` with no separate Source Track or code-review requirements",
-          "SLSA v1.2 defines **Build Track `L0–L3`** (isolated hermetic builder at L3, with no fourth Build level) and **Source Track `L1–L4`** (**Source L3** = Continuous technical controls; **Source L4** = Two-party review)",
+          "SLSA v1.2 defines **Build Track `L0–L3`** (isolated, unforgeable provenance at L3; hermeticity is NOT required at Build L3) and **Source Track `L1–L4`** (**Source L3** = Continuous technical controls; **Source L4** = Two-party review)",
           "SLSA v1.2 eliminated Level 4 on every track and folded mandatory two-party branch review into Build Track L2",
           "SLSA v1.2 restricts Build L1 compliance to air-gapped offline media transfers verified by manual hardware checksums"
         ]
@@ -313,7 +313,7 @@
       {
         "id": "e16",
         "type": "numeric",
-        "prompt": "On **VeriContest** (`arXiv:2605.08553`, May 2026), GPT-5.5 achieved `92.18%` pass@1 on `CodeGen` and `13.95%` pass@1 on `ProofGen`. Compute the exact percentage-point drop (`CodeGen - ProofGen`) rounded to 2 decimal places."
+        "prompt": "On **VeriContest** v2 (`arXiv:2605.08553`, 1,006 problems), the strongest evaluated model achieved `97.51%` pass@1 on `CodeGen` and `13.82%` pass@1 on `ProofGen`. Compute the exact percentage-point drop (`CodeGen - ProofGen`) rounded to 2 decimal places."
       },
       {
         "id": "e17",

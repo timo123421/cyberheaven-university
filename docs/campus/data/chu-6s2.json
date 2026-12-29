@@ -217,7 +217,7 @@
       {
         "id": "e7",
         "type": "mcq",
-        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a)**, which exact two-limb clock governs initial notification of a major ICT-related incident by a European financial entity?",
+        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 5(1)(a)**, which exact two-limb clock governs initial notification of a major ICT-related incident by a European financial entity?",
         "options": [
           "Within 24 hours from classification as major OR within 72 hours from initial detection, whichever deadline occurs later",
           "Within 4 hours from classification as major AND no later than 24 hours from becoming aware of the incident",

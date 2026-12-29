@@ -78,7 +78,7 @@
     {
       "id": "p6",
       "type": "mcq",
-      "prompt": "During the `GATE-II` Part 4 (Litigate) crisis simulation, a Dutch financial payment-gateway incident is detected at `09:00` and classified as a major ICT-related incident at `11:00`. Under DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a), what is the exact initial notification deadline?",
+      "prompt": "During the `GATE-II` Part 4 (Litigate) crisis simulation, a Dutch financial payment-gateway incident is detected at `09:00` and classified as a major ICT-related incident at `11:00`. Under DORA `Del. Reg. (EU) 2025/301` Art. 5(1)(a), what is the exact initial notification deadline?",
       "options": [
         "13:00 the next day, which is 28 hours after the 09:00 detection timestamp of the incident",
         "09:00 three days later (72 hours), mirroring the GDPR Article 33 notification window",
@@ -86,7 +86,7 @@
         "15:00 the same day: 4h after the 11:00 classification, within 24h of awareness"
       ],
       "answer": 3,
-      "explanation": "Under the DORA two-limb rule (`Del. Reg. (EU) 2025/301` Art. 4(1)(a)), the initial notice is due by the earlier of `4` hours after classification (`11:00 + 4h = 15:00`) and `24` hours after awareness (`09:00 + 24h = 09:00 next day`), yielding `15:00` the same day."
+      "explanation": "Under the DORA two-limb rule (`Del. Reg. (EU) 2025/301` Art. 5(1)(a)), the initial notice is due by the earlier of `4` hours after classification (`11:00 + 4h = 15:00`) and `24` hours after awareness (`09:00 + 24h = 09:00 next day`), yielding `15:00` the same day."
     },
     {
       "id": "p7",
@@ -159,7 +159,7 @@
       {
         "id": "e2",
         "type": "mcq",
-        "prompt": "During `GATE-II` Part 1/Part 2 synthesis (`PRG-211`, `SYS-211`, `PRG-221`), a team pairs a Verus-verified Rust telemetry parser with a hermetic Nix build producing SLSA v1.2 Build L3 provenance and Source L4 two-party review. Which threat does the Verus proof eliminate that SLSA v1.2 alone does NOT, and vice versa?",
+        "prompt": "During `GATE-II` Part 1/Part 2 synthesis (`PRG-211`, `SYS-211`, `PRG-221`), a team pairs a Verus-verified Rust telemetry parser with an isolated (CHU-hermetic) Nix build producing SLSA v1.2 Build L3 (isolated + unforgeable provenance) and Source L4 two-party review. Which threat does the Verus proof eliminate that SLSA v1.2 alone does NOT, and vice versa?",
         "options": [
           "Both Verus and SLSA v1.2 verify the exact same runtime memory bounds of the compiled binary",
           "Verus rules out parser bugs in source; SLSA proves the artifact came from reviewed source",
@@ -236,7 +236,7 @@
       {
         "id": "e9",
         "type": "mcq",
-        "prompt": "In `GATE-II` viva questioning on `PRG-221` (VeriContest `arXiv:2605.08553`), why does the `92.18%` CodeGen vs. `48.31%` SpecGen vs. `13.95%` ProofGen gap directly justify CHU's air-gapped `GATE-II` assessment architecture?",
+        "prompt": "In `GATE-II` viva questioning on `PRG-221` (VeriContest v2, `arXiv:2605.08553v2`), why does the strongest model's `97.51%` CodeGen vs. `57.16%` SpecGen vs. `13.82%` ProofGen gap directly justify CHU's air-gapped `GATE-II` assessment architecture?",
         "options": [
           "LLMs scored 100% on ProofGen and 0% on CodeGen, so verification is already fully automated",
           "Formal verification has been deprecated in favor of unverified vibe-coding for safety-critical work",
@@ -293,7 +293,7 @@
         "type": "mcq",
         "prompt": "What concrete evidence artifact connects all four parts of `GATE-II` (Build -> Prove -> Break/Defend -> Litigate) into a single verifiable audit chain for the 30-minute oral viva?",
         "options": [
-          "A reproducible, air-gapped dossier linking the hermetic build + SBOM/SLSA provenance, zero-axiom formal proof artifacts, synthetic root-cause patch diffs, and article-cited statutory compliance filings",
+          "A reproducible, air-gapped dossier linking the CHU-hermetic isolated build + SBOM/SLSA Build L3 provenance, zero-axiom formal proof artifacts, synthetic root-cause patch diffs, and article-cited statutory compliance filings",
           "A marketing slide deck with zero code or proofs",
           "An unauthenticated copy of public textbook chapters",
           "A single unverified shell transcript with all test outputs deleted"
@@ -327,13 +327,13 @@
       {
         "id": "e20",
         "type": "numeric",
-        "prompt": "A Qualifying Gate II candidate achieves the following section scores: Part 1 Build (`30%` weight) = `88%`, Part 2 Prove (`30%` weight) = `84%`, Part 3 Break/Defend (`15%` weight) = `80%`, and Part 4 Litigate & Viva (`25%` weight) = `92%`. Compute the candidate's weighted composite `GATE-II` percentage score (to one decimal place)."
+        "prompt": "A Qualifying Gate II candidate achieves the following section scores: Part 1 Kernel Audit & Formal Spec (`30%` weight) = `88%`, Part 2 PoV-to-Patch Crucible (`30%` weight) = `84%`, Part 3 Regulatory Crisis Dossier (`15%` weight) = `80%`, and Part 4 Panel Viva (`25%` weight) = `92%`. Compute the candidate's weighted composite `GATE-II` percentage score (to one decimal place)."
       }
     ]
   },
   "assignment": {
     "title": "Qualifying Gate II Practice Dossier: Integrated Build-Prove-Break-Defend-Litigate Simulation",
-    "brief": "In this comprehensive Open Campus Qualifying Gate II preparation dossier, you will simulate the full air-gapped 6-hour Build-Prove-Break-Defend-Litigate examination workflow and prepare a structured defense pack for a 30-minute two-examiner oral viva on an isolated synthetic European payment-telemetry service. First (Build), assemble a minimal hermetic Rust telemetry gateway backed by a simulated 5-node Raft state store, SPIFFE/SPIRE short-lived SVID policy, hybrid `X25519MLKEM768` + deterministic AES-GCM transport framing, and a CycloneDX SBOM + canonical SLSA v1.2 manifest (`Build L3` + `Source L3/L4` two-party review). Second (Prove), attach machine-checked Verus invariants proving panic-freedom and non-overflowing frame parsing (zero unverified axioms or `assume` escapes), accompanied by mathematical verifications of Raft quorum intersection (`2f+1`), Mosca HNDL exposure (`X + Y > Z`), and DP-SGD `C/B` sensitivity. Third (Break), run controlled, strictly local synthetic fault and vulnerability audits in your isolated Tartarus sandbox — demonstrating a 2-vs-3 Raft split-brain trace, a bounded Kani counterexample on an injected integer-wrap bug, and an adaptive PGD evasion check on a toy anomaly classifier. Fourth (Defend), apply and verify every patch cleanly, confirm Restricted Kubernetes Pod Security Admission and zero gradient obfuscation, and generate a sample dual Shadow Transcript JSON payload (`ELM/EDC` + `OB 3.0 / CLR 2.0` on W3C VCDM 2.0 with `BitstringStatusListEntry`). Fifth (Litigate), draft an article-accurate regulatory response synchronizing DORA's two-limb rule (`Del. Reg. (EU) 2025/301` Art. 4(1)(a): `4h` from major classification and `<= 24h` from awareness), CRA Art. 14 (`11 Sep 2026`) / CE (`11 Dec 2027`), NL `Cbw` (`15 Aug 2026`), and EU AI Act Digital Omnibus (`Reg. (EU) 2026/1744`: `2 Dec 2027` Annex III / `2 Aug 2028` Annex I), plus a 10-point viva defense brief.",
+    "brief": "In this comprehensive Open Campus Qualifying Gate II preparation dossier, you will simulate the full air-gapped 6-hour Build-Prove-Break-Defend-Litigate examination workflow and prepare a structured defense pack for a 30-minute two-examiner oral viva on an isolated synthetic European payment-telemetry service. First (Build), assemble a minimal isolated Rust telemetry gateway backed by a simulated 5-node Raft state store, SPIFFE/SPIRE short-lived SVID policy, hybrid `X25519MLKEM768` + deterministic AES-GCM transport framing, and a CycloneDX SBOM + canonical SLSA v1.2 manifest (`Build L3` isolated provenance + `Source L3/L4` two-party review, paired with CHU's hermetic Nix pinning). Second (Prove), attach machine-checked Verus invariants proving panic-freedom and non-overflowing frame parsing (zero unverified axioms or `assume` escapes), accompanied by mathematical verifications of Raft quorum intersection (`2f+1`), Mosca HNDL exposure (`X + Y > Z`), and DP-SGD `C/B` sensitivity. Third (Break), run controlled, strictly local synthetic fault and vulnerability audits in your isolated Tartarus sandbox — demonstrating a 2-vs-3 Raft split-brain trace, a bounded Kani counterexample on an injected integer-wrap bug, and an adaptive PGD evasion check on a toy anomaly classifier. Fourth (Defend), apply and verify every patch cleanly, confirm Restricted Kubernetes Pod Security Admission and zero gradient obfuscation, and generate a sample dual Shadow Transcript JSON payload (`ELM/EDC` + `OB 3.0 / CLR 2.0` on W3C VCDM 2.0 with `BitstringStatusListEntry`). Fifth (Litigate), draft an article-accurate regulatory response synchronizing DORA's two-limb rule (`Del. Reg. (EU) 2025/301` Art. 5(1)(a): `4h` from major classification and `<= 24h` from awareness), CRA Art. 14 (`11 Sep 2026`) / CE (`11 Dec 2027`), NL `Cbw` (`15 Aug 2026`), and EU AI Act Digital Omnibus (`Reg. (EU) 2026/1744`: `2 Dec 2027` Annex III / `2 Aug 2028` Annex I), plus a 10-point viva defense brief.",
     "deliverables": [
       "README.md",
       "report.md",
@@ -351,7 +351,7 @@
     "min_report_words": 1000,
     "rubric": [
       {
-        "criterion": "Build: Integrated hermetic Rust gateway, hybrid PQC framing, Raft/SPIRE config, and SLSA v1.2 Build L3/Source L4 SBOM",
+        "criterion": "Build: Integrated isolated Rust gateway, hybrid PQC framing, Raft/SPIRE config, and SLSA v1.2 Build L3/Source L4 SBOM",
         "weight": 25
       },
       {

@@ -78,7 +78,7 @@
     {
       "id": "p6",
       "type": "mcq",
-      "prompt": "How does RFC 5961 harden TCP against blind off-path `RST` injection attacks compared to classic RFC 793 receive-window acceptance?",
+      "prompt": "How does RFC 5961 harden TCP against blind off-path `RST` injection attacks compared to classic RFC 793 (since obsoleted by RFC 9293) receive-window acceptance?",
       "options": [
         "It deprecates active `RST` teardown across IPv4 sockets and forces peers to wait for the full `2*MSL` idle timeout before reclaiming half-open TCB state",
         "It wraps TCP sequence and acknowledgment numbers inside an authenticated AES-GCM option header negotiated automatically during the initial `SYN` handshake",
@@ -104,9 +104,9 @@
     {
       "id": "p8",
       "type": "mcq",
-      "prompt": "How does TLS 1.3 (RFC 8446) allow a TLS 1.3 client to detect an active man-in-the-middle downgrade to TLS 1.2 without breaking interoperability with legitimate TLS 1.2 servers?",
+      "prompt": "How does TLS 1.3 (RFC 8446, updated/obsoleted by RFC 9846) allow a TLS 1.3 client to detect an active man-in-the-middle downgrade to TLS 1.2 without breaking interoperability with legitimate TLS 1.2 servers?",
       "options": [
-        "By requiring RFC 8446 clients to reject any `ServerHello` advertising protocol version `0x0303`, eliminating all backward compatibility with legacy TLS 1.2 servers",
+        "By requiring TLS 1.3 clients to reject any `ServerHello` advertising protocol version `0x0303`, eliminating all backward compatibility with legacy TLS 1.2 servers",
         "By instructing TLS 1.3 servers to omit X.509 certificate chains whenever a peer proposes TLS 1.2 so clients immediately abort unauthenticated downgrade handshakes",
         "By placing a fixed 8-byte downgrade sentinel in the trailing bytes of `ServerHello.random`, signed inside TLS 1.2 `ServerKeyExchange`",
         "By encrypting the ClientHello SNI and ALPN extensions with a pre-shared root key that legacy TLS 1.2 middleboxes cannot parse without triggering an alert"

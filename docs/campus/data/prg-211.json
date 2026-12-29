@@ -175,7 +175,7 @@
           "SPDX is `IEC 62443` and CycloneDX is `ISO 26262`",
           "SPDX is `ISO/IEC 5962` and OWASP CycloneDX is `ECMA-424`",
           "Neither format has been standardized by an international standards body",
-          "SPDX is `RFC 8446` and CycloneDX is `NIST FIPS 203`"
+          "SPDX is `RFC 8446/9846` and CycloneDX is `NIST FIPS 203`"
         ]
       },
       {
@@ -247,7 +247,7 @@
       {
         "id": "e10",
         "type": "mcq",
-        "prompt": "In an RFC 6962-style SHA-256 Merkle transparency log, why are leaf nodes hashed with prefix byte `0x00` (`SHA256(0x00 || data)`) while internal nodes are hashed with prefix byte `0x01` (`SHA256(0x01 || left || right)`)?",
+        "prompt": "In an RFC 6962-style (updated by RFC 9162) SHA-256 Merkle transparency log, why are leaf nodes hashed with prefix byte `0x00` (`SHA256(0x00 || data)`) while internal nodes are hashed with prefix byte `0x01` (`SHA256(0x01 || left || right)`)?",
         "options": [
           "To enable authorized transparency-log operators to redact or mutate historical leaf payloads without invalidating the signed root hash",
           "To halve the size of SHA-256 digests",
@@ -322,7 +322,7 @@
       {
         "id": "e19",
         "type": "numeric",
-        "prompt": "How many distinct trusted human reviewers must the Source Control System enforce under **SLSA v1.2 Source L4** before a change merges into a protected branch? Enter the exact integer."
+        "prompt": "At least how many distinct trusted persons must the Source Control System require to agree under **SLSA v1.2 Source L4** (uploader plus a different reviewer, or two different reviewers) before a change merges into a protected branch? Enter the exact integer."
       },
       {
         "id": "e20",
@@ -339,7 +339,7 @@
   },
   "assignment": {
     "title": "Hermetic Capability Service, Merkle Transparency Log & SLSA v1.2 Foundry Gate",
-    "brief": "Architect, verify, stress-test, and harden the complete PRG-211 Hermetic Capability Service and SLSA v1.2 Foundry Pipeline in an isolated local or synthetic Foundry workspace. First, build a multi-tenant document-signing and transparency-log microservice (Rust or strongly typed Python matching the capability-token architecture) containing: (1) an unforgeable attenuated `TenantAuthCap` capability layer eliminating ambient database/filesystem authority; (2) an RFC 6962 domain-separated SHA-256 append-only Merkle transparency log supporting inclusion and consistency proofs; (3) a deterministic hermetic build recipe (e.g., `flake.nix` or pinned lockfile build script enforcing `SOURCE_DATE_EPOCH` and path remapping) emitting both SPDX (`ISO/IEC 5962`) and CycloneDX (`ECMA-424`) SBOMs with VEX annotations; and (4) an admission policy verifier enforcing SLSA v1.2 Build L3 provenance alongside SCS-enforced Source L4 two-party review metadata. Second, prove in `report.md` type-state non-bypassability, stateful property-test tenant isolation (`proptest`/`hypothesis` >= 50k transitions), dual-environment bit-for-bit SHA-256 build parity, and SLSA v1.2 Build L0–L3 vs. Source L1–L4 mapping. Third, reproduce three synthetic Break scenarios on your own staging build: a seeded BOLA/confused-deputy bypass, an impure build script leaking host timestamps, and an unreviewed single-party hotfix attempt. Fourth, deploy fail-closed patches achieving >= 85% mutation kill rate and rejecting any artifact lacking dual-builder parity, valid SBOM/VEX, Build L3 provenance, and Source L4 attestation. Finally, compile an EU CRA Art. 14 / Art. 24(3) technical release dossier and a signed Tier 1 AI prompt/verification audit log.",
+    "brief": "Architect, verify, stress-test, and harden the complete PRG-211 Hermetic Capability Service and SLSA v1.2 Foundry Pipeline in an isolated local or synthetic Foundry workspace. First, build a multi-tenant document-signing and transparency-log microservice (Rust or strongly typed Python matching the capability-token architecture) containing: (1) an unforgeable attenuated `TenantAuthCap` capability layer eliminating ambient database/filesystem authority; (2) an RFC 6962 (updated by RFC 9162) domain-separated SHA-256 append-only Merkle transparency log supporting inclusion and consistency proofs; (3) a deterministic CHU hermetic build recipe (e.g., `flake.nix` or pinned lockfile build script enforcing `SOURCE_DATE_EPOCH` and path remapping) emitting both SPDX (`ISO/IEC 5962`) and CycloneDX (`ECMA-424`) SBOMs with VEX annotations; and (4) an admission policy verifier enforcing SLSA v1.2 Build L3 isolated provenance alongside SCS-enforced Source L4 two-party review metadata. Second, prove in `report.md` type-state non-bypassability, stateful property-test tenant isolation (`proptest`/`hypothesis` >= 50k transitions), dual-environment bit-for-bit SHA-256 build parity, and SLSA v1.2 Build L0–L3 vs. Source L1–L4 mapping. Third, reproduce three synthetic Break scenarios on your own staging build: a seeded BOLA/confused-deputy bypass, an impure build script leaking host timestamps, and an unreviewed single-party hotfix attempt. Fourth, deploy fail-closed patches achieving >= 85% mutation kill rate and rejecting any artifact lacking dual-builder parity, valid SBOM/VEX, Build L3 provenance, and Source L4 attestation. Finally, compile an EU CRA Art. 14 / Art. 24(3) technical release dossier and a signed Tier 1 AI prompt/verification audit log.",
     "deliverables": [
       "README.md",
       "report.md",
@@ -370,7 +370,7 @@
         "weight": 20
       },
       {
-        "criterion": "Defend: fail-closed capability/hermetic/SLSA Build L3 + Source L4 admission verifier and mutation evidence",
+        "criterion": "Defend: fail-closed capability, CHU hermetic build, and SLSA Build L3 + Source L4 admission verifier and mutation evidence",
         "weight": 25
       },
       {

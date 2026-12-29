@@ -7,7 +7,7 @@ Compares over 36 months (1,095 days) at 24/7 continuous utilization:
      -> exact crossing at 215.75 days (215.8d / ~7.1 months)
   3. Owned 8x HGX H100 (Full Loaded TCO — Illustrative): $285,000 CapEx + ~$72,500/yr
      (power 10.2 kW * 1.35 PUE @ $0.22/kWh ≈ $26.5K + colo/cooling $18K + ops/networking $28K)
-     -> crossing vs AWS On-Demand at ~253.9 days (~8.3 months)
+     -> crossing vs AWS On-Demand at ~254.0 days (~8.4 months)
   4. Neo-Cloud / Spot 8x H100 sensitivity band: $1.88-$3.99/GPU-hr
      ($131,750/yr to $279,619/yr for 8 GPUs)
 """

@@ -272,7 +272,7 @@
       {
         "id": "e12",
         "type": "mcq",
-        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a), a financial entity must send the initial notification of a major ICT incident within which window?",
+        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Art. 5(1)(a), a financial entity must send the initial notification of a major ICT incident within which window?",
         "options": [
           "Within 72 hours only, as for personal data breaches under the GDPR",
           "Within one week of the incident, followed by a monthly update to the authority and a final report within a year",

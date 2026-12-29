@@ -132,10 +132,10 @@
       "type": "mcq",
       "prompt": "A spring has force F = -k x with k = 100 N/m. How much work is done stretching it by 0.2 m from rest, W = integral of k x dx from 0 to 0.2?",
       "options": [
-        "20 J, the product of the spring constant and the displacement",
-        "4 J, the product of the spring constant and the squared displacement",
+        "20 J, obtained by multiplying spring stiffness directly by displacement",
+        "4 J, calculated from k times x^2 without the one-half factor",
         "2 J, one half of the spring constant times the squared displacement",
-        "0.2 J, the product of the displacement and one unit of force"
+        "0.2 J, equal to the displacement times one newton of force"
       ],
       "answer": 2,
       "explanation": "W = (1/2) k x^2 = 0.5 x 100 x 0.04 = 2 J. The integral form is the calculus link between force and stored potential energy."

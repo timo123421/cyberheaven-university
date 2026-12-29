@@ -26,7 +26,7 @@
     {
       "id": "p2",
       "type": "mcq",
-      "prompt": "Under DORA (Regulation (EU) 2022/2554) and Commission Delegated Regulation (EU) 2025/301 Article 4(1)(a), what is the exact two-limb deadline for submitting an initial notification of a major ICT-related incident to the competent financial authority?",
+      "prompt": "Under DORA (Regulation (EU) 2022/2554) and Commission Delegated Regulation (EU) 2025/301 Article 5(1)(a), what is the exact two-limb deadline for submitting an initial notification of a major ICT-related incident to the competent financial authority?",
       "options": [
         "Strictly within 72 hours from detection",
         "Within 4 hours from the attacker's initial phishing email regardless of when the entity detects it",
@@ -34,7 +34,7 @@
         "Within 14 calendar days after full forensic eradication has been completed by the CSIRT"
       ],
       "answer": 2,
-      "explanation": "Delegated Regulation (EU) 2025/301 Art. 4(1)(a) enforces a strict two-limb clock — both within `4` hours from classification as major AND no later than `24` hours from becoming aware — preventing entities from artificially delaying classification to evade rapid reporting."
+      "explanation": "Delegated Regulation (EU) 2025/301 Art. 5(1)(a) enforces a strict two-limb clock — both within `4` hours from classification as major AND no later than `24` hours from becoming aware — preventing entities from artificially delaying classification to evade rapid reporting."
     },
     {
       "id": "p3",
@@ -307,7 +307,7 @@
       {
         "id": "e16",
         "type": "numeric",
-        "prompt": "Under DORA `Delegated Regulation (EU) 2025/301` Article 4(1)(a), what is the first-limb deadline in hours *from the moment of classification as a major ICT-related incident* to submit the initial notification (subject to the second limb of no later than `24` hours from becoming aware)?"
+        "prompt": "Under DORA `Delegated Regulation (EU) 2025/301` Article 5(1)(a), what is the first-limb deadline in hours *from the moment of classification as a major ICT-related incident* to submit the initial notification (subject to the second limb of no later than `24` hours from becoming aware)?"
       },
       {
         "id": "e17",

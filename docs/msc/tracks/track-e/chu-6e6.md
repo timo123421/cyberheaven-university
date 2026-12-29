@@ -272,7 +272,7 @@ During the 25-minute **Tier 0 Moot Court Panel & Individual Oral Defence**, exam
 8. **A. van Uden and C. A. J. van den Eeden (with J. J. van Berkel)**, *De hackbevoegdheid in de praktijk: Een empirisch onderzoek naar de uitvoering van de hackbevoegdheid (artikelen 126nba, 126uba, 126zpa Sv)* (WODC Cahier 2022-8, Wetenschappelijk Onderzoek- en Documentatiecentrum, Dutch Ministry of Justice and Security, The Hague, 2022) — Empirical evaluation of Dutch *Wet computercriminaliteit III* lawful-hacking powers, `Digit`/`Keuringsdienst` tool certification, *Rechter-commissaris* warrants, *known-unknown* zero-day disclosure tensions, and cross-border legal gaps.
 9. **Vickie Li**, *Bug Bounty Bootcamp: The Guide to Finding and Reporting Web Vulnerabilities* (No Starch Press, 2021) — Structured scoping of authorized audits, reproducible root-cause reporting, and triage-remediation workflows.
 10. **Peter Yaworski**, *Real-World Bug Hunting: A Field Guide to Web Hacking* (No Starch Press, 2019) — Empirical analysis of disclosed real-world vulnerability reports, severity evaluation, and maintainer remediation dynamics.
-11. **Dutch National Cyber Security Centre (NCSC-NL)**, *Coordinated Vulnerability Disclosure: The Guideline* — [https://english.ncsc.nl/publications/publications/2019/juni/01/coordinated-vulnerability-disclosure-the-guideline](https://english.ncsc.nl/publications/publications/2019/juni/01/coordinated-vulnerability-disclosure-the-guideline).
+11. **Dutch National Cyber Security Centre (NCSC-NL)**, *Coordinated Vulnerability Disclosure: The Guideline* — [https://www.ncsc.nl/producten-en-diensten/kwetsbaarheid-melden-cvd](https://www.ncsc.nl/producten-en-diensten/kwetsbaarheid-melden-cvd).
 
 ---
 

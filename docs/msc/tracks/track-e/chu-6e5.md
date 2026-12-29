@@ -41,11 +41,11 @@ last_verified: "2026-12-29"
 
 ## Overview & 2031 Horizon
 
-Modern software is never written in isolation; it is assembled across deep transitive graphs of open-source repositories, hosted CI/CD runners, container registries, compiler toolchains, and package ecosystems. As SolarWinds (compromised build environment), Codecov, and the `xz-utils` (`CVE-2024-3094`) multi-year social-engineering and release-tarball backdoor proved, attacking the *source-to-artifact pipeline* allows a single adversary to bypass runtime hardening across millions of downstream deployments simultaneously. According to the World Economic Forum's *Global Cybersecurity Outlook 2026*, `65%` of large organizations now identify third-party and software supply-chain vulnerabilities as their single greatest cyber resilience challenge (up from `54%` in 2025), while **OWASP Top 10:2025 RC1** elevated *Software Supply Chain Failures* to a top-tier systemic hazard.
+Modern software is never written in isolation; it is assembled across deep transitive graphs of open-source repositories, hosted CI/CD runners, container registries, compiler toolchains, and package ecosystems. As SolarWinds (compromised build environment), Codecov, and the `xz-utils` (`CVE-2024-3094`) multi-year social-engineering and release-tarball backdoor proved, attacking the *source-to-artifact pipeline* allows a single adversary to bypass runtime hardening across millions of downstream deployments simultaneously. According to the World Economic Forum's *Global Cybersecurity Outlook 2026*, `65%` of large organizations now identify third-party and software supply-chain vulnerabilities as their single greatest cyber resilience challenge (up from `54%` in 2025), while **OWASP Top 10:2025** (`A03:2025`, finalized January 2026) elevated *Software Supply Chain Failures* to a top-tier systemic hazard.
 
 Between 2027 and 2031, cryptographically verifiable software provenance transitions from voluntary best practice to statutory requirement. Under the **EU Cyber Resilience Act (Reg. (EU) 2024/2847)**, commercial manufacturers face full CE conformity—including machine-readable SBOMs, due diligence on integrated third-party components, and secure update delivery—by **December 11, 2027**, alongside explicit **Article 24(3)** security-policy and vulnerability-reporting obligations for Open-Source Software Stewards. To meet these expectations without drowning in unverified vendor questionnaires, the industry converged on **SLSA v1.2** (Supply-chain Levels for Software Artifacts, approved November 2025), **Sigstore** keyless cryptographic signing, **in-toto** attestation predicates, and hermetic reproducible builds.
 
-`CHU-6E5` teaches graduate-level supply-chain security engineering with exacting specification fidelity inside the **Formal Verification & Reproducible Build Foundry**. Critically, students master the exact approved **SLSA v1.2** architecture directly verified against `slsa.dev`: the **Build Track (`Build L0–L3`, capped at L3 with no Build L4)** governing isolated ephemeral build platforms and unforgeable provenance, paired orthogonally with the **Source Track (`Source L1–L4`, explicitly retaining Source L4)** governing Source Control System (SCS) revision integrity, immutable history, continuous technical controls (`Source L3`), and **mandatory two-party code review enforced technically by the SCS (`Source L4`)**. Students engineer full **Build L3 + Source L4** release factories using Nix hermetic builds, Sigstore (Fulcio, Rekor, Cosign, TUF), in-toto Source Verification Summary Attestations (VSAs), OIDC ephemeral runner federation, CycloneDX/SPDX SBOMs + OpenVEX, and continuous third-party risk telemetry.
+`CHU-6E5` teaches graduate-level supply-chain security engineering with exacting specification fidelity inside the **Formal Verification & Reproducible Build Foundry**. Critically, students master the exact approved **SLSA v1.2** architecture directly verified against `slsa.dev`: the **Build Track (`Build L0–L3`, capped at L3 with no Build L4)** governing isolated ephemeral build platforms and unforgeable provenance, paired orthogonally with the **Source Track (`Source L1–L4`, explicitly retaining Source L4)** governing Source Control System (SCS) revision integrity, immutable history, continuous technical controls (`Source L3`), and **mandatory two-party code review enforced technically by the SCS (`Source L4`)**. Students engineer full **Build L3 + Source L4** release factories combining Foundry's Nix hermetic builds (layered as CHU policy atop Build L3 isolation and unforgeable provenance—note SLSA Build L3 itself does not require hermeticity), Sigstore (Fulcio, Rekor, Cosign, TUF), in-toto Source Verification Summary Attestations (VSAs), OIDC ephemeral runner federation, CycloneDX/SPDX SBOMs + OpenVEX, and continuous third-party risk telemetry.
 
 ---
 
@@ -92,7 +92,7 @@ Consistent with CyberHeaven University's Edition v1.1 academic calendar (`18–2
 
 | Week | Module Topic & Supply-Chain Science | Foundry Lab Milestone | Assessment / Deliverable |
 | :---: | :--- | :--- | :--- |
-| 1 | Anatomy of Ecosystem Compromises: SolarWinds, Codecov, `xz-utils` (`CVE-2024-3094`), C-SCRM Case Studies & OWASP Top 10:2025 RC1 | Provision air-gapped **Foundry** Git/SCS server, ephemeral runner pool, local Sigstore (`Fulcio`/`Rekor` mirror), and HSM signing nodes | Audit Memo 1 (`xz-utils` Divergence Analysis) |
+| 1 | Anatomy of Ecosystem Compromises: SolarWinds, Codecov, `xz-utils` (`CVE-2024-3094`), C-SCRM Case Studies & OWASP Top 10:2025 (`A03:2025`) | Provision air-gapped **Foundry** Git/SCS server, ephemeral runner pool, local Sigstore (`Fulcio`/`Rekor` mirror), and HSM signing nodes | Audit Memo 1 (`xz-utils` Divergence Analysis) |
 | 2 | **SLSA v1.2 Specification Deep Dive:** Build Track (`Build L0–L3`, no Build L4) vs. Source Track (`Source L1–L4`, Two-Party Review) | Map an insecure legacy build script against all SLSA v1.2 Build L0–L3 and Source L1–L4 requirements; enumerate exact control gaps | Audit Memo 2 (SLSA v1.2 Gap Matrix) |
 | 3 | **SLSA v1.2 Source Track (`L1–L4`):** Immutable History, Continuous Technical Controls (`Source L3`), Two-Party Review (`Source L4`) & Source VSAs | Configure Foundry SCS protected branches enforcing cryptographically signed commits, CI checks (`L3`), and mandatory two-party review (`L4`) emitting Source VSAs | Lab Milestone 1 (Source L4 SCS & VSA Emitter) |
 | 4 | **SLSA v1.2 Build Track (`L1–L3`):** Hosted vs. Isolated Ephemeral Builders, Parameter Separation & Unforgeable Provenance | Deploy ephemeral single-use Firecracker/container build runners on Foundry generating non-falsifiable `SLSA Provenance v1` predicates | Lab Milestone 2 (Isolated Build L3 Runner) |
@@ -122,7 +122,7 @@ The culminating studio of `CHU-6E5` is the **Foundry Sovereign Release Factory C
 Each team engineers a complete **SLSA v1.2 Build L3 + Source L4 Ecosystem Factory** delivering a multi-component synthetic Rust + C network utility from commit to verified deployment:
 
 1. **Source Control System (`Source L1–L4`):** Protected `main` and `release/*` references enforcing signed commits, immutable append-only history, continuous automated CI checks (`Source L3`), and **mandatory two-party trusted human review (`Source L4`)** with zero unvouched bot/admin bypasses, emitting cryptographically signed **Source Provenance** and **Source VSAs**.
-2. **Hermetic Build Platform (`Build L1–L3`):** Ephemeral, network-isolated Nix build runners that pull strictly pinned inputs by content digest, generate bit-for-bit reproducible binaries and OCI containers, emit unforgeable `SLSA Provenance v1` predicates signed via local OIDC/`Fulcio` and logged to `Rekor`, and produce signed CycloneDX SBOMs.
+2. **Hermetic Build Platform (Foundry Policy atop `Build L1–L3`):** Ephemeral, network-isolated Nix build runners that pull strictly pinned inputs by content digest, generate bit-for-bit reproducible binaries and OCI containers, emit unforgeable `SLSA Provenance v1` predicates signed via local OIDC/`Fulcio` and logged to `Rekor`, and produce signed CycloneDX SBOMs (noting that canonical Build L3 requires isolated builds and unforgeable provenance, while hermeticity is CHU Foundry's additive policy).
 3. **Fail-Closed Verification & Admission Gate:** Policy-as-Code (`OPA/Rego` + `Cosign` / `in-toto` verifier) blocking any release or cluster pod lacking valid Rekor inclusion proof, verified **Build L3** provenance matching the pinned Nix digest, verified **Source L4 VSA**, and clean `OpenVEX` status.
 
 Below is an illustrative **defensive admission-verification policy snippet (OPA/Rego)** enforcing canonical SLSA v1.2 Build L3 + Source L4 invariants:
@@ -137,12 +137,13 @@ default allow := false
 valid_build_l3 if {
     input.build_provenance.slsa_version == "1.2"
     input.build_provenance.build_level == "SLSA_BUILD_LEVEL_3"
-    input.build_provenance.builder_id == "https://foundry.chu.internal/hermetic-nix-runner@v1"
+    input.build_provenance.builder_id == "spiffe://foundry.example/nix-runner/v1"
     input.build_provenance.rekor_inclusion_verified == true
     input.build_provenance.artifact_sha256 == input.requested_digest
 }
 
-# Verify Source Track L4 (Two-Party Review enforced by SCS on protected branch)
+# Verify Source Track L4 (Two-Party Review) + CHU policy tightening (two reviewers distinct from author;
+# canonical SLSA v1.2 Source L4 permits uploader + reviewer OR two different reviewers)
 valid_source_l4 if {
     input.source_vsa.slsa_version == "1.2"
     input.source_vsa.verified_levels[_] == "SLSA_SOURCE_LEVEL_4"
@@ -185,7 +186,7 @@ In Week 15, teams close every discovered supply-chain gap and prove fail-closed 
 
 - **Hermetic Source-to-Artifact Parity:** Eliminate external network access during build execution (Nix fixed-output derivations only) so unreviewed tarball injection is impossible; bind Build L3 provenance strictly to the exact Source L4 commit hash.
 - **Immutable Workflow Pinning & Scoped OIDC:** Pin all CI actions, base images, and Nix flake inputs strictly by SHA-256 / 40-char commit digests and enforce narrow OIDC subject/ref claims.
-- **Hardened Source L4 Enforcement:** Enforce cryptographic hardware-key commit/review signatures with distinct reviewer identities (`reviewer_a != reviewer_b != author`) and audit alerts on any attempted branch-protection mutation.
+- **Hardened Source L4 & CHU Dual-Reviewer Policy:** Enforce cryptographic hardware-key commit/review signatures satisfying SLSA v1.2 Source L4 (two trusted persons agreeing: uploader plus reviewer or two reviewers), tightened in CHU Foundry to distinct reviewers (`reviewer_a != reviewer_b != author`), plus audit alerts on any attempted branch-protection mutation.
 - **Fail-Closed Cluster Gate:** Re-run all four Break-team tampering scenarios and demonstrate `100%` automated admission denial with tamper-evident Rekor/audit logs.
 
 ### Litigate
@@ -275,12 +276,12 @@ During the 25-minute **Tier 0 Individual Oral Defence**, examiners probe mastery
 3. **Santiago Torres-Arias, Hammad Afzali, Trishank Karthik Kuppusamy, Reza Curtmola, and Justin Cappos**, *in-toto: Providing Farm-to-Table Guarantees for Bits and Bytes*, USENIX Security 2019 — [https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias).
 4. **The Update Framework (TUF) Specification** (CNCF / Linux Foundation) — [https://theupdateframework.io/](https://theupdateframework.io/).
 5. **OWASP CycloneDX SBOM Standard & OpenVEX Specification** (OpenSSF / CISA) — [https://cyclonedx.org/](https://cyclonedx.org/) and [https://github.com/openvex/spec](https://github.com/openvex/spec).
-6. **OWASP Foundation**, *OWASP Top 10:2025 Release Candidate — Software Supply Chain Failures* — [https://owasp.org/Top10/](https://owasp.org/Top10/).
+6. **OWASP Foundation**, *OWASP Top 10:2025 — `A03:2025` Software Supply Chain Failures* (finalized January 2026) — [https://owasp.org/Top10/](https://owasp.org/Top10/).
 7. **David A. Wheeler**, *Fully Countering Trusting Trust through Diverse Double-Compiling*, Ph.D. Dissertation, George Mason University (2009) — [https://dwheeler.com/trusting-trust/](https://dwheeler.com/trusting-trust/).
 
 ### Books, Empirical C-SCRM Studies & Operational Guides
 8. **Chris Dotson**, *Practical Cloud Security: A Guide for Secure Design and Deployment* (O'Reilly Media, 2019; ISBN 978-1-492-03751-4) — Cloud trust-boundary modeling, shared responsibility, the Four Asset/Vulnerability Pipeline Leaks, VCS secrets prohibition, IMDS risks, and isolated auditor-monitoring infrastructure.
-9. **Jon Boyens, Celia Paulsen, Nadya Bartol, Kris Winkler, and James Gimbi**, *Case Studies in Cyber Supply Chain Risk Management: Observations from Industry — Mayo Clinic* (NIST Cybersecurity White Paper CSWP 02042020-5, February 4, 2020; DOI: `10.6028/NIST.CSWP.02042020-5`) & **Jon Boyens, Angela Smith, Nadya Bartol, Kris Winkler, Alex Holbrook, and Matthew Fallon**, *NIST Special Publication 800-161 Revision 1: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations* (NIST, May 2022) — [https://csrc.nist.gov/pubs/sp/800/161/r1/final](https://csrc.nist.gov/pubs/sp/800/161/r1/final).
+9. **Jon Boyens, Celia Paulsen, Nadya Bartol, Kris Winkler, and James Gimbi**, *Case Studies in Cyber Supply Chain Risk Management: Mayo Clinic* (NIST Cybersecurity White Paper CSWP 02042020-5, February 4, 2020; DOI: `10.6028/NIST.CSWP.02042020-5`) & **Jon Boyens, Angela Smith, Nadya Bartol, Kris Winkler, Alex Holbrook, and Matthew Fallon**, *NIST Special Publication 800-161 Revision 1: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations* (NIST, May 2022) — [https://csrc.nist.gov/pubs/sp/800/161/r1/final](https://csrc.nist.gov/pubs/sp/800/161/r1/final).
 10. **Dawn M. Cappelli, Andrew P. Moore, and Randall F. Trzeciak**, *The CERT Guide to Insider Threats: How to Prevent, Detect, and Respond to Information Technology Crimes* (Addison-Wesley / CMU SEI, 2012; ISBN 978-0-321-81257-5) — Empirical insider-sabotage evidence and *The Trust Trap* (Ch. 2) motivating SLSA v1.2 Source L4 two-party code review.
 11. **European Union**, *Cyber Resilience Act — Regulation (EU) 2024/2847* (Art. 24(3) OSS Stewardship) & *NIS2 Directive (EU) 2022/2555* (Art. 21(2)(d) Supply-Chain Security).
 
@@ -291,7 +292,7 @@ During the 25-minute **Tier 0 Individual Oral Defence**, examiners probe mastery
 Under CyberHeaven University's **18% Living Syllabus Rule**, exactly **`16%`** of `CHU-6E5` (`volatile_pct: 16`, strictly `<= 18%`) tracks live supply-chain standards, registry mechanisms, and EU compliance milestones verified as of **`2026-12-29`**:
 
 - **Canonical SLSA v1.2 Adoption Tracking (`2026-12-29`):** Reflects the approved SLSA v1.2 specification on `slsa.dev`, explicitly distinguishing the **Build Track (`Build L0–L3`, no Build L4)** from the **Source Track (`Source L1–L4`, with `Source L4` enforcing Two-Party Review)** and tracking ecosystem rollout of Source Verification Summary Attestations (VSAs) across Git hosts.
-- **Registry Trusted Publishing & OWASP Supply-Chain Drift:** Annually updates lab exercises for OIDC Trusted Publishing across Cargo, PyPI, npm, and OCI registries, alongside **OWASP Top 10:2025 RC1** software supply-chain failure patterns and `xz-utils`-class social-engineering defenses.
+- **Registry Trusted Publishing & OWASP Supply-Chain Drift:** Annually updates lab exercises for OIDC Trusted Publishing across Cargo, PyPI, npm, and OCI registries, alongside **OWASP Top 10:2025 (`A03:2025`)** software supply-chain failure patterns and `xz-utils`-class social-engineering defenses.
 - **EU CRA & OSS Steward Readiness (`December 11, 2027`):** Synchronizes Foundry SBOM/VEX and provenance artifacts with active **CRA Art. 14** vulnerability reporting (September 11, 2026) and upcoming **CRA Art. 24(3)** OSS-steward and CE conformity milestones (December 11, 2027).
 
 ---

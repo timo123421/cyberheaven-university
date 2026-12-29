@@ -9,9 +9,9 @@ last_verified: "2026-12-29"
 
 ![HeavenForge Sovereign Research Laboratories Overview](../assets/images/institution/portal-labs.webp)
 
-CyberHeaven University's founding pillars — **Living Adversary Infrastructure** and **Math-to-Metal Traceability** — cannot be delivered through static cloud sandboxes or pre-packaged CTF virtual machines. Graduates entering European and global critical infrastructure between 2031 and 2035 must have measured power-side-channel traces on physical post-quantum silicon, recovered a segmented electrical substation micro-twin under active fault injection, operated a 24/7 enterprise SOC against statutory reporting clocks, built hermetic **SLSA v1.2** signing pipelines, and defended forensic chains under judicial cross-examination.
+CyberHeaven University's founding pillars — **Living Adversary Infrastructure** and **Math-to-Metal Traceability** — cannot be delivered through static cloud sandboxes or pre-packaged CTF virtual machines. Graduates entering European and global critical infrastructure between 2031 and 2035 must have measured power-side-channel traces on physical post-quantum silicon, recovered a segmented electrical substation micro-twin under active fault injection, operated a 24/7 enterprise SOC against statutory reporting clocks, built isolated **SLSA v1.2** signing pipelines (with CHU Foundry Nix hermeticity), and defended forensic chains under judicial cross-examination.
 
-To deliver that rigor without endangering campus networks, public telecommunications spectrum, or legal compliance, CHU constructs **eight dedicated HeavenForge Labs** operating under strict physical access control, multi-zone network air-gapping, hardware kill-switches, and a binding **EU Dual-Use Internal Compliance Programme (`Reg. (EU) 2021/821`)**.
+To deliver that rigor without endangering campus networks, public telecommunications spectrum, or legal compliance, CHU constructs **eight dedicated HeavenForge Labs** operating under strict physical access control, multi-zone network air-gapping, hardware kill-switches, and a binding **EU Dual-Use Internal Compliance Programme (`Reg. (EU) 2021/821` & `Del. Reg. (EU) 2026/2288`)**.
 
 ---
 
@@ -24,8 +24,8 @@ To deliver that rigor without endangering campus networks, public telecommunicat
 | 3 | [**OT/ICS & Autonomous Mobility Micro-Twin**](ot-ics-mobility.md) | Industrial PLCs, Purdue/`IEC 62443` mini-substation with isolated SIS, `ISO 26262` CAN/automotive testbench, shielded drone/robotics cage | `$1.8M` | `$3.4M` | Illustrative estimate |
 | 4 | [**RF / 5G–6G & Orbital Ground Station**](rf-orbital.md) | Faraday-shielded RF anechoic chamber, SDR benches, private 5G/6G SA core, licensed rooftop CubeSat ground station | `$2.4M` | `$4.6M` | Illustrative estimate |
 | 5 | [**Prometheus Sovereign AI & Fuzzing Cluster**](prometheus-ai.md) | On-prem Intel TDX / AMD SEV-SNP hosts, Nvidia H100/H200/B200 GPU-CC & CBM nodes, CRS/fuzzing infrastructure | `$6.5M` | `$12.4M` | Secondary 2026 OEM GPU price bands (`$400K–$520K` B200 / `~$370K` H200; Nvidia publishes no list prices; retail higher); IB/storage estimated |
-| 6 | [**Aegis Commons 24/7 Live Enterprise SOC**](aegis-soc.md) | Humane 24/7 shift monitoring (`>=7h` sleep protection) of non-critical campus/partner enclaves + DORA (`<=4h` from classification & `<=24h` from awareness, `Del. Reg. (EU) 2025/301` Art. 4(1)(a)) / NL Cbw `24h` / CRA `24h–72h–14d` simulators | `$0.9M` | `$1.7M` | Illustrative estimate |
-| 7 | [**Formal Verification & SLSA v1.2 Foundry**](formal-foundry.md) | Air-gapped HSM signing vaults, hermetic Nix/ephemeral builders targeting **SLSA v1.2 Build L3 & Source L3/L4**, parallel Rocq 9.3.0 / Lean 4 / Verus servers | `$1.1M` | `$2.1M` | Illustrative estimate |
+| 6 | [**Aegis Commons 24/7 Live Enterprise SOC**](aegis-soc.md) | Humane 24/7 shift monitoring (`>=7h` sleep protection) of non-critical campus/partner enclaves + DORA (`<=4h` from classification & `<=24h` from awareness, `Del. Reg. (EU) 2025/301` Art. 5(1)(a)) / NL Cbw `24h` / CRA `24h–72h–14d` simulators | `$0.9M` | `$1.7M` | Illustrative estimate |
+| 7 | [**Formal Verification & SLSA v1.2 Foundry**](formal-foundry.md) | Air-gapped HSM signing vaults, isolated Nix/ephemeral builders (with CHU hermeticity policy) targeting **SLSA v1.2 Build L3 & Source L3/L4**, parallel Rocq 9.3.0 / Lean 4 / Verus servers | `$1.1M` | `$2.1M` | Illustrative estimate |
 | 8 | [**Hague-Style Moot Court & Crisis War Room**](moot-court.md) | Judicial cyber-litigation amphitheater (CRA, AI Act, Dutch/EU evidentiary admissibility) + multi-stakeholder crisis war room | `$1.2M` | `$2.3M` | Illustrative estimate |
 | — | **Total Equipment & Lab Fit-Out** | **All 8 HeavenForge Labs Combined (USD, Q4 2026 basis)** | **`$20.6M`** | **`$39.14M`** *(exact `1.9×`; rounded row sum `$39.3M`)* | **Excludes building shell, land, Faraday civil works & cleanroom MEP (`~$40M–$120M` extra)** |
 
@@ -73,7 +73,7 @@ flowchart TB
 
     subgraph SOV["Zone B — Sovereign Compute, Provenance & Operational Enclaves"]
         PROM["5. Prometheus Sovereign AI<br/>(TDX / SEV-SNP / H200 & B200 GPU-CC)"]
-        FOUN["7. Formal Verification & SLSA Foundry<br/>(Air-Gapped HSM Vault, Hermetic Nix, Rocq/Lean/Verus)"]
+        FOUN["7. Formal Verification & SLSA Foundry<br/>(Air-Gapped HSM Vault, Isolated Nix, Rocq/Lean/Verus)"]
         AEGIS["6. Aegis Commons 24/7 SOC<br/>(Split-Pipeline SIEM, DORA/Cbw/CRA Simulators)"]
         MOOT["8. Hague-Style Moot Court & War Room<br/>(Berkeley Protocol Evidence Intake, Crisis Staf)"]
     end
@@ -132,6 +132,6 @@ Every HeavenForge facility directly anchors required courses across CHU's **Five
 
 - CyberHeaven University. (2026). *Founding Charter & Complete Curriculum Blueprint (Edition v1.1, verified 2026-12-29)*, Section 5: HeavenForge Labs.
 - Dotson, C. (2019). *Practical Cloud Security: A Guide for Secure Design and Deployment*. O'Reilly Media, Sebastopol, CA.
-- European Parliament and Council of the European Union. (2021). *Regulation (EU) 2021/821 setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items (recast)* (as amended, including the 20 November 2026 Annex I replacement). *Official Journal of the European Union*, L 206.
+- European Parliament and Council of the European Union. (2021). *Regulation (EU) 2021/821 setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items (recast)* (as amended, including the 20 November 2026 Annex I replacement via *Commission Delegated Regulation (EU) 2026/2288*). *Official Journal of the European Union*, L 206.
 - Salfati, E., & Pease, M. (2022). *Digital Forensics and Incident Response (DFIR) Framework for Operational Technology (OT)* (NISTIR 8428). National Institute of Standards and Technology, Gaithersburg, MD. DOI: `10.6028/NIST.IR.8428`.
 - Stouffer, K., Pease, M., Tang, C., Zimmerman, T., Pillitteri, V., & Lightman, S. (2023). *Guide to Operational Technology (OT) Security* (NIST Special Publication 800-82 Rev. 3). National Institute of Standards and Technology, Gaithersburg, MD.

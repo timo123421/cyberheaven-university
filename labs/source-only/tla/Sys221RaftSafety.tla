@@ -9,16 +9,17 @@ CONSTANTS
     Server,         \* Set of server identifiers, e.g. {s1, s2, s3}
     Value,          \* Set of client command values, e.g. {v1, v2}
     MaxTerm,        \* State-space bound on term numbers for finite TLC checking
-    MaxLogLen       \* State-space bound on log length for finite TLC checking
+    MaxLogLen,      \* State-space bound on log length for finite TLC checking
+    Nil             \* Model value meaning "no vote cast" (distinct from every Server)
 
 VARIABLES
     currentTerm,    \* [Server -> Nat]
     state,          \* [Server -> {"Follower", "Candidate", "Leader"}]
-    votedFor,       \* [Server -> Server \cup {"Nil"}]
+    votedFor,       \* [Server -> Server \cup {Nil}]
     log,            \* [Server -> Seq([term : Nat, value : Value])]
     commitIndex,    \* [Server -> Nat]
     votesGranted,   \* [Server -> SUBSET Server]
-    elections,      \* Historical set of [eterm : Nat, eleader : Server, elog : Seq(...)]
+    elections,      \* Historical set of [eterm, eleader, elog, ecommitted] election records
     messages        \* Set of in-flight network RPC messages (lossy, reorderable bag)
 
 vars == <<currentTerm, state, votedFor, log, commitIndex, votesGranted, elections, messages>>
@@ -50,6 +51,10 @@ MergeLog(curLog, prevIdx, entries) ==
         ELSE
             curLog
 
+\* Every (index, entry) pair that some server has already marked committed.
+CommittedEntries ==
+    UNION { { [idx |-> k, entry |-> log[s][k]] : k \in 1..commitIndex[s] } : s \in Server }
+
 LogUpToDate(cLastTerm, cLastIdx, sLog) ==
     \/ cLastTerm > LastTerm(sLog)
     \/ /\ cLastTerm = LastTerm(sLog)
@@ -61,7 +66,7 @@ LogUpToDate(cLastTerm, cLastIdx, sLog) ==
 Init ==
     /\ currentTerm  = [s \in Server |-> 0]
     /\ state        = [s \in Server |-> "Follower"]
-    /\ votedFor     = [s \in Server |-> "Nil"]
+    /\ votedFor     = [s \in Server |-> Nil]
     /\ log          = [s \in Server |-> <<>>]
     /\ commitIndex  = [s \in Server |-> 0]
     /\ votesGranted = [s \in Server |-> {}]
@@ -92,9 +97,9 @@ HandleRequestVoteRequest(i, m) ==
     /\ m.mdest = i
     /\ LET stepDown == m.mterm > currentTerm[i]
            effTerm  == IF stepDown THEN m.mterm ELSE currentTerm[i]
-           effVote  == IF stepDown THEN "Nil" ELSE votedFor[i]
+           effVote  == IF stepDown THEN Nil ELSE votedFor[i]
            canGrant == /\ m.mterm = effTerm
-                       /\ effVote \in {"Nil", m.msource}
+                       /\ effVote \in {Nil, m.msource}
                        /\ LogUpToDate(m.mlastLogTerm, m.mlastLogIdx, log[i])
        IN
        /\ currentTerm' = [currentTerm EXCEPT ![i] = effTerm]
@@ -115,7 +120,7 @@ HandleRequestVoteResponse(i, m) ==
     /\ IF m.mterm > currentTerm[i] THEN
            /\ currentTerm'  = [currentTerm EXCEPT ![i] = m.mterm]
            /\ state'        = [state EXCEPT ![i] = "Follower"]
-           /\ votedFor'     = [votedFor EXCEPT ![i] = "Nil"]
+           /\ votedFor'     = [votedFor EXCEPT ![i] = Nil]
            /\ votesGranted' = [votesGranted EXCEPT ![i] = {}]
            /\ UNCHANGED <<log, commitIndex, elections, messages>>
        ELSE IF /\ m.mterm = currentTerm[i]
@@ -130,7 +135,13 @@ BecomeLeader(i) ==
     /\ state[i] = "Candidate"
     /\ votesGranted[i] \in Quorum
     /\ state'     = [state EXCEPT ![i] = "Leader"]
-    /\ elections' = elections \cup {[eterm |-> currentTerm[i], eleader |-> i, elog |-> log[i]]}
+    /\ elections' = elections \cup
+                       {[eterm      |-> currentTerm[i],
+                         eleader    |-> i,
+                         elog       |-> log[i],
+                         ecommitted |-> IF ~\E e \in elections : e.eterm > currentTerm[i]
+                                          THEN CommittedEntries
+                                          ELSE {}]}
     /\ UNCHANGED <<currentTerm, votedFor, log, commitIndex, votesGranted, messages>>
 
 ClientRequest(i, v) ==
@@ -183,7 +194,7 @@ HandleAppendEntriesRequest(i, m) ==
            IN
            /\ currentTerm'  = [currentTerm EXCEPT ![i] = m.mterm]
            /\ state'        = [state EXCEPT ![i] = "Follower"]
-           /\ votedFor'     = [votedFor EXCEPT ![i] = IF m.mterm > currentTerm[i] THEN "Nil" ELSE @]
+           /\ votedFor'     = [votedFor EXCEPT ![i] = IF m.mterm > currentTerm[i] THEN Nil ELSE @]
            /\ votesGranted' = [votesGranted EXCEPT ![i] = IF m.mterm > currentTerm[i] THEN {} ELSE @]
            /\ log'          = [log EXCEPT ![i] = newLog]
            /\ commitIndex'  = [commitIndex EXCEPT ![i] = newCommit]
@@ -238,7 +249,7 @@ StateConstraint ==
 TypeOK ==
     /\ currentTerm \in [Server -> 0..MaxTerm]
     /\ state \in [Server -> {"Follower", "Candidate", "Leader"}]
-    /\ votedFor \in [Server -> Server \cup {"Nil"}]
+    /\ votedFor \in [Server -> Server \cup {Nil}]
     /\ \A s \in Server : commitIndex[s] <= Len(log[s])
 
 \* Invariant 1: At most one leader can be elected in any given term.
@@ -259,13 +270,15 @@ StateMachineSafety ==
         \A idx \in 1..Min(commitIndex[s1], commitIndex[s2]) :
             log[s1][idx] = log[s2][idx]
 
-\* Invariant 4: Every committed entry on any server is present in any leader of a strictly higher term.
+\* Invariant 4 (Leader Completeness): a leader never takes office with a log that lacks an entry
+\* already committed anywhere. An election recorded after a higher-term leader has already taken
+\* office (\E e \in elections : e.eterm > currentTerm[i]) is stale (its votes were collected
+\* earlier, and any entry committed since was committed by a higher-term leader), so it records
+\* no obligation.
 LeaderCompleteness ==
-    \A s \in Server :
-        \A idx \in 1..commitIndex[s] :
-            \A e \in elections :
-                (e.eterm > log[s][idx].term) =>
-                    /\ idx <= Len(e.elog)
-                    /\ e.elog[idx] = log[s][idx]
+    \A e \in elections :
+        \A c \in e.ecommitted :
+            /\ c.idx <= Len(e.elog)
+            /\ e.elog[c.idx] = c.entry
 
 =============================================================================

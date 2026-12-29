@@ -13,9 +13,9 @@
     {
       "id": "p1",
       "type": "mcq",
-      "prompt": "What empirical capability asymmetry did **VeriContest** (`arXiv:2605.08553`, May 2026) expose across frontier models evaluated on single-attempt (`pass@1`) verifiable Rust code generation?",
+      "prompt": "What empirical capability asymmetry did **VeriContest** v2 (`arXiv:2605.08553`, 1,006 problems) expose across frontier models evaluated on single-attempt (`pass@1`) verifiable Rust code generation?",
       "options": [
-        "Frontier models hit 92.18% on `CodeGen`, dropped to 48.31% on `SpecGen`, and fell to 13.95% on `ProofGen`",
+        "Strongest model hit 97.51% on `CodeGen`, dropped to 57.16% on `SpecGen`, and fell to 13.82% on `ProofGen` (6.76% end-to-end)",
         "Frontier models reached 99.1% on machine-checked `ProofGen` while failing basic `CodeGen` borrow-checker compilation",
         "All three evaluation tiers (`CodeGen`, `SpecGen`, and `ProofGen`) converged within two points of 50% `pass@1`",
         "VeriContest restricted grading strictly to multiple-choice conceptual trivia without executing `Verus` or unit tests"

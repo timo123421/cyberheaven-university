@@ -15,7 +15,7 @@
       "type": "mcq",
       "prompt": "A candidate patch eliminates the reported PoV crash and passes all 40 existing unit tests. Which pair of formal conditions expresses the two distinct failure classes that can still invalidate the patch (given pre-patch \\(P\\), post-patch \\(P'\\), fault domain \\(\\mathcal{D}_{\\mathrm{vuln}}\\), and valid domain \\(\\mathcal{D}_{\\mathrm{valid}}\\))?",
       "options": [
-        "Incomplete fix (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{vuln}}\\)) and silent regression (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{valid}}: P'(x) \\neq P(x)\\))",
+        "Incomplete fix (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{vuln}}: \\mathrm{Unsafe}(P'(x))\\)) and silent regression (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{valid}}: P'(x) \\neq P(x)\\))",
         "Compiler formatting warnings on unused helper imports and missing inline documentation comments above static structs",
         "Compiled ELF binary growth exceeding 1 KB alongside non-alphabetical local variable naming inside modified functions",
         "Neither failure class can occur because passing all 40 existing unit tests formally proves universal equivalence"
@@ -91,7 +91,7 @@
     {
       "id": "p7",
       "type": "mcq",
-      "prompt": "Why can an iterative agentic proof loop (`Rust-Prover` / `Verus`-LLM feedback) overcome the low single-shot `ProofGen` score (`13.95%` on VeriContest) WITHOUT trusting the LLM for soundness?",
+      "prompt": "Why can an iterative agentic proof loop (`Rust-Prover` / `Verus`-LLM feedback) overcome the low single-shot `ProofGen` score (`13.82%` for the strongest model on VeriContest) WITHOUT trusting the LLM for soundness?",
       "options": [
         "The LLM is an untrusted search heuristic while soundness rests strictly on the proof kernel",
         "Frontier LLMs mathematically never hallucinate loop invariants once shown a single compiler diagnostic message",
@@ -112,7 +112,7 @@
         "**Build L3** (isolated unforgeable build) paired with **Source L4** (two-party human review)"
       ],
       "answer": 3,
-      "explanation": "Canonical SLSA v1.2 defines Build `L0–L3` (maxing at isolated Build L3) and Source `L1–L4` (where Source L4 requires two trusted reviewers), preventing both compromised CI builds and unreviewed automated merges."
+      "explanation": "Canonical SLSA v1.2 defines Build `L0–L3` (maxing at isolated Build L3) and Source `L1–L4` (where Source L4 requires two trusted persons to agree to each protected-branch change: uploader plus a different reviewer, or two different reviewers), preventing both compromised CI builds and unreviewed automated merges."
     },
     {
       "id": "p9",
@@ -318,7 +318,7 @@
       {
         "id": "e17",
         "type": "numeric",
-        "prompt": "On the **VeriContest** benchmark (May 2026), frontier single-attempt (`pass@1`) accuracy reached 92.18% on `CodeGen` versus 13.95% on machine-checked `ProofGen`. Compute the capability ratio \\(92.18 / 13.95\\) rounded to 2 decimal places."
+        "prompt": "On the **VeriContest** benchmark (Xie et al., arXiv:2605.08553v2, May 2026), the strongest evaluated model's single-attempt (`pass@1`) accuracy reached 97.51% on natural-language-to-code generation (`CodeGen`) versus 13.82% on machine-checked `ProofGen`. Compute the capability ratio \\(97.51 / 13.82\\) rounded to 2 decimal places."
       },
       {
         "id": "e18",

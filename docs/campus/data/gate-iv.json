@@ -183,8 +183,8 @@
         "type": "mcq",
         "prompt": "In Edition v1.1 Erratum a (Institutional Viva Capacity Verification), what two steady-state annual examiner-hour components sum to the exact 4,200 examiner-hours/year workload across CHU's 67 faculty examiners (800 students = 600 B.Sc. + 200 M.Sc.)?",
         "options": [
-          "3,000 regular semester viva hours plus 600 Qualifying Gate panel hours, totaling 3,600 examiner-hours/year",
-          "1,000 regular semester viva hours plus 2,000 Qualifying Gate panel hours, totaling 3,000 examiner-hours/year",
+          "3,000 semester viva hours (excluding Qualifying Gates) plus 600 gate hours = 3,600/yr",
+          "1,000 course-viva hours and 2,000 Qualifying Gate panel hours, giving 3,000 total hours/year",
           "1,200 regular semester viva hours across all cohorts plus 1,800 single-examiner Qualifying Gate panel hours, totaling 3,000 examiner-hours/year across 67 faculty examiners",
           "2,400 regular viva hours (35.8 h/yr) + 1,800 two-examiner Gate hours (26.9 h/yr) = 4,200 examiner-hours/year"
         ]
@@ -247,7 +247,7 @@
       {
         "id": "e10",
         "type": "mcq",
-        "prompt": "Under Stage 4 (Closed Tier 0 Interrogation), examiners inspect a candidate's signed prompt/agent audit log showing 180 lines of AI-assisted protocol parsing and unit tests. What failure mode—echoing VeriContest's 13.95% ProofGen result—are examiners testing whether the candidate prevented?",
+        "prompt": "Under Stage 4 (Closed Tier 0 Interrogation), examiners inspect a candidate's signed prompt/agent audit log showing 180 lines of AI-assisted protocol parsing and unit tests. What failure mode—echoing VeriContest v2's 13.82% ProofGen result (arXiv:2605.08553v2)—are examiners testing whether the candidate prevented?",
         "options": [
           "Signing Foundry Git commits using hardware-backed Ed25519 developer keys inside CI pipelines",
           "Correlated specification-gaming or tautological tests where an AI model generates buggy parser logic alongside weak tests that miss the exact same edge-case flaw",

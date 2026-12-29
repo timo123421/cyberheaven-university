@@ -19,18 +19,18 @@ Every single one of CHU's `115` registered units in `registry/courses.yaml` enfo
 | Curriculum Layer | Annual Budget | Legal / Governance Authority | Examples of Permitted Content | Revision Cadence |
 | :--- | :---: | :--- | :--- | :--- |
 | **Layer 1: NVAO-Locked Timeless Core (Stable ELOs)** | **`>= 82%`** of module weight | **Academic Senate + NVAO/RIO** *(substantive changes require formal program-modification notification)* | Formal mathematical foundations (discrete logic, lattices, EVT, Bayesian inference), systems fundamentals (assembly, OS isolation, memory safety, consensus), formal proof invariants (`Hoare`/`Separation Logic`), statutory reasoning methodology, Five-Phase Loop structure | Locked across the 6-year NVAO accreditation cycle |
-| **Layer 2: Volatile Frontier Instantiation Layer** | **`<= 18%`** per academic year (`volatile_pct <= 18`) | **Quarterly Syllabus Council** under **Academic Senate** oversight *(zero change to underlying ELOs)* | Active CVE case studies (e.g., `CVE-2025-68260`, `CVE-2026-0462`, `CVE-2026-40671`), external taxonomy IDs (**MITRE ATLAS `v2026.10`**, **OWASP LLM/Agentic 2026**, `ACS`/`AgBOM`), pinned proof/compiler tool versions (`Rocq 9.3.0`, `Verus`, `Lean 4`), live statutory effective dates, current *Tartarus* scenarios | Refreshed quarterly in Git CI; locked annually prior to semester launch |
+| **Layer 2: Volatile Frontier Instantiation Layer** | **`<= 18%`** per academic year (`volatile_pct <= 18`) | **Quarterly Syllabus Council** under **Academic Senate** oversight *(zero change to underlying ELOs)* | Active CVE case studies (e.g., `CVE-2025-68260` Linux kernel `rust_binder` concurrency race, `CVE-2026-0462` AMD SEV MMIO access-control granularity, `CVE-2026-40671` SEV-SNP `VMRUN` register-state cleanup), external taxonomy IDs (**MITRE ATLAS `v2026.12`**, **OWASP LLM/Agentic 2026**, `ACS`/`AgBOM`), pinned proof/compiler tool versions (`Rocq 9.3.0`, `Verus`, `Lean 4`), live statutory effective dates, current *Tartarus* scenarios | Refreshed quarterly in Git CI; locked annually prior to semester launch |
 
 ### Why This Preserves Statutory NVAO Compliance
 When `AIS-311` updates its case study from one multi-agent exploit class to a newly cataloged MITRE ATLAS technique, or when `GLP-221` transitions from pre-enforcement CRA readiness to live ENISA SRP reporting analytics, the **NVAO-approved learning outcome**—*"design, evaluate, and formally bound autonomous defense mechanisms against adversarial manipulation"*—remains untouched. Only the concrete empirical instantiation within the `<= 18%` frontier envelope rotates.
 
 ---
 
-## 2. The Silent Taxonomy Removal Problem (`MITRE ATLAS v2026.10` Case Study)
+## 2. The Silent Taxonomy Removal Problem (`MITRE ATLAS v2026.10 -> v2026.12` Case Study)
 
 A major empirical finding of CHU's December 2026 Charter audit demonstrated why human syllabus reviews alone fail against modern threat taxonomies:
 
-- In **MITRE ATLAS `v2026.10`** (`format v6.1.0`, released **28 October 2026** — `1` matrix, `16` tactics, `129` techniques, `92` subtechniques, `44` mitigations, `77` case studies, `44` entities), two previously cited technique identifiers—**`AML.T0019`** and **`AML.T0024.002`**—**disappeared silently from the upstream STIX bundle without carrying `revoked: true` or `x_mitre_deprecated: true` metadata flags**.
+- In **MITRE ATLAS `v2026.10`** (`format v6.1.0`, released **28 October 2026** — `1` matrix, `16` tactics, `129` techniques, `92` subtechniques, `44` mitigations, `77` case studies, `44` entities; now superseded by **`v2026.12`**, data tag `v6.2.0`, released **23 December 2026**: `17` tactics, `240` techniques, `44` mitigations, `85` case studies, `50` entities, `41` software), two previously cited technique identifiers—**`AML.T0019`** and **`AML.T0024.002`**—**disappeared silently from the upstream STIX bundle without carrying `revoked: true` or `x_mitre_deprecated: true` metadata flags**.
 - Any university syllabus or automated rubric citing those IDs manually would continue referencing phantom techniques for years without realizing the upstream STIX graph no longer contains them.
 
 CHU therefore treats syllabi as **Curriculum-as-Code** verified continuously by deterministic CI pipelines.

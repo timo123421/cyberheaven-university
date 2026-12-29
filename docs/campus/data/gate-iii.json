@@ -52,7 +52,7 @@
     {
       "id": "p4",
       "type": "mcq",
-      "prompt": "A DORA-regulated entity becomes aware of an incident and classifies it as major later. What is the rule for the initial notification under Delegated Regulation (EU) 2025/301 Article 4(1)(a)?",
+      "prompt": "A DORA-regulated entity becomes aware of an incident and classifies it as major later. What is the rule for the initial notification under Delegated Regulation (EU) 2025/301 Article 5(1)(a)?",
       "options": [
         "72 hours after classification",
         "Within 72 hours from classification as major, with the 24-hour limb applying only to incidents that affect more than one member state",
@@ -161,9 +161,9 @@
         "type": "mcq",
         "prompt": "The crisis includes a poisoned dependency entering the cloud control plane. Which release path satisfies the Gate III attested patch requirement?",
         "options": [
-          "A regression-tested patch built hermetically at Build L3, reviewed by two parties for Source L4, signed with Sigstore, and verified by admission policy with a VSA",
+          "A regression-tested patch built in an isolated Build L3 runner, reviewed by two parties for Source L4, signed with Sigstore, and verified by admission policy with a VSA",
           "Pushing a fix directly to production",
-          "Pushing a fix directly to the production branch after the pod lead approves it in the chat, with the hermetic build and signing deferred until after the crisis because speed matters most",
+          "Pushing a fix directly to the production branch after the pod lead approves it in the chat, with the isolated Build L3 build and signing deferred until after the crisis because speed matters most",
           "Emailing a tarball"
         ]
       },
@@ -339,7 +339,7 @@
   },
   "assignment": {
     "title": "Qualifying Gate III: 48-Hour Full-Stack Crisis Dossier in Tartarus, Aegis Commons, and Moot Court",
-    "brief": "Within the isolated synthetic Tartarus range, the Aegis Commons SOC, and the Moot Court war room, your four-person pod defends a fictional regional energy and payment operator against a staged multi-domain crisis combining a poisoned dependency in the cloud control plane, hijacked agent tool use, a confidential-computing boundary flaw, and a micro-substation process disturbance with a deceptive media inject. Every action is defensive, conceptual, and confined to the synthetic range under written rules of engagement. In Build, deliver the forensic root-cause dossier with chain of custody and a regression-tested patch shipped through the Foundry pipeline with SLSA v1.2 Build L3 and Source L4 two-party review evidence and a Sigstore-signed verification summary, plus a CI-tested detection rule. In Prove, derive a statistical false positive upper bound for the rule and show the weighted evidence and reproducibility of the patch. In Break, document every failure encountered, including naive triage mistakes, skewed clocks, and the valid-provenance deception. In Defend, show containment of the hijacked agent, safe OT handling, and the post-incident hardening. In Litigate, submit the statutory filing series: DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb notices, NIS2 and Dutch Cbw early warning, and EU CRA Article 14 24-hour and 72-hour notices, then defend them in Moot Court. Maintain the humane seven-hour sleep rule with audited handovers and prepare to defend your own work in the individual 25-minute viva.",
+    "brief": "Within the isolated synthetic Tartarus range, the Aegis Commons SOC, and the Moot Court war room, your four-person pod defends a fictional regional energy and payment operator against a staged multi-domain crisis combining a poisoned dependency in the cloud control plane, hijacked agent tool use, a confidential-computing boundary flaw, and a micro-substation process disturbance with a deceptive media inject. Every action is defensive, conceptual, and confined to the synthetic range under written rules of engagement. In Build, deliver the forensic root-cause dossier with chain of custody and a regression-tested patch shipped through the Foundry pipeline with SLSA v1.2 Build L3 and Source L4 two-party review evidence and a Sigstore-signed verification summary, plus a CI-tested detection rule. In Prove, derive a statistical false positive upper bound for the rule and show the weighted evidence and reproducibility of the patch. In Break, document every failure encountered, including naive triage mistakes, skewed clocks, and the valid-provenance deception. In Defend, show containment of the hijacked agent, safe OT handling, and the post-incident hardening. In Litigate, submit the statutory filing series: DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a) two-limb notices, NIS2 and Dutch Cbw early warning, and EU CRA Article 14 24-hour and 72-hour notices, then defend them in Moot Court. Maintain the humane seven-hour sleep rule with audited handovers and prepare to defend your own work in the individual 25-minute viva.",
     "deliverables": [
       "README.md",
       "report.md",

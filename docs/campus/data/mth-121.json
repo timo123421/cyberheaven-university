@@ -247,11 +247,11 @@
       {
         "id": "e10",
         "type": "mcq",
-        "prompt": "Under NIST IR 8547 (*Transition to Post-Quantum Cryptography Standards*), what are the canonical transition milestones for quantum-vulnerable public-key algorithms such as classical RSA and ECDSA?",
+        "prompt": "Under NIST IR 8547 (*Transition to Post-Quantum Cryptography Standards*, Final, October 2026), what are the canonical transition milestones for quantum-vulnerable public-key algorithms such as classical RSA and ECDSA?",
         "options": [
-          "Deprecated after 2026 and disallowed after 2028",
+          "Immediate phase-out after 2026 followed by mandatory disallowance after 2028",
           "Deprecated after 2030 and disallowed after 2035",
-          "Deprecated after 2035 and disallowed after 2050",
+          "Permitted until 2035 deprecation, with full disallowance deferred until 2050",
           "No deprecation date is proposed because hybrid schemes are permanently disallowed"
         ]
       },

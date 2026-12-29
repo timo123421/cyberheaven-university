@@ -21,7 +21,7 @@
         "Research Modality embeds in a HeavenForge/partner research lab targeting top-venue science + hermetic Nix/OCI reproducibility, while Principal Engineer Modality hardens Aegis Commons / critical-infrastructure / vetted OSS systems graded on merged PRs, measured MTTR/posture deltas, EUCC/CRA readiness, and SLSA v1.2 Build L3 + Source L4 provenance"
       ],
       "answer": 3,
-      "explanation": "Both modalities share identical 20-ECTS (`560 h`) depth, Five-Phase Loop requirements, independent adversarial `Break` audits, EU 2021/821 ITT governance, and the hard `>= 70%` Tier 0 Technical Interrogation gate."
+      "explanation": "Both Research Modality (top-venue science + reproducible Nix/OCI artifacts) and Principal Engineer Modality (Aegis Commons / critical-infrastructure / vetted OSS hardening, merged PRs, MTTR/posture deltas, EUCC/CRA readiness, and SLSA v1.2 Build L3 + Source L4 provenance) share identical 20-ECTS (`560 h`) depth, Five-Phase Loop requirements, independent adversarial `Break` audits, EU 2021/821 ITT governance, and the hard `>= 70%` Tier 0 Technical Interrogation gate."
     },
     {
       "id": "p2",

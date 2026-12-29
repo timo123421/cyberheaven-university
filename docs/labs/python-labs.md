@@ -61,7 +61,7 @@ Every test suite uses deterministic random seeds (`numpy.random.default_rng` or 
 - **Source:** `labs/python/prg211_merkle_log/merkle_log.py`
 - **Tests:** `tests/labs/test_prg211_merkle_log.py`
 - **Verified Invariants:**
-  - Enforces RFC 6962 domain separation: `SHA-256(0x00 || leaf)` vs. `SHA-256(0x01 || left || right)`, preventing leaf/node second-preimage confusion.
+  - Enforces RFC 6962 / RFC 9162 domain separation: `SHA-256(0x00 || leaf)` vs. `SHA-256(0x01 || left || right)`, preventing leaf/node second-preimage confusion.
   - Exhaustively verifies logarithmic **inclusion proofs** across power-of-two and non-power-of-two tree sizes (`1..25`) and **append-only consistency proofs** across all `1 <= m <= n <= 20` snapshot pairs.
   - Verifies immediate rejection of leaf tampering, index substitution, single-bit proof corruption, and equivocating history rewrites.
 
@@ -138,9 +138,9 @@ Every test suite uses deterministic random seeds (`numpy.random.default_rng` or 
 3. Victor Shoup, *A Computational Introduction to Number Theory and Algebra* (2nd ed.), Cambridge University Press, 2009.
 4. David Barber, *Bayesian Reasoning and Machine Learning*, Cambridge University Press, 2012.
 5. Jure Leskovec, Anand Rajaraman, and Jeffrey D. Ullman, *Mining of Massive Datasets* (3rd ed.), Cambridge University Press, 2020.
-6. Ben Laurie, Adam Langley, and Emilia Kasper, *RFC 6962: Certificate Transparency*, IETF, June 2013.
+6. Ben Laurie, Adam Langley, and Emilia Kasper, *RFC 6962: Certificate Transparency*, IETF, June 2013 (obsoleted by *RFC 9162: Certificate Transparency Version 2.0*, December 2021, which retains the identical `0x00`/`0x01` Merkle domain separation).
 7. Yoav Benjamini and Yosef Hochberg, "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing," *Journal of the Royal Statistical Society: Series B*, Vol. 57, No. 1 (1995), pp. 289–300.
-8. Jon Danielsson, *Financial Risk Forecasting*, Wiley, 2011.
+8. Jón Daníelsson, *Financial Risk Forecasting: The Theory and Practice of Forecasting Market Risk, with Implementation in R and Matlab*, Wiley, 2011.
 9. Douglas W. Hubbard, *The Failure of Risk Management: Why It's Broken and How to Fix It*, Wiley, 2009; and Douglas W. Hubbard and Richard Seiersen, *How to Measure Anything in Cybersecurity Risk*, Wiley, 2016.
 10. Lawrence A. Gordon and Martin P. Loeb, "The Economics of Information Security Investment," *ACM Transactions on Information and System Security (TISSEC)*, Vol. 5, No. 4 (2002), pp. 438–457.
 11. Diego Ongaro and John Ousterhout, "In Search of an Understandable Consensus Algorithm," *USENIX ATC*, 2014.

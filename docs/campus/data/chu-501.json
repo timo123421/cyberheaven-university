@@ -117,7 +117,7 @@
     {
       "id": "p9",
       "type": "mcq",
-      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a)**, what is the exact statutory deadline for submitting an initial notification of a major ICT-related incident?",
+      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 5(1)(a)**, what is the exact statutory deadline for submitting an initial notification of a major ICT-related incident?",
       "options": [
         "Within 72 hours from initial detection, matching the GDPR personal-data breach ceiling with no shorter early-warning clock",
         "Within 14 calendar days after complete forensic root-cause determination and full production patch verification",
@@ -125,7 +125,7 @@
         "Within 30 minutes of the first automated SIEM anomaly alert, prior to any triage confirmation or materiality classification"
       ],
       "answer": 2,
-      "explanation": "DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a) establishes a strict two-limb initial clock: no later than 4 hours from classifying the incident as major, and in any event no later than 24 hours from becoming aware of the incident."
+      "explanation": "DORA `Del. Reg. (EU) 2025/301` Art. 5(1)(a) establishes a strict two-limb initial clock: no later than 4 hours from classifying the incident as major, and in any event no later than 24 hours from becoming aware of the incident."
     },
     {
       "id": "p10",
@@ -333,13 +333,13 @@
       {
         "id": "e20",
         "type": "numeric",
-        "prompt": "Under DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a), what is the absolute outer ceiling in **hours** from becoming aware of a major ICT incident by which the initial notification must be submitted (the second limb alongside 4 hours from classification as major)? Enter an exact integer."
+        "prompt": "Under DORA `Del. Reg. (EU) 2025/301` Art. 5(1)(a), what is the absolute outer ceiling in **hours** from becoming aware of a major ICT incident by which the initial notification must be submitted (the second limb alongside 4 hours from classification as major)? Enter an exact integer."
       }
     ]
   },
   "assignment": {
     "title": "Operation Meridian: Probabilistic Threat-Calculus Workbench & Hague-Style Attribution Dossier",
-    "brief": "Build, mathematically validate, red-team, harden, and legally defend the `CHU-501` **Operation Meridian** sovereign threat-calculus and attribution workbench using 100% synthetic critical-infrastructure topologies and intelligence feeds in an isolated local or Prometheus workspace. First (`Build`), implement a reproducible Python package containing: (1) a 60-node topological Bayesian attack graph (using `NetworkX`) spanning synthetic cloud control planes, DNS/BGP transit, substation gateways, and a shared CI/CD vendor with explicit latent common-cause correlation nodes; (2) a seeded deterministic Monte Carlo Loss Exceedance Curve (LEC) and Value of Information (VoI) engine (`>= 50,000` trials) comparing attacker-defender ROI under human-paced vs. AIxCC-speed discovery; and (3) a machine-readable 8-step Analysis of Competing Hypotheses (ACH) and Q-Model evidence ledger computing Bayesian likelihood ratios while tracking notable absences of expected evidence. Second (`Prove`), prove that your Brier-score calibration evaluator is a strictly proper scoring rule, derive minimum defensive cut sets showing how common-cause correlation \\(\\rho > 0.5\\) shifts joint tail failure probability, and verify ACH falsifiability invariants. Third (`Break`), inject three synthetic red-cell perturbations—false-flag tactical IOCs, a subtly biased LLM summary omitting disconfirming timestamps, and an unmodeled shared certificate dependency—quantifying posterior probability drift. Fourth (`Defend`), harden evidence weighting against low-cost forgeable artifacts, enforce hash-linked raw telemetry verification gates, and identify the optimal SLSA v1.2 Build L3 / Source L4 / OT-isolation control portfolio minimizing 99th-percentile tail loss. Finally (`Litigate`), write a Hague-style attribution and escalation dossier mapping verified evidence to *Tallinn Manual 2.0* Rule 4 / state-responsibility thresholds and synchronized DORA (`Del. Reg. (EU) 2025/301` Art. 4(1)(a) 4h classification / <=24h awareness), NIS2/Cbw, EU CRA Art. 14, and EU Dual-Use Reg. 2021/821 obligations inside `report.md`.",
+    "brief": "Build, mathematically validate, red-team, harden, and legally defend the `CHU-501` **Operation Meridian** sovereign threat-calculus and attribution workbench using 100% synthetic critical-infrastructure topologies and intelligence feeds in an isolated local or Prometheus workspace. First (`Build`), implement a reproducible Python package containing: (1) a 60-node topological Bayesian attack graph (using `NetworkX`) spanning synthetic cloud control planes, DNS/BGP transit, substation gateways, and a shared CI/CD vendor with explicit latent common-cause correlation nodes; (2) a seeded deterministic Monte Carlo Loss Exceedance Curve (LEC) and Value of Information (VoI) engine (`>= 50,000` trials) comparing attacker-defender ROI under human-paced vs. AIxCC-speed discovery; and (3) a machine-readable 8-step Analysis of Competing Hypotheses (ACH) and Q-Model evidence ledger computing Bayesian likelihood ratios while tracking notable absences of expected evidence. Second (`Prove`), prove that your Brier-score calibration evaluator is a strictly proper scoring rule, derive minimum defensive cut sets showing how common-cause correlation \\(\\rho > 0.5\\) shifts joint tail failure probability, and verify ACH falsifiability invariants. Third (`Break`), inject three synthetic red-cell perturbations—false-flag tactical IOCs, a subtly biased LLM summary omitting disconfirming timestamps, and an unmodeled shared certificate dependency—quantifying posterior probability drift. Fourth (`Defend`), harden evidence weighting against low-cost forgeable artifacts, enforce hash-linked raw telemetry verification gates, and identify the optimal SLSA v1.2 Build L3 / Source L4 / OT-isolation control portfolio minimizing 99th-percentile tail loss. Finally (`Litigate`), write a Hague-style attribution and escalation dossier mapping verified evidence to *Tallinn Manual 2.0* Rule 4 / state-responsibility thresholds and synchronized DORA (`Del. Reg. (EU) 2025/301` Art. 5(1)(a) 4h classification / <=24h awareness), NIS2/Cbw, EU CRA Art. 14, and EU Dual-Use Reg. 2021/821 obligations inside `report.md`.",
     "deliverables": [
       "README.md",
       "report.md",

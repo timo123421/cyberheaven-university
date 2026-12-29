@@ -17,7 +17,7 @@
       "options": [
         "15 ECTS for FRG-421; 30 ECTS combined (15 + 15)",
         "14 ECTS for FRG-421; 21 ECTS combined (7 + 14)",
-        "12 ECTS for FRG-421; 18 ECTS combined (6 + 12)",
+        "12 ECTS solely for FRG-421, totaling 18 ECTS across a 6-ECTS plus 12-ECTS sequence",
         "7 ECTS for FRG-421; 14 ECTS combined"
       ],
       "answer": 1,
@@ -192,18 +192,18 @@
       {
         "id": "e5",
         "type": "mcq",
-        "prompt": "What explicit regulatory transparency caveat does FRG-421 document regarding EU Cyber Resilience Act Annex VII and NANDO notified-body readiness as of late 2026?",
+        "prompt": "What does FRG-421 document regarding EU Cyber Resilience Act Annex VII and NANDO notified-body readiness as of late 2026?",
         "options": [
           "EU CRA Annex VII technical-file rules were abolished in 2025 in favor of voluntary vendor self-attestation, and NANDO notified bodies had already certified all European software products by June 2026.",
           "EU CRA technical documentation files are required exclusively for air-gapped hardware appliances lacking network stacks.",
           "European NANDO notified bodies completed mandatory CRA certification of all commercial software releases by June 2026.",
-          "Exact CRA Annex VII checklist details stay flagged pending primary verification, while Nov 2026 NANDO/RvA (BSI NL) context is tracked transparently."
+          "Annex VII specifies Content of the Technical Documentation (primary-verified), while Nov 2026 NANDO/RvA (BSI NL) readiness context is tracked transparently."
         ]
       },
       {
         "id": "e6",
         "type": "mcq",
-        "prompt": "How does FRG-421's AI Policy operationalize Tier 1 (Audited AI Orchestration) in light of VeriContest (May 2026: 13.95% ProofGen validity) and ISC2 2026 practitioner accountability findings?",
+        "prompt": "How does FRG-421's AI Policy operationalize Tier 1 (Audited AI Orchestration) in light of VeriContest v2 (arXiv:2605.08553v2: 13.82% ProofGen for strongest model) and ISC2 2026 practitioner accountability findings?",
         "options": [
           "Operating under Tier 1 audited AI rules automatically waives the 20-minute closed Tier 0 interrogation at GATE-IV.",
           "Tier 1 permits teams to share a single anonymous AI account without mapping commits to individual authors.",
@@ -345,7 +345,7 @@
   },
   "assignment": {
     "title": "Project Phoenix II v1.0.0 Production Hardening, SLSA v1.2 Release & CRA Dossier",
-    "brief": "Take a Project Phoenix I (FRG-412) v0.9 prototype across the production last mile into a hardened, independently audited, regulator-ready v1.0.0 open-source release packaged inside Foundry and validated in an isolated Tartarus deployment. Complete all production error-handling, bounded resource quotas, structured OpenTelemetry observability, and fail-closed defaults, and configure an automated hermetic Foundry release pipeline achieving canonical SLSA v1.2 Build L3 (ephemeral isolated builder with unforgeable provenance) and Source L3/L4 (continuous branch controls plus cryptographic two-party review) signed via Sigstore/Cosign/Fulcio/Rekor with SPDX/CycloneDX SBOMs and OpenVEX statements. Discharge 100% of core formal security proofs in Rocq 9.3.0, Lean 4, Verus, or TLA+ with zero unproved placeholders, and back the unverified TCB boundary with 72-hour continuous fuzzing, sanitizers, timing checks, and Tartarus chaos drills. Ingest an independent SARIF v2.1.0 + minimal PoV audit report from a paired SEC-421 cell, patch 100% of Critical and High findings at root cause with minimal benign regression tests (strictly defensive, zero third-party offensive chains), and secure independent closure attestation. Assemble a complete EU CRA technical file (Art. 14 and Art. 24(3) workflows, flagging Annex VII checklist granularity honestly), Directive (EU) 2024/2853 due-diligence evidence, AI Act Omnibus conformity (where applicable), SECURITY.md CVD intake, EU 2021/821 ICP pre-release sign-off, and an ACM v1.1 Reusable archival bundle ready for GATE-IV public adversarial defense.",
+    "brief": "Take a Project Phoenix I (FRG-412) v0.9 prototype across the production last mile into a hardened, independently audited, regulator-ready v1.0.0 open-source release packaged inside Foundry and validated in an isolated Tartarus deployment. Complete all production error-handling, bounded resource quotas, structured OpenTelemetry observability, and fail-closed defaults, and configure an automated hermetic Foundry release pipeline achieving canonical SLSA v1.2 Build L3 (ephemeral isolated builder with unforgeable provenance) and Source L3/L4 (continuous branch controls plus cryptographic two-party review) signed via Sigstore/Cosign/Fulcio/Rekor with SPDX/CycloneDX SBOMs and OpenVEX statements. Discharge 100% of core formal security proofs in Rocq 9.3.0, Lean 4, Verus, or TLA+ with zero unproved placeholders, and back the unverified TCB boundary with 72-hour continuous fuzzing, sanitizers, timing checks, and Tartarus chaos drills. Ingest an independent SARIF v2.1.0 + minimal PoV audit report from a paired SEC-421 cell, patch 100% of Critical and High findings at root cause with minimal benign regression tests (strictly defensive, zero third-party offensive chains), and secure independent closure attestation. Assemble a complete EU CRA technical file (Art. 14, Art. 24(1)–(3), and Annex VII technical documentation), Directive (EU) 2024/2853 due-diligence evidence, AI Act Omnibus conformity (where applicable), SECURITY.md CVD intake, EU 2021/821 ICP pre-release sign-off, and an ACM v1.1 Reusable archival bundle ready for GATE-IV public adversarial defense.",
     "deliverables": [
       "README.md",
       "report.md",

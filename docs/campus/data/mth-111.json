@@ -39,7 +39,7 @@
     {
       "id": "p3",
       "type": "mcq",
-      "prompt": "In Claude Shannon's 1938 switching-circuit algebra, a hardware privilege gate is specified as \\(G = (A \\land \\neg B) \\lor (A \\land C \\land \\neg F)\\) where \\(F = 1\\) denotes an active hardware fault latch. Why does \\(G\\) violate fail-closed dominance (\\(F = 1 \\implies G = 0\\))?",
+      "prompt": "In Claude Shannon's 1937/1938 switching-circuit algebra (M.S. thesis 1937; *Trans. AIEE* 1938), a hardware privilege gate is specified as \\(G = (A \\land \\neg B) \\lor (A \\land C \\land \\neg F)\\) where \\(F = 1\\) denotes an active hardware fault latch. Why does \\(G\\) violate fail-closed dominance (\\(F = 1 \\implies G = 0\\))?",
       "options": [
         "Setting \\(A = 1, B = 0, F = 1\\) forces \\(G = 1\\) through the first clause despite \\(F = 1\\), so the latch cannot veto the gate",
         "Factoring \\(\\neg F\\) out of a three-variable conjunction violates distributive absorption in Boolean switching algebra",
@@ -68,7 +68,7 @@
       "prompt": "Why does strong mathematical induction (assuming \\(P(m)\\) for all \\(2 \\le m \\le k\\)) succeed where weak induction (assuming only \\(P(k)\\)) gets stuck when proving that every integer \\(n \\ge 2\\) factors into primes?",
       "options": [
         "Weak induction is strictly less expressive than strong induction as an axiom schema in first-order Peano arithmetic",
-        "Composite \\(k+1 = ab\\) factors into \\(2 \\le a, b \\le k\\), which are usually smaller than \\(k\\), so \\(P(k)\\) alone cannot be applied",
+        "Composite \\(k+1 = ab\\) has factors \\(2 \\le a, b \\le k\\) that may be far smaller than \\(k\\), so \\(P(k)\\) alone cannot be applied to them",
         "Weak induction only proves predicates grounded at \\(n = 0\\) or \\(n = 1\\) and fails whenever the base case starts at \\(n = 2\\)",
         "Strong induction absorbs the base case directly into the inductive step so that verifying \\(P(2)\\) explicitly becomes redundant"
       ],
@@ -133,12 +133,12 @@
       "prompt": "What empirical finding from VeriContest (May 2026) directly motivates `MTH-111`'s Tier 0 unassisted formal proof training in Lean 4 and Rocq 9.3.0?",
       "options": [
         "Machine-checked specifications automatically eliminate physical clock-glitch and electromagnetic fault-injection attacks in hardware",
-        "Frontier LLMs scored 92.18% on CodeGen, 48.31% on SpecGen, and only 13.95% on ProofGen (VeriContest, May 2026), exposing a proof bottleneck",
+        "The strongest frontier LLM scored 97.51% on code generation but only 57.16% on SpecGen and 13.82% on ProofGen (VeriContest, May 2026), exposing a proof bottleneck",
         "Frontier LLMs achieved near-perfect pass@1 accuracy on ProofGen while struggling primarily on routine imperative code synthesis",
         "Lean 4 and Rocq 9.3.0 can verify infinite mathematical structures but lack decidable tactics for finite-state access-control machines in practice"
       ],
       "answer": 1,
-      "explanation": "VeriContest (May 2026) revealed a sharp specification-and-proof bottleneck: while LLMs easily synthesize plausible code, they fail over half of formal specifications and 86% of single-shot proofs, making human formal-reasoning fluency decisive."
+      "explanation": "VeriContest (May 2026) revealed a sharp specification-and-proof bottleneck: while LLMs easily synthesize plausible code (97.51% for the strongest model), they fail over 40% of formal specifications and about 86% of single-shot proofs, making human formal-reasoning fluency decisive."
     }
   ],
   "exam": {

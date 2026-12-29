@@ -69,11 +69,11 @@
       "options": [
         "Formal specifications were unnecessary because unit tests eliminated every edge-case bug in generated code",
         "ProofGen outperformed CodeGen by more than 40 percentage points on the hardest benchmark tier of tasks",
-        "CodeGen 92.18% but SpecGen 48.31% and ProofGen 13.95%: proof and spec are the bottleneck",
+        "CodeGen 97.51% but SpecGen 57.16% and ProofGen 13.82%: proof and spec are the bottleneck",
         "Models solved 100% of ProofGen tasks but failed to compile ordinary Rust syntax in the CodeGen setting"
       ],
       "answer": 2,
-      "explanation": "VeriContest quantified the dramatic chasm between plausible code generation (92.18%), faithful formal specification authoring (48.31%), and machine-checked proof completion (13.95%), motivating human-led specification discipline and zero-trust proof checking."
+      "explanation": "VeriContest v2 (1,006 problems, strongest model GPT-5.5) quantified the sharp chasm between plausible code generation (97.51%), faithful formal specification authoring (57.16%), and single-shot machine-checked proof completion (13.82%), motivating human-led specification discipline and zero-trust proof checking."
     },
     {
       "id": "p6",
@@ -302,12 +302,12 @@
       {
         "id": "e15",
         "type": "numeric",
-        "prompt": "In the VeriContest empirical evaluation (`arXiv:2605.08553`), GPT-5.5 achieved a pass@1 score of `92.18%` on CodeGen versus `13.95%` on ProofGen. Compute the CodeGen-minus-ProofGen gap in percentage points."
+        "prompt": "In the VeriContest v2 empirical evaluation (`arXiv:2605.08553v2`, 1,006 problems), the strongest evaluated model (GPT-5.5) achieved a pass@1 score of `97.51%` on `nl2code` (`CodeGen`) versus `13.82%` on `ProofGen`. Compute the CodeGen-minus-ProofGen gap in percentage points."
       },
       {
         "id": "e16",
         "type": "numeric",
-        "prompt": "In the VeriContest benchmark (`arXiv:2605.08553`), what pass@1 percentage did GPT-5.5 achieve on the intermediate SpecGen (formal specification generation) task? Enter the percentage value to two decimal places (without the `%` sign)."
+        "prompt": "In the VeriContest v2 benchmark (`arXiv:2605.08553v2`, 1,006 problems), what pass@1 percentage did the strongest evaluated model (GPT-5.5) achieve on the intermediate SpecGen (formal specification generation) task? Enter the percentage value to two decimal places (without the `%` sign)."
       },
       {
         "id": "e17",

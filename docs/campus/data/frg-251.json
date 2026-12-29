@@ -52,7 +52,7 @@
     {
       "id": "p4",
       "type": "mcq",
-      "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), what is the exact statutory deadline for submitting the initial notification of a major ICT-related incident?",
+      "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a), what is the exact statutory deadline for submitting the initial notification of a major ICT-related incident?",
       "options": [
         "Within 24 hours from classification as major and no later than 72 hours from becoming aware, with the first limb applying only to incidents that exceeded the entity's own internal materiality threshold in the previous reporting quarter",
         "Within 4 hours from the initial packet arriving at the perimeter firewall regardless of awareness",
@@ -60,7 +60,7 @@
         "Within 4 hours from the moment of classification as major AND no later than 24 hours from becoming aware of the incident"
       ],
       "answer": 3,
-      "explanation": "Delegated Regulation (EU) 2025/301 Article 4(1)(a) establishes a strict two-limb clock: the initial notification is due within 4 hours from classification of the incident as major, and in all cases no later than 24 hours from the moment the financial entity becomes aware of it."
+      "explanation": "Delegated Regulation (EU) 2025/301 Article 5(1)(a) establishes a strict two-limb clock: the initial notification is due within 4 hours from classification of the incident as major, and in all cases no later than 24 hours from the moment the financial entity becomes aware of it."
     },
     {
       "id": "p5",
@@ -185,8 +185,8 @@
         "options": [
           "24 hours after becoming aware",
           "48 hours, counted from the moment a corrective patch is publicly available",
-          "12 hours after becoming aware",
-          "72 hours after becoming aware"
+          "12 hours from initial detection before vulnerability classification begins",
+          "72 hours after becoming aware, matching the full vulnerability notification deadline"
         ]
       },
       {
@@ -225,7 +225,7 @@
       {
         "id": "e8",
         "type": "mcq",
-        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), a SOC analyst becomes aware of an anomalous incident at `08:00 UTC` and classifies it as a major ICT-related incident at `10:00 UTC`. By what exact time MUST the initial notification be submitted?",
+        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a), a SOC analyst becomes aware of an anomalous incident at `08:00 UTC` and classifies it as a major ICT-related incident at `10:00 UTC`. By what exact time MUST the initial notification be submitted?",
         "options": [
           "`18:00 UTC` the same day, because the 4-hour limb is measured from classification at `10:00 UTC` and is then extended by the 4 hours the analyst needed to finish the internal severity review before filing",
           "`10:00 UTC` three days later (72 hours after classification)",
@@ -345,7 +345,7 @@
   },
   "assignment": {
     "title": "Summer Forge I Operational Residency & OSS Hardening Dossier",
-    "brief": "Execute and document a complete Five-Phase `FRG-251` hardening or operational-security deliverable inside an isolated synthetic Foundry or Aegis Commons staging environment. Choose either Track A (re-engineering a memory-unsafe C/C++ parser or protocol component behind a memory-safe Rust FFI boundary with sanitizer-instrumented fuzzing) or Track B (engineering a version-controlled eBPF/telemetry detection pipeline for the synthetic Aegis Commons SOC staging cluster). In Build, ship your production-grade code or detection-as-code pipeline under an approved Engineering Charter with cryptographically signed Git commits, deterministic build manifests, and an SBOM. In Prove, validate zero upstream functional regressions, measure branch coverage or 14-day anonymized baseline false-positive bounds, and verify SLSA v1.2 provenance chain integrity (Build L3 / Source L4 review controls). In Break, subject your own deliverable to adversarial stress testing—corpus-guided fuzzing, malformed boundary inputs, or synthetic telemetry burst and evasion tests—to surface edge-case crashes, allocator hazards, or silent drop conditions. In Defend, remediate every discovered flaw, harden FFI/memory or queue circuit-breaker safeguards, minimize your regression corpus, and document clean rollback runbooks. In Litigate, compile a formal residency post-mortem and regulatory compliance brief mapping your operational telemetry and vulnerability-handling workflows to EU CRA Article 14 and Article 24(3), DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb reporting, and responsible CVD protocols.",
+    "brief": "Execute and document a complete Five-Phase `FRG-251` hardening or operational-security deliverable inside an isolated synthetic Foundry or Aegis Commons staging environment. Choose either Track A (re-engineering a memory-unsafe C/C++ parser or protocol component behind a memory-safe Rust FFI boundary with sanitizer-instrumented fuzzing) or Track B (engineering a version-controlled eBPF/telemetry detection pipeline for the synthetic Aegis Commons SOC staging cluster). In Build, ship your production-grade code or detection-as-code pipeline under an approved Engineering Charter with cryptographically signed Git commits, deterministic build manifests, and an SBOM. In Prove, validate zero upstream functional regressions, measure branch coverage or 14-day anonymized baseline false-positive bounds, and verify SLSA v1.2 provenance chain integrity (Build L3 / Source L4 review controls). In Break, subject your own deliverable to adversarial stress testing—corpus-guided fuzzing, malformed boundary inputs, or synthetic telemetry burst and evasion tests—to surface edge-case crashes, allocator hazards, or silent drop conditions. In Defend, remediate every discovered flaw, harden FFI/memory or queue circuit-breaker safeguards, minimize your regression corpus, and document clean rollback runbooks. In Litigate, compile a formal residency post-mortem and regulatory compliance brief mapping your operational telemetry and vulnerability-handling workflows to EU CRA Article 14 and Article 24(3), DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a) two-limb reporting, and responsible CVD protocols.",
     "deliverables": [
       "README.md",
       "report.md",

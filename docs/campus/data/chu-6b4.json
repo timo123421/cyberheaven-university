@@ -302,11 +302,11 @@
       {
         "id": "e15",
         "type": "mcq",
-        "prompt": "Under CyberHeaven University's Bimodal AI Doctrine and **VeriContest** (`arXiv:2605.08553`, May 2026) empirical evidence, why is unverified AI-generated ZK circuit code especially dangerous in `CHU-6B4`?",
+        "prompt": "Under CyberHeaven University's Bimodal AI Doctrine and **VeriContest** v2 (`arXiv:2605.08553`, 1,006 problems) empirical evidence, why is unverified AI-generated ZK circuit code especially dangerous in `CHU-6B4`?",
         "options": [
           "AI-synthesized arithmetic circuits invariably compile into one hundred times more R1CS constraints than human code",
           "Frontier large language models lack syntactic coverage of Circom, Halo2, and Rust constraint-definition languages",
-          "Models score 92.18% on `CodeGen` yet 48.31% `SpecGen` / 13.95% `ProofGen`, often omitting `===` constraints",
+          "Best model hits 97.51% `CodeGen` yet 57.16% `SpecGen` / 13.82% `ProofGen` (6.76% e2e), often omitting `===` constraints",
           "EU AI Act Article 5 explicitly prohibits deploying automated software compilers or SMT verifiers in universities"
         ]
       },

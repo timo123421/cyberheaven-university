@@ -65,7 +65,7 @@
     {
       "id": "p5",
       "type": "mcq",
-      "prompt": "On the VeriContest benchmark (arXiv:2605.08553), GPT-5.5 scored 92.18% on CodeGen, 48.31% on SpecGen, and 13.95% on ProofGen. What is the best explanation of the ProofGen collapse?",
+      "prompt": "On the VeriContest v2 benchmark (`arXiv:2605.08553v2`, 1,006 problems), the strongest evaluated model (GPT-5.5) scored 97.51% on CodeGen, 57.16% on SpecGen, and 13.82% on ProofGen. What is the best explanation of the ProofGen collapse?",
       "options": [
         "Proof corpora are smaller and require global invariants/ghost state under a binary, unforgiving kernel",
         "ProofGen benchmark prompts are strictly shorter than CodeGen prompts, starving models of context tokens",
@@ -138,7 +138,7 @@
         "Build L2 (Hosted build service only) without any source-track two-party review"
       ],
       "answer": 0,
-      "explanation": "SLSA v1.2 defines Build L0-L3 and Source L1-L4; two-party review is Source L4, while hermetic provenance is Build L3."
+      "explanation": "SLSA v1.2 defines Build L0–L3 and Source L1–L4; two-party review is Source L4, while isolated builds with unforgeable provenance (not hermeticity) define Build L3."
     }
   ],
   "exam": {
@@ -313,7 +313,7 @@
       {
         "id": "e16",
         "type": "numeric",
-        "prompt": "VeriContest (arXiv:2605.08553) reports GPT-5.5 pass@1 of 92.18% on CodeGen and 13.95% on ProofGen. Compute the CodeGen-to-ProofGen gap in percentage points (92.18 minus 13.95), rounded to 2 decimal places."
+        "prompt": "VeriContest v2 (`arXiv:2605.08553v2`, 1,006 problems) reports GPT-5.5 pass@1 of 97.51% on CodeGen and 13.82% on ProofGen. Compute the CodeGen-to-ProofGen gap in percentage points (97.51 minus 13.82), rounded to 2 decimal places."
       },
       {
         "id": "e17",

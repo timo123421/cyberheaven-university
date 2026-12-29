@@ -170,7 +170,7 @@
       {
         "id": "e3",
         "type": "mcq",
-        "prompt": "How did Claude Shannon's 1938 work (*A Symbolic Analysis of Relay and Switching Circuits*) establish the historical Math-to-Metal link underlying digital hardware and circuit complexity?",
+        "prompt": "How did Claude Shannon's 1937/1938 work (*A Symbolic Analysis of Relay and Switching Circuits*, M.S. thesis 1937; *Trans. AIEE* 1938) establish the historical Math-to-Metal link underlying digital hardware and circuit complexity?",
         "options": [
           "It mapped two-valued Boolean algebra isomorphically onto relay switching circuits",
           "By proving the unsolvability of the Post Correspondence Problem",
@@ -280,7 +280,7 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "In CHU's Living Syllabus benchmark comparing DARPA AIxCC (August 2025) against VeriContest (May 2026), what fundamental theoretical boundary explains why heuristic fuzzing + LLM CRS pipelines find many bugs (`54/63` synthetic) while LLM proof generation collapses to `13.95%`?",
+        "prompt": "In CHU's Living Syllabus benchmark comparing DARPA AIxCC (August 2025) against VeriContest (arXiv:2605.08553, May 2026), what fundamental theoretical boundary explains why heuristic fuzzing + LLM CRS pipelines find many bugs (`54/63` synthetic) while the strongest LLM's proof generation collapses to `13.82%`?",
         "options": [
           "Dynamic fuzzing is formally undecidable over finite execution budgets whereas proof checking in dependent type theory is strictly \\(\\mathbf{NP}\\)-hard",
           "Crashing inputs are semi-decidable witnesses, while universal bug-absence needs inductive proofs",

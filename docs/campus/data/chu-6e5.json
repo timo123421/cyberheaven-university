@@ -34,7 +34,7 @@
         "Pair Source L4 review with hermetic Build L3 builds from pinned commits, so uploaded tarballs cannot diverge"
       ],
       "answer": 3,
-      "explanation": "When releases are built exclusively inside isolated `Build L3` hermetic runners directly from `Source L4`-reviewed Git commits (binding build provenance cryptographically to the exact source commit SHA and Source VSA), out-of-band tampered tarballs are rejected at verification time."
+      "explanation": "When releases are built exclusively inside isolated `Build L3` runners (layered with CHU Foundry's hermetic Nix pinning) directly from `Source L4`-reviewed Git commits (binding build provenance cryptographically to the exact source commit SHA and Source VSA), out-of-band tampered tarballs are rejected at verification time."
     },
     {
       "id": "p3",
@@ -170,7 +170,7 @@
       {
         "id": "e3",
         "type": "mcq",
-        "prompt": "How does **Nix** achieve hermetic, bit-for-bit reproducible builds suitable for a Foundry **SLSA v1.2 `Build L3`** pipeline?",
+        "prompt": "How does **Nix** achieve hermetic, bit-for-bit reproducible builds layered atop a Foundry **SLSA v1.2 `Build L3`** (isolated + unforgeable provenance) pipeline?",
         "options": [
           "Hash-pinned inputs built in network-isolated sandboxes with normalized time and paths",
           "Downloading floating unpinned OS packages over live HTTPS during compilation",

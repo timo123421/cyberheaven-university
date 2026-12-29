@@ -258,9 +258,9 @@
       {
         "id": "e11",
         "type": "mcq",
-        "prompt": "In MITRE ATLAS v2026.10 threat modeling of an autonomous CRS, why does CHU's Curriculum-CI reject citing `AML.T0019` or `AML.T0024.002` as active techniques?",
+        "prompt": "In historical MITRE ATLAS STIX audits (`v2026.10` cleanup, superseded by `v2026.12`), why does CHU's Curriculum-CI reject citing `AML.T0019` or `AML.T0024.002` as active techniques?",
         "options": [
-          "They were silently removed from the ATLAS v2026.10 STIX bundle without revocation flags, signaling stale taxonomy drift",
+          "They were silently removed from the ATLAS STIX bundle without revocation flags, signaling stale taxonomy drift",
           "They identify classical IETF transport protocols rather than adversarial machine-learning techniques",
           "They are restricted under Dutch national-security classification statutes and barred from academic syllabi",
           "MITRE ATLAS v2026.10 deprecated all agentic techniques and replaced them with static CVSS v2.0 vectors"

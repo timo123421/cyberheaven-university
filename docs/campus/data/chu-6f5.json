@@ -39,11 +39,11 @@
     {
       "id": "p3",
       "type": "mcq",
-      "prompt": "A financial entity classifies an incident as major. Which reading of the DORA initial notification rule (Del. Reg. (EU) 2025/301) is correct?",
+      "prompt": "A financial entity classifies an incident as major. Which reading of the DORA initial notification rule (Del. Reg. (EU) 2025/301 Art. 5(1)(a)) is correct?",
       "options": [
         "4 hours after classification and 24 hours from awareness at most",
-        "24 hours after classification with a 4-hour cap from awareness",
-        "72 hours after classification with a 24-hour cap from awareness",
+        "Within 24 hours of classification, subject to a strict 4-hour awareness deadline",
+        "Up to 72 hours after classification, capped at 24 hours from initial awareness",
         "4 hours after awareness with no outer limit if classification is delayed"
       ],
       "answer": 0,
@@ -54,7 +54,7 @@
       "type": "mcq",
       "prompt": "Which NIS2 and Dutch Cbw incident reporting sequence applies to a significant incident?",
       "options": [
-        "4-hour early warning 24-hour notification final report in one week",
+        "Immediate 4-hour early warning, 24-hour update, and final report within 7 days",
         "24-hour early warning 72-hour notification final report in 14 days",
         "72-hour early warning one-week notification final report in three months",
         "24-hour early warning, 72-hour notification, final report in one month"
@@ -216,10 +216,10 @@
         "type": "mcq",
         "prompt": "Which regime requires notification to the data protection authority within 72 hours of becoming aware of a personal data breach, where feasible?",
         "options": [
-          "GDPR Article 34 notification to the supervisory authority",
+          "GDPR Article 34 (mandatory communication to affected data subjects)",
           "NIS2 Article 23 notification to the data protection authority",
           "GDPR Article 33 notification to the supervisory authority",
-          "GDPR Article 83 notification to the supervisory authority"
+          "GDPR Article 83 (administrative fine-setting criteria by regulators)"
         ]
       },
       {

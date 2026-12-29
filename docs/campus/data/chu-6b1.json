@@ -65,7 +65,7 @@
     {
       "id": "p5",
       "type": "mcq",
-      "prompt": "How does the signing paradigm of draft FIPS 206 (FN-DSA / FALCON) differ fundamentally from FIPS 204 (ML-DSA), and what implementation burden does that difference introduce?",
+      "prompt": "How does the signing paradigm of forthcoming FIPS 206 (FN-DSA / FALCON) differ fundamentally from FIPS 204 (ML-DSA), and what implementation burden does that difference introduce?",
       "options": [
         "FN-DSA outputs multi-kilobyte signatures exceeding 15 KB in exchange for purely integer arithmetic over \\(q = 8380417\\) without floats",
         "FN-DSA uses GPV hash-and-sign trapdoor sampling over NTRU lattices, requiring delicate 53-bit IEEE-754 Fast Fourier Sampling",
@@ -192,12 +192,12 @@
       {
         "id": "e5",
         "type": "mcq",
-        "prompt": "Why did NIST finalize FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) on August 13, 2024 while keeping FIPS 206 (FN-DSA) in draft status and selecting HQC on March 11, 2025?",
+        "prompt": "Why did NIST finalize FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) on August 13, 2024 while keeping FIPS 206 (FN-DSA) in development (forthcoming) and selecting HQC on March 11, 2025?",
         "options": [
           "NIST deprecated FIPS 203 ML-KEM in March 2025 after discovering a structural flaw and designated HQC as the sole primary KEM standard",
           "SLH-DSA and HQC share the same quasi-cyclic Reed-Muller signature specification, allowing HQC to remain deferred until Round 4",
           "FIPS 203-205 finalized first; FN-DSA still needs floating-point stabilization while HQC won Round 4 as a non-lattice KEM",
-          "Draft FIPS 206 FN-DSA was withdrawn from standardization after a polynomial-time NTRU subfield attack broke 512-bit keys"
+          "Forthcoming FIPS 206 FN-DSA was withdrawn from standardization after a polynomial-time NTRU subfield attack broke 512-bit keys"
         ]
       },
       {
@@ -306,7 +306,7 @@
         "options": [
           "Exempt from mandatory EU CRA reporting because cryptanalytic key recovery involves no memory-safety or buffer-overflow defect",
           "Governed exclusively by the EU AI Act Digital Omnibus Art. 50(2) synthetic-content watermarking transition through December 2026",
-          "Deferred from statutory vulnerability reporting until the proposed 2035 NIST IR 8547 classical-algorithm disallowance date",
+          "Deferred from statutory vulnerability reporting until the 2035 NIST IR 8547 (Final, October 2026) classical-algorithm disallowance date",
           "Reportable under EU CRA Art. 14 (24h early warning / 72h notice / 14d final report) via ENISA SRP (NL: MijnNCSC)"
         ]
       },

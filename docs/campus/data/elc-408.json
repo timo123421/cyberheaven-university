@@ -72,8 +72,8 @@
       "options": [
         "About 0.017 packets, the ratio of the mean delay to the arrival rate",
         "About 60 packets, the arrival rate divided by the mean delay of a packet",
-        "About 15 packets, the product of the arrival rate and the mean sojourn time",
-        "About 30.5 packets, the sum of the arrival rate and the mean sojourn time"
+        "About 15 packets, obtained from L = lambda x W (arrival rate times sojourn time)",
+        "About 30.5 packets, calculated by adding the arrival rate and sojourn time"
       ],
       "answer": 2,
       "explanation": "Little's law states L = lambda x W = 30 x 0.5 = 15 packets. Memory dimensioning of a mix node follows directly from the arrival rate and the delay parameter."

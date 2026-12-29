@@ -41,8 +41,8 @@ The **B.Sc. ASCE** is CyberHeaven University's four-year, full-time flagship eng
 | `NET` | Packet-to-Backbone Protocols, BGP/QUIC, RF Physics, 5G/6G Core & NTN | 10 | 4.2% | 5.0 |
 | `SYS` | Digital Logic/RISC-V, OS/seL4, Distributed/Cloud, TEEs/GPU-CC, Silicon/CHERIoT, OT/Space, SRE | 37 | 15.4% | 18.5 |
 | `SEC` | Threat Modeling, Exploitation, Applied Crypto/PQC, Red/Blue Ops, DFIR, SLSA v1.2, PETs/EUCC, Audits | 46 | 19.2% | 23.0 |
-| `AIS` | ML Foundations, Adversarial AI (`ATLAS v2026.10`), Agentic AI & CRS, Autonomous Defense | 15 | 6.2% | 7.5 |
-| `GLP` | Cyber Law, Economics/FAIR, CRA/NIS2/DORA/AI Act, Dual-Use (`EU 2021/821`), Moot Court, Board GRC | 22 | 9.2% | 11.0 |
+| `AIS` | ML Foundations, Adversarial AI (`ATLAS v2026.12`), Agentic AI & CRS, Autonomous Defense | 15 | 6.2% | 7.5 |
+| `GLP` | Cyber Law, Economics/FAIR, CRA/NIS2/DORA/AI Act, Dual-Use (`EU 2021/821` / `2026/2288`), Moot Court, Board GRC | 22 | 9.2% | 11.0 |
 | `FRG` | Summer Forge I (`FRG-251`, 6) & Summer Forge II (`FRG-351`, 6) | 12 | 5.0% | 6.0 |
 | `ELC` | Technical Concentration Electives (`ELC-4xx-A` 3 + `ELC-4xx-B` 3, chosen from `ELC-401..412`) | 6 | 2.5% | 3.0 |
 | `PHX` | Project Phoenix Capstone (`FRG-412` 7 + `FRG-421` 14) | 21 | 8.8% | 10.5 |

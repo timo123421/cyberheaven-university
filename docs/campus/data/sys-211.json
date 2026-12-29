@@ -362,7 +362,7 @@
         "weight": 25
       },
       {
-        "criterion": "Prove: locking DAG (CVE-2025-68260 contrast), verifier bounds, and CSpace authority confinement matrix",
+        "criterion": "Prove: locking DAG (rust_binder death_list race CVE-2025-68260 contrast), verifier bounds, and CSpace authority confinement matrix",
         "weight": 20
       },
       {

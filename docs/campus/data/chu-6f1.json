@@ -130,7 +130,7 @@
     {
       "id": "p10",
       "type": "mcq",
-      "prompt": "During a board briefing, an engineer cites an online blog's checklist as the exact list of CRA Annex VII conformity items and a fixed US CIRCIA enforcement date. What is the correct professional response?",
+      "prompt": "During a board briefing, an engineer cites an online blog's checklist as the authoritative CRA harmonized-standard conformity list and a fixed US CIRCIA enforcement date. What is the correct professional response?",
       "options": [
         "Present the checklist as settled law since it was published by a well-known consultancy",
         "Treat them as unverified secondary sources, check primary texts, and flag unsettled points",
@@ -291,7 +291,7 @@
       {
         "id": "e14",
         "type": "mcq",
-        "prompt": "Why does the course insist that students flag questions such as CRA Annex VII details or a precise CIRCIA enforcement date as unsettled when no primary text is at hand?",
+        "prompt": "Why does the course insist that students flag questions such as pending CRA harmonized-standard timelines or a precise CIRCIA enforcement date as unsettled when no primary text is at hand?",
         "options": [
           "Uncertainty is never acceptable in legal work, so any unsettled point must be answered with a firm view",
           "Examiners dislike dates, so students should avoid stating deadlines in their opinions",

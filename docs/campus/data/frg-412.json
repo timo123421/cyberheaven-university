@@ -96,10 +96,10 @@
         "SLSA v1.2 Build L2 only with local developer signing, because the SLSA v1.2 Source Track defines no protected-branch controls or two-party review requirements above L1",
         "Permitting unsigned force-pushes directly onto `main` during Week 12 prototyping to avoid CI rebase latency",
         "Distributing manually zipped source tarballs to instructors over email every Friday without Git commit signatures",
-        "SLSA v1.2 Source L3 (continuous branch controls) and Source L4 (cryptographic two-party review) with hermetic Build L3 runners"
+        "SLSA v1.2 Source L3 (continuous branch controls) and Source L4 (cryptographic two-party review) with isolated Build L3 Foundry runners (plus CHU Nix hermeticity)"
       ],
       "answer": 3,
-      "explanation": "Enforcing SLSA v1.2 Source L3/L4 and hermetic Build L2/L3 pipelines from day one builds clean provenance habits and ensures the `v0.9` prototype hands off smoothly into `SEC-421` and `FRG-421`."
+      "explanation": "Enforcing SLSA v1.2 Source L3/L4 and isolated Build L3 runners (paired with CHU Foundry hermetic Nix policy tightening) from day one builds clean provenance habits and ensures the `v0.9` prototype hands off smoothly into `SEC-421` and `FRG-421`."
     },
     {
       "id": "p8",
@@ -251,7 +251,7 @@
         "options": [
           "Omit coordinated vulnerability-handling and SBOM procedures from the Week 15 regulatory roadmap until after `GATE-IV`",
           "Assume EU Cyber Resilience Act CE conformity obligations were postponed across Europe until January 1, 2035",
-          "Map verified CRA Art. 14 (Sep 11, 2026) and CE / Art. 24(3) (Dec 11, 2027) duties while flagging exact Annex VII items unverified",
+          "Map verified CRA Art. 14 (Sep 11, 2026), Annex VII technical documentation, and CE / Art. 24(1)–(3) (Dec 11, 2027) duties",
           "Invent exact line-by-line EU CRA Annex VII conformity-assessment clauses from memory while omitting coordinated vulnerability-handling procedures until 2035"
         ]
       },
@@ -365,7 +365,7 @@
     "min_report_words": 1000,
     "rubric": [
       {
-        "criterion": "Build: minimal-TCB v0.9 vertical slice, hermetic build config, SBOM/AgBOM, and SLSA v1.2 Source L4 / Build L3 setup",
+        "criterion": "Build: minimal-TCB v0.9 vertical slice, CHU hermetic Nix build config, SBOM/AgBOM, and SLSA v1.2 Source L4 / Build L3 setup",
         "weight": 25
       },
       {

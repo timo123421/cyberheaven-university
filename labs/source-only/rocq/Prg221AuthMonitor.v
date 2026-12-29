@@ -46,7 +46,7 @@ Module ChuPrg221AuthMonitor.
     rewrite !andb_true_iff, !Nat.eqb_eq, eqb_perm_true_iff.
     split.
     - intros [[Ho Hr] Hp]; subst; reflexivity.
-    - intro H; inversion H; repeat split; reflexivity.
+    - intro H; injection H as Ho Hr Hp; subst; split; [ split | ]; reflexivity.
   Qed.
 
   Definition PolicyState := list Capability.
@@ -192,12 +192,13 @@ Module ChuPrg221AuthMonitor.
       EnclaveIsolated enclave res st2.
   Proof.
     intros enclave res trace st1 st2 Hiso Hall Hsteps.
-    induction Hsteps.
+    revert Hiso Hall.
+    induction Hsteps as [st | st1' act st2' rest st3 Hstep Hsub Hrec];
+      intros Hiso Hall.
     - exact Hiso.
-    - inversion Hall; subst.
-      apply IHHsteps.
-      + eapply single_step_preserves_isolation; eauto.
-      + assumption.
+    - inversion Hall as [ | act' rest' Hact Hrest ]; subst.
+      eapply Hrec; [ | exact Hrest ].
+      eapply single_step_preserves_isolation; [ exact Hiso | exact Hact | exact Hstep ].
   Qed.
 
 End ChuPrg221AuthMonitor.

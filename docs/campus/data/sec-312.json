@@ -130,7 +130,7 @@
     {
       "id": "p10",
       "type": "mcq",
-      "prompt": "Which statement about DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) is correct for the initial notification of a major ICT-related incident?",
+      "prompt": "Which statement about DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a) is correct for the initial notification of a major ICT-related incident?",
       "options": [
         "It is due when the post-incident review is complete",
         "It is due within 4 hours from classification as major AND no later than 24 hours from the moment the entity became aware of the incident",
@@ -225,7 +225,7 @@
       {
         "id": "e8",
         "type": "mcq",
-        "prompt": "An organization becomes aware of a likely major ICT incident and delays classification for several hours. Which DORA reasoning is correct under Delegated Regulation (EU) 2025/301 Article 4(1)(a)?",
+        "prompt": "An organization becomes aware of a likely major ICT incident and delays classification for several hours. Which DORA reasoning is correct under Delegated Regulation (EU) 2025/301 Article 5(1)(a)?",
         "options": [
           "The reporting clock is suspended while classification is pending, so the entity may take up to 72 hours of assessment before any notification obligation arises under the regulation",
           "Delaying classification can run into the outer limit: notification is still due no later than 24 hours after becoming aware, so prompt classification is essential",
@@ -283,7 +283,7 @@
         "prompt": "A manufacturer becomes aware at 09:00 UTC on Monday of an actively exploited vulnerability in a product within CRA Article 14 scope (after 11 September 2026). By when must the early warning be submitted?",
         "options": [
           "13:00 UTC Monday (4 hours)",
-          "09:00 UTC Thursday (72 hours)",
+          "09:00 UTC Thursday (72 hours, the full vulnerability notification deadline)",
           "09:00 UTC the following Monday (7 days)",
           "09:00 UTC Tuesday (24 hours)"
         ]
@@ -318,7 +318,7 @@
       {
         "id": "e17",
         "type": "numeric",
-        "prompt": "A financial entity becomes aware of an incident at `00:00 UTC` on day 1 and classifies it as major at `21:00 UTC` the same day. Under the DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb rule (within 4 hours from classification as major AND no later than 24 hours from becoming aware), compute the number of hours remaining after classification until the initial notification is due (exact integer)."
+        "prompt": "A financial entity becomes aware of an incident at `00:00 UTC` on day 1 and classifies it as major at `21:00 UTC` the same day. Under the DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a) two-limb rule (within 4 hours from classification as major AND no later than 24 hours from becoming aware), compute the number of hours remaining after classification until the initial notification is due (exact integer)."
       },
       {
         "id": "e18",
@@ -339,7 +339,7 @@
   },
   "assignment": {
     "title": "Court-Admissible DFIR, Timeline, and STIX/TAXII Intelligence Investigation",
-    "brief": "Conduct a defensible digital forensics and incident response investigation on a synthetic Aegis Commons incident, from evidence acquisition to published intelligence, using only isolated synthetic data. In Build, create a tamper-evident evidence vault that wraps acquisition of memory, disk, cloud and Kubernetes logs, and network captures with hashing, tool-version capture, and an append-only chain-of-custody ledger; build a scripted fleet triage and super-timeline harness; and implement a STIX 2.1 and TAXII 2.1 publisher that emits TLP-marked bundles. In Prove, validate your tools against known golden images, run STIX schema and semantic checks with no orphaned references, and demonstrate a calibrated Analysis of Competing Hypotheses matrix on a practice case. In Break, face a synthetic counter-deception scenario containing planted false flags, timestomped artifacts, and skewed pod clocks, and document where naive analysis fails. In Defend, harden your pipeline with clock-offset normalization, independent cross-checks, reproducible scripts, and a final defensible attribution statement with explicit confidence. In Litigate, assemble a legal and regulatory package that includes a DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb notification timeline and an EU CRA Article 14 reporting timeline with 24-hour, 72-hour, and final-report milestones.",
+    "brief": "Conduct a defensible digital forensics and incident response investigation on a synthetic Aegis Commons incident, from evidence acquisition to published intelligence, using only isolated synthetic data. In Build, create a tamper-evident evidence vault that wraps acquisition of memory, disk, cloud and Kubernetes logs, and network captures with hashing, tool-version capture, and an append-only chain-of-custody ledger; build a scripted fleet triage and super-timeline harness; and implement a STIX 2.1 and TAXII 2.1 publisher that emits TLP-marked bundles. In Prove, validate your tools against known golden images, run STIX schema and semantic checks with no orphaned references, and demonstrate a calibrated Analysis of Competing Hypotheses matrix on a practice case. In Break, face a synthetic counter-deception scenario containing planted false flags, timestomped artifacts, and skewed pod clocks, and document where naive analysis fails. In Defend, harden your pipeline with clock-offset normalization, independent cross-checks, reproducible scripts, and a final defensible attribution statement with explicit confidence. In Litigate, assemble a legal and regulatory package that includes a DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a) two-limb notification timeline and an EU CRA Article 14 reporting timeline with 24-hour, 72-hour, and final-report milestones.",
     "deliverables": [
       "README.md",
       "report.md",

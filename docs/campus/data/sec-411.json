@@ -121,7 +121,7 @@
       "options": [
         "Hash-based build checksums inside local developer caches",
         "External TLS/VPN key-exchange gateways protecting long-confidentiality financial, healthcare, or national-security data archives",
-        "Ephemeral 60-second internal Kubernetes health-check signatures and public static CSS assets served over unauthenticated commercial marketing CDNs",
+        "Ephemeral 60-second internal Kubernetes health-check signatures and short-lived service tokens that expire within minutes",
         "Public static CSS files served over a marketing CDN"
       ],
       "answer": 1,

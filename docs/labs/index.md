@@ -59,7 +59,7 @@ flowchart TB
 | 1 | `mth121_broken_glass` | [`MTH-121`](../bsc/year-1/mth-121.md) | 64-bit Montgomery `REDC`, Bellcore CRT fault + Shamir/verify defenses, small-subgroup confinement, Montgomery ladder, ECDSA reused/biased nonce LLL recovery, toy Module-LWE | `test_mth121_broken_glass.py` | **Verified Runnable** |
 | 2 | `sta121_base_rate` | `STA-121` | SOC base-rate fallacy across $\pi \in [10^{-6}, 10^{-2}]$, sequential Bayesian fusion, mutual information, Monte Carlo convergence | `test_sta121_base_rate.py` | **Verified Runnable** |
 | 3 | `prg111_streaming_dpi` | `PRG-111` | Bloom filter, Count-Min Sketch heavy hitters, unkeyed vs. keyed BLAKE2b/HMAC flow table defeating hash-collision DoS | `test_prg111_streaming_dpi.py` | **Verified Runnable** |
-| 4 | `prg211_merkle_log` | `PRG-211` | RFC 6962 domain-separated SHA-256 append-only Merkle log with inclusion proofs, consistency proofs, and tamper rejection | `test_prg211_merkle_log.py` | **Verified Runnable** |
+| 4 | `prg211_merkle_log` | `PRG-211` | RFC 6962 / RFC 9162 domain-separated SHA-256 append-only Merkle log with inclusion proofs, consistency proofs, and tamper rejection | `test_prg211_merkle_log.py` | **Verified Runnable** |
 | 5 | `sta211_cusum_sprt` | `STA-211` | Page's CUSUM, Wald SPRT (Bernoulli & Gaussian), and Benjamini-Hochberg FDR control catching stealth low-and-slow beacons | `test_sta211_cusum_sprt.py` | **Verified Runnable** |
 | 6 | `sta311_evt_tail` | `STA-311` | Extreme Value Theory Peaks-Over-Threshold GPD (`scipy.stats.genpareto`) computing 1-in-100-year VaR & Expected Shortfall vs. Gaussian baseline | `test_sta311_evt_tail.py` | **Verified Runnable** |
 | 7 | `glp122_fair_mc` | `GLP-122` | Open FAIR compound Poisson-LogNormal Monte Carlo Loss Exceedance Curve (LEC), 90%-CI calibration, and ROSI evaluation | `test_glp122_fair_mc.py` | **Verified Runnable** |
@@ -92,7 +92,7 @@ flowchart TB
 Every lab in this repository strictly respects `CONTRIBUTING-AGENTS.md` §3:
 
 - **Synthetic Toy Scope Only:** Cryptographic fault labs operate solely on toy 64-bit integers, small-prime curves, and didactic reduced-dimension Module-LWE rings. Timing and hash-collision demos execute strictly against local in-memory toy functions. Zero weaponized exploits, malware, or production-targeting code exist in the repository.
-- **Export Control & Governance:** Range infrastructure blueprints enforce air-gapped non-routable addressing (`10.240.0.0/16`, `allow_external_egress = false`) aligned with **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced November 20, 2026) and the **CHU Adversarial Covenant**.
+- **Export Control & Governance:** Range infrastructure blueprints enforce air-gapped non-routable addressing (`10.240.0.0/16`, `allow_external_egress = false`) aligned with **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced by *Commission Delegated Regulation (EU) 2026/2288*, effective November 20, 2026) and the **CHU Adversarial Covenant**.
 - **Automated Hygiene Verification:** Run both commands from the repository root to verify all Python labs and static hygiene constraints (zero placeholders, zero proof stubs, zero legacy v1.0 course codes):
 
 ```powershell
@@ -107,8 +107,8 @@ python scripts/validate.py
 1. Niels Ferguson, Bruce Schneier, and Tadayoshi Kohno, *Cryptography Engineering: Design Principles and Practical Applications*, Wiley, 2010.
 2. Jean-Philippe Aumasson, *Serious Cryptography: A Practical Introduction to Modern Encryption*, No Starch Press, 2018.
 3. Douglas W. Hubbard and Richard Seiersen, *How to Measure Anything in Cybersecurity Risk*, Wiley, 2016.
-4. Jon Danielsson, *Financial Risk Forecasting: The Theory and Practice of Forecasting Market Risk*, Wiley, 2011.
+4. Jón Daníelsson, *Financial Risk Forecasting: The Theory and Practice of Forecasting Market Risk, with Implementation in R and Matlab*, Wiley, 2011.
 5. David Barber, *Bayesian Reasoning and Machine Learning*, Cambridge University Press, 2012.
 6. Jure Leskovec, Anand Rajaraman, and Jeffrey D. Ullman, *Mining of Massive Datasets* (3rd ed.), Cambridge University Press, 2020.
 7. Scott Rose, Oliver Borchert, Stu Mitchell, and Sean Connelly, *Zero Trust Architecture* (NIST SP 800-207, DOI: `10.6028/NIST.SP.800-207`), National Institute of Standards and Technology, 2020.
-8. Justin Hutchens, *Building Virtual Pentesting Labs for Advanced Penetration Testing*, Packt Publishing, 2014.
+8. Kevin Cardwell, *Building Virtual Pentesting Labs for Advanced Penetration Testing*, Packt Publishing, 2014 (ISBN `978-1-78328-477-1`).

@@ -92,7 +92,7 @@ assignment:
    - Canonical **SLSA v1.2** = **Build Track `L0–L3`** (no Build L4) + **Source Track `L1–L4`** (**`Source L3`** = Continuous technical controls, **`Source L4`** = Two-party review).
    - **EU AI Act Digital Omnibus Reg. (EU) 2026/1744:** Art. 50 (`2 Aug 2026`), Art. 50(2) (`2 Dec 2026`), Art. 5 emotion-recognition ban, Annex III (`2 Dec 2027`; Annex III 5(c) = life/health insurance only), Annex I (`2 Aug 2028`).
    - **EU CRA:** Art. 14 (`11 Sep 2026`), CE / Art. 24(3) (`11 Dec 2027`).
-   - **DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a):** two-limb clock — within **4 hours from classification as major** AND **no later than 24 hours from becoming aware**.
+   - **DORA `Del. Reg. (EU) 2025/301` Art. 5(1)(a):** two-limb clock — within **4 hours from classification as major** AND **no later than 24 hours from becoming aware**.
    - **NL Cbw / NIS2:** `15 Aug 2026`; **EU Dual-Use `Reg. (EU) 2021/821`** Annex I replaced `20 Nov 2026`.
 5. **Hygiene & Safety Boundary:**
    - Zero forbidden tokens (`TODO`, `TBD`, `FIXME`, `lorem`), zero legacy v1.0 codes (`FRG-311`, `FRG-411`, `CHU-511..515`, `CHU-521`, `CHU-611..666`, `CHU-711`, `CHU-721`), zero Google Drive URLs/file IDs/raw `.pdf` filenames, zero Lean/Rocq `sorry`/`admit`.

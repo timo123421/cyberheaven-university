@@ -55,9 +55,9 @@
       "prompt": "How does the Edition v1.1 5-Year Integrated Honors Fast-Track (4+1) partition its 300 distinct ECTS across Years 1–5 so that graduates validly earn both the 240-ECTS B.Sc. ASCE and the 120-ECTS M.Sc. FCAD?",
       "options": [
         "210 exclusive B.Sc. ECTS across Years 1–3.5 plus 30 dual-qualified bridging ECTS and 60 exclusive M.Sc. ECTS in Year 5 (totaling 300 ECTS)",
-        "150 exclusive B.Sc. ECTS (Y1–Y3) + 90 dual-qualified Y4 ECTS + 60 exclusive M.Sc. ECTS (Y5)",
+        "150 exclusive B.Sc. ECTS across Years 1–3, 90 dual-qualified Year 4 ECTS, and 60 exclusive M.Sc. ECTS in Year 5",
         "180 exclusive B.Sc. ECTS (Y1–Y3) + 60 dual-qualified graduate-rigor Y4 ECTS + 60 exclusive M.Sc. ECTS (Y5)",
-        "180 exclusive B.Sc. ECTS (Y1–Y3) + 30 dual-qualified Y4 ECTS + 90 exclusive M.Sc. ECTS (Y5)"
+        "180 exclusive B.Sc. ECTS during Years 1–3 paired with 30 dual-qualified Year 4 ECTS and 90 exclusive Year 5 M.Sc. ECTS"
       ],
       "answer": 2,
       "explanation": "Exactly 180 + 60 = 240 ECTS satisfy the B.Sc. and 60 + 60 = 120 ECTS satisfy the M.Sc., summing to 180 + 60 + 60 = 300 distinct ECTS (saving 60 ECTS versus 360)."

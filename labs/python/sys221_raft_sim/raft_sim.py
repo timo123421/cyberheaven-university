@@ -303,8 +303,12 @@ class RaftCluster:
                 {"term": node.current_term, "success": False, "match_index": 0},
             )
             return
-        if term > node.current_term or node.role != NodeRole.FOLLOWER:
+        if term > node.current_term:
             self._become_follower(node, term)
+        elif node.role != NodeRole.FOLLOWER:
+            # Preserve voted_for within the same term per Raft Figure 2.
+            node.role = NodeRole.FOLLOWER
+            node.votes_received.clear()
         self._reset_election_timer(node)
 
         prev_idx = msg["prev_log_index"]

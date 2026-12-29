@@ -13,7 +13,7 @@
     {
       "id": "p1",
       "type": "mcq",
-      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a)**, what exact two-limb statutory clock governs a financial entity's initial notification of a major ICT-related incident to its competent authority?",
+      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a)**, what exact two-limb statutory clock governs a financial entity's initial notification of a major ICT-related incident to its competent authority?",
       "options": [
         "Within 4 hours from the moment of classification as a major ICT-related incident AND no later than 24 hours from becoming aware of the incident",
         "Within 30 calendar days via an annual compliance summary",
@@ -21,7 +21,7 @@
         "Within 72 hours from initial formal classification as major and no later than 14 calendar days from first becoming aware of the underlying ICT anomaly"
       ],
       "answer": 0,
-      "explanation": "DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a) sets a strict two-limb deadline: initial notification is due within 4 hours from classifying the incident as major, and in no case later than 24 hours from becoming aware of the incident."
+      "explanation": "DORA Delegated Regulation (EU) 2025/301 Art. 5(1)(a) sets a strict two-limb deadline: initial notification is due within 4 hours from classifying the incident as major, and in no case later than 24 hours from becoming aware of the incident."
     },
     {
       "id": "p2",
@@ -324,7 +324,7 @@
       {
         "id": "e17",
         "type": "numeric",
-        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a)**, a European financial entity becomes aware of a suspicious ICT outage at `00:00 UTC` and formally classifies it as a major ICT-related incident at `22:00 UTC` the same day. Given the two-limb rule (within \\(4\\) hours from classification AND no later than \\(24\\) hours from becoming aware), compute the exact number of hours remaining after `22:00 UTC` until the binding statutory initial-notification deadline."
+        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 5(1)(a)**, a European financial entity becomes aware of a suspicious ICT outage at `00:00 UTC` and formally classifies it as a major ICT-related incident at `22:00 UTC` the same day. Given the two-limb rule (within \\(4\\) hours from classification AND no later than \\(24\\) hours from becoming aware), compute the exact number of hours remaining after `22:00 UTC` until the binding statutory initial-notification deadline."
       },
       {
         "id": "e18",
@@ -345,7 +345,7 @@
   },
   "assignment": {
     "title": "Hague-Style Trans-Border Cyber Litigation Dossier & Crisis Command Simulation",
-    "brief": "Construct a complete courtroom-ready litigation binder, forensic authentication pipeline, and Crisis War Room statutory clock choreography modeling `GLP-411`'s Hague-Style Moot Court Crucible using strictly synthetic Tartarus/Aegis Commons incident data. Assume a synthetic European AI-assisted industrial gateway suffered an actively exploited supply-chain and agentic-guardrail failure causing cross-border critical-infrastructure disruption, compounded by disputed notification timestamps and a coordinated geofenced disinformation leak. First, build a deterministic Python evidence-packaging and Berkeley Protocol verification tool that ingests synthetic log, SBOM/AgBOM, and OSINT captures, computes cryptographic SHA-256 chain-of- custody manifests, verifies C2PA provenance metadata boundaries, and generates a multi-host timeline CSV/JSON binder. Second, draft formal Claimant and Respondent statutory pleadings proving exact legal elements under Directive (EU) 2024/2853 (Product Liability for software/AI), EU CRA (Reg. (EU) 2024/2847 Art. 14), DORA Del. Reg. (EU) 2025/301 Art. 4(1)(a) two-limb clocks, NIS2/Dutch Cbw, EU AI Act Digital Omnibus Reg. (EU) 2026/1744, Regulation (EU) 2023/1543 (e-Evidence), and Tallinn Manual 2.0 Rule 4. Third, simulate adversarial Break challenges—injecting a timestamp-skew defect, a tampered OSINT clip with valid C2PA metadata but false factual context, and a discoverable speculative engineering chat message—showing how opposing counsel impeaches weak evidence. Fourth, write Defend cross-examination rebuttals, a privilege-preserving zero-spoliation incident documentation protocol, and a technically binding remediation consent decree. Finally, deliver a post-trial judicial-opinion synthesis and engineering-to-law translation memo extracting three concrete design invariants for Project Phoenix (`FRG-421`).",
+    "brief": "Construct a complete courtroom-ready litigation binder, forensic authentication pipeline, and Crisis War Room statutory clock choreography modeling `GLP-411`'s Hague-Style Moot Court Crucible using strictly synthetic Tartarus/Aegis Commons incident data. Assume a synthetic European AI-assisted industrial gateway suffered an actively exploited supply-chain and agentic-guardrail failure causing cross-border critical-infrastructure disruption, compounded by disputed notification timestamps and a coordinated geofenced disinformation leak. First, build a deterministic Python evidence-packaging and Berkeley Protocol verification tool that ingests synthetic log, SBOM/AgBOM, and OSINT captures, computes cryptographic SHA-256 chain-of- custody manifests, verifies C2PA provenance metadata boundaries, and generates a multi-host timeline CSV/JSON binder. Second, draft formal Claimant and Respondent statutory pleadings proving exact legal elements under Directive (EU) 2024/2853 (Product Liability for software/AI), EU CRA (Reg. (EU) 2024/2847 Art. 14), DORA Del. Reg. (EU) 2025/301 Art. 5(1)(a) two-limb clocks, NIS2/Dutch Cbw, EU AI Act Digital Omnibus Reg. (EU) 2026/1744, Regulation (EU) 2023/1543 (e-Evidence), and Tallinn Manual 2.0 Rule 4. Third, simulate adversarial Break challenges—injecting a timestamp-skew defect, a tampered OSINT clip with valid C2PA metadata but false factual context, and a discoverable speculative engineering chat message—showing how opposing counsel impeaches weak evidence. Fourth, write Defend cross-examination rebuttals, a privilege-preserving zero-spoliation incident documentation protocol, and a technically binding remediation consent decree. Finally, deliver a post-trial judicial-opinion synthesis and engineering-to-law translation memo extracting three concrete design invariants for Project Phoenix (`FRG-421`).",
     "deliverables": [
       "README.md",
       "report.md",

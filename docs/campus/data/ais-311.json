@@ -65,7 +65,7 @@
     {
       "id": "p5",
       "type": "mcq",
-      "prompt": "MITRE ATLAS v2026.10 catalogs adversary tactics and techniques against AI systems. How should a defender use it?",
+      "prompt": "MITRE ATLAS v2026.12 catalogs adversary tactics and techniques against AI systems. How should a defender use it?",
       "options": [
         "As a legal permit to attack models",
         "As a tool that automatically fixes models",
@@ -323,12 +323,12 @@
       {
         "id": "e18",
         "type": "numeric",
-        "prompt": "A benchmark reports \\(92.18\\%\\) success for code generation and \\(13.95\\%\\) for proof generation. Compute the drop from code generation to proof generation in **percentage points**, rounded to 2 decimal places."
+        "prompt": "VeriContest v2 (`arXiv:2605.08553v2`, \\(1{,}006\\) problems) reports \\(97.51\\%\\) success for the strongest model on natural-language-to-code generation and \\(13.82\\%\\) on proof generation. Compute the drop from code generation to proof generation in **percentage points**, rounded to 2 decimal places."
       },
       {
         "id": "e19",
         "type": "numeric",
-        "prompt": "MITRE ATLAS v2026.10 lists \\(129\\) techniques and \\(92\\) sub-techniques. Compute the total number of technique plus sub-technique entries (exact integer)."
+        "prompt": "MITRE ATLAS v2026.12 (`v6.2.0`, 23 December 2026) catalogs \\(240\\) techniques and \\(44\\) mitigations. Compute the sum of technique and mitigation entries (exact integer)."
       },
       {
         "id": "e20",
@@ -339,7 +339,7 @@
   },
   "assignment": {
     "title": "Capability-Isolated Agent Runtime and Defensive Mini-CRS Crucible",
-    "brief": "Build and defend a capability-isolated agent runtime and a defensive mini cyber reasoning system entirely inside an air-gapped, isolated synthetic sandbox with no real targets. In Build, implement an orchestrator that separates a privileged planner, which sees only trusted user intent, from a quarantined parser that handles untrusted content, with provenance tagging and a policy engine that authorizes each tool call; also build a containerized mini-CRS that ingests a synthetic repository, slices call graphs, synthesizes fuzz harnesses, localizes crashes, and proposes bounded patches. In Prove, show through policy-table tests that data tagged untrusted cannot authorize privileged tool calls, and show that every accepted patch reproduces the crash before the change, fixes it after, passes regression tests, and survives sanitizer fuzzing. Maintain an AgBOM that lists models, prompts, tools, and permissions. In Break, run synthetic injection and tool-manifest-change scenarios mapped to the OWASP Agentic Top 10 and MITRE ATLAS v2026.10 using only live identifiers, documenting where baselines fail. In Defend, harden with least privilege, spending and depth budgets, tamper-evident audit logs, and human approval for high-impact actions, then rerun the scenarios to measure improvement. In Litigate, prepare an assurance memo mapping your controls to the EU AI Act Digital Omnibus Regulation (EU) 2026/1744 dates and to the Cyber Resilience Act obligations.",
+    "brief": "Build and defend a capability-isolated agent runtime and a defensive mini cyber reasoning system entirely inside an air-gapped, isolated synthetic sandbox with no real targets. In Build, implement an orchestrator that separates a privileged planner, which sees only trusted user intent, from a quarantined parser that handles untrusted content, with provenance tagging and a policy engine that authorizes each tool call; also build a containerized mini-CRS that ingests a synthetic repository, slices call graphs, synthesizes fuzz harnesses, localizes crashes, and proposes bounded patches. In Prove, show through policy-table tests that data tagged untrusted cannot authorize privileged tool calls, and show that every accepted patch reproduces the crash before the change, fixes it after, passes regression tests, and survives sanitizer fuzzing. Maintain an AgBOM that lists models, prompts, tools, and permissions. In Break, run synthetic injection and tool-manifest-change scenarios mapped to the OWASP Agentic Top 10 and MITRE ATLAS v2026.12 using only live identifiers, documenting where baselines fail. In Defend, harden with least privilege, spending and depth budgets, tamper-evident audit logs, and human approval for high-impact actions, then rerun the scenarios to measure improvement. In Litigate, prepare an assurance memo mapping your controls to the EU AI Act Digital Omnibus Regulation (EU) 2026/1744 dates and to the Cyber Resilience Act obligations.",
     "deliverables": [
       "README.md",
       "report.md",

@@ -80,7 +80,7 @@ Rather than grading students solely on static vulnerabilities, Tartarus runs a c
 
 - **Rotating Adversary Cadres:** Senior B.Sc. auditors (`SEC-421`), M.Sc. Track E researchers (`CHU-6E1..6E2`), and vetted resident practitioners rotate as synthetic red teams exercising strictly authorized, defender-framed playbooks against student-hardened sector twins.
 - **Assume-Breach Validation Loops:** Exercises test both perimeter prevention and downstream assume-breach detection (evaluating breakout headroom and MTTD/MTTC bands on a graded 0–5 rubric) while pushing telemetry passively across hardware TAPs into [Aegis Commons](aegis-soc.md).
-- **Qualifying Gate III (`48-Hour Full-Stack Crisis`):** Tartarus hosts the core infrastructure of `GATE-III`, pairing a synthetic hybrid cloud-and-OT compromise with live forensic acquisition, patch engineering (`SLSA v1.2` attested via the [Foundry](formal-foundry.md)), and statutory incident reporting (`DORA` `<=4h` from classification & `<=24h` from awareness per `Del. Reg. (EU) 2025/301` Art. 4(1)(a) / `NL Cbw 24h` / `CRA 24h–72h`).
+- **Qualifying Gate III (`48-Hour Full-Stack Crisis`):** Tartarus hosts the core infrastructure of `GATE-III`, pairing a synthetic hybrid cloud-and-OT compromise with live forensic acquisition, patch engineering (`SLSA v1.2` attested via the [Foundry](formal-foundry.md)), and statutory incident reporting (`DORA` `<=4h` from classification & `<=24h` from awareness per `Del. Reg. (EU) 2025/301` Art. 5(1)(a) / `NL Cbw 24h` / `CRA 24h–72h`).
 
 ---
 

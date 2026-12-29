@@ -249,7 +249,7 @@
         "type": "mcq",
         "prompt": "In Ltac2, which combinators control backtracking?",
         "options": [
-          "`Control.plus`, `Control.zero`, `Control.enter`, and committing via `once`",
+          "`Control.plus`, `Control.zero`, `Control.case`, and committing via `Control.once`",
           "`Module.open`, `Module.close`, `Std.eval`, and unchecked `Constr.Unsafe.make`",
           "`Dune.build`, `Dune.parallel`, `Corelib.split`, and `Extract Constant` hooks",
           "`Print Universes`, `Print Assumptions`, `Check`, and `About` queries"
@@ -258,7 +258,7 @@
       {
         "id": "e11",
         "type": "mcq",
-        "prompt": "What is the date of the CRA conformity (CE, Art. 24(3)) milestone and the date of Art. 14 reporting start used in `CHU-6D6`'s litigation phase?",
+        "prompt": "What is the date of full CRA application (CE conformity, Art. 71) and the date of Art. 14 reporting start used in `CHU-6D6`'s litigation phase?",
         "options": [
           "Art. 14 reporting on 11 Dec 2027; CE conformity on 11 Sep 2026",
           "Art. 14 on 2 August 2026; CE conformity on 2 August 2028",
@@ -280,11 +280,11 @@
       {
         "id": "e13",
         "type": "mcq",
-        "prompt": "Which canonical SLSA v1.2 policy fits a rule requiring dual reviewers for any file containing `Axiom`, `Parameter`, `Extract`, or `Constr.Unsafe`?",
+        "prompt": "Which SLSA v1.2 track and level defines two-party review of protected-branch changes, the control that a rule requiring dual reviewers for any file containing `Axiom`, `Parameter`, `Extract`, or `Constr.Unsafe` would build upon?",
         "options": [
           "SLSA v1.2 Build L4 (Two-party build review)",
           "SLSA v1.2 Source L4 (Two-party review)",
-          "SLSA v1.2 Source L3 (Two-party review)",
+          "SLSA v1.2 Source L3 (Continuous technical controls without two-party review)",
           "SLSA v1.2 Build L2 (Hosted build)"
         ]
       },

@@ -50,7 +50,7 @@
         "Replacing optimizing native C compilers across Linux distributions with unverified interpreted shell scripts at package install time"
       ],
       "answer": 1,
-      "explanation": "`XZ Utils` exploited both source-to-tarball divergence (hidden test-file payloads injected at release-archive time, caught by Build L3 source-to-artifact provenance) and unilateral maintainer control (disrupted by Source L4 enforced two-party review)."
+      "explanation": "`XZ Utils` exploited both source-to-tarball divergence (hidden test-file payloads injected at release-archive time, surfaced by Build L3 provenance binding artifacts to a Git commit) and unilateral maintainer control (disrupted by Source L4 two-party review)."
     },
     {
       "id": "p4",
@@ -296,7 +296,7 @@
         "type": "mcq",
         "prompt": "In David Wheeler's **Diverse Double-Compiling (DDC)** defense against Ken Thompson's *Trusting Trust* compiler backdoor, what requirement is strictly necessary to detect a self-reproducing trojan embedded inside a suspect compiler binary `C`?",
         "options": [
-          "Compile the compiler source twice using an independent trusted compiler `T` (free of `C`'s trojan) and verify bit-for-bit identity of stage-2 outputs",
+          "Build the compiler source with an independent trusted compiler `T`, rebuild it with that stage-1 result, and compare the stage-2 binary bit-for-bit to `C`",
           "Recompile the compiler source code ten consecutive times using exclusively the suspect compiler binary `C` under `-O3` optimization",
           "Execute the suspect compiler `C` inside an ephemeral Docker container without comparing output binary digests against an independent toolchain",
           "Strip all ELF debug symbols from `C` and verify that its file size matches the original vendor download page"

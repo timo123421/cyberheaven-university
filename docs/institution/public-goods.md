@@ -8,19 +8,19 @@ last_verified: "2026-12-29"
 
 A specialized engineering university educating `800–1,200` on-campus students cannot close a global cybersecurity skills deficit—where `95%` of organizations report team skill gaps (ISC2, Dec 2026) and `65%` of large enterprises struggle with supply-chain resilience (WEF, Jan 2026)—by locking its knowledge behind tuition walls. CyberHeaven University (**CHU**) therefore operates as an **open-source public-goods multiplier**, publishing **four structural public goods** starting in Year 1 under permissive open licenses (`CC-BY-SA 4.0` for educational texts; `Apache-2.0` / `MIT` for software, proof skeletons, and infrastructure blueprints).
 
-Every single public-goods release passes mandatory **Ethics & Dual-Use Export Compliance Committee** pre-screening under **Regulation (EU) 2021/821** (Nov 20, 2026 Annex I) and **SLSA `v1.2` Build L3 + Source L4 (Two-party review)** signing prior to publication.
+Every single public-goods release passes mandatory **Ethics & Dual-Use Export Compliance Committee** pre-screening under **Regulation (EU) 2021/821** (and **Commission Delegated Regulation (EU) 2026/2288**, Nov 20, 2026 Annex I) and **SLSA `v1.2` Build L3 + Source L4 (Two-party review)** signing prior to publication.
 
 ---
 
 ## 1. The Four Structural Public Goods
 
 ### Public Good 1 — Open Curriculum-as-Code (`cyberheaven-university/`)
-- **What Is Published:** All `115` unit specifications (`47` B.Sc., `4` Gates, `12` Electives, `3` EAC Physics, `49` M.Sc.), mathematical problem sets, **Lean 4 / Rocq `9.3.0` / Verus / TLA+** proof skeletons (verified `0 sorry`, `0 admit`), canonical reading lists, deterministic repository validators (`scripts/validate.py`), and quarterly **Taxonomy-Drift CI** workflows catching silent upstream removals such as `MITRE ATLAS v2026.10` (`AML.T0019`, `AML.T0024.002`).
+- **What Is Published:** All `115` unit specifications (`47` B.Sc., `4` Gates, `12` Electives, `3` EAC Physics, `49` M.Sc.), mathematical problem sets, **Lean 4 / Rocq `9.3.0` / Verus / TLA+** proof skeletons (verified `0 sorry`, `0 admit`), canonical reading lists, deterministic repository validators (`scripts/validate.py`), and quarterly **Taxonomy-Drift CI** workflows aligned to **MITRE ATLAS `v2026.12`** (catching silent upstream removals such as the historical `v2026.10` drop of `AML.T0019`, `AML.T0024.002`).
 - **Institutional Value:** Allows any university worldwide—including under-resourced public institutions across Europe, Africa, Latin America, and Asia—to fork CHU's complete curriculum, adopt the `18%` Living Syllabus engine, and verify accreditation mappings (`ENISA ECSF`, `NIST NICE v2.2.0`, `ACM/IEEE CS2023`, `EUCC`) free of charge.
 - **License:** `CC-BY-SA 4.0` (course texts & diagrams) + `Apache-2.0` (scripts, schemas, proof harnesses).
 
 ### Public Good 2 — Defensive *Tartarus* Scenarios & EU CRA / NIS2 Playbooks
-- **What Is Published:** Reusable, air-gapped **Terraform / OpenTofu**, **Kubernetes**, **NixOS**, and **Aegis Commons** defensive range blueprints paired with operational incident-response playbooks for **EU CRA Article 14** (`24h/72h/14d` via ENISA SRP / `MijnNCSC`, active since 11 Sep 2026), **CRA Article 24(3)** OSS Stewardship (effective 11 Dec 2027), **Dutch *Cyberbeveiligingswet* / NIS2** (`15 Aug 2026`), and **DORA** (initial notification within `4h` from classification as major and no later than `24h` from becoming aware under `Del. Reg. (EU) 2025/301` Art. 4(1)(a), plus `TIBER-EU`).
+- **What Is Published:** Reusable, air-gapped **Terraform / OpenTofu**, **Kubernetes**, **NixOS**, and **Aegis Commons** defensive range blueprints paired with operational incident-response playbooks for **EU CRA Article 14** (`24h/72h/14d` via ENISA SRP / `MijnNCSC`, active since 11 Sep 2026), **CRA Article 24(3)** OSS Stewardship (effective 11 Dec 2027), **Dutch *Cyberbeveiligingswet* / NIS2** (`15 Aug 2026`), and **DORA** (initial notification within `4h` from classification as major and no later than `24h` from becoming aware under `Del. Reg. (EU) 2025/301` Art. 5(1)(a), plus `TIBER-EU`).
 - **Target Beneficiaries:** European SMEs, municipal governments, hospitals, public libraries, and volunteer open-source maintainers facing legally binding reporting clocks without Fortune-500 SOC budgets.
 - **Safety Boundary:** Strictly defensive—containing blue-team telemetry pipelines, hardening templates, synthetic replay logs, and tabletop crisis scripts. Zero weaponized exploits or external-target offensive tooling are ever published.
 
@@ -46,7 +46,7 @@ flowchart LR
     CI --> REV["SLSA v1.2 Source L4 Gate<br/>(Enforced Two-Party Peer Review<br/>on Protected Branch)"]
     REV --> EED{"Ethics & Dual-Use<br/>Pre-Screening<br/>(EU 2021/821 Annex I<br/>+ LF CVD Embargo)"}
     EED -- "VETO / Hold" --> REM["Redesign or Hold Until<br/>Vendor Patch & Embargo Clear"]
-    EED -- "Cleared" --> BLD["Foundry Hermetic Builder<br/>SLSA v1.2 Build L3 Provenance<br/>+ CycloneDX SBOM + Sigstore Sign"]
+    EED -- "Cleared" --> BLD["Foundry Isolated Builder (CHU Hermetic Nix)<br/>SLSA v1.2 Build L3 Provenance<br/>+ CycloneDX SBOM + Sigstore Sign"]
     BLD --> PUB["Public Release on HeavenCommons<br/>(CC-BY-SA 4.0 / Apache-2.0 / MIT)<br/>+ CRA Art. 24(3) Steward Metadata"]
 ```
 

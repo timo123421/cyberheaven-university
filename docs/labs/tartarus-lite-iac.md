@@ -67,14 +67,14 @@ flowchart LR
 ## Safety, Export Control & Legal Framing
 
 1. **Isolated Synthetic Targets Only:** Tartarus-Lite hosts strictly synthetic educational workloads. Zero production infrastructure, live third-party software, or external scanning workflows are permitted.
-2. **EU Dual-Use Regulation (EU) 2021/821 Alignment:** In accordance with CHU's Internal Compliance Programme and the November 20, 2026 Annex I replacement, physical and logical air-gapping prevents unintended Intangible Technology Transfers (ITT) and confines adversarial exercises to the supervised HeavenForge range under the **CHU Adversarial Covenant**.
-3. **SLSA v1.2 Alignment:** Range base images built via hermetic Nix derivations and signed inside the Foundry target **SLSA v1.2 Build L3** (isolated build platform + unforgeable provenance) paired with **Source L3 / Source L4** (continuous technical controls and two-party review on protected infrastructure branches).
+2. **EU Dual-Use Regulation (EU) 2021/821 Alignment:** In accordance with CHU's Internal Compliance Programme and the November 20, 2026 Annex I replacement (*Commission Delegated Regulation (EU) 2026/2288*), physical and logical air-gapping prevents unintended Intangible Technology Transfers (ITT) and confines adversarial exercises to the supervised HeavenForge range under the **CHU Adversarial Covenant**.
+3. **SLSA v1.2 Alignment:** Range base images built via Nix derivations (enforcing hermeticity as an institutional Foundry tightening beyond Build L3's minimum) and signed inside the Foundry target **SLSA v1.2 Build L3** (isolated build platform + unforgeable provenance) paired with **Source L3 / Source L4** (continuous technical controls and two-party review on protected infrastructure branches).
 
 ---
 
 ## Bibliography
 
-1. Justin Hutchens, *Building Virtual Pentesting Labs for Advanced Penetration Testing*, Packt Publishing, 2014.
+1. Kevin Cardwell, *Building Virtual Pentesting Labs for Advanced Penetration Testing*, Packt Publishing, 2014 (ISBN `978-1-78328-477-1`).
 2. Jeff Geerling, *Ansible for DevOps: Server and Configuration Management for Humans*, Midwestern Mac, 2020.
 3. Yevgeniy Brikman, *Terraform: Up and Running* (3rd ed.), O'Reilly Media, 2022.
 4. Scott Rose, Oliver Borchert, Stu Mitchell, and Sean Connelly, *Zero Trust Architecture* (NIST SP 800-207, DOI: `10.6028/NIST.SP.800-207`), National Institute of Standards and Technology, 2020.

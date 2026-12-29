@@ -203,7 +203,7 @@
       {
         "id": "e6",
         "type": "mcq",
-        "prompt": "What major implementation challenge distinguishes draft FIPS 206 (FN-DSA / FALCON, built on NTRU lattices with fast Fourier trapdoor sampling) from ML-DSA?",
+        "prompt": "What major implementation challenge distinguishes forthcoming FIPS 206 (FN-DSA / FALCON, built on NTRU lattices with fast Fourier trapdoor sampling) from ML-DSA?",
         "options": [
           "FN-DSA relies on integer factoring hardness rather than lattice assumptions, so Shor-resistant parameters differ",
           "FN-DSA produces megabyte-sized signatures exceeding UDP packet limits at every security category",

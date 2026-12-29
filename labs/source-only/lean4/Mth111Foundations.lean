@@ -75,12 +75,13 @@ theorem sumPowTwo_closed (n : Nat) : sumPowTwo n + 1 = 2 ^ (n + 1) := by
     rfl
   | succ k ih =>
     have hpow : 2 ^ (k + 2) = 2 ^ (k + 1) + 2 ^ (k + 1) := by
-      rw [Nat.pow_succ, Nat.mul_two]
+      have hs : 2 ^ (k + 2) = 2 ^ (k + 1) * 2 := rfl
+      rw [hs, Nat.mul_two]
     calc
       sumPowTwo (k + 1) + 1
           = (sumPowTwo k + 2 ^ (k + 1)) + 1 := rfl
-      _   = (sumPowTwo k + 1) + 2 ^ (k + 1) := by
-            rw [Nat.add_assoc, Nat.add_comm (2 ^ (k + 1)) 1, ← Nat.add_assoc]
+      _   = (sumPowTwo k + 1) + 2 ^ (k + 1) :=
+            Nat.add_right_comm (sumPowTwo k) (2 ^ (k + 1)) 1
       _   = 2 ^ (k + 1) + 2 ^ (k + 1) := by rw [ih]
       _   = 2 ^ (k + 2) := hpow.symm
 
@@ -106,10 +107,7 @@ theorem full_tree_leaves_eq_internal_succ {α : Type} (t : FullBinTree α) :
       leafCount (FullBinTree.node l r)
           = leafCount l + leafCount r := rfl
       _   = (internalCount l + 1) + (internalCount r + 1) := by rw [ihl, ihr]
-      _   = (internalCount l + internalCount r + 1) + 1 := by
-            rw [Nat.add_assoc (internalCount l) 1 (internalCount r + 1)]
-            rw [Nat.add_comm 1 (internalCount r + 1)]
-            rw [← Nat.add_assoc, ← Nat.add_assoc]
+      _   = (internalCount l + internalCount r + 1) + 1 := by omega
 
 /-! ## 4. Graph Reachability & Trust-Boundary Non-Interference -/
 

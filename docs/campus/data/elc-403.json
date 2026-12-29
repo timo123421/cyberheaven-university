@@ -83,13 +83,13 @@
       "type": "mcq",
       "prompt": "What empirical finding from **VeriContest** (Zichen Xie et al., `arXiv:2605.08553`, May 2026) justifies CHU's Tier 0 specification-authorship requirement in `ELC-403`?",
       "options": [
-        "Frontier LLMs reached 92.18% pass@1 on CodeGen but only 48.31% on SpecGen and 13.95% on ProofGen",
+        "The strongest of ten evaluated models reached 97.51% on CodeGen but only 57.16% on SpecGen and 13.82% on ProofGen",
         "Frontier LLMs scored 100% on ProofGen but only 10% on CodeGen, so proofs are now cheaper to produce than programs",
         "Formal verification tools cannot run on Rust code, so the benchmark had to be restricted to Dafny and Lean programs",
         "LLMs eliminated the need for trusted-computing-base audits, because generated proofs are checked by the same model"
       ],
       "answer": 0,
-      "explanation": "VeriContest empirically demonstrated a steep capability cliff between generating plausible code (`92.18%`) and generating sound formal specifications (`48.31%`) or complete machine- checked proofs (`13.95%`), underscoring why humans must own security specifications."
+      "explanation": "VeriContest empirically demonstrated a steep capability cliff between generating plausible code (`97.51%`) and generating sound formal specifications (`57.16%`) or complete machine- checked proofs (`13.82%`), underscoring why humans must own security specifications."
     },
     {
       "id": "p7",
@@ -326,7 +326,7 @@
       {
         "id": "e18",
         "type": "numeric",
-        "prompt": "On the VeriContest benchmark (`arXiv:2605.08553`, May 2026), frontier LLM single-attempt performance scored \\(92.18\\%\\) on CodeGen versus \\(13.95\\%\\) on ProofGen. Compute the exact performance gap (CodeGen minus ProofGen) in percentage points, rounded to 2 decimal places."
+        "prompt": "On the VeriContest benchmark (`arXiv:2605.08553`, May 2026), the strongest of ten evaluated models scored \\(97.51\\%\\) on CodeGen versus \\(13.82\\%\\) on ProofGen. Compute the exact performance gap (CodeGen minus ProofGen) in percentage points, rounded to 2 decimal places."
       },
       {
         "id": "e19",

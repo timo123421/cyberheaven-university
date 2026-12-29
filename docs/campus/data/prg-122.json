@@ -238,7 +238,7 @@
         "type": "mcq",
         "prompt": "What exact empirical trade-off did Cloudflare report for its Rust-based **FL2 (Oxy)** edge proxy architecture compared to legacy Nginx/LuaJIT FL1?",
         "options": [
-          "Less than half the memory and roughly half the CPU consumption relative to Nginx/LuaJIT FL1 alongside elimination of memory-safety vulnerability classes",
+          "Less than half the CPU and less than half the memory of the legacy Nginx/LuaJIT FL1 stack, alongside removal of whole memory-safety vulnerability classes in the Rust code",
           "Complete inability to handle HTTP/3 or TLS 1.3, which forced operators to keep the legacy Nginx/LuaJIT stack for all modern client connections",
           "Triple the memory consumption in exchange for safety, because the Rust runtime embeds a conservative collector that retains every request buffer longer, as measured in a lab",
           "Identical resource usage with mandatory 100 ms garbage-collection pauses, which was accepted as the price of eliminating undefined behavior in the proxy"
