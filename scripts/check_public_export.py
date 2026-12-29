@@ -155,7 +155,7 @@ def iter_target_files(root: Path, git_tracked: bool) -> list[Path]:
 def load_drive_ids(inventory_path: Path | None) -> list[str]:
     if inventory_path is None or not inventory_path.exists():
         return []
-    data = json.loads(inventory_path.read_text(encoding="utf-8"))
+    data = json.loads(inventory_path.read_text(encoding="utf-8-sig"))
     files = data.get("files", []) if isinstance(data, dict) else []
     ids = sorted({str(item["id"]).strip() for item in files if isinstance(item, dict) and item.get("id")})
     return [i for i in ids if len(i) >= 15]
