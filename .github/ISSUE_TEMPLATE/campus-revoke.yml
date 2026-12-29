@@ -1,0 +1,25 @@
+name: "Open Campus — Admin Certificate Revocation"
+description: "Repository administrators only: revoke a previously issued certificate in the signed W3C BitstringStatusList."
+title: "[REVOKE] "
+labels: ["campus-revoke"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Restricted to repository administrators (`ADMIN` / `MAINTAIN`).** Submissions by non-administrators are automatically rejected without modifying `certificates/status.json`.
+  - type: input
+    id: certificate_id
+    attributes:
+      label: "Certificate ID"
+      description: "Exact certificate identifier to revoke (without .json suffix)."
+      placeholder: "chu-2026-mth-121-alice-1a2b3c4d"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Revocation Reason"
+      description: "Concise administrative rationale recorded in certificates/index.json."
+      placeholder: "Honor code violation / duplicate issuance / learner withdrawal request."
+    validations:
+      required: true

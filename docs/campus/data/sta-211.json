@@ -1,0 +1,375 @@
+{
+  "code": "STA-211",
+  "title": "Statistical Inference, Anomaly Detection & Causal Analysis",
+  "program": "bsc",
+  "semester": 3,
+  "discipline": "STA",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-2/sta-211/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "An intrusion detection sensor achieves \\(99\\%\\) true-positive rate and \\(1\\%\\) false-positive rate on a high-volume enterprise stream where actual attacks occur with prevalence \\(10^{-5}\\). Why do the vast majority of triggered alerts turn out to be false alarms?",
+      "options": [
+        "Because specificity and sensitivity must sum to 1",
+        "Base-rate fallacy: benign false positives vastly outnumber rare true positives",
+        "Because the Neyman-Pearson Lemma loses optimality whenever the detector runs on imbalanced binary telemetry streams with unequal prior odds",
+        "Because Bayes's theorem does not apply to rare events"
+      ],
+      "answer": 1,
+      "explanation": "With prevalence \\(10^{-5}\\), expected true positives per \\(10^5\\) flows are \\(0.99\\) while expected false positives are \\(\\approx 1{,}000\\), yielding posterior precision \\(< 0.1\\%\\) (Axelsson's base-rate fallacy in IDS)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is the Benjamini-Hochberg (BH) False Discovery Rate procedure preferred over strict Bonferroni Family-Wise Error Rate control when monitoring \\(10{,}000\\) microservice telemetry metrics simultaneously?",
+      "options": [
+        "BH requires no \\(p\\)-values to operate",
+        "Bonferroni guarantees zero false negatives",
+        "Bonferroni crushes power via \\(\\alpha/10000\\), while BH bounds expected false-discovery share",
+        "BH guarantees strictly zero false positives across all 10,000 telemetry streams even under arbitrary negative cross-service correlation"
+      ],
+      "answer": 2,
+      "explanation": "Bonferroni enforces \\(\\Pr(V \\ge 1) \\le \\alpha\\) via an ultra-strict per-test threshold \\(\\alpha/m\\), sacrificing detection power; Benjamini-Hochberg (1995) bounds \\(\\mathrm{FDR} = \\mathbb{E}[V / \\max(R, 1)] \\le q\\), preserving high power while capping analyst false-alarm fraction."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Under what dependency condition can standard Benjamini-Hochberg (BH) fail to guarantee \\(\\mathrm{FDR} \\le q\\), and what procedure repairs control under arbitrary cross-host dependency?",
+      "options": [
+        "BH needs independence or PRDS; BY restores arbitrary-dependence FDR via \\(c(m)=\\sum 1/i\\)",
+        "BH loses validity only when underlying test statistics are non-Gaussian, so replacing per-host tests with Welch's \\(t\\)-test restores FDR control",
+        "BH fails whenever \\(q < 0.1\\); sorting \\(p\\)-values in descending order repairs it",
+        "BH fails under independence; Bonferroni is never valid under dependency"
+      ],
+      "answer": 0,
+      "explanation": "Benjamini and Yekutieli (2001) proved that multiplying the BH step-up denominator by the harmonic factor \\(c(m) = \\sum_{i=1}^m 1/i \\approx \\ln m + \\gamma\\) guarantees \\(\\mathrm{FDR} \\le q\\) under arbitrary positive or negative correlation structures."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does Page's CUSUM statistic \\(S_t = \\max\\left(0,\\, S_{t-1} + \\log \\frac{p_1(x_t)}{p_0(x_t)}\\right)\\) include the \\(\\max(0, \\cdot)\\) reset barrier at zero?",
+      "options": [
+        "To guarantee that every single per-step log-likelihood ratio increment remains strictly positive under both benign and attack hypotheses",
+        "To convert CUSUM into a parametric Gaussian \\(z\\)-test",
+        "To eliminate all Type I false alarms permanently",
+        "It stops long benign periods from driving \\(S_t\\) negative and delaying attack detection"
+      ],
+      "answer": 3,
+      "explanation": "Under the null hypothesis \\(p_0\\), expected log-likelihood increments are negative. Clamping \\(S_t\\) at zero discards stale benign history so a persistent positive shift immediately accumulates toward the alarm threshold with Lorden's minimax-optimal delay."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A vulnerability dashboard computes quarterly Mean Time to Patch (MTTP) by averaging only CVEs closed during the quarter while discarding 45 still-open critical CVEs. What statistical bias does this introduce, and which estimator corrects it?",
+      "options": [
+        "Right-censoring underestimates MTTP; Kaplan-Meier retains open CVEs in the risk set",
+        "It has zero bias as long as at least 30 CVEs were closed",
+        "Excluding open CVEs systematically overestimates true MTTP because fast patches dominate the denominator, which ordinary least squares corrects",
+        "It introduces collider bias; Bonferroni correction fixes it"
+      ],
+      "answer": 0,
+      "explanation": "Dropping unpatched (right-censored) CVEs throws away the longest survival times, artificially depressing MTTP. Kaplan-Meier keeps right-censored units in the denominator risk set \\(n_i\\) until their censoring time."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In a causal DAG where both genuine intrusions (\\(A\\)) and noisy misconfigured scanners (\\(B\\)) independently trigger high-severity SOC tickets (\\(C\\)), forming \\(A \\to C \\leftarrow B\\), what happens when an analyst restricts analysis exclusively to high-severity tickets (\\(C = 1\\))?",
+      "options": [
+        "Conditioning on collider \\(C\\) opens a spurious correlation between independent \\(A\\) and \\(B\\)",
+        "Conditioning on shared effect \\(C\\) blocks all confounding back-door paths permanently and isolates the direct causal influence of \\(A\\) on \\(B\\)",
+        "It eliminates sampling variance in the SOC",
+        "It proves \\(A\\) causes \\(B\\) via Pearl's front-door criterion"
+      ],
+      "answer": 0,
+      "explanation": "Under Pearl's \\(d\\)-separation rules, an unconditioned collider \\(A \\to C \\leftarrow B\\) blocks flow, whereas conditioning on the collider (or its descendant) *opens* the path and induces spurious negative correlation between \\(A\\) and \\(B\\)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Observational enterprise telemetry shows hosts running a Web Application Firewall (WAF) suffer higher breach counts than hosts without one. If high public exposure (\\(U\\)) causes teams both to deploy a WAF (\\(U \\to X\\)) and attracts more attacks (\\(U \\to Y\\)), what phenomenon is occurring?",
+      "options": [
+        "Direct observational evidence proving that deploying a Web Application Firewall causally increases enterprise breach counts via parser bugs",
+        "Confounding by indication; back-door adjustment for \\(U\\) identifies \\(P(Y \\mid \\mathrm{do}(X))\\)",
+        "Temporal cross-validation leakage",
+        "Right-censoring of survival times"
+      ],
+      "answer": 1,
+      "explanation": "The common cause \\(U\\) creates a non-causal back-door path \\(X \\leftarrow U \\to Y\\). Adjusting for \\(U\\) via \\(P(Y \\mid \\mathrm{do}(X)) = \\sum_u P(Y \\mid X, u) P(u)\\) isolates the genuine interventional effect of deploying the WAF."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does standard random \\(k\\)-fold cross-validation systematically inflate reported accuracy when evaluating anomaly detectors on chronological network-flow datasets?",
+      "options": [
+        "Random \\(k\\)-fold partitioning drives LASSO regularization variance toward infinity whenever network packet timestamps are strictly monotone",
+        "Same-burst packets split across train and test leak future temporal structure",
+        "Random \\(k\\)-fold violates the proportional hazards assumption",
+        "Random \\(k\\)-fold cannot be computed in Python"
+      ],
+      "answer": 1,
+      "explanation": "Chronological telemetry is strongly autocorrelated; placing future or same-burst events into training folds causes temporal data leakage. Security ML requires walk-forward chronological splits with embargo gaps."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How can a patient adversary defeat a naive sliding-window \\(z\\)-score anomaly detector without ever triggering a single spike?",
+      "options": [
+        "By switching from TCP to UDP",
+        "By sending one massive DDoS burst at peak traffic hours",
+        "By gradually shifting beacon rates over days ('boiling the frog' baseline poisoning), causing the unanchored sliding window to absorb the shift as normal",
+        "By increasing the sample size of the training set"
+      ],
+      "answer": 2,
+      "explanation": "Adaptive sliding baselines continuously re-center on recent observations; slow incremental drift corrupts the reference mean/variance unless detectors anchor to verified clean baselines and bound increment influence via robust Huber/trimmed statistics."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What core assumption of the Cox Proportional Hazards regression model \\(h(t \\mid x) = h_0(t) \\exp(\\beta^T x)\\) must be checked using Schoenfeld residuals before trusting estimated hazard ratios?",
+      "options": [
+        "That all covariates follow a standard normal distribution",
+        "That baseline hazard \\(h_0(t)\\) is strictly constant across time (exponential)",
+        "That zero observations are right-censored",
+        "That the hazard ratio \\(\\exp(\\beta^T (x_1 - x_2))\\) between covariate groups remains constant over time \\(t\\)"
+      ],
+      "answer": 3,
+      "explanation": "Cox's semi-parametric model leaves \\(h_0(t)\\) arbitrary but assumes covariate effects scale the hazard multiplicatively by a time-invariant ratio; time-varying Schoenfeld residuals indicate proportional-hazards violation requiring stratification or time-dependent covariates."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "According to the Neyman-Pearson Lemma, which test achieves maximum statistical power \\(1 - \\beta\\) among all tests of size \\(\\le \\alpha\\) when testing a simple null \\(H_0: \\theta = \\theta_0\\) against a simple alternative \\(H_1: \\theta = \\theta_1\\)?",
+        "options": [
+          "A Bonferroni-corrected chi-squared goodness-of-fit test evaluated across all binned observations at level \\(\\alpha/n\\)",
+          "The likelihood-ratio test rejecting \\(H_0\\) when \\(\\Lambda(x) > \\eta\\)",
+          "A permutation test with random labels",
+          "Any estimator minimizing LASSO \\(\\ell_1\\) penalty"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Wald's Sequential Probability Ratio Test (SPRT) with target error rates \\(\\alpha\\) (Type I) and \\(\\beta\\) (Type II), what are Wald's standard upper and lower stopping boundaries \\((A, B)\\) for the cumulative likelihood ratio?",
+        "options": [
+          "\\(A \\approx \\frac{1 - \\beta}{\\alpha}\\) and \\(B \\approx \\frac{\\beta}{1 - \\alpha}\\)",
+          "\\(A \\approx \\frac{\\alpha}{\\beta}\\) and \\(B \\approx \\frac{1}{\\alpha + \\beta}\\)",
+          "\\(A = 1\\) and \\(B = 0\\)",
+          "\\(A \\approx \\alpha \\cdot \\beta\\) and \\(B \\approx 1 - \\alpha\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does an analyst testing constant-time cryptographic execution traces prefer Welch's two-sample \\(t\\)-test (or rank/permutation diagnostics) over Student's pooled-variance \\(t\\)-test?",
+        "options": [
+          "Welch's \\(t\\)-test automatically removes all hardware interrupts",
+          "Student's \\(t\\)-test cannot compute negative test statistics",
+          "Welch's \\(t\\)-test guarantees zero false positives even at \\(n = 2\\)",
+          "Welch's \\(t\\)-test does not require equal population variances between the two timing classes"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In regularized linear regression, what structural difference separates LASSO (\\(\\ell_1\\) penalty \\(\\lambda \\|\\beta\\|_1\\)) from Ridge (\\(\\ell_2\\) penalty \\(\\lambda \\|\\beta\\|_2^2\\))?",
+        "options": [
+          "Neither penalty affects the bias-variance trade-off",
+          "LASSO admits a direct closed-form normal-equation matrix inverse whereas Ridge requires iterative simplex linear programming to converge",
+          "Ridge forces exact zeros in coefficients while LASSO never zeroes coefficients",
+          "LASSO (\\(\\ell_1\\)) induces exact sparsity, while Ridge (\\(\\ell_2\\)) shrinks predictors smoothly"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why do MinHash and Locality-Sensitive Hashing (LSH) enable scalable malware and telemetry clustering (Saxe & Sanders; Leskovec, Rajaraman & Ullman) across millions of binaries?",
+        "options": [
+          "MinHash estimates Jaccard similarity while LSH finds near-neighbors in sub-quadratic time",
+          "They compress binary files losslessly below Shannon entropy",
+          "They eliminate the need for feature extraction",
+          "MinHash and LSH prove formal semantic equivalence between obfuscated x86-64 malware binaries in guaranteed polynomial time"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In a causal DAG, suppose variable \\(M\\) lies on the directed causal pathway \\(X \\to M \\to Y\\) (a mediator) with no confounding back-door paths. What happens if an analyst erroneously conditions on \\(M\\) when estimating the total causal effect of \\(X\\) on \\(Y\\)?",
+        "options": [
+          "Conditioning on intermediate variable \\(M\\) removes all confounding bias and yields an unbiased estimate of the total causal effect of \\(X\\)",
+          "Conditioning on \\(M\\) opens a collider path",
+          "Conditioning on mediator \\(M\\) blocks \\(X \\to Y\\), causing overcontrol bias",
+          "Conditioning on \\(M\\) converts observational data into a randomized trial"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In Pearl's back-door criterion, a set of variables \\(Z\\) is admissible for identifying the causal effect of \\(X\\) on \\(Y\\) if and only if:",
+        "options": [
+          "\\(Z\\) is empty whenever \\(X\\) and \\(Y\\) are correlated",
+          "\\(Z\\) includes every observable host, network, and alert covariate logged by the SIEM regardless of its causal position relative to \\(X\\)",
+          "\\(Z\\) has no descendants of \\(X\\) and blocks every back-door path into \\(X\\)",
+          "\\(Z\\) contains all descendants of \\(X\\) and at least one collider"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why do Hubbard and Seiersen (*How to Measure Anything in Cybersecurity Risk*) critique ordinal red/amber/green risk matrices for statutory incident-materiality and investment decisions?",
+        "options": [
+          "Ordinal labels suffer range compression and invalid math; Loss Exceedance Curves stay coherent",
+          "Because Bayes's rule only works on ordinal scores",
+          "Because risk matrices require Monte Carlo simulation",
+          "European cyber regulators explicitly prohibit quantitative confidence intervals and require Loss Exceedance Curves only for insurance underwriters"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In evaluating an anomaly detector on heavily imbalanced security telemetry (\\(0.05\\%\\) positive rate), why is a Precision-Recall (PR) curve significantly more informative than a standard ROC curve?",
+        "options": [
+          "ROC curves cannot be plotted for neural networks",
+          "Standard ROC curves ignore true-positive recall whenever class prevalence falls below one percent, making ROC area undefined on imbalanced data",
+          "Massive true negatives depress ROC FPR, hiding precision collapse exposed by PR curves",
+          "PR curves always have area equal to 1.0"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the exact role of a Rosenbaum bound or E-value in observational cybersecurity attribution studies?",
+        "options": [
+          "It computes the exact Kaplan-Meier variance",
+          "Minimum strength an unmeasured confounder needs to explain away the causal estimate",
+          "It converts FWER into FDR",
+          "It provides a formal mathematical proof that zero unmeasured confounders exist anywhere outside the recorded enterprise telemetry DAG"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When combining CUSUM change-point alerts across \\(500\\) endpoints during a correlated benign software-update burst, what happens if an analyst relies on unadjusted per-host \\(p < 0.05\\) thresholds?",
+        "options": [
+          "True-positive recall drops to zero",
+          "Zero false alerts fire because \\(0.05\\) is statistically significant",
+          "The Page CUSUM reset barrier automatically normalizes cross-host correlations across all 500 endpoints without needing multiple-testing adjustment",
+          "~25+ false alerts fire (worse under correlation), needing BY-FDR control"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In a Kaplan-Meier survival analysis of vulnerability patch timelines, what does the log-rank test evaluate?",
+        "options": [
+          "Whether a streaming Count-Min or HyperLogLog sketch has exceeded its allocated heap memory budget during high-rate telemetry ingestion",
+          "Whether two or more Kaplan-Meier survival curves differ across follow-up",
+          "Whether \\(p\\)-values are sorted in ascending order",
+          "Whether a DAG contains directed cycles"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under DORA (`Reg. (EU) 2022/2554` and `Del. Reg. (EU) 2025/301` Art. 4(1)(a)), what exact two-limb statutory deadline governs initial major ICT incident notification once calibrated telemetry confirms materiality?",
+        "options": [
+          "Within 4 hours from classification as major AND no later than 24 hours from becoming aware of the incident",
+          "Within 72 hours from detection only",
+          "Within 14 days from patch publication",
+          "Within 48 hours from board approval"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In a bias-variance decomposition of squared prediction error \\(\\mathbb{E}[(y - \\hat{f}(x))^2] = \\mathrm{Bias}[\\hat{f}(x)]^2 + \\mathrm{Var}(\\hat{f}(x)) + \\sigma_\\varepsilon^2\\), what happens as model complexity increases excessively on a small noisy telemetry dataset?",
+        "options": [
+          "Irreducible noise \\(\\sigma_\\varepsilon^2\\) vanishes",
+          "Bias decreases while variance explodes (overfitting noise), raising out-of-sample test error",
+          "Both bias and variance strictly decrease to zero",
+          "Variance becomes negative"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "An endpoint detector has true-positive rate \\(\\mathrm{TPR} = 0.99\\) and false-positive rate \\(\\mathrm{FPR} = 0.01\\) on a fleet with compromise prevalence \\(P(A) = 0.001\\). Using Bayes's theorem, compute \\(P(A \\mid \\text{Alert})\\) expressed as a percentage rounded to 2 decimal places (e.g., enter `12.34` for `12.34%`)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Apply the Benjamini-Hochberg procedure at target \\(\\mathrm{FDR}\\; q = 0.05\\) to \\(m = 5\\) sorted host-anomaly \\(p\\)-values: \\([0.004,\\, 0.015,\\, 0.028,\\, 0.042,\\, 0.090]\\). How many hypotheses are rejected? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the exact Benjamini-Yekutieli harmonic correction factor \\(c(m) = \\sum_{i=1}^{m} \\frac{1}{i}\\) for \\(m = 4\\) correlated telemetry tests, rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a vulnerability-patching study starting with \\(n_1 = 20\\) open CVEs, \\(d_1 = 2\\) are patched at day 5; between day 5 and day 10, \\(2\\) CVEs are right-censored (end of study window), leaving \\(n_2 = 16\\) at risk when \\(d_2 = 4\\) are patched at day 10. Compute the Kaplan-Meier survival estimate \\(\\hat{S}(10) = \\left(1 - \\frac{2}{20}\\right)\\left(1 - \\frac{4}{16}\\right)\\). Enter the exact decimal value."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a fitted Cox Proportional Hazards model for time-to-exploitation, the exposure covariate has coefficient \\(\\beta = 0.5\\). Compute the hazard ratio \\(\\exp(\\beta \\cdot \\Delta x)\\) comparing two systems differing by \\(\\Delta x = 2\\) exposure units, rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a confounded SOC DAG where back-door variable \\(U \\in \\{0, 1\\}\\) has \\(P(U=0) = 0.6\\) and \\(P(U=1) = 0.4\\), observed conditional breach probabilities under control \\(X = 1\\) are \\(P(Y=1 \\mid X=1, U=0) = 0.10\\) and \\(P(Y=1 \\mid X=1, U=1) = 0.35\\). Compute the exact back-door adjusted interventional probability \\(P(Y=1 \\mid \\mathrm{do}(X=1))\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Prometheus Telemetry, Multiple-Testing FDR & Causal Attribution Crucible",
+    "brief": "Engineer, mathematically verify, stress-test, and harden the complete STA-211 Prometheus Telemetry & Causal Attribution pipeline on deterministic, synthetically generated enterprise event streams (zero real PII or live corporate logs). First, build four reproducible Python (`numpy`/`scipy`) modules: (1) a streaming Page CUSUM and Wald SPRT change-point detector monitoring 200 synthetic hosts for stealth low-and-slow periodic beacons; (2) a multiple-testing layer implementing both Benjamini-Hochberg (BH) and dependency-safe Benjamini-Yekutieli (BY) FDR control at \\(q = 0.05\\); (3) a right-censored vulnerability-patch survival engine computing Kaplan-Meier curves (with Greenwood confidence bands) and a Cox Proportional Hazards fit; and (4) a Structural Causal Model back-door estimator quantifying both incident root causes and true control effectiveness. Second, prove in `report.md` the BH FDR theorem intuition, Wald's SPRT thresholds, right-censoring bias of naive complete-case MTTP, and back-door vs. collider \\(d\\)-separation on your synthetic telemetry DAG. Third, simulate three Break failure modes: gradual 72-hour baseline-poisoning beacon drift, correlated 500-host benign burst alert flooding, and a Simpson's-paradox confounded attribution trap with temporal data leakage. Fourth, harden the pipeline with fixed-anchor Huber-clipped CUSUM, BY-FDR verified over 1,000 Monte Carlo trials, walk-forward chronological splits, Schoenfeld residual checks, and E-value confounder bounds. Finally, author an evidentiary statistical materiality brief mapping calibrated confidence intervals to DORA (`Del. Reg. (EU) 2025/301` Art. 4(1)(a) two-limb clock) and NL Cyberbeveiligingswet / NIS2 reporting triggers.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/cusum_fdr.py",
+      "src/survival_causal.py",
+      "tests/test_telemetry_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: deterministic CUSUM/SPRT, BH/BY FDR, Kaplan-Meier/Cox PH, and causal DAG modules",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight BH/SPRT, right-censoring bias, and d-separation / back-door proofs",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible baseline-drift, correlated alert-flood, and Simpson's-paradox leakage demos",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: fixed-anchor robust CUSUM, BY-FDR Monte Carlo calibration (<=0.05), Schoenfeld & E-values",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: calibrated quantitative materiality brief aligned to DORA two-limb & NIS2/Cbw clocks",
+        "weight": 10
+      }
+    ]
+  }
+}

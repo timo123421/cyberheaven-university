@@ -1,0 +1,382 @@
+{
+  "code": "GLP-421",
+  "title": "Boardroom Governance, Cyber Liability & Capstone Ethics",
+  "program": "bsc",
+  "semester": 8,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 4,
+  "us_ch": 2.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-4/glp-421/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under **Article 20 of the EU NIS2 Directive (Dir. (EU) 2022/2555)** (transposed in the Netherlands via the *Cyberbeveiligingswet*, effective August 15, 2026), which three binding obligations apply directly to the management bodies of essential and important entities?",
+      "options": [
+        "Management bodies may permanently delegate all statutory cybersecurity accountability to third-party cloud hyperscalers once an annual qualitative 5×5 risk heat-map is signed",
+        "NIS2 Article 20 accountability applies exclusively to individual junior software engineers rather than corporate directors",
+        "Management bodies satisfy Article 20 by signing an annual qualitative 5×5 heat-map without technical risk oversight",
+        "Approve and oversee Art. 21 risk measures, complete mandatory cyber training, and face personal liability (incl. temporary bans)"
+      ],
+      "answer": 3,
+      "explanation": "NIS2 Art. 20 eliminates \"ignorance as a defense\" in European corporate governance: directors must actively approve and supervise cyber risk measures, maintain executive training competence, and bear statutory accountability for oversight breaches."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "According to Douglas Hubbard (*The Failure of Risk Management*) and Hubbard & Seiersen (*How to Measure Anything in Cybersecurity Risk*), what fatal mathematical defect invalidates multiplying ordinal \"Likelihood (1–5) × Impact (1–5)\" risk heat-maps in board decks?",
+      "options": [
+        "Calibrated Monte Carlo loss simulations require supercomputer clusters and cannot execute on corporate laptops",
+        "Range compression and arbitrary ordinal scaling hide huge Euro variance and cannot aggregate correlated risk like LECs",
+        "Qualitative 5×5 ordinal risk grids violate European corporate disclosure formatting standards for printed board packs",
+        "Ordinal 5×5 likelihood-impact grids systematically overestimate annual enterprise cyber losses by a fixed factor of 1,000 and cannot be printed cleanly in board briefing packets"
+      ],
+      "answer": 1,
+      "explanation": "Multiplying ordinal labels violates measurement theory; Loss Exceedance Curves plot \\(P(\\text{Annual Loss} > x)\\) directly in monetary units so boards can evaluate marginal risk reduction per Euro against quantitative risk appetite."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is it a structural corporate-governance conflict of interest when the Chief Information Security Officer (CISO) reports *exclusively* to the Chief Information Officer (CIO) with no independent channel to the Supervisory Board (*Raad van Commissarissen*) Audit Committee?",
+      "options": [
+        "Because European corporate law explicitly prohibits Chief Information Security Officers from communicating with operational IT engineers or attending Supervisory Board sessions",
+        "CIO incentives favor IT cost-cutting and velocity, risking filtering or downplaying systemic cyber risks before the board",
+        "Because Chief Information Officers operate strictly on-premise networks and lack visibility into cloud security risks",
+        "Because Supervisory Board Audit Committees review marketing expenditure exclusively and never examine operational risk"
+      ],
+      "answer": 1,
+      "explanation": "Conflict-free oversight requires independent direct reporting access (solid or unfiltered dotted line) from the CISO and Internal Security Audit to the Supervisory Board / Audit Committee."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How can purchasing a high-limit cyber-insurance policy—or relying on an unconditional subsidized government cyber backstop—paradoxically induce **moral hazard**?",
+      "options": [
+        "High-limit cyber insurance policies require insured enterprises to weaken deployed cryptographic key lengths to save CPU",
+        "Purchasing a commercial cyber-insurance policy automatically waives statutory NIS2 Article 20 director liability",
+        "Mutes risk-priced signals and cuts preventive resilience investment, while systemic/war exclusions can still deny claims",
+        "By forcing insured enterprises to open-source all proprietary defensive software, weakening deployed cryptographic ciphers, and eliminating statutory NIS2 Art. 20 director duties"
+      ],
+      "answer": 2,
+      "explanation": "Insurance transfers financial volatility within strict policy exclusions—never statutory director liability or systemic survivability. Unconditional backstops erode risk-priced security incentives unless conditioned on verifiable technical covenants."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In NIST's **Mayo Clinic Cyber Supply Chain Risk Management (C-SCRM)** industry case study (`NIST CSWP 02042020-5`, Boyens et al., 2020), how did an organization with `>USD 4 billion` in annual spend across tens of thousands of suppliers govern vendor risk effectively?",
+      "options": [
+        "Embedded a centralized SCACBC unit inside procurement and tiered down to `<100` critical suppliers by operational/clinical impact",
+        "By outsourcing all supplier security verification to unverified external brokers and requiring every single vendor among 20,000 suppliers to answer one generic 5-question survey",
+        "By outsourcing all vendor security questionnaires to external credit-rating agencies without internal audit verification",
+        "By prohibiting external medical-device vendors from shipping security firmware updates during equipment lifecycles"
+      ],
+      "answer": 0,
+      "explanation": "Unifying procurement, legal, continuity, and cybersecurity inside SCACBC and concentrating deep assurance on the `<100` mission-critical suppliers prevents assurance dilution across thousands of low-impact vendors."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under **EU AI Act Annex III point 5(c)** (risk assessment and pricing in insurance), which insurance domain is explicitly classified as high-risk—avoiding a common regulatory misstatement in cyber-insurance governance?",
+      "options": [
+        "Natural-person **life and health insurance** risk assessment and pricing only (NOT corporate cyber or general P&C insurance)",
+        "Government statutory bank-deposit guarantee schemes and sovereign central-bank liquidity insurance exclusively",
+        "All commercial corporate cyber-liability, general property-and-casualty, marine cargo, and space-launch insurance underwriting models deployed inside the European Union",
+        "Commercial marine cargo, aviation hull, and orbital space-launch satellite insurance policies exclusively"
+      ],
+      "answer": 0,
+      "explanation": "EU AI Act Annex III 5(c) explicitly covers AI systems intended for risk assessment and pricing in relation to natural persons in the case of **life and health insurance**, not commercial cyber-liability underwriting."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Using Bruce Schneier's *Liars and Outliers* framework paired with the CMU SEI/CERT *CERT Guide to Insider Threats* (Cappelli, Moore, and Trzeciak, 2012), why do mature insider-risk programs combine institutional fairness with **SLSA v1.2 Source L4 (two-party review)**?",
+      "options": [
+        "Because punitive continuous employee surveillance alone eliminates all privileged insider sabotage cleanly without harming engineering morale, whereas two-party review violates GDPR",
+        "Because enforcing cryptographic two-party code review on Git repositories is prohibited under European GDPR labor rules",
+        "Because empirical CERT studies show malicious or negligent insider threats never occur inside software-engineering firms",
+        "Combining moral, reputational, institutional, and technical controls (Source L4) blocks solo sabotage while preserving trust"
+      ],
+      "answer": 3,
+      "explanation": "Empirical CERT insider cases show privileged insiders exploit unmonitored solo access; pairing healthy institutional culture with friction-light technical controls like Source L4 two-party review neutralizes unilateral sabotage without toxic surveillance theater."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Hubbard's quantitative **Value of Information (VoI)** analysis, when is spending `€300,000` on an additional security maturity assessment economically rational versus wasteful?",
+      "options": [
+        "Rational exclusively when the final assessment output is summarized inside a color-coded 5×5 red/yellow/green chart",
+        "Always economically rational regardless of cost, because purchasing additional qualitative maturity assessments consistently delivers higher risk reduction than funding engineering fixes",
+        "Rational ONLY when high uncertainty sits near a major capital-allocation threshold with high cost of error; else fund fixes",
+        "Never economically rational under any circumstances because security assessments produce zero measurable risk reduction"
+      ],
+      "answer": 2,
+      "explanation": "Information has economic value strictly to the extent it can change a high-stakes decision and reduce expected loss from choosing wrongly; spending €300k to shift an obvious decision by 1% destroys capital."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Two weeks before an EU industrial product ships (after the December 11, 2027 CRA CE conformity date), an engineer discovers a VP intentionally omitted an actively exploitable root-privilege defect from the CRA technical file. Under the **ACM Code of Ethics (2018)** and **EU Whistleblower Protection Directive (Dir. (EU) 2019/1937)**, what principled sequence applies?",
+      "options": [
+        "Preserve factual evidence, escalate to Legal/Audit Committee/Supervisory Board, refuse false signing, and lawfully blow the whistle if concealed",
+        "Immediately leak raw customer account records and internal source code online to force public vendor transparency",
+        "Delete the compromised CRA technical file from Git history so external auditors cannot trace the missing defect",
+        "Sign the omitted EU CRA conformity declaration quietly to safeguard quarterly shipment targets and delete the vulnerability ticket from Git so external auditors stay uninformed"
+      ],
+      "answer": 0,
+      "explanation": "Engineering ethics and EU whistleblower protections demand factual integrity, principled refusal to falsify safety/conformity declarations, internal fiduciary escalation, and lawful external regulatory reporting when public harm is concealed."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How does `GLP-421`'s individual **Project Phoenix Societal Impact & Engineering Ethics Assessment** integrate with graduation requirements in Semester 8?",
+      "options": [
+        "It is submitted anonymously at the end of Semester 8 without linking to the student's Project Phoenix architecture",
+        "Embedded as a mandatory appendix inside `FRG-421`'s release dossier and interrogated at `GATE-IV` before the Sovereign Oath",
+        "It is an optional ungraded reflection survey submitted anonymously without referencing the candidate's Project Phoenix codebase, replacing the `FRG-421` formal proof requirement",
+        "Completing the ethics assessment formally waives the `FRG-421` zero-stub machine-checked formal proof requirement"
+      ],
+      "answer": 1,
+      "explanation": "Evaluating dual-use misuse vectors, compute externalities, accessibility/equity, and CVD stewardship on the student's own real `FRG-421` system operationalizes ethical engineering accountability ahead of `GATE-IV`."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Dutch two-tier corporate governance (*Raad van Bestuur* [Management Board] and *Raad van Commissarissen* [Supervisory Board]), how do NIS2 Art. 20 / Dutch *Cyberbeveiligingswet* oversight duties distribute across the two tiers?",
+        "options": [
+          "Management Board (*RvB*) approves/funds/oversees Art. 21 measures (training + liability); Supervisory Board (*RvC*) provides independent oversight",
+          "Only retail shareholders voting at annual general meetings bear mandatory NIS2 Article 20 cybersecurity training duties",
+          "Neither the Management Board nor the Supervisory Board bears any statutory NIS2 Art. 20 oversight duty once a managed commercial SOC provider signs a service-level agreement",
+          "The Supervisory Board (*RvC*) directly authors and merges all production Rust security patches into Foundry branches"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **Daniel W. Woods and Rainer Böhme**, *SoK: Quantifying Cyber Risk* (IEEE S&P 2021, pp. 211–228), what systemic barrier limits naive actuarial pricing in cyber-insurance markets compared to traditional fire or auto insurance?",
+        "options": [
+          "Because software vulnerabilities occur independently and never affect more than one insured enterprise simultaneously",
+          "Heavy-tailed losses, adaptive adversaries, scarce loss data, and correlated systemic accumulation (cloud/software monocultures)",
+          "Cyber losses invariably follow narrow independent Gaussian distributions with zero systemic correlation because software vulnerabilities never affect more than one company at once",
+          "Because European actuarial regulations prohibit using Monte Carlo computer simulations in commercial insurance pricing"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In the **World Economic Forum Global Cybersecurity Outlook 2026**, what structural communication failure separates many CEOs from CISOs, and how does `GLP-421` bridge it?",
+        "options": [
+          "The WEF 2026 report confirmed universal alignment between corporate CEOs and CISOs across every surveyed industry sector",
+          "Raw CVE counts fail capital-survival decisions; `GLP-421` translates controls into LECs, statutory continuity, and marginal Euro risk reduction",
+          "The WEF 2026 Outlook found 100% alignment between CEOs and CISOs because chief executives now review raw x86 disassembly dumps at every quarterly Supervisory Board meeting",
+          "CISOs rarely attend board meetings, so `GLP-421` replaces human executive briefings with automated chatbot risk summaries"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "According to **Perry Carpenter** (*Transformational Security Awareness*, 2019), why do punitive phishing-click-rate metrics alone fail to build durable organizational security culture?",
+        "options": [
+          "Because adult enterprise employees are psychologically unable to internalize new security authentication workflows",
+          "Because credential phishing no longer occurs over corporate email channels and EU GDPR explicitly prohibits organizations from measuring any workforce security-awareness outcomes",
+          "Punitive 'gotcha' theater breeds fear and hides breaches; durable culture pairs low-friction UX (FIDO2), habits, and safety to report",
+          "Because the European GDPR prohibits corporate security teams from measuring any aggregate awareness or reporting metrics"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In the **ISC2 2026 Cybersecurity Workforce Study**, `64%` of practitioners report being held personally accountable when AI guidance fails while `51%` face increased verification workload. As CISO, which governance policy prevents junior engineers from becoming \"moral crumple zones\" for flawed enterprise AI tooling?",
+        "options": [
+          "Conceal enterprise AI defense usage from the Supervisory Board so directors avoid EU AI Act oversight documentation",
+          "Require junior SOC analysts to auto-approve 500 automated AI remediation recommendations per hour and sign personal indemnification waivers covering corporate EU AI Act penalties",
+          "Mandate deterministic guardrails (`AIS-411`), explicit verification budgets, executive Art. 14 sign-off, and blameless accountability",
+          "Require junior interns to sign personal indemnity clauses reimbursing the corporation for statutory EU AI Act fines"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "During `GLP-421`'s Week 14 **Hostile Supervisory Board Stress-Test**, a CFO proposes cutting `€3.5M` from immutable cold-start backups and SLSA Source L4 controls because the firm holds a `€50M` cyber-insurance policy. Which rebuttal demonstrates Exemplary fiduciary mastery?",
+        "options": [
+          "Present an updated qualitative 5×5 risk heat-map with every ransomware cell recolored dark red to signal urgency",
+          "Threaten immediate public resignation during the board session without modeling quantitative capital trade-offs",
+          "Agree immediately to cut cold-start backups and SLSA Source L4 because commercial cyber-insurance policies guarantee 100% unconditional payout within two hours of any outage",
+          "Use the LEC to show tail risk breaches board appetite, expose systemic/war exclusions and downtime loss, and propose balanced reallocation"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What specific benchmark cited in cyber-insurance underwriting analyses (2022 IBM Cost of a Data Breach) illustrated surging claim severity driving stricter underwriting controls and premium hardening in the U.S. market?",
+        "options": [
+          "USD 9.44 million average U.S. data breach cost",
+          "USD 50,000 average total U.S. corporate data breach remediation and notification cost",
+          "Zero measurable inflation-adjusted U.S. data breach severity increase between 2015 and 2022",
+          "USD 120 million average direct forensic remediation cost recorded for every single unblocked phishing email"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In **Bruce Schneier's *Liars and Outliers* (2012)**, what are the **four societal trust mechanisms** that compel cooperation and constrain defectors across organizations and markets?",
+        "options": [
+          "Symmetric Encryption, Cryptographic Hashing, Digital Signing, and Remote Hardware Attestation",
+          "Perimeter Firewalls, Endpoint Antivirus, Site-to-Site VPNs, and Periodic Password Rotation Policies",
+          "Data Confidentiality, Message Integrity, Service Availability, and Consumer Privacy Protection",
+          "Moral pressures, Reputational pressures, Institutional rules/laws, and Security systems"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When conducting a **calibration audit** on a Monte Carlo cyber-risk model before presenting to a Supervisory Board, why must risk analysts run **heavy-tail sensitivity checks** on input parameters?",
+        "options": [
+          "To adjust simulation assumptions until projected expected loss drops below CFO targets and convert monetary Euro curves back into simplified ordinal 1–5 risk heat-map scores",
+          "To convert calibrated monetary Euro loss distributions back into simplified 1-through-5 ordinal heat-map buckets",
+          "To eliminate the need to report uncertainty bounds or confidence intervals inside Supervisory Board briefing decks",
+          "Verify capital-allocation choices stay robust under pessimistic heavy-tail shifts instead of breaking on optimistic inputs"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `GLP-421` carry a **hybrid `Tier 0/1` AI policy** in `registry/courses.yaml`?",
+        "options": [
+          "Tier 0 air-gapped exams apply strictly as a remedial retake for students who fail the Python Monte Carlo lab",
+          "Tier 1 assists Python LEC modeling and statute lookups; live Board simulation and Executive Viva run air-gapped Tier 0",
+          "AI is permitted during the live Supervisory Board oral defense to cite statutory articles rapidly, whereas Tier 0 strictly prohibits AI assistance while writing Python Monte Carlo scripts",
+          "Tier 1 permits copying unverified LLM statutory citations straight into board packs without checking Official Journal texts"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In **NIST Cybersecurity Framework (CSF) 2.0** (published February 2024), which newly elevated top-level Function explicitly anchors organizational context, risk management strategy, roles/authorities, policy, and supply-chain oversight at board level?",
+        "options": [
+          "`Encrypt (EN)`",
+          "`Govern (GV)`",
+          "`Exploit (EX)`",
+          "`Archive (AR)`"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why can a **written board risk-acceptance resolution** lawfully approve operating with bounded residual risk *inside* quantitative risk appetite, yet NEVER lawfully waive mandatory statutory duties (such as NIS2 Art. 20/21, EU AI Act Art. 5, or CRA CE conformity)?",
+        "options": [
+          "Because NIS2, EU AI Act, and EU CRA statutory obligations apply exclusively to unincorporated early-stage startups",
+          "Because European corporate governance codes prohibit Supervisory Boards from recording risk decisions in written minutes",
+          "Because formal corporate board resolutions legally supersede binding European Union Regulations such as NIS2 Art. 20, EU AI Act Art. 5, and EU CRA CE conformity obligations",
+          "Boards can accept discretionary business risk within legal limits, but private votes cannot waive binding statutory mandates"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under **Horizon Europe Ethics Self-Assessment** and the **ACM Code of Ethics (2018)**, why is dismissing a security software release as \"purely neutral technology\" graded as Unsatisfactory in `GLP-421`'s Project Phoenix Societal Impact Assessment?",
+        "options": [
+          "Engineers must anticipate foreseeable dual-use misuse, disparate failure impacts, externalities, and maintenance, adding guardrails",
+          "Because European research-ethics review boards require every open-source security monograph to be drafted in formal legal Latin",
+          "Because Horizon Europe ethics checklists prohibit open-source publication of security libraries unless developers mathematically prove zero bugs across every future downstream fork",
+          "Because capstone ethics self-assessments require mathematically proving zero residual software vulnerabilities before release"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which exact set of assessment weights governs `GLP-421` (`Boardroom Governance, Cyber Liability & Capstone Ethics`) in CHU Edition v1.1?",
+        "options": [
+          "50% Qualitative 5×5 Risk Heat-Map Portfolio, 25% Closed-Book Multiple-Choice Exam, 15% Group Poster Session, and 10% Attendance Record",
+          "50% Qualitative 5×5 Risk Heat-Map Deck and 50% Collaborative Group Poster Presentation with no oral exam",
+          "35% Board Simulation, 25% Quantitative Risk/Insurance Dossier, 20% Capstone Ethics, 20% Tier 0 Executive Viva",
+          "80% Individual Regulatory Essay and 20% Anonymous Cohort Peer Review with no Python modeling deliverable"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which pair of formal prerequisites in `registry/courses.yaml` feeds directly into `GLP-421`?",
+        "options": [
+          "`GLP-321` and `GLP-411`",
+          "`SEC-411` and `SYS-421`",
+          "`FRG-351` and `FRG-412`",
+          "`GLP-111` and `GLP-122`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A calibrated Monte Carlo cyber-risk simulation models \\(10{,}000\\) simulated enterprise years; aggregate annual cyber losses exceed the Supervisory Board's \\(€5{,}000{,}000\\) risk tolerance in \\(350\\) simulated years. Compute the empirical annual Loss Exceedance Probability \\(P(\\mathrm{Loss} > €5\\mathrm{M})\\) expressed as a percentage (e.g., enter `6.2` for 6.2%)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A baseline enterprise ransomware scenario has annual occurrence probability \\(0.15\\) and expected conditional loss \\(€8{,}000{,}000\\) (\\(\\mathrm{ALE}_0 = €1{,}200{,}000\\)). Deploying immutable cold-start vaults costs \\(€250{,}000/\\text{year}\\) and lowers expected conditional loss to \\(€2{,}000{,}000\\) (\\(\\mathrm{ALE}_1 = €300{,}000\\)). Compute the exact annual net risk-reduction benefit \\((\\mathrm{ALE}_0 - \\mathrm{ALE}_1) - C\\) in **thousands of euros (`kEUR`)**."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Using the Return on Security Investment formula \\(\\mathrm{ROSI} = \\frac{\\Delta \\mathrm{ALE} - C}{C} \\times 100\\%\\) for the exact vault investment above (\\(\\Delta \\mathrm{ALE} = €900{,}000\\), annual cost \\(C = €250{,}000\\)), compute the exact ROSI as a percentage (e.g., enter `145` for 145%)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A corporate cyber-insurance policy specifies a \\(€1.0\\mathrm{M}\\) retention (deductible), a \\(€10.0\\mathrm{M}\\) coverage limit above retention, and a \\(10\\%\\) coinsurance share paid by the insured on covered losses within the policy layer. For a covered, non-excluded \\(€6.0\\mathrm{M}\\) cyber loss, compute the organization's exact total out-of-pocket cost in **millions of euros** (e.g., enter `2.4` for €2.4M)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Mirroring NIST's Mayo Clinic C-SCRM criticality concentration (`CSWP 02042020-5`), suppose an enterprise with \\(20{,}000\\) total vendors tiers \\(80\\) suppliers as primary critical suppliers based on operational and safety continuity impact. Compute the exact percentage of total suppliers classified as primary critical (e.g., enter `1.8` for 1.8%)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Supervisory Board Quantitative Risk Pack, NIS2 Art. 20 Charter & Capstone Ethics Audit",
+    "brief": "Produce a complete boardroom governance, quantitative risk-modeling, and capstone engineering ethics package modeling `GLP-421` for a synthetic European critical-infrastructure enterprise operating under Dutch two-tier corporate governance (*Raad van Bestuur* and *Raad van Commissarissen*), NIS2 Art. 20 / Dutch *Cyberbeveiligingswet*, DORA, EU CRA, Directive (EU) 2024/2853, and EU AI Act Digital Omnibus Reg. (EU) 2026/1744. First, build a reproducible Python Monte Carlo risk engine (strictly banning ordinal 5×5 heat-maps) that generates baseline versus mitigated Loss Exceedance Curves (LECs), Value of Information (VoI) checks, Return on Security Investment (ROSI) across three competing security-investment portfolios, and a cyber-insurance retention/coinsurance/systemic-exclusion simulator. Second, prove model robustness via heavy-tail sensitivity sweeps across pessimistic parameter shifts and map every proposed governance measure directly to exact statutory articles (NIS2 Art. 20–21, DORA, CRA, NIST CSF 2.0 `Govern`, and Mayo Clinic-style vendor tiering). Third, run a synthetic Break stress test simulating a CFO 35% CapEx cut, a war-exclusion insurance claim denial, and a pressured request to ship ahead of statutory conformity. Fourth, author your Defend Supervisory Board capital-allocation resolution, NIS2 Art. 20 mandatory board training outline, conflict- free Audit Committee reporting charter, and ethical refusal/escalation protocol under the ACM Code of Ethics and EU Whistleblower Directive. Finally, complete an honest Capstone Societal Impact & Engineering Ethics Assessment for your own Project Phoenix system in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/monte_carlo_lec.py",
+      "src/insurance_and_voi.py",
+      "governance/nis2_art20_board_pack.md",
+      "tests/test_risk_model.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible Monte Carlo LEC/ROSI/VoI and cyber-insurance simulator with zero ordinal heat-maps",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: heavy-tail parameter sensitivity checks and exact statutory mapping (NIS2 Art. 20, DORA, CRA, CSF 2.0)",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: rigorous stress analysis of 35% budget cut, systemic/war insurance exclusion, and compliance shortcut pressure",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: persuasive Supervisory Board resolution, Art. 20 training plan, independent Audit line, and ethical refusal logic",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: candid Project Phoenix Societal Impact & Ethics Assessment aligned with ACM/IEEE codes and EU 2021/821",
+        "weight": 20
+      }
+    ]
+  }
+}

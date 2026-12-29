@@ -1,0 +1,386 @@
+{
+  "code": "CHU-6S5",
+  "title": "Systems Security Reading Group",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/seminars/chu-6s5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Did the discovery of transient-execution attacks (`Meltdown` 2018, `Spectre` 2019) invalidate Klein et al.'s (SOSP 2009) machine-checked C functional-correctness proof of the `seL4` microkernel?",
+      "options": [
+        "Yes: it demonstrated that Isabelle/HOL's logical kernel contains an unsound deduction rule that accepts contradictory C memory invariants",
+        "Yes: `seL4` relied on dynamically typed scripting glue that bypassed static pointer bounds verification during privileged system calls",
+        "No: formal proofs hold conditionally on their hardware model; `seL4`'s ISA abstraction omitted out-of-order speculative cache channels",
+        "No: `Meltdown` and `Spectre` impact exclusively browser WebAssembly JIT sandboxes and cannot leak data across native OS kernel boundaries"
+      ],
+      "answer": 2,
+      "explanation": "Formal verification guarantees properties strictly within its assumed abstraction layer. `seL4`'s functional correctness proof over C and sequential ISA semantics remained valid, while `Spectre`/`Meltdown` exposed unmodeled speculative cache channels below the ISA."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In December 2025, the Linux Kernel Maintainers Summit formally concluded the Linux Rust experiment, yet `CVE-2025-68260` (a concurrency race condition in `rust_binder`) emerged as the first Linux kernel Rust CVE. What foundational systems-security lesson does this event prove?",
+      "options": [
+        "Safe Rust prevents memory corruption, but `unsafe` FFI invariants, concurrency races, and confused-deputy IPC bugs remain possible",
+        "Writing OS subsystems in Rust provides zero statistical reduction in memory-safety bug density compared to legacy ISO C99 kernel code",
+        "Modern x86-64 and ARM64 kernels are architecturally unable to execute Rust machine code inside privileged supervisor ring 0",
+        "Every critical Linux kernel CVE arises exclusively from unchecked stack buffer overflows rather than reference-counting or IPC logic errors"
+      ],
+      "answer": 0,
+      "explanation": "`CVE-2025-68260` demonstrated that while Rust dramatically reduces spatial/temporal memory corruption (e.g., Android dropping memory-safety bugs below 20%), unsafe FFI contracts and logical concurrency/state-machine bugs remain critical audit targets."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Comparing Ken Thompson's (*Reflections on Trusting Trust*, 1984) self-reproducing compiler backdoor with the 2024 `XZ Utils` (`CVE-2024-3094`) supply-chain compromise, which SLSA v1.2 control pairing would directly disrupt `XZ Utils`'s hidden release-tarball injection AND unilateral maintainer merge?",
+      "options": [
+        "SLSA v1.2 Build L1 provenance logs generated manually on a developer laptop without verifying canonical Git source trees",
+        "Build L3 (isolated Git builds catching tarball drift) plus Source L3 controls and Source L4 two-party review",
+        "Disabling SHA-256 Git commit verification in favor of publishing unsigned release tarballs directly over anonymous FTP mirrors",
+        "Replacing optimizing native C compilers across Linux distributions with unverified interpreted shell scripts at package install time"
+      ],
+      "answer": 1,
+      "explanation": "`XZ Utils` exploited both source-to-tarball divergence (hidden test-file payloads injected at release-archive time, caught by Build L3 source-to-artifact provenance) and unilateral maintainer control (disrupted by Source L4 enforced two-party review)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Robert Watson et al.'s **CHERI** architecture (IEEE S&P 2015) and modern `CHERIoT` compartments, how does hardware enforce spatial and provenance pointer safety without relying purely on compiler software instrumentation?",
+      "options": [
+        "The memory controller encrypts every 4 KiB physical page with RSA-2048 keys prior to every user-space load or store instruction",
+        "CHERI disables virtual memory paging and translation lookaside buffers across all compartments in favor of flat physical addressing",
+        "CHERI translates legacy C binaries into managed JavaScript bytecode inside boot ROM before transferring control to the kernel",
+        "Hardware-tagged capabilities carry bounds/permissions checked per access, clearing an out-of-band tag on tampering"
+      ],
+      "answer": 3,
+      "explanation": "CHERI replaces raw integer addresses with fat hardware capabilities carrying base, length, and permission metadata guarded by an out-of-band 1-bit validity tag per capability word in memory, enforcing strict monotonicity and bounds in silicon."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "According to Michael Kerrisk (*The Linux Programming Interface*, 2010), why do POSIX `*at()` system calls (such as `openat()` with `O_NOFOLLOW`) defeat classic filesystem symlink Time-of-Check-to-Time-of-Use (TOCTOU) races that break `stat()` followed by `open()`?",
+      "options": [
+        "Resolving relative to a pinned directory FD binds lookup to a fixed inode instead of re-walking mutable pathnames across syscalls",
+        "POSIX `*at()` system calls acquire a global kernel mutex that suspends all multi-threaded user processes until disk writes flush",
+        "The Linux VFS executes every `openat()` path traversal inside an isolated WebAssembly fault domain separate from the caller's namespace",
+        "Using `openat()` automatically strips all write and execute permission bits down to read-only access for non-root UIDs"
+      ],
+      "answer": 0,
+      "explanation": "Path-based check-then-use calls allow a concurrent attacker to swap a directory component for a symlink between syscalls. Anchoring operations to an open directory file descriptor eliminates pathname re-resolution TOCTOU races."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In Nikolay Elenkov's (*Android Security Internals*, 2014) analysis of Android's layered isolation (UID-per-app sandboxing, SELinux MAC, Verified Boot, and Binder IPC), why does the **Binder IPC** layer remain a premier confused-deputy and privilege-escalation surface?",
+      "options": [
+        "Because Android assigns Linux UID 0 (`root`) by default to every third-party application installed outside system partitions",
+        "Privileged Binder endpoints accept untrusted parcels where missing caller checks or refcount races defeat UID isolation",
+        "Because Android kernels automatically switch SELinux into permissive mode whenever two apps communicate concurrently on the same CPU core",
+        "Because Binder broadcasts unencrypted cross-process serialization buffers directly over local wireless loopback interfaces"
+      ],
+      "answer": 1,
+      "explanation": "Strong per-app UID sandboxing shifts adversarial focus to the IPC broker connecting untrusted apps to privileged system services. Any validation gap or concurrency race inside Binder or privileged Binder receivers enables confused-deputy escalation."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In Michal Zalewski's (*Silence on the Wire*, 2005) analysis of passive reconnaissance and subtle systems side channels, how can a strictly passive network observer distinguish physical hosts behind a NAT or extract hidden internal OS state without transmitting a single packet?",
+      "options": [
+        "By injecting forged BGP route prefixes into upstream transit providers to redirect victim return traffic through an active proxy",
+        "By solving the elliptic-curve discrete logarithm offline against TLS 1.3 ephemeral X25519 public keys captured from handshake logs",
+        "By observing TCP timestamp clock skews, predictable IP-ID/port PRNG progressions, and packet timing/size metadata",
+        "By triggering a speculative Meltdown exception remotely inside the victim host's kernel memory via unauthenticated ICMP probes"
+      ],
+      "answer": 2,
+      "explanation": "Zalewski showed that systems leak rich fingerprints and internal entropy state purely via passive observation of hardware clock drift, non-cryptographic protocol counters, and side-channel timing/size correlations."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Comparing an **outside-in** Confidential VM attack (`Mior` `CVE-2026-0462` / `Skyfall` `CVE-2026-40671` on SEV-SNP) against an **inside-out** guest compromise (`SGLang` RCE inside a confidential GPU VM), what exact boundary does remote hardware attestation verify?",
+      "options": [
+        "Remote attestation formally guarantees zero memory-safety or deserialization bugs across all Python and C++ packages inside the guest VM",
+        "Remote attestation disables all inbound TCP connections and memory-mapped PCIe queues whenever guest software starts executing",
+        "Remote attestation permanently turns off speculative branch prediction across every physical CPU core in the hosting datacenter",
+        "Attestation certifies initial measured boot state on genuine TEE silicon, NOT bug-free guest apps or immune hardware"
+      ],
+      "answer": 3,
+      "explanation": "Attestation anchors trust in measured initial boot state and hardware identity. Securing sovereign workloads still requires hardened guest code against inside-out RCE and timely microcode/architectural mitigations against outside-in host breaks."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In `CHU-6S5`'s operational bridge to **Everything-as-Code SOC Detection Engineering** (`Detection-as-Code`, `Response-as-Code`, `SOP-as-Code` under a Deming PDCA cycle), why do pristine academic intrusion-detection systems routinely decay within months of enterprise deployment?",
+      "options": [
+        "Because Sigma detection syntax cannot compare RFC 3339 timestamps or nested JSON audit fields emitted by Linux kernels",
+        "Because Linux eBPF verifier programs automatically unload themselves from kernel hooks after thirty days of continuous uptime",
+        "Schema/parser drift, stale exclusion lists, dropped audit telemetry under load, and SOP divergence erode rules without continuous Git replay CI",
+        "Because CISA KEV purges every exploited vulnerability older than ninety days regardless of ongoing enterprise exposure"
+      ],
+      "answer": 2,
+      "explanation": "Operational detection degrades silently as upstream log schemas change and temporary alert exclusions rot. Applying Deming PDCA replay CI across synchronized DaC rules, RaC hooks, and SOP-as-Code runbooks keeps academic detections effective in production."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which pair of classic principles from **Saltzer and Schroeder (1975)** is directly violated when a `seccomp-notify` user-space broker evaluates a pointer argument in memory that a concurrent malicious thread mutates immediately before the kernel executes the syscall?",
+      "options": [
+        "Psychological Acceptability (intuitive user ergonomics) and Open Design (avoiding security through obscurity)",
+        "Complete Mediation (TOCTOU breaks atomic binding to the actual argument) and Economy of Mechanism (complex user-space mediation widens TCB)",
+        "Least Common Mechanism (avoiding shared caches) and Kerckhoffs's Principle (keeping only cryptographic keys secret)",
+        "Separation of Privilege (multi-key authorization) and Fail-Safe Defaults (denying access when policy fails)"
+      ],
+      "answer": 1,
+      "explanation": "User-space pointer dereferencing across a syscall filter creates a classic TOCTOU gap that breaks Complete Mediation: the broker checks one memory value while the kernel consumes a mutated value unless arguments are copied atomically inside the kernel."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Robert Wahbe et al.'s (SOSP 1993) **Software-Based Fault Isolation (SFI)** — the direct intellectual ancestor of modern WebAssembly (`wasmtime`) sandboxing — how are untrusted modules prevented from writing outside their assigned memory segment within a shared address space?",
+        "options": [
+          "By launching an independent KVM hardware virtual machine and guest Linux kernel for every individual cross-module function call",
+          "Statically rewriting/verifying code to mask or guard indirect stores and jumps within a dedicated fault domain",
+          "By disabling pointer arithmetic completely in the C standard library and encrypting every heap chunk with ChaCha20",
+          "By routing every single load and store instruction through a privileged ring-0 syscall trap inside the host OS"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What exact microarchitectural flaw enabled **Meltdown** (Lipp et al. 2018) to read privileged kernel memory from unprivileged user space on affected processors?",
+        "options": [
+          "Standard Linux distributions shipped world-readable permissions on `/etc/shadow` and `/dev/kmem` across x86-64 builds",
+          "Hardware page-table walkers failed to record physical frame numbers inside level-1 page-table entries on multi-core chips",
+          "The processor TLB ignored virtual address bits `[47:39]` whenever an unprivileged thread executed aligned 64-bit loads",
+          "Transient loads read supervisor memory into cache before the privilege fault retired, leaking bytes via timing"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does **Kernel Page-Table Isolation (KPTI)** mitigate Meltdown while failing by itself to stop all **Spectre** (Kocher et al. 2019) transient-execution attacks?",
+        "options": [
+          "KPTI unmaps kernel pages in user mode (blocking Meltdown), whereas Spectre speculatively reads victim-mapped memory",
+          "Because KPTI permanently disables L1 instruction caches while leaving L2 data caches globally shared across hardware threads",
+          "Because Spectre relies strictly on heap buffer overflows inside user-space C parsers rather than speculative CPU execution",
+          "Because KPTI is implemented solely on bare-metal ARM Cortex-M microcontrollers lacking hardware virtual memory"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Linux credential and file-descriptor security semantics (Kerrisk 2010), what concrete confused-deputy hazard occurs if a privileged daemon opens a sensitive configuration file descriptor without `O_CLOEXEC` and later calls `fork()` + `execve()` to launch an unprivileged helper binary?",
+        "options": [
+          "The Linux kernel immediately unmounts the root filesystem to prevent inconsistent inode reference counts across child processes",
+          "The unprivileged helper binary fails dynamic linking against `libc` whenever open descriptor numbers exceed 2",
+          "The open FD survives `execve()`, giving the unprivileged child ambient access to the privileged file",
+          "Calling `execve()` without `O_CLOEXEC` automatically restores the child process's effective UID back to its saved set-UID 0"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "When evaluating a **CHERI / CHERIoT** hardware capability sandbox against a pure WebAssembly SFI runtime on embedded/systems targets, what primary trust-boundary advantage does CHERI offer?",
+        "options": [
+          "CHERI eliminates the need for any operating system bootloader, cryptographic root of trust, or firmware verification layer",
+          "CHERI guarantees mathematically zero electromagnetic or DRAM row-buffer timing covert channels across co-resident threads",
+          "CHERI deploys on unmodified legacy x86-32 silicon with zero ISA, compiler, or memory-tag hardware extensions",
+          "Silicon enforces fine-grained pointer bounds per load/store without trusting an optimizing JIT verifier"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In `CHU-6S5`'s comparative systems benchmarks, which trade-off accurately orders `seccomp-bpf`, WebAssembly (`wasmtime`), and Firecracker microVMs from **lowest boundary-crossing latency** to **strongest multi-tenant kernel isolation**?",
+        "options": [
+          "`seccomp-bpf` / in-process Wasm SFI (lowest latency, shared host kernel) < Firecracker microVM (higher overhead, dedicated guest kernel + hardware VM boundary)",
+          "Firecracker microVM (lowest crossing latency, shared host address space) < `seccomp-bpf` (dedicated hardware hypervisor boundary per syscall)",
+          "All three isolation mechanisms exhibit identical nanosecond crossing latency and identical Trusted Computing Base line counts",
+          "`seccomp-bpf` provides strictly stronger multi-tenant kernel-bug isolation than a KVM hardware-virtualized Firecracker microVM"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In a `CHU-6S5` `Prove`-phase verification of a clean-room Rust/C FFI isolation wrapper, why does running deterministic concurrency checking (`loom`, ThreadSanitizer, Miri) complement rather than duplicate the Rust borrow checker?",
+        "options": [
+          "Because Rust's static borrow checker analyzes exclusively interpreted Python test harnesses and skips compiled `.rs` modules",
+          "The borrow checker cannot verify `unsafe` blocks, raw C FFI pointers, or cross-thread lock-ordering invariants",
+          "Because Miri and ThreadSanitizer formally prove complete absence of microarchitectural Spectre cache side channels on x86-64",
+          "Because `loom` automatically rewrites every multi-threaded lock into lock-free single-core polling loops at compile time"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In Aditya Sood's (*Empirical Cloud Security*, 2021/2023) multi-tenant cloud measurement framework paired with `CHU-6S5` Week 12, why do theoretical hypervisor-isolation proofs frequently fail to prevent real-world cloud tenant compromises?",
+        "options": [
+          "Because commercial cloud hypervisors disable hardware page-table translation and run all guest VMs in flat real mode",
+          "Because hyperscale cloud providers prohibit TLS 1.3 and hardware AES-NI instructions across tenant virtual network interfaces",
+          "Control-plane misconfigurations, IAM role chains, and metadata SSRF bypass isolation without hypervisor bugs",
+          "Because multi-tenant cloud control planes execute directly inside unprivileged browser WebAssembly tabs"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6S5` mandate **Tier 0 (zero AI assistance)** strictly for all weekly paper critiques and Shadow Program Committee deliberations while permitting audited **Tier 1** scaffolding for prototype test harnesses?",
+        "options": [
+          "Because Tier 1 audited workflows prohibit committing Rust or C prototype source code into institutional Git repositories",
+          "Because local Prometheus models are technically unable to tokenize academic two-column systems papers",
+          "Because EU AI Act Article 5 forbids reading peer-reviewed computer-science publications on networked student laptops",
+          "To prevent comprehension erosion where students echo LLM summaries instead of dissecting TCB assumptions"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In a Linux `chroot()` jail configured without dropping `CAP_SYS_CHROOT` and without properly closing open directory file descriptors outside the jail (Kerrisk 2010, Ch. 18), why does `chroot()` fail as a security containment boundary?",
+        "options": [
+          "A privileged process (or outside directory FD) escapes via nested `chroot()` and repeated `chdir(\"..\")`",
+          "Calling `chroot()` encrypts the host root filesystem with a null key, exposing raw kernel swap pages to user space",
+          "The `chroot()` syscall disables TCP networking sockets globally and strips all SELinux MAC labels from the host",
+          "Invoking `chroot()` promotes all spawned child threads directly into supervisor ring 0 with full hardware I/O privileges"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What exact conceptual parallel links MIT's modernized systems-security curriculum (`CaMeL`, Debenedetti et al. 2025) to Saltzer and Schroeder's 1975 capability-isolation doctrine?",
+        "options": [
+          "Both architectures abolish virtual memory protection in favor of shared global mutable string buffers across all processes",
+          "Both replace ambient authority with explicit capability-tagged flows blocking ungranted privilege use",
+          "Both rely strictly on passive TCP clock-skew monitoring rather than enforcing inline execution boundaries",
+          "Both forbid deterministic policy enforcement in favor of purely probabilistic anomaly scoring at runtime"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "During Week 15's `Litigate` phase, a clean-room systems prototype audit uncovers an actively exploited kernel/sandbox boundary flaw in a shipped European digital product after **11 September 2026**. Which statutory notification sequence under **EU CRA (Reg. (EU) 2024/2847) Art. 14** applies alongside Linux Foundation CVD?",
+        "options": [
+          "A single voluntary annual cybersecurity summary submitted only after the 2035 post-quantum transition deadline",
+          "A 4-hour classification filing with zero subsequent technical update or final corrective-measure report",
+          "24h early warning, 72h vulnerability notification, and final report within 14 days of a corrective measure",
+          "A mandatory 90-day silent embargo prohibiting any notification to ENISA or the national CSIRT until full patch adoption"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In **Android Verified Boot (AVB)** and TrustZone KeyStore architectures (Elenkov 2014), what specific security property does cryptographic hash-tree (`dm-verity`) verification of system partitions enforce?",
+        "options": [
+          "It filters social-engineering and phishing SMS messages automatically inside the cellular baseband processor",
+          "It mathematically guarantees that every third-party mobile app installed from an app store is compiled from memory-safe Rust",
+          "It randomizes the smartphone's hardware Wi-Fi and cellular identifiers on every single radio frame transmission",
+          "It blocks offline tampering with OS/vendor partitions at boot and read time via a hardware root of trust"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In David Wheeler's **Diverse Double-Compiling (DDC)** defense against Ken Thompson's *Trusting Trust* compiler backdoor, what requirement is strictly necessary to detect a self-reproducing trojan embedded inside a suspect compiler binary `C`?",
+        "options": [
+          "Compile the compiler source twice using an independent trusted compiler `T` (free of `C`'s trojan) and verify bit-for-bit identity of stage-2 outputs",
+          "Recompile the compiler source code ten consecutive times using exclusively the suspect compiler binary `C` under `-O3` optimization",
+          "Execute the suspect compiler `C` inside an ephemeral Docker container without comparing output binary digests against an independent toolchain",
+          "Strip all ELF debug symbols from `C` and verify that its file size matches the original vendor download page"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When triaging newly disclosed systems vulnerabilities inside a `CHU-6S5` Detection-as-Code workflow, why do modern SOC practitioners prioritize **CISA KEV + confirmed internal exposure** over raw CVSS base score sorting alone?",
+        "options": [
+          "Because CVSS v3/v4 base formulas completely exclude kernel memory-corruption and privilege-escalation flaws from severity scoring",
+          "Raw CVSS measures theoretical severity without active exploitation (KEV) or whether the vulnerable code path is actually reachable internally",
+          "Because CISA KEV restricts catalog entries strictly to network vulnerabilities scoring an exact CVSS base score of 10.0",
+          "Because EU Cyber Resilience Act Art. 14 legally prohibits enterprise SOC teams from computing CVSS scores during triage"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "On an x86-64 system using standard 4-level paging (`4 KiB` pages: bits `[11:0]` = page offset, `[20:12]` = PT index, `[29:21]` = PD index, `[38:30]` = PDPT index, `[47:39]` = PML4 index), extract the exact decimal **PDPT index** (bits `[38:30]`, integer in `0..511`) for the 64-bit virtual address `0x00007F2A4C813456`. Enter an exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a 64-bit CHERI hardware capability system using `128`-bit (`16`-byte) capability words, hardware maintains exactly `1` out-of-band validity tag bit for every `128` data bits in DRAM. Compute the exact size of the tag memory (in **MiB**, where `1 GiB = 1024 MiB`) required to protect `4 GiB` (`4096 MiB`) of main DRAM. Enter an exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A processor features a `32 KiB` (`32,768`-byte), `8`-way set-associative L1 data cache with `64`-byte cache lines (`6` offset bits `[5:0]`, `6` set-index bits `[11:6]`). Compute the exact decimal **cache set index** (an integer in `0..63`) mapped by physical address `0x1A4B3C80`. Enter an exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A synthetic Tartarus workload spends `25%` of its baseline runtime inside kernel syscall crossings and `75%` in unaffected user-space execution. Enabling Kernel Page-Table Isolation (KPTI) plus retpoline increases the syscall-crossing duration by a factor of `1.60` (`+60%` slower crossings) while leaving user-space runtime unchanged. Compute the exact overall end-to-end execution-time overhead percentage \\(\\left(\\frac{T_{\\text{new}}}{T_{\\text{old}}} - 1\\right) \\times 100\\%\\), rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a passive TCP-timestamp clock-skew measurement (Zalewski 2005 lineage), an observer monitors a Tartarus target over exactly `20,000` seconds of reference time and observes a cumulative drift of `+1.50` seconds relative to the observer's reference clock. Compute the target host's clock skew in **parts per million (`ppm`)** as an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Trust-Boundary Dissection & Clean-Room Paper-to-Kernel Prototype Crucible",
+    "brief": "Execute the CHU-6S5 Five-Phase Signature Lab by selecting one foundational or 2025–2026 frontier systems-security paper from the seminar syllabus and building, verifying, breaking, hardening, and reviewing a minimal clean-room trust-boundary prototype inside HeavenForge's air-gapped **Tartarus** bare-metal range and offline **Foundry** environment. In the Build phase, engineer an auditable clean-room isolation prototype (`<= 1,500` LOC of Rust `no_std`/ userspace or C17 plus eBPF/seccomp)—such as a capability-scoped `seccomp-bpf`/Landlock broker, a Rust/C FFI parser isolation wrapper with explicit `unsafe` boundary contracts, a synthetic TDX/SEV-SNP remote-attestation quote verifier, or a Wasm/SFI policy gate—paired with an explicit machine-readable TCB/assumption manifest and structured eBPF/audit telemetry hooks. In the Prove phase, express permission transitions as a finite state machine or Kani/Verus property specification proving non-escalation under stated assumptions, run deterministic concurrency and memory checks (`loom`, ThreadSanitizer, Miri) to rule out `CVE-2025-68260`-class races, and audit Foundry dependency closures and syscall latency. In the Break phase, swap prototypes inside isolated Tartarus VMs to shatter unstated assumptions via TOCTOU pointer re-reads, ambient-descriptor confused-deputy escapes, passive timing/clock-skew metadata leaks (Zalewski 2005), and operational log-parser drift blind spots. In the Defend phase, patch architectural root causes (immutable kernel-copied arguments, `O_CLOEXEC`/`close_range`, strict Rust ownership), deliver a Git-versioned Deming PDCA Everything-as-Code bundle (`Detection-as-Code` Sigma/eBPF rules, `Response-as-Code`, and `SOP-as-Code` prioritized via CISA KEV + confirmed exposure), and seal the build under SLSA v1.2 Build L3 plus Source L3/L4 two-party review. In the Litigate phase, author two S&P/SOSP-grade Shadow PC reviews and an EU CRA Art. 14 plus Linux Foundation CVD disclosure dossier.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/isolation_proto.rs",
+      "spec/tcb_assumptions.yaml",
+      "tests/concurrency_invariants.rs",
+      "dac/sigma_ebpf_and_sop.yaml",
+      "reviews/shadow_pc_and_cra_cvd.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: auditable <=1,500 LOC clean-room isolation prototype, explicit TCB manifest, and eBPF/audit telemetry hooks",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: state-machine/property non-escalation invariants, loom/Miri concurrency checks, and minimal-TCB build audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible Tartarus assumption break (TOCTOU, confused deputy, passive metadata leak, or telemetry drift)",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: architectural root-cause patch, PDCA Detection/Response/SOP-as-Code bundle, and SLSA v1.2 Build L3 + Source L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: two S&P/SOSP-grade Shadow PC reviews and EU CRA Art. 14 plus Linux Foundation CVD disclosure dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

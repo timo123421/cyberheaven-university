@@ -1,0 +1,381 @@
+{
+  "code": "PHY-231",
+  "title": "Electromagnetism & Circuits",
+  "program": "eac",
+  "semester": 3,
+  "discipline": "PHY",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/eac/phy-231/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A slot of length 5 cm in a metal enclosure acts as a half-wavelength slot antenna. Using c = 3.0 x 10^8 m/s, at what frequency does it resonate, f = c / (2 l)?",
+      "options": [
+        "6.0 GHz, because the resonant frequency equals c divided by the slot length",
+        "12 GHz, because shorter slots always resonate at four times the frequency of a 10 cm slot",
+        "3.0 GHz, from f = c / (2 l) with l = 0.05 m",
+        "1.2 GHz, because the speed of light in the enclosure is reduced by the dielectric"
+      ],
+      "answer": 2,
+      "explanation": "f = 3.0e8 / (2 x 0.05) = 3.0e9 Hz. Seams and apertures of this size leak or let in radiation near this band, so shielding must be checked for every gap, not just for the wall material."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A transmission line with characteristic impedance Z0 = 50 ohm is terminated by a load ZL = 200 ohm. What is the voltage reflection coefficient and what does it imply?",
+      "options": [
+        "Gamma = (ZL - Z0)/(ZL + Z0) = 0.6; most of the incident voltage amplitude is reflected, causing ringing and emissions",
+        "Gamma = ZL / Z0 = 4; the load amplifies the incident wave beyond the source amplitude and returns more power than was sent",
+        "Gamma = 0; the line is matched and no signal energy returns to the source",
+        "Gamma = -0.6; the line is shorted so that the whole incident wave returns with inverted polarity"
+      ],
+      "answer": 0,
+      "explanation": "(200 - 50)/(200 + 50) = 0.6. Mismatch produces reflections that distort signals and radiate, and the same relation explains why probes need proper termination."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A real 10 nF decoupling capacitor has a parasitic series inductance of 2 nH. What is its self-resonant frequency, f = 1/(2 pi sqrt(L C))?",
+      "options": [
+        "About 3.56 MHz, since the parasitic inductance is ignored in the resonance formula",
+        "About 356 MHz, because the capacitor value is entered in picofarads instead of nanofarads",
+        "About 224 MHz, because the 2 pi factor is omitted from the resonance formula",
+        "About 35.6 MHz, above which the part behaves as an inductor and no longer decouples"
+      ],
+      "answer": 3,
+      "explanation": "sqrt(2e-9 x 1e-8) = 4.47e-9, so f = 1/(2 pi x 4.47e-9) = 35.6 MHz. Power-delivery networks combine capacitor values and placements so that impedance stays low across the whole band."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "The skin depth of copper at 100 MHz is about 6.6 micrometres. What is it at 10 MHz, given that delta scales as 1/sqrt(f)?",
+      "options": [
+        "About 0.66 micrometres, because skin depth shrinks as the frequency falls and the field is confined closer to the surface",
+        "About 20.9 micrometres, since skin depth grows by the square root of ten when the frequency drops tenfold",
+        "About 209 micrometres, because skin depth is inversely proportional to the frequency",
+        "About 66 micrometres, because skin depth grows linearly with the drop in frequency"
+      ],
+      "answer": 1,
+      "explanation": "delta(10 MHz) = 6.6 x sqrt(10) = 20.9 micrometres. A shield only a few skin depths thick already gives strong absorption at GHz frequencies, so leakage is governed by seams and apertures."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A line driver with R = 1 kilohm drives a load capacitance C = 47 pF. What is the RC time constant and why does it matter to security engineering?",
+      "options": [
+        "4.7 ns, because picofarads are converted to nanoseconds with a factor of ten, which reduces the product from 47 to 4.7",
+        "47 microseconds, because the resistance is entered in ohms and the capacitance in nanofarads",
+        "47 ns; it sets the edge rate, which shapes the spectral content of the emanation and the timing margin",
+        "94 ns, because the charging time needs two time constants to reach the logic threshold"
+      ],
+      "answer": 2,
+      "explanation": "tau = 1000 x 47e-12 = 4.7e-8 s = 47 ns. Faster edges radiate more high-frequency energy, and slower edges limit bandwidth, so edge control is an EMC and a leakage mitigation."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which law explains why a changing magnetic flux through a loop probe produces a measurable voltage that tracks a chip's current waveform?",
+      "options": [
+        "Gauss's law for magnetism, because the net magnetic flux through a closed surface is zero, which says nothing about induction",
+        "Ohm's law only, because the probe voltage equals the current times its resistance",
+        "Faraday's law of induction, emf = -dPhi/dt, so the probe output tracks the rate of change of current",
+        "Coulomb's law only, because the force between charges generates the probe voltage"
+      ],
+      "answer": 2,
+      "explanation": "A near-field loop probe is a Faraday-law sensor, so its output is proportional to the rate of change of the current through the target, which carries data-dependent activity."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A research result showed that low-frequency magnetic fields produced by CPU activity can penetrate a Faraday cage. What is the physics reason?",
+      "options": [
+        "Faraday cages block everything, so the report must have used a defective enclosure and an unusual probe",
+        "Light travels through metal, so the field passes through unobstructed gaps",
+        "Radio waves are slower than magnetic fields, so they arrive after the shield closes",
+        "Skin depth is larger than the wall at very low frequency, so conductive shields barely attenuate magnetic fields"
+      ],
+      "answer": 3,
+      "explanation": "Skin depth grows as frequency drops, so thin copper or aluminium offers little absorption at a few tens of hertz, and magnetic shielding uses high-permeability alloys instead."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What is the purpose of a feedthrough filter capacitor where a cable enters a shielded enclosure?",
+      "options": [
+        "To increase the price of the enclosure by adding a component that is not strictly needed and must be certified",
+        "To divert high-frequency conducted noise to the enclosure wall so cables do not carry emissions through the shield",
+        "To amplify the signal that enters the enclosure so that the receiver sees stronger data",
+        "To act as a battery that keeps the enclosure powered if the external supply fails"
+      ],
+      "answer": 1,
+      "explanation": "A conductor that penetrates a shield acts as an antenna. Filtering at the boundary prevents conducted noise from carrying emanations out or interference in."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What did the AirHopper research (Guri et al., 2014) demonstrate conceptually?",
+      "options": [
+        "Software on an isolated computer could modulate display emissions so that a nearby FM receiver demodulates data",
+        "That Wi-Fi is fast enough to transfer files out of any shielded room without detection by the monitoring staff",
+        "That monitors are always secure because their cables are shielded against emissions",
+        "That phones emit light which can be recorded by a camera pointed at the keyboard"
+      ],
+      "answer": 0,
+      "explanation": "The work used a display cable as an unintentional FM transmitter. It motivates zoning, shielding and the control of radio receivers near high-assurance systems."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Ampere's law with Maxwell's displacement-current term, curl B = mu0 J + mu0 eps0 dE/dt, is essential for what physical prediction?",
+      "options": [
+        "Static electric charges only, which produce no changing fields and therefore cannot radiate energy away from a conductor",
+        "Gravity waves that propagate through the vacuum at the speed of light",
+        "Electromagnetic waves, which propagate even without conduction current, and thus radiated emanations",
+        "Chemical bonding between conductor atoms that determines the skin depth in shields"
+      ],
+      "answer": 2,
+      "explanation": "The displacement term couples changing electric and magnetic fields and yields wave solutions with speed 1/sqrt(mu0 eps0), the foundation of both radio communication and unintended radiation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which factor most limits the real-world shielding effectiveness of an otherwise solid metal enclosure at GHz frequencies?",
+        "options": [
+          "The relative permeability of the wall metal alone, since high-permeability walls always shield all frequencies equally well",
+          "Seams, gaps, apertures and cable penetrations that act as slot antennas",
+          "The wall conductivity at DC, because the shielding effectiveness at GHz frequencies is set by the DC resistance of the box",
+          "The thickness of the wall, because the absorption loss of a thin wall is always the limiting factor at GHz frequencies"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What is the total shielding effectiveness of a metal wall composed of?",
+        "options": [
+          "Only reflection loss, since the absorbed power is negligible for thin walls in every frequency band",
+          "Only absorption loss, since reflection from a metal surface is negligible compared with the penetration depth",
+          "Only the wall thickness, because conductivity and permeability cancel in the sum of all loss terms",
+          "Reflection loss plus absorption loss plus a multiple-reflection correction, in decibels"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Kirchhoff's current law is applied to a node in a power-delivery network. What does it say?",
+        "options": [
+          "The sum of currents entering a node equals the sum leaving it",
+          "The voltage across every branch of the node is zero at all times",
+          "Currents cancel at random so the net current at a node varies with the frequency",
+          "The resistance of a node is constant, so currents split equally between branches"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "A parallel RLC network is excited by a current step from a chip. What happens when the damping is too low?",
+        "options": [
+          "The voltage never changes, because the capacitors hold the charge on the rail",
+          "The resistor disappears from the circuit, which removes the load of the target from the supply",
+          "The rail rings at the resonant frequency, causing droop that can modulate emissions and open fault windows",
+          "The current becomes constant, so the rail voltage settles within one clock period"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which probe type is best for localising a source on a board using near-field magnetic coupling?",
+        "options": [
+          "A small shielded magnetic loop probe, scanned over the board and calibrated on a VNA",
+          "A thermometer pressed against the package, which measures heat but not field strength",
+          "A light meter held over the board, which responds to visible radiation only and ignores fields",
+          "A tape measure, which gives the trace length but not the emitted field"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A shunt resistor in the ground return of a target is used to measure supply current. Which property is essential?",
+        "options": [
+          "High inductance, so that the voltage across it is large for each current step",
+          "Low inductance and a small, well-characterised resistance in a short loop, to keep bandwidth",
+          "A large capacitance in parallel, which averages the current pulses over the clock cycle and the loop",
+          "A random value, since the calibration is performed in software afterwards"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "The capacitance of a parallel-plate capacitor is C = eps A / d. What happens to C when the separation d is halved?",
+        "options": [
+          "It is halved, because capacitance is proportional to the separation of the plates",
+          "It is unchanged, because capacitance depends only on the plate area",
+          "It doubles, because capacitance is inversely proportional to the separation",
+          "It quadruples, because the field between the plates scales with the inverse square of the distance"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In the context of the historical TEMPEST concept, what is the goal of emission security?",
+        "options": [
+          "To make computers faster by removing the shielding of high-speed buses and enclosures",
+          "To publish source code of hardware designs for independent review",
+          "To control compromising emanations so they cannot be intercepted and decoded at a distance",
+          "To increase WiFi range by amplifying the unintentional radiation of the board"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Lenz's law ensures what about an induced current in a closed loop?",
+        "options": [
+          "It flows in a direction that opposes the change in flux that produced it",
+          "It always aids the flux change, which makes the induced current grow without bound",
+          "It is zero, because the loop is closed and the net voltage around it vanishes",
+          "It is random, because thermal noise in the loop dominates the induced emf"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why are differential signalling and twisted pairs used for sensitive links?",
+        "options": [
+          "They look neat in the cable tray and are easier to route inside the chassis than coaxial cable",
+          "Common-mode noise couples equally and is rejected, and the emitted fields of the two currents cancel",
+          "They are cheaper than coaxial cable and need no termination at either end",
+          "They make data faster by halving the propagation delay of each conductor"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "The impedance of an ideal capacitor at angular frequency omega is Z = 1/(j omega C). What happens as frequency increases?",
+        "options": [
+          "The magnitude increases, because the capacitor stores more charge per cycle",
+          "The magnitude is constant, because the capacitance does not depend on frequency",
+          "The magnitude decreases, so a capacitor passes high frequencies more easily",
+          "The capacitor becomes a resistor, since reactive effects vanish at high frequency"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which measurement uses a vector network analyser to characterise a probe or filter?",
+        "options": [
+          "Time-domain jitter of the clock, which is measured only with an oscilloscope",
+          "The static resistance of the connector, which is measured with a multimeter",
+          "The thermal noise voltage of the amplifier, which depends on bandwidth alone",
+          "Scattering parameters such as S11 and S21 as a function of frequency"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which EU framework requires equipment placed on the market to meet electromagnetic compatibility essential requirements?",
+        "options": [
+          "The EMC Directive 2014/30/EU, which sets essential requirements for emissions and immunity",
+          "The Dual-Use Regulation, which governs export authorisations of listed items only",
+          "The GDPR, which governs the processing of personal data by the manufacturer",
+          "The Treaty on European Union, which sets product requirements directly for each device in the Union"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A dipole radiates most efficiently when its length is about what fraction of the wavelength?",
+        "options": [
+          "One thousandth of the wavelength, since small antennas radiate best",
+          "About one half of the wavelength, the resonant half-wave dipole length",
+          "Ten times the wavelength, since long antennas capture more energy",
+          "One hundredth of the wavelength, where the radiation resistance is highest"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What is the correct defender response when a near-field scan shows a strong workload-dependent emission line from a trace on the synthetic target board?",
+        "options": [
+          "Document and publish a recipe for recovering data from the board's emissions for other labs to reproduce",
+          "Switch off the oscilloscope and archive the data without further analysis",
+          "Mitigate at the source with filtering or edge control, add shielding, then rescan to quantify the reduction",
+          "Ignore it, since lab targets are not subject to emission-security rules"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A half-wavelength slot antenna has a gap of 10 cm (0.10 m). Using c = 3.0 x 10^8 m/s, compute its resonant frequency f = c / (2 l) in gigahertz."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A 50 ohm transmission line is terminated by a 150 ohm load. Compute the voltage reflection coefficient Gamma = (ZL - Z0)/(ZL + Z0) as a dimensionless decimal."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A capacitor of C = 100 nF has a parasitic inductance L = 1 nH. Compute its self-resonant frequency f = 1/(2 pi sqrt(L C)) in megahertz, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the skin depth of copper at 1.0 GHz using delta = sqrt(2/(omega mu0 sigma)) with omega = 2 pi f, mu0 = 4 pi x 10^-7 H/m and sigma = 5.8 x 10^7 S/m. Give the result in micrometres, rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A driver with resistance R = 500 ohm drives a capacitive load C = 20 pF. Compute the time constant tau = R C in nanoseconds."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Near-Field EM Emanation, Power-Rail Filtering & Faraday Shielding Bench",
+    "brief": "Build, calibrate and defend a three-part electromagnetic bench in the air-gapped Silicon Lab and shielded chamber, using only a faculty-issued synthetic microcontroller target and never anyone else's device. Construct a shielded magnetic loop probe from semi-rigid coax and characterise its S11 and S21 response with a vector network analyser, a synthetic switching target with a precision shunt and a student-designed multi-stage LC power-delivery filter, and a modular Faraday test enclosure with swappable gaskets, filtered feedthroughs and calibrated apertures. Prove the skin-depth and shielding-effectiveness budget for the enclosure, the transfer function and self-resonance behaviour of the filter, and the reflection and aperture-leakage relations for your seams. Break your own design by scanning near-field emission lines that follow the workload, opening apertures to measure leakage and exciting rail resonance on the synthetic target. Defend through remediation: edge-rate control, filtering, gasket and seam repair and layout changes, and show quantified attenuation after the fix, with uncertainties. Litigate with a compliance memo covering EMC Directive 2014/30/EU, honest metrology reporting and how this evidence supports the ABET basic-science requirement.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "data/vna_sweeps/",
+      "src/near_field_scan.py",
+      "notebooks/shielding_budget.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: calibrated loop probe, synthetic target with PDN filter and Faraday test enclosure",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: skin-depth shielding budget, filter transfer function and seam leakage relations",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible near-field scans, aperture leakage and rail-resonance measurements",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: edge-rate control, filtering, seam repair and quantified attenuation with uncertainty",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EMC compliance and ABET evidence memo",
+        "weight": 10
+      }
+    ]
+  }
+}

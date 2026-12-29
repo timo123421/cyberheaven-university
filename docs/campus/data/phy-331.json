@@ -1,0 +1,381 @@
+{
+  "code": "PHY-331",
+  "title": "Semiconductor & Photonics Lab",
+  "program": "eac",
+  "semester": 5,
+  "discipline": "PHY",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/eac/phy-331/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Germanium has a bandgap of Eg = 0.66 eV. Using hc = 1240 eV nm, what is the longest wavelength it can absorb by band-to-band transitions, lambda_c = hc / Eg?",
+      "options": [
+        "About 940 nm, because germanium has half the bandgap energy of silicon",
+        "About 1879 nm, so germanium detectors reach well beyond the limit of silicon photodiodes",
+        "About 3760 nm, because the bandgap energy must be doubled to convert it to a wavelength",
+        "About 660 nm, since the wavelength in nanometres equals the bandgap in millielectronvolts"
+      ],
+      "answer": 1,
+      "explanation": "1240 / 0.66 = 1879 nm. Photons with longer wavelength carry less energy than the gap and are mostly transmitted, so material choice sets the spectral window of both detectors and optical fault injection."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A lens with numerical aperture NA = 0.65 focuses 532 nm light. What is the diffraction-limited spot diameter using d = 1.22 lambda / NA?",
+      "options": [
+        "About 532 nm, the wavelength itself, because focusing cannot narrow a beam below one wavelength",
+        "About 818 nm, the wavelength divided by the numerical aperture without the 1.22 factor",
+        "About 2.0 micrometres, because the numerical aperture is entered as half its value in the formula",
+        "About 1.0 micrometre, which limits how precisely an optical fault can be aimed at a chip feature"
+      ],
+      "answer": 3,
+      "explanation": "1.22 x 532 / 0.65 = 998 nm. Modern transistors are far smaller, so optical fault injection affects regions, not individual devices, unless special optics are used."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In n-type silicon at room temperature with intrinsic concentration ni = 10^10 cm^-3 and donor concentration Nd = 10^15 cm^-3, what is the minority hole concentration p0 = ni^2 / Nd?",
+      "options": [
+        "10^5 cm^-3, because the mass-action law gives p0 = ni^2 / Nd",
+        "10^25 cm^-3, because the intrinsic concentration is multiplied by the donor concentration",
+        "10^15 cm^-3, because the minority holes are as numerous as the donor atoms",
+        "10^10 cm^-3, because doping does not change the intrinsic hole concentration"
+      ],
+      "answer": 0,
+      "explanation": "The mass-action law gives n p = ni^2, so p0 = 10^20 / 10^15 = 10^5 cm^-3. Doping lifts the majority carriers and suppresses the minority ones by the same factor."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Light enters an absorbing slab with absorption coefficient alpha = 0.003 per micrometre. What fraction of intensity is transmitted after x = 300 micrometres, I/I0 = exp(-alpha x)?",
+      "options": [
+        "0.100, one minus alpha x, which treats the absorption as a linear loss",
+        "0.223, which corresponds to an exponent of 1.5, as if the slab were 500 micrometres thick",
+        "0.407, because exp(-0.9) is the fraction left after an exponent alpha x of 0.9",
+        "0.900, the product alpha x itself, which is not a transmitted fraction"
+      ],
+      "answer": 2,
+      "explanation": "The exponent is 0.003 x 300 = 0.9, so the transmitted fraction is e^-0.9 = 0.407. Absorption depth sets how much light reaches the active layer from the front or back of a die."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "The LaserShark work (Kuhnapfel et al., ACSAC 2021, pp. 796-811) used which physical effect and what link performance?",
+      "options": [
+        "Ultrasound through the power cord at one bit per second, bypassing the optical windows entirely and any enclosure",
+        "A radio side channel at 1 Mbps over one meter, using the clock harmonics of the device",
+        "A thermal covert channel at 10 kbps over two meters, using the heat of the status LED",
+        "LEDs also work as photodiodes, so a laser can send data to an air-gapped device: about 18 kbps in, 100 kbps out, over 20 m"
+      ],
+      "answer": 3,
+      "explanation": "Every LED is a p-n junction that also generates photocurrent. The research showed bidirectional optical communication with a device through a window, so air-gap policies must cover LEDs and line of sight."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why can an LED wired to a GPIO pin also act as a light detector?",
+      "options": [
+        "It cannot, because an LED only emits light and has no sensitivity to incoming photons at any wavelength",
+        "It is a p-n junction: photons above the gap create electron-hole pairs, giving a measurable photocurrent",
+        "LEDs contain a built-in microphone that converts light flicker into an electrical signal",
+        "LEDs contain a small battery that charges slowly when the room lights are switched on"
+      ],
+      "answer": 1,
+      "explanation": "Photodiode action is the reverse of light emission in the same junction. The detection is weak and slow but sufficient for kilobit-rate signalling with a bright, narrow beam."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does the power-up state of an SRAM cell give a physically unclonable function?",
+      "options": [
+        "Random threshold mismatch biases each cell to 0 or 1, giving a repeatable chip-specific fingerprint",
+        "SRAM is encrypted at the factory with a key derived from the wafer position of the die",
+        "All SRAM cells are identical, so the start-up state is determined by the supply ramp only and is the same on all chips",
+        "The start-up state is chosen by the user through the boot loader, which writes a seed"
+      ],
+      "answer": 0,
+      "explanation": "Dopant fluctuations make each cross-coupled inverter pair slightly asymmetric. Intra-chip distance is small and inter-chip distance is near 50 percent, which allows key derivation with error correction."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which continuous health tests does NIST SP 800-90B require for a hardware noise source?",
+      "options": [
+        "Frequency tests of the output, which compare the dominant spectral line with the sampling clock of the digitiser",
+        "Weight tests, which count the ones in each byte and reject outputs that differ by more than one from the mean",
+        "The repetition count and adaptive proportion tests, which detect stuck or biased sources at run time",
+        "Only a one-time factory test, since the noise source cannot change after manufacturing"
+      ],
+      "answer": 2,
+      "explanation": "A noise source can fail silently with ageing, temperature or an attack. Online health tests raise an alarm so the generator stops releasing bits that are no longer random."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What did Skorobogatov and Anderson (CHES 2002) show with optical fault induction?",
+      "options": [
+        "Light can never affect chips, because the package blocks all radiation in the visible range and the near-infrared",
+        "Light on a decapsulated chip induces photocurrents that can flip bits or alter instruction behaviour",
+        "Chips are immune to light, since the substrate is grounded and the metal layers shield the junctions",
+        "Only batteries are affected by light, which accelerates their discharge in the field"
+      ],
+      "answer": 1,
+      "explanation": "The photoelectric effect in silicon creates transient currents that can set or reset cells. Defences include metal shields, sensors, redundancy and active meshes."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A program has 36 ECTS of mathematics and statistics and 10 ECTS of physics. At CHU's ratio of 2 ECTS per US credit hour, how many US credit hours of mathematics and basic science is that, and does it meet the 30 credit hours of the accreditation criteria?",
+      "options": [
+        "46, because ECTS credits and US credit hours are numerically identical",
+        "92, because one ECTS corresponds to two US credit hours",
+        "30, which meets the accreditation expectation for mathematics and basic sciences",
+        "23, which is 7 credit hours short of the 30 required, so 14 further ECTS are needed"
+      ],
+      "answer": 3,
+      "explanation": "46 ECTS is 23 US credit hours, so the program falls 7 credit hours (14 ECTS) short of the 30 US credit hours required, which the optional physics dual-track closes."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which statement about a reverse-biased p-n junction is correct?",
+        "options": [
+          "It conducts a large forward current, because the junction barrier is lowered by the applied voltage and carriers flow",
+          "It becomes a resistor with a value set by the doping concentration of the n-side",
+          "A depletion region blocks majority carriers, leaving a small leakage current that rises with light and heat",
+          "It stops obeying the laws of semiconductor physics once the breakdown field is reached"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why must a hardware entropy source be sampled and conditioned rather than used directly?",
+        "options": [
+          "Raw noise may be biased and correlated, so conditioning and health tests are needed to produce full-entropy output",
+          "Raw noise is always perfect, so conditioning would only reduce the available entropy",
+          "Conditioning adds entropy by mixing the noise with a pseudorandom sequence from the clock, which makes the output unpredictable",
+          "Sampling at the bandwidth of the source would reveal the key to anyone who measures the supply current"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What does the Fermi-Dirac distribution describe?",
+        "options": [
+          "The mean free path of carriers at a given electric field in the depletion region of the junction",
+          "The probability that an electronic state of energy E is occupied at temperature T",
+          "The speed of light in a semiconductor as a function of the doping concentration",
+          "The weight of electrons in the conduction band as a function of temperature"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which Class-1 enclosed bench practice makes the optical experiments in this lab safe?",
+        "options": [
+          "Wearing safety goggles only while the beam is visible, with the enclosure left open for alignment",
+          "An open bench with dimmed room lights, using a Class 4 laser for faster measurements",
+          "Reflective optical components placed at eye level, so that the alignment can be checked by sight during the measurement",
+          "An interlocked light-tight enclosure with sources below 0.5 mW and IEC 60825-1 Class 1 classification"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "The inter-chip Hamming distance of an ideal PUF response is close to what value?",
+        "options": [
+          "About 50 percent of the bits, so that different chips are distinguishable",
+          "0 percent, so that every chip returns exactly the same response to the challenge it receives",
+          "100 percent, so that two chips always return complementary responses",
+          "25 percent, because half of the bits are fixed by the layout of the array"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What is the effect of temperature on a PUF's intra-chip (repeatability) Hamming distance?",
+        "options": [
+          "None at all, because the transistor thresholds are fixed by the process and stay constant over temperature and supply voltage corners",
+          "Marginal cells flip with temperature and supply voltage, raising the error rate, so error correction is needed",
+          "It sets it to 100 percent, because all cells flip to the same state at high temperature",
+          "It encrypts the response with a key derived from the die temperature of the chip"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A MOSFET operates in subthreshold. What is the dominant current behaviour?",
+        "options": [
+          "Linear in gate voltage, because the channel conductance is proportional to the overdrive voltage",
+          "Constant, because the drain current is limited by the series resistance of the contacts",
+          "Exponential in gate voltage, giving the high sensitivity to threshold variation that PUFs exploit",
+          "Zero in all cases, because the channel is fully depleted below the threshold voltage"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In which situation does backside infrared fault injection become attractive compared with front-side?",
+        "options": [
+          "Dense front metal layers block light, while silicon is transparent to near-infrared from the backside",
+          "When the die is painted black, because paint increases the absorption of the laser",
+          "When the chip is unpowered, since photocurrents need no supply to flip memory cells",
+          "Never, because backside access always destroys the substrate before the measurement"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which design technique detects an optical or voltage fault by comparing redundant computations?",
+        "options": [
+          "A larger heat sink on the package, which reduces thermal noise in the logic",
+          "A metal lid over the die, which blocks light but does not compare any results",
+          "A voltage regulator with a lower output ripple, which lowers the supply noise",
+          "Dual-modular redundancy with a comparator and an alert path for mismatches"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Shot noise in a photodiode with average current I over bandwidth B scales how?",
+        "options": [
+          "Linearly with the bandwidth only, independent of the photocurrent of the diode and of its dark current",
+          "It is zero, because a reverse-biased photodiode has no random current fluctuation",
+          "As the square root of I times B, set by the discreteness of charge, a floor for optical detection",
+          "As the inverse of the photocurrent, so the noise falls when a brighter beam reaches the detector"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the purpose of the NIST SP 800-90B min-entropy estimate?",
+        "options": [
+          "To measure the speed of the noise source in bits per second under load and temperature",
+          "A conservative bound on the unpredictability per sample, used to size conditioning and output rate",
+          "To compress the raw samples before they are stored in the entropy pool",
+          "To authenticate the noise source to the operating system at boot time"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A window or optical port on an air-gapped enclosure is reviewed. Which control addresses the LED-photodiode channel?",
+        "options": [
+          "No action is needed, because a window cannot transmit information into a closed device and the LEDs are only status indicators",
+          "Tinted paint on the window, which removes visible light but not the infrared",
+          "Add sound masking to the room, which hides the acoustic emissions of the device",
+          "Remove line of sight, use opaque covers or diffusers on status LEDs, and keep equipment away from windows"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What does the refractive index n describe in a waveguide?",
+        "options": [
+          "The weight of the waveguide material per unit length of the fibre",
+          "How much slower light travels in the medium, c/n, which sets guiding by total internal reflection",
+          "The temperature of the core, which determines the attenuation at 1550 nm in dB per kilometre",
+          "The voltage needed to switch the modulator that feeds the waveguide"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which measurement distinguishes thermal-generated carriers from photo-generated carriers in a diode characterisation?",
+        "options": [
+          "Comparing dark and illuminated I-V curves at controlled temperature, so that photocurrent adds a shift",
+          "Measuring only the forward I-V curve in the dark, which does not involve any light-generated carriers",
+          "Measuring the capacitance at zero bias with a meter, which gives the junction area but not the carrier origin",
+          "Measuring the package temperature under illumination without any electrical measurement of the diode"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under EU Dual-Use Regulation (EU) 2021/821, why should a lab check classification before exporting a laser or optical detector module?",
+        "options": [
+          "None is needed, because optical components are consumer goods outside the control lists",
+          "Only for software, because photonic hardware is covered by product safety rules alone and not by export rules",
+          "Some lasers, detectors and photonic components are in Annex I and may need authorisation by performance",
+          "Only when the module is shipped by air, since the carrier performs the classification"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Compute the cutoff wavelength of silicon, lambda_c = hc / Eg, using hc = 1240 eV nm and Eg = 1.12 eV. Give the result in nanometres, rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the diffraction-limited focal spot diameter d = 1.22 lambda / NA for a wavelength lambda = 1064 nm and numerical aperture NA = 0.5. Give the result in nanometres, rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In n-type silicon with ni = 10^10 cm^-3 and donor concentration Nd = 10^16 cm^-3, compute the minority hole concentration p0 = ni^2 / Nd in cm^-3 (enter the plain number)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Light traverses an absorber of thickness x = 200 micrometres with absorption coefficient alpha = 0.005 per micrometre. Compute the transmitted fraction I/I0 = exp(-alpha x) as a decimal, rounded to 3 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An accreditation audit totals 25 ECTS of mathematics, 14 ECTS of statistics, 16 ECTS of physics and 5 ECTS of documented embedded physics. At CHU's ratio of 2 ECTS per US credit hour, compute the combined mathematics and basic-science US credit hours."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Silicon Entropy, Photonic Reciprocity & Optical-Tamper Metrology Bench",
+    "brief": "Build and characterise a physical silicon-and-photonics bench in the air-gapped Silicon Lab, using only synthetic educational targets and a Class-1 enclosed optical setup, never a third party's device. Construct a physical entropy and PUF module that digitises an avalanche or ring-oscillator noise source with continuous health tests and collects chip-unique SRAM or oscillator PUF responses across temperature and supply corners, together with an interlocked light-tight optical rig of low-power LEDs and photodiodes for reciprocity, photocurrent and tamper-sensor measurements. Prove the carrier-statistics, junction and Beer-Lambert relations you rely on, derive the optical link budget of an LED-photodiode channel of the kind studied in the LaserShark paper, and bound entropy with a min-entropy estimate. Break your own bench in controlled measurements: bias and temperature drift of the entropy source, PUF bit-error growth, LED reverse-photocurrent detection of a modulated beam and photocurrent response to a controlled low-power illumination of a test die. Defend by remediation with conditioning, health tests, error correction, optical covers, light sensors and a measured improvement with uncertainty. Litigate by documenting IEC 60825-1 safety, Dual-Use Regulation screening, and how the data supports the ABET mathematics and basic-science requirement.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "data/entropy_runs/",
+      "src/puf_analysis.py",
+      "notebooks/optical_link_budget.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: entropy and PUF module and interlocked Class-1 optical bench",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: carrier, junction, Beer-Lambert, link-budget and min-entropy derivations",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible entropy drift, PUF error, reciprocity and photocurrent measurements",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: conditioning, health tests, ECC, optical covers and sensors with quantified gain",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: IEC 60825-1 safety, export screening and ABET evidence dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

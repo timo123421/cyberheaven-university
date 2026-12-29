@@ -1,0 +1,381 @@
+{
+  "code": "SYS-221",
+  "title": "Distributed Systems, Cloud Control Planes & Zero-Trust",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-2/sys-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What does the Fischer-Lynch-Paterson (FLP) impossibility theorem establish for an asynchronous distributed network subject to even a single unannounced crash failure?",
+      "options": [
+        "Consensus requires at least 4f+1 nodes even without Byzantine faults, because crashes cannot be detected",
+        "No deterministic protocol guarantees both safety and liveness under one crash fault in asynchrony",
+        "Byzantine fault tolerance is strictly impossible even in fully synchronous networks with signatures",
+        "Leader election always terminates within O(log n) message rounds regardless of message delays"
+      ],
+      "answer": 1,
+      "explanation": "FLP proves that in a purely asynchronous model with even one crash fault, every deterministic consensus protocol admits an infinite non-terminating execution; practical protocols like Raft preserve safety unconditionally and regain liveness under partial synchrony via randomized timeouts."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In the Raft consensus protocol, why is a newly elected leader prohibited from committing log entries from previous terms merely by observing that they are replicated on a majority of servers?",
+      "options": [
+        "Previous-term entries are automatically deleted from every follower log whenever a new election completes",
+        "An old-term entry on a majority can still be overwritten, so commit one from the current term",
+        "Raft requires unanimous replication across all N nodes before any entry can ever be committed",
+        "Followers cannot append entries from different terms to the same log under any circumstance"
+      ],
+      "answer": 1,
+      "explanation": "Raft's classic Figure 8 counterexample shows that an entry from an older term stored on a majority can still be overwritten by a subsequent leader unless the current leader commits an entry from its own term, which then indirectly commits all preceding entries by Log Matching."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does Practical Byzantine Fault Tolerance (PBFT) require \\(N \\ge 3f + 1\\) replicas to tolerate \\(f\\) Byzantine (arbitrarily malicious) nodes in a partially synchronous network?",
+      "options": [
+        "Each Byzantine node can forge SHA-256 hashes with probability one third",
+        "PBFT runs three separate Raft clusters in parallel and cross-checks their committed log prefixes",
+        "Quorums of size \\(N-f\\) must intersect in at least \\(f+1\\) nodes, so one is honest",
+        "Three phases of broadcast each need a distinct leader, so three f plus one replicas are required"
+      ],
+      "answer": 2,
+      "explanation": "Two quorums of size \\(N - f\\) intersect in at least \\(N - 2f\\) nodes; requiring \\(N - 2f \\ge f + 1\\) guarantees at least one honest node in every quorum intersection, yielding \\(N \\ge 3f + 1\\)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In a Kubernetes control plane, why is direct unauthorized access to the `etcd` cluster equivalent to full cluster-admin compromise?",
+      "options": [
+        "etcd executes container images directly on the host kernel alongside the kubelet runtime",
+        "etcd acts as the BGP border router for all ingress traffic entering the cluster network",
+        "etcd holds all objects, RBAC, and Secrets, so write access means cluster admin",
+        "etcd stores compiled Linux kernel modules for worker nodes and signs them at boot time"
+      ],
+      "answer": 2,
+      "explanation": "Every Kubernetes control-plane decision reads from `etcd`; anyone with read/write access to `etcd` can extract secrets, mint ClusterRoleBindings, or modify admission policies, making mTLS isolation and KMS v2 envelope encryption critical."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What core security property does SPIFFE/SPIRE provide to workloads running in dynamic Kubernetes and multi-cloud environments?",
+      "options": [
+        "Static IP-range firewall rules that replace TLS across internal cluster networks entirely",
+        "Permanent ten-year root certificates embedded inside container base images for every workload",
+        "Automatic Byzantine fault tolerance for stateless HTTP microservices behind a service mesh",
+        "Short-lived X.509/JWT SVIDs issued by attestation, with no static secrets or IP trust"
+      ],
+      "answer": 3,
+      "explanation": "SPIRE attests node and workload properties (e.g., Kubernetes pod UID, ServiceAccount, namespace) and continuously rotates short-lived SVIDs via the local Workload API, eliminating static secret sprawl and IP-based trust assumptions."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under NIST SP 800-207 Zero Trust Architecture (ZTA), what are the distinct roles of the Policy Engine (PE), Policy Administrator (PA), and Policy Enforcement Point (PEP)?",
+      "options": [
+        "PE decides, PA brokers sessions, and PEP enforces each connection in the data plane",
+        "All three components merge into one perimeter NAT gateway that trusts the internal subnet",
+        "The PEP authors enterprise governance policies while the PE encrypts disk volumes at rest",
+        "The PA bypasses authentication for workloads located inside the corporate RFC 1918 subnet"
+      ],
+      "answer": 0,
+      "explanation": "NIST SP 800-207 decouples control-plane decision logic (PE) and session brokerage (PA) from the inline data-plane enforcer (PEP), ensuring every request is authenticated and authorized independently of network location."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In Kubernetes RBAC hardening, why is granting `create` on `pods` (or `impersonate` on `serviceaccounts`) in a privileged namespace a severe privilege-escalation risk even without granting `cluster-admin`?",
+      "options": [
+        "create pods automatically disables Linux namespaces on the host for every scheduled container",
+        "Pod creation lets an actor mount powerful tokens or hostPath unless PSA constrains it",
+        "create pods exposes etcd on TCP port 80 through the default kube-proxy ingress mapping",
+        "Kubernetes RBAC does not evaluate the create verb for pods in privileged namespaces at all"
+      ],
+      "answer": 1,
+      "explanation": "Kubernetes RBAC permissions compose transitively: pod creation combined with permissive Pod Security standards or high-privilege ServiceAccounts allows indirect credential theft and node escape unless constrained by Restricted Pod Security Admission and minimal RBAC scopes."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why do modern eBPF-based Kubernetes CNI dataplanes (such as Cilium) enforce security policies using cryptographic/cluster workload identities rather than raw IP-table CIDR chains?",
+      "options": [
+        "Because ephemeral pods churn IP addresses rapidly, whereas identity-aware eBPF maps enforce O(1) L3/L4/L7 policies tied to verified workload labels and mTLS/SPIFFE identities",
+        "Because eBPF disables TCP checksums to improve throughput",
+        "Because IPv4 addresses cannot be routed inside Kubernetes clusters",
+        "Because Cilium replaces Raft consensus inside `etcd`"
+      ],
+      "answer": 0,
+      "explanation": "Identity-based eBPF maps avoid massive O(N) iptables rule churn and close race windows caused by rapid pod IP reuse, integrating cleanly with mTLS and L7 Envoy/eBPF policy enforcement."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the CAP theorem and PACELC framework, how does a Raft-backed key-value store like `etcd` behave during a network partition separating a minority of nodes from the majority?",
+      "options": [
+        "The minority partition elects a second leader that commits linearizable transactions locally",
+        "Both partitions independently accept conflicting writes and merge them later via last-write-wins",
+        "The entire cluster halts permanently until every node is manually formatted",
+        "It chooses Consistency over Availability (CP): the minority partition refuses writes (and linearizable reads) while the majority partition continues serving consistent state"
+      ],
+      "answer": 3,
+      "explanation": "Raft enforces strict quorum intersections (`majority`) to preserve linearizability: a minority partition cannot reach quorum and rejects writes, preventing split-brain state divergence."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does SPIFFE trust-domain federation exchange signed Trust Bundles (JWKS / X.509 roots) rather than sharing a single global private CA signing key across organizations?",
+      "options": [
+        "Because each trust domain retains sovereign private-key control and blast-radius isolation while permitting mutual cryptographic verification across domain boundaries",
+        "Because sharing a private key violates TCP port limits",
+        "Because federation eliminates the need to verify certificate expiration times",
+        "Because X.509 certificates cannot encode URI SANs across domains"
+      ],
+      "answer": 0,
+      "explanation": "Trust-bundle federation lets independent trust domains rotate and revoke their own roots without exposing private signing material, bounding the blast radius of any single-domain CA compromise."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Raft, which two invariants jointly guarantee the State Machine Safety property (no two servers apply different commands at the same log index)?",
+        "options": [
+          "Randomized DNS TTLs and TCP slow-start congestion control applied",
+          "Election Safety, Leader Append-Only, Log Matching, and Leader Completeness together",
+          "PBFT three-phase commit combined with Lamport timestamps but without any quorum requirement",
+          "Static leader pinning combined with the assumption of unbounded network synchrony across all links"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does an even-numbered Raft cluster of `4` nodes offer NO higher crash-fault tolerance than a `3`-node cluster while actually lowering availability?",
+        "options": [
+          "Raft forbids even cluster sizes at compile time, so a four-node deployment cannot be started at all",
+          "A 4-node cluster switches automatically to Byzantine mode, which doubles the per-entry commit latency",
+          "A 4-node cluster still needs 3 votes (tolerates one crash) and can split 2-vs-2 with no quorum",
+          "etcd replicates writes only to odd-numbered nodes, so the fourth node never receives log entries"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In PBFT, what prevents a Byzantine primary from equivocating (sending conflicting requests with the same sequence number \\(n\\) and view \\(v\\) to different honest replicas)?",
+        "options": [
+          "TLS transport encryption between the client and the primary stops any equivocation on sequence numbers at the application layer",
+          "The Pre-Prepare phase alone suffices, because honest replicas trust the primary unconditionally within a view",
+          "Prepared needs matching Pre-Prepare plus \\(2f\\) Prepares; quorum intersection blocks conflicting digests",
+          "Periodic manual restart of all replicas every 60 seconds resets the sequence-number space safely"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What security purpose do Kubernetes Validating and Mutating Admission Controllers (and CEL `ValidatingAdmissionPolicy`) serve in a hardened cloud control plane?",
+        "options": [
+          "They accelerate container image layer decompression on worker node disks through parallel unpacking",
+          "They replace Raft consensus inside etcd with a faster leaderless protocol for configuration objects",
+          "They decrypt outbound TLS traffic from application pods",
+          "They intercept authenticated API requests before persistence and reject non-compliant manifests"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In a SPIFFE ID formatted as `spiffe://prod.chu.example/ns/payments/sa/ledger`, what do the components represent?",
+        "options": [
+          "Trust domain prod.chu.example, then the workload path identifying the attested workload",
+          "An HTTPS endpoint URL that must be publicly reachable over DNS for SVID validation to succeed",
+          "A static symmetric pre-shared key encoded in Base64 and mounted into every pod filesystem",
+          "A Kubernetes node IP address and kernel version string used to bind the workload to a host"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "How does SPIRE minimize the operational window of a stolen X.509-SVID private key without requiring fragile online CRL/OCSP checks on every microservice RPC?",
+        "options": [
+          "Storing the private key inside unencrypted Kubernetes ConfigMaps so it can be revoked centrally by the API",
+          "Banning TLS certificate expiration fields so that revocation is performed only through manual CRL pushes",
+          "Sharing one identical SVID across every pod in the cluster",
+          "Short TTL SVIDs (15 min to 1 hour) auto-rotated via the Workload API bound exposure"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which attack vector is mitigated by enforcing Kubernetes Pod Security Standards at the `Restricted` profile across application namespaces?",
+        "options": [
+          "Blocks privileged containers, hostPID/hostNetwork, root UID, and risky capabilities",
+          "Grover quantum search against AES-256 keys protecting the control-plane serving certificates in transit",
+          "BGP route hijacking on upstream transit providers that carry traffic",
+          "Distributed denial of service against public authoritative DNS servers serving the cluster domain name"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does linearizable read servicing in Raft (e.g., `etcd` `ReadIndex`) require the leader to confirm its leadership with a quorum before replying, rather than simply reading its local state machine?",
+        "options": [
+          "Followers delete committed entries after every heartbeat, so the leader's state machine is the only copy",
+          "Raft leaders do not maintain an in-memory state machine, so they must consult followers to read",
+          "A stale partitioned leader may not know of a newer leader, so quorum confirmation is required",
+          "Linearizable reads must write a new disk snapshot on every query to freeze the state machine"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When combining Kubernetes ServiceAccount projected bound tokens (OIDC/JWT) with SPIRE node and workload attestation, what defense-in-depth improvement is achieved over legacy static Kubernetes Secret tokens?",
+        "options": [
+          "Kubernetes no longer requires RBAC authorization rules once workloads present SPIFFE identities",
+          "Tokens become audience- and time-bound and tied to attestation, not eternal secrets in etcd",
+          "Container images no longer need cryptographic signature verification",
+          "Worker nodes no longer need TLS to contact kube-apiserver once projected tokens are enabled for pods"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In a zero-trust service mesh enforcing mTLS with SPIFFE identities, what happens if an attacker compromises a low-privilege frontend pod and attempts to query the internal `payments-db` service directly?",
+        "options": [
+          "The connection succeeds automatically because both pods share the same VPC CIDR block",
+          "SPIRE revokes every certificate in the entire trust domain immediately",
+          "Raft consensus halts until the frontend pod is manually deleted",
+          "Even though the frontend holds a valid cluster SVID, the L7/mTLS Policy Enforcement Point rejects the connection because the frontend SPIFFE ID is not authorized in `payments-db`'s least-privilege policy"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why is `kubelet` anonymous authentication (`--anonymous-auth=true`) combined with permissive authorization (`AlwaysAllow`) a critical control-plane hardening failure?",
+        "options": [
+          "It slows down container image pulls from OCI registries",
+          "It breaks DNS resolution inside CoreDNS",
+          "It allows unauthenticated network callers reaching the kubelet API port (10250) to inspect pods and execute commands inside running containers on that worker node",
+          "It disables Raft log compaction in `etcd`"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the EU Digital Operational Resilience Act (DORA) and NIS2, why do financial and essential entities map cloud control-plane single points of failure and ICT third-party concentration risk?",
+        "options": [
+          "Because correlated control-plane outages, shared KMS failures, or hyperscaler concentration can simultaneously impair critical business functions, requiring documented exit strategies, resilience testing, and multi-zone/provider risk controls",
+          "Because NIS2 mandates replacing Raft with PBFT on all public web servers",
+          "Because DORA prohibits running Kubernetes in European data centers",
+          "Because cloud providers automatically assume all regulatory fine liability under EU law"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a Kubernetes cluster, why should `etcd` peer and client communications use a dedicated Certificate Authority distinct from the general workload/application CA?",
+        "options": [
+          "To prevent compromise of an application certificate-signing workflow from minting certificates trusted by `etcd` or `kube-apiserver`",
+          "Because TLS 1.3 forbids using the same CA for more than 10 hosts",
+          "To eliminate the need for encryption at rest on `etcd` disks",
+          "Because `etcd` cannot parse standard X.509 v3 certificates"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In the PACELC theorem, what trade-off does the `ELC` clause capture during normal operation when there is NO network partition (`E = Else`)?",
+        "options": [
+          "Encryption versus Logging Cost",
+          "Latency (`L`) versus Consistency (`C`): enforcing strong cross-region synchronous replication adds round-trip latency even in the absence of partitions",
+          "Election timeouts versus Log Compression",
+          "Entropy versus Linearizability Checking"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "What is the minimum total number of nodes (\\(2f + 1\\)) required in a Raft consensus cluster to tolerate up to \\(f = 2\\) simultaneous crash failures while preserving both safety and liveness?"
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "What is the minimum total number of replicas (\\(3f + 1\\)) required in a PBFT consensus cluster to tolerate up to \\(f = 2\\) Byzantine (malicious) faults?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a `7`-node Raft cluster, what is the minimum majority quorum size (\\(\\lfloor N/2 \\rfloor + 1\\)) of nodes that must persist a log entry before the leader can safely commit it?"
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a `10`-node PBFT cluster configured to tolerate \\(f = 3\\) Byzantine replicas, what is the quorum size (\\(2f + 1 = N - f\\)) required for `Prepare` and `Commit` certificates?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A SPIRE server issues workload X.509-SVIDs with a strict `15`-minute TTL. How many consecutive non-overlapping SVID lifetimes fit into one `24`-hour day?"
+      },
+      {
+        "id": "e20",
+        "type": "mcq",
+        "prompt": "During a Raft cluster split where a `5`-node `etcd` cluster partitions into a `2`-node side containing the old leader and a `3`-node side containing three followers, what happens next?",
+        "options": [
+          "The old leader continues committing writes locally on the 2-node side while the 3-node side stays frozen",
+          "The 3-node majority elects a new leader in a higher term and commits new writes, while the partitioned 2-node minority cannot reach quorum (3) and rejects writes until healed",
+          "All 5 nodes erase their write-ahead logs to restore consistency",
+          "Both partitions elect leaders and accept divergent writes permanently"
+        ]
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Tartarus Zero-Trust Kubernetes Control Plane & Consensus Hardening Crucible",
+    "brief": "In this capstone Open Campus assignment, you will architect, verify, fault-inject, harden, and document an isolated synthetic Kubernetes control plane and Raft consensus cluster inside your local Tartarus sandbox (e.g., kind/k3s + local Raft simulator + SPIRE dev server). First (Build), deploy a multi-namespace synthetic workload topology backed by a 5-node simulated Raft state machine, explicit Kubernetes RBAC manifests, Pod Security Admission (`Restricted`), and SPIFFE/SPIRE short-lived SVID workload identities (`15`-minute TTL). Second (Prove), state and verify the quorum intersection invariants for both Raft (`2f+1`) and PBFT (`3f+1`), demonstrate why linearizable reads require `ReadIndex` quorum checks, and model your zero-trust authorization matrix against NIST SP 800-207 (PE/PA/PEP separation). Third (Break), execute controlled synthetic resilience and misconfiguration audits: induce a 2-vs-3 asymmetric network partition in your Raft simulator (verifying minority write rejection and majority liveness) and test a deliberately misconfigured sandbox namespace lacking Pod Security Admission / least-privilege RBAC to trace lateral-movement blast radius without targeting any external systems. Fourth (Defend), remediate every control-plane gap using Restricted Pod Security Admission, `ValidatingAdmissionPolicy`, separate `etcd`/workload CAs, identity-based Cilium/mTLS deny-by-default policies, and automated SPIRE SVID rotation. Fifth (Litigate), produce a DORA and NIS2 operational-resilience and ICT third-party concentration assessment documenting failover RTO/RPO evidence, KMS key-control sovereignty, and audit trails.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "raft_fault_trace.json",
+      "spire_policy.yaml",
+      "k8s_rbac_audit.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Working isolated 5-node Raft simulator, K8s RBAC/PSA manifests, and SPIRE SVID configuration",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Formal Raft/PBFT quorum-intersection proofs, ReadIndex justification, and NIST 800-207 mapping",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: Reproducible 2-vs-3 split-brain fault trace and synthetic RBAC/PSA blast-radius audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Complete remediation with Restricted PSA, ValidatingAdmissionPolicy, mTLS/eBPF deny-by-default, and SVID rotation",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Thorough DORA/NIS2 control-plane resilience, KMS sovereignty, and concentration-risk dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

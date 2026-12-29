@@ -1,0 +1,387 @@
+{
+  "code": "CHU-6S1",
+  "title": "Paper Replication & Artifact Evaluation",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/seminars/chu-6s1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under ACM Artifact Review and Badging v1.1, what exact methodological boundary separates the *Results Reproduced* badge from the *Results Replicated* badge?",
+      "options": [
+        "Results Reproduced certifies that the original code compiles cleanly inside a container, whereas Results Replicated certifies that the paper and datasets have been archived permanently under a versioned DOI",
+        "Results Reproduced means an independent team obtains the main claims using the authors' artifacts, whereas Results Replicated requires an independent team to achieve them using independently built artifacts",
+        "Results Reproduced applies strictly to mechanized Lean 4 or Rocq 9.3.0 proof scripts verified offline, whereas Results Replicated applies exclusively to empirical machine-learning evaluations",
+        "Results Reproduced and Results Replicated are interchangeable labels awarded automatically whenever an artifact satisfies Artifacts Evaluated — Functional during peer review"
+      ],
+      "answer": 1,
+      "explanation": "ACM v1.1 distinguishes repeatability (same team, same setup), reproducibility (different team, same experimental setup/author artifacts), and replicability (different team, independently developed experimental setup/clean-room artifacts), exposing bugs baked into author code."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is a `Dockerfile` starting with `FROM ubuntu:24.04` followed by `RUN apt-get update && apt-get install -y gcc` fundamentally non-reproducible over time even when the `Dockerfile` itself is archived with a DOI?",
+      "options": [
+        "Linux OCI runtimes refuse to execute unprivileged container layers built from Debian-derived base images unless every system binary is statically linked against musl libc",
+        "Archival repositories strip ELF symbol tables and compiler debug headers automatically whenever a `Dockerfile` is bundled alongside a conference artifact appendix",
+        "Mutable floating image tags and rolling upstream package mirrors resolve to different binary packages and timestamps across future builds",
+        "The GNU `gcc` toolchain disables deterministic code generation whenever invoked inside a container image lacking an active interactive terminal session"
+      ],
+      "answer": 2,
+      "explanation": "Floating tags (`ubuntu:24.04`) and unpinned `apt-get update` pull shifting upstream package versions and non-deterministic metadata. Declarative purely functional closures (Dolstra's Nix model) pin every derivation input by cryptographic hash to eliminate environment drift."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Daniel Arp et al.'s USENIX Security 2022 taxonomy of ten pitfalls in ML for computer security, what exact methodological defect occurs when a malware classifier is evaluated using random 80/20 k-fold cross-validation across three years of timestamped samples?",
+      "options": [
+        "Temporal data snooping leaks future malware families into training folds, artificially inflating apparent AUC",
+        "Random stratified partitioning collapses the effective test sample size below the minimum degrees of freedom required to compute unbiased ROC curves or F1 scores",
+        "K-fold cross-validation mathematically forces non-linear tree ensembles and deep neural networks to converge toward identical linear decision boundaries across folds",
+        "Mixing three calendar years of binary samples invalidates standard precision and recall definitions whenever benign traffic exceeds 50% of the corpus"
+      ],
+      "answer": 0,
+      "explanation": "Security data evolves adversarially over time. Random k-fold splitting leaks future variants into training folds (temporal snooping), hiding concept drift. Strict chronological train/validation/test splits and time-decay curves are required for realistic evaluation."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In SLSA v1.2, why does achieving **Build L3** alone fail to prevent a single compromised maintainer from secretly inserting a biased preprocessing filter into a paper's replication repository before build execution?",
+      "options": [
+        "SLSA v1.2 Build L3 omits cryptographic provenance signatures over compiled outputs and records only human-editable build logs submitted by the author",
+        "SLSA v1.2 Build L3 applies strictly to compiled C and Rust binaries and excludes interpreted Python or Nix evaluation scripts from isolated build attestation",
+        "SLSA v1.2 Build L3 only verifies container digest hashes at runtime and requires external commercial HSM key escrow to authenticate Git commit trees",
+        "Build L3 proves isolated build provenance for whatever source entered the pipeline, whereas blocking unilateral source tampering requires Source L4 two-party review"
+      ],
+      "answer": 3,
+      "explanation": "SLSA v1.2 defines Build Track L0–L3 and Source Track L1–L4. Build L3 faithfully builds and attests whatever source revision is checked out; Source L3 (continuous technical controls) and Source L4 (mandatory two-party review) govern source-branch integrity."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "When auditing a formally verified systems-security artifact written in Lean 4 or Rocq 9.3.0 for a Shadow AEC, why is observing `exit code 0` from `lake build` or `coqc` insufficient to certify soundness?",
+      "options": [
+        "The archive may still rely on custom unchecked axioms, admitted proof stubs, vacuous preconditions, or unverified FFI extraction glue",
+        "Exit status 0 from `lake build` or `coqc` confirms only that source files parsed cleanly into abstract syntax trees without executing the proof checker kernel",
+        "Modern Lean 4 and Rocq kernels automatically discard failing lemmas during batch compilation and report success unless strict warning-as-error flags are supplied",
+        "Interactive theorem provers cannot verify finite 64-bit modular arithmetic properties without delegating every proof obligation to an external unverified SMT oracle"
+      ],
+      "answer": 0,
+      "explanation": "A clean build status does not disclose trusted assumptions. Reviewers must invoke the kernel's axiom auditor (`#print axioms` / `Print Assumptions`), inspect specification definitions for vacuity, and audit the Trusted Computing Base (TCB) extraction boundary."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which environment variable standardized by the Reproducible Builds project (Lamb & Zacchiroli 2022) instructs compliant compilers and archivers to clamp embedded build timestamps to a deterministic epoch value?",
+      "options": [
+        "`REPRO_BUILD_LOCK_HASH`",
+        "`SOURCE_DATE_EPOCH`",
+        "`LC_NUMERIC_EPOCH_PIN`",
+        "`NIX_FREEZE_CLOCK_UTC`"
+      ],
+      "answer": 1,
+      "explanation": "`SOURCE_DATE_EPOCH` defines a canonical Unix timestamp that compliant compilers, linkers, and packaging tools substitute for the host wall-clock time so independent builds produce bit-for-bit identical archives across hosts and dates."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A replication paper reports a `1.4%` F1 improvement over a baseline across 15 benchmark datasets using a single fixed seed (`seed=42`) and no uncertainty intervals. Which audit protocol directly tests whether the reported gain is statistically robust?",
+      "options": [
+        "Re-executing the unmodified author binary three consecutive times with `seed=42` on the same GPU node to verify zero bit-level floating-point variance across runs",
+        "Converting all model weights from FP32 to FP16 precision under `seed=42` and checking whether the single-run macro F1 margin remains strictly above 1.0%",
+        "Running independent multi-seed sweeps with bootstrap confidence intervals, effect sizes, and Holm-Bonferroni correction",
+        "Dropping the three lowest-scoring benchmark subsets from the table so that variance across the remaining twelve datasets narrows around the reported mean"
+      ],
+      "answer": 2,
+      "explanation": "Single-seed point differences across many datasets are highly vulnerable to seed cherry-picking and family-wise false positives. Multi-seed replication paired with bootstrap CIs, effect sizes, and Holm-Bonferroni correction distinguishes genuine gains from stochastic variance."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Christian Collberg and Todd Proebsting's landmark 2016 repeatability study of 601 computer systems papers, approximately what fraction of papers could be built and executed within thirty minutes out of the box?",
+      "options": [
+        "Approximately 91.4% (549 of 601 systems papers)",
+        "Approximately 74.2% (446 of 601 systems papers)",
+        "Approximately 4.8% (29 of 601 systems papers)",
+        "Approximately 32.3% (194 of 601 systems papers)"
+      ],
+      "answer": 3,
+      "explanation": "Collberg and Proebsting (CACM 2016) found that only 32.3% of audited systems papers built and ran cleanly within 30 minutes, exposing widespread dependency rot, missing code archives, and undocumented environment requirements that motivated modern AEC badging."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "While replicating a published networking artifact inside Foundry, you uncover a genuine unpatched memory-safety crash in a widely deployed upstream open-source library bundled by the authors. Which handling sequence complies with `CHU-6S1`'s governance doctrine?",
+      "options": [
+        "Publish the full crashing payload and binary diff immediately on a public repository to satisfy open-science transparency ahead of the conference camera-ready deadline",
+        "Isolate a synthetic reproducer in Foundry, notify upstream privately under Linux Foundation CVD embargo, and assess EU CRA Art. 14 / Art. 24(3) duties",
+        "Silently strip the vulnerable library from your replication container and omit the crash from the Shadow AEC dossier so upstream maintainers face no disclosure burden",
+        "Run automated banner scans against public production endpoints to measure real-world deployment prevalence before drafting an advisory memo"
+      ],
+      "answer": 1,
+      "explanation": "Responsible security science pairs isolated Foundry verification with Linux Foundation Coordinated Vulnerability Disclosure (private notice and embargo) and statutory EU CRA assessment, prohibiting both reckless zero-day dumps and unauthorized external scanning."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under VeriContest (May 2026) empirical results cited in `CHU-6S1`, what pattern characterizes frontier LLM performance across `CodeGen`, `SpecGen`, and `ProofGen`, and what governance rule follows for Tier 1 replication scripts?",
+      "options": [
+        "Frontier models achieve 92.18% on formal ProofGen while dropping to 13.95% on CodeGen, requiring human-written boilerplate around AI-synthesized proofs",
+        "Frontier models achieve uniformly above 85% across CodeGen, SpecGen, and ProofGen, allowing audited Tier 1 workflows to skip deterministic test harnesses",
+        "High CodeGen (92.18%) drops sharply on SpecGen (48.31%) and ProofGen (13.95%), requiring signed Tier 1 audit logs and independent deterministic verification",
+        "Frontier models score identically (48.31%) across all three verification tiers, proving that single-attempt prompting suffices for formal specification auditing"
+      ],
+      "answer": 2,
+      "explanation": "VeriContest (May 2026) revealed a steep cliff from single-attempt CodeGen (92.18%) to SpecGen (48.31%) and ProofGen (13.95%). Consequently, `CHU-6S1` mandates signed prompt provenance and independent deterministic verification for all Tier 1 AI-assisted harnesses."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact set of three badge categories is defined in ACM Artifact Review and Badging Version 1.1?",
+        "options": [
+          "Code Compiled & Packaged; Dataset Published Open-Access; Peer Committee Endorsed",
+          "Artifacts Available; Artifacts Evaluated (Functional / Reusable); Results Validated (Reproduced / Replicated)",
+          "SLSA Build L1 Verified; SLSA Build L3 Attested; SLSA Source L4 Reviewed",
+          "Artifacts Archived Permanently; Formal Proofs Machine-Checked; Zero Upstream CVEs Detected"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Eelco Dolstra's purely functional software deployment model underlying Nix, why does every artifact reside at a cryptographic-hash-prefixed path inside `/nix/store`?",
+        "options": [
+          "To encrypt proprietary research binaries at rest so Shadow AEC reviewers cannot inspect compiled symbols outside approved virtual machines",
+          "Because POSIX filesystems forbid dynamic linkers from loading shared libraries located inside `/usr/lib` across isolated Linux namespaces",
+          "To deduplicate compiler intermediate files via lossless block compression across unrelated host partitions during kernel boot",
+          "Each path hashes the complete pinned input closure, eliminating mutable global library drift"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which pairing correctly describes the **Source Track** distinction between `Source L3` and `Source L4` in canonical **SLSA v1.2**?",
+        "options": [
+          "Source L3 enforces continuous technical controls on protected references; Source L4 adds enforced two-party review over protected branches",
+          "Source L3 mandates offline air-gapped Git mirrors updated weekly via signed USB media; Source L4 mandates compiling every commit on two independent CPU ISAs",
+          "Source L3 covers ephemeral isolated build runners emitting signed provenance; Source L4 covers runtime container seccomp profiles in production",
+          "Source L3 mandates permissive open-source licensing for research repositories; Source L4 mandates mechanized Lean 4 proofs for every merged pull request"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Daniel Olszewski et al.'s ACM CCS 2023 reproducibility audit of ML-security papers at Tier-1 venues, which cluster of defects most commonly prevented independent reproduction?",
+        "options": [
+          "Omission of original LaTeX manuscript sources, missing BibTeX DOIs, and non-standard vector plot aspect ratios in conference proceedings",
+          "Absence of dedicated hardware quantum random number generators and enterprise HSM appliances on artifact reviewers' workstations",
+          "Missing datasets or checkpoints, undocumented preprocessing pipelines, unfixed random seeds, and non-hermetic environments",
+          "Author reliance on open-source Linux kernels and Python virtual environments rather than commercial Windows build toolchains"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "During an air-gapped Foundry build comparison with `diffoscope`, two clean builds of the same pinned Nix source tree differ inside a packaged `.tar` archive even with `SOURCE_DATE_EPOCH` set. Which residual host-dependent factor most likely caused the drift?",
+        "options": [
+          "Executing the isolated Foundry container runner with `--network=none` enabled during archive assembly",
+          "Unsorted directory traversal (`LC_ALL` not fixed to `C`) or unnormalized UID/GID/permission tar headers",
+          "Pinning external compiler dependencies with SHA-256 digests instead of SHA-1 hashes inside `flake.lock`",
+          "Running the two verification hosts with differing physical Ethernet MAC addresses despite disabled network interfaces"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A security researcher evaluates a ransomware binary encryption-speed benchmark modeled after Davis / Splunk SURGe (2022) inside `CHU-6S1`. Which experimental design satisfies both methodological rigor and CHU's Safety & Dual-Use Scope?",
+        "options": [
+          "Executing live unmodified ransomware samples directly on a shared campus research VLAN to capture authentic enterprise network latency",
+          "Scraping active extortion portals and public ransom negotiations to estimate cipher throughput analytically without executing local code",
+          "Benchmarking cryptographic throughput on benign synthetic test binaries and sanitized corpora inside air-gapped Foundry sandboxes",
+          "Distributing live encrypted payload corpora to peer Shadow AEC reviewers over public cloud file shares for multi-host timing comparisons"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When replicating a systems-security paper claiming a `14%` server throughput advantage, your Foundry benchmark instead measures a `-3%` regression. Which set lists genuine hardware/OS confounders you must control before declaring the original claim irreproducible?",
+        "options": [
+          "CPU frequency/turbo scaling, NUMA topology, compiler vectorization flags, and kernel speculation mitigations",
+          "Git commit message formatting conventions, Markdown linter version, BibTeX sorting style, and terminal color palette",
+          "PDF figure compression ratios, monitor refresh rate, browser dark-mode rendering, and archive filename capitalization",
+          "DOI registrar resolution latency, conference acceptance rate, and author institutional country code"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When applying nonparametric bootstrap resampling to an empirical cloud measurement dataset comprising 30 repeated latency probes collected inside each of 12 distinct virtual-machine instances, what error occurs if a script resamples individual probes independently instead of resampling at the VM-cluster level?",
+        "options": [
+          "The arithmetic sample mean across all 360 latency probes becomes mathematically undefined under nonparametric resampling",
+          "Nonparametric rank tests such as the paired Wilcoxon signed-rank test refuse to accept continuous floating-point latency measurements",
+          "The resulting 95% bootstrap confidence interval diverges toward infinite width, guaranteeing a false-negative null conclusion",
+          "Ignoring within-VM correlation inflates effective sample size and yields overly narrow confidence intervals"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847), on what exact dates do Art. 14 mandatory vulnerability reporting and Art. 24(3) open-source software steward / full CE conformity obligations take effect?",
+        "options": [
+          "Art. 14 on 2 August 2026; full CE conformity and Art. 24(3) open-source steward duties on 2 December 2027",
+          "Art. 14 on 15 August 2026; full CE conformity and Art. 24(3) open-source steward duties on 2 August 2028",
+          "Art. 14 on 11 September 2026; CE conformity and Art. 24(3) on 11 December 2027",
+          "Both Art. 14 vulnerability notifications and Art. 24(3) stewardship duties entered into full effect on 17 January 2025"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Arp et al.'s (USENIX Security 2022) catalog of ML-security evaluation pitfalls, what is **spurious correlation (shortcut learning)** in an empirical binary or network classifier?",
+        "options": [
+          "High accuracy comes from collection artifacts (e.g., lab IP prefixes or compiler metadata) rather than security semantics",
+          "Fitting feature standardization statistics exclusively on the training partition before applying them to held-out validation samples",
+          "Evaluating both false-positive rate and false-negative rate across chronologically separated operational test windows",
+          "Applying cosine learning-rate annealing across multiple independent training seeds to reduce stochastic gradient variance"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's constitutional M.Sc. FCAD Cross-Track Seminar Pool rules and steady-state oral-assessment capacity model, which statement is strictly accurate?",
+        "options": [
+          "Candidates complete 10 ECTS of seminars strictly inside their primary Track under a steady-state oral capacity model of 31.5 examiner-hours/year",
+          "Cross-Track seminars carry 3 ECTS each and permit substituting automated LLM peer-review summaries for Shadow AEC dossiers",
+          "Candidates complete 30 ECTS of Cross-Track seminars exclusively in Semester 4 after finishing their M.Sc. thesis defense",
+          "4 x 5 = 20 ECTS in Semesters 2–3 with at least one seminar outside primary Track, under a 62.7 examiner-hours/year viva model"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6S1` mandate shipping both a CycloneDX/SPDX Software Bill of Materials (SBOM) and an AI Bill of Materials (AgBOM) inside a hardened `Defend`-phase replication package?",
+        "options": [
+          "To pin cryptographic hashes of software dependencies, pretrained weights, datasets, and Tier 1 AI prompt digests",
+          "Because declarative Nix flakes are technically incapable of recording cryptographic hashes for C compilers or system libraries",
+          "To satisfy EU AI Act Art. 5 biometric emotion-recognition calibration requirements during automated artifact reviews",
+          "To replace executable regression suites, diffoscope proofs, and bootstrap confidence intervals with declarative JSON inventory files"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a Shadow AEC evaluation of a peer team's artifact, the software builds offline and reproduces the paper's claims, yet it hard-codes absolute `/home/alice/` paths, lacks a smoke-test target, and omits documentation of hardware/RAM requirements. Under ACM v1.1, which badging decision is most defensible?",
+        "options": [
+          "Immediately recommend retracting the underlying peer-reviewed scientific paper on grounds of non-reproducible research misconduct",
+          "Withhold Artifacts Evaluated — Reusable until portability, documentation, and smoke-test ergonomics are fixed, while evaluating Functional separately",
+          "Award Results Replicated automatically because the container image compiled cleanly inside an isolated Foundry runner",
+          "Award Artifacts Evaluated — Reusable unconditionally because ACM v1.1 requires only that author scripts run without crashing"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act Digital Omnibus Regulation (EU) 2026/1744, which compliance rule applies to any formative practice tool used inside a university seminar?",
+        "options": [
+          "Webcam-based facial emotion recognition is recommended under Art. 5 to verify authentic student comprehension during practice oral defenses",
+          "European higher-education seminars are fully exempt from Art. 50 transparency disclosures until the Annex I product deadline on 2 August 2028",
+          "Annex III high-risk conformity rules apply strictly to commercial cyber-insurance underwriting models and exclude educational evaluation tools",
+          "Art. 5 bans educational emotion recognition; Art. 50 applies 2 Aug 2026, Art. 50(2) 2 Dec 2026, and Annex III conformity 2 Dec 2027"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6S1` require `make reproduce-all` to regenerate every paper table and figure directly from raw JSON/CSV telemetry outputs rather than permitting manual spreadsheet edits?",
+        "options": [
+          "Because modern LaTeX and Markdown build engines reject static PNG or PDF figures exported from spreadsheet applications",
+          "To preserve end-to-end provenance from execution to published claims, eliminating transcription errors and silent outlier drops",
+          "Because manual CSV inspection violates POSIX file permissions inside read-only Foundry container mounts",
+          "To guarantee mathematically that every replicated benchmark difference yields a two-sided p-value strictly below 0.05"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In a replication audit testing \\(m = 12\\) independent empirical hypotheses at family-wise error rate \\(\\alpha = 0.05\\) using the Holm-Bonferroni step-down procedure, the two smallest p-values \\(p_{(1)}\\) and \\(p_{(2)}\\) have already been rejected. What is the exact adjusted significance threshold \\(\\alpha_{(3)} = \\alpha / (m - 3 + 1)\\) applied to the third smallest p-value \\(p_{(3)}\\)? Enter the exact decimal value (rounded to 4 decimal places)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "An empirical malware classifier audited for Arp et al.'s base-rate fallacy achieves true positive rate \\(\\mathrm{TPR} = 0.99\\) and false positive rate \\(\\mathrm{FPR} = 0.01\\) on a balanced benchmark, but is deployed in a stream where the true malicious base rate is \\(P(M) = 0.002\\) (`0.2%`). Compute the exact Positive Predictive Value (precision) \\(P(M \\mid \\text{Alert})\\) as a percentage (`0` to `100`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Across \\(n = 10\\) independent random seeds in a paired replication study, the observed percentage-point accuracy improvements \\(d_i = \\mathrm{Acc}_{\\text{proposed}, i} - \\mathrm{Acc}_{\\text{baseline}, i}\\) are \\([4.5, -1.5, 3.5, -0.5, 3.5, -0.5, 2.5, 0.5, 1.5, 1.5]\\). Using the sample standard deviation with Bessel's correction (\\(n - 1\\) denominator), compute the paired effect size Cohen's \\(d_z = \\bar{d} / s_d\\), rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "When drawing a single nonparametric bootstrap resample of size \\(n = 20\\) with replacement from an empirical security dataset containing \\(n = 20\\) distinct observations, what is the exact probability that a specific observation \\(x_1\\) is completely omitted (never selected) in that resample? Express your answer as a percentage (`0` to `100`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "During a `diffoscope` bit-for-bit build audit on two Foundry hosts, two archival tarballs are byte-identical everywhere except for an unclamped 32-bit `mtime` header field recorded as `0x6951A03C` on Host A and `0x6951A053` on Host B. Compute the exact Hamming bit distance (number of differing bit positions) between the two builds as an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hermetic Artifact Evaluation & Independent Clean-Room Replication Crucible",
+    "brief": "Execute the complete CHU-6S1 Five-Phase Signature Lab by selecting a peer-reviewed security paper published within the preceding 36 months (IEEE S&P, USENIX Security, ACM CCS, or NDSS) and driving it through hermetic packaging, statistical verification, adversarial ablation, hardening, and regulatory adjudication inside isolated, air-gapped Foundry and Prometheus environments (`--network=none`). In the Build phase, encapsulate all compilers, toolchains, and evaluation scripts inside a pinned Nix flake (`flake.lock`) and reproducible OCI container, sanitizing unavailable or sensitive datasets into SHA-256-pinned synthetic corpora and wiring a one-command deterministic entry point (`make reproduce-all`) alongside a minimal clean-room replica of the paper's core claim. In the Prove phase, establish bit-for-bit build equivalence across two distinct hosts via `diffoscope` (`0` unexplained byte differences), assert strict chronological anti-leakage splits, compute two-sided 95%/99% bootstrap confidence intervals and Holm-Bonferroni adjusted p-values, and audit proof axioms/TCB where applicable. In the Break phase, run ten-seed perturbation sweeps, execute an Arp et al. ten-pitfall audit, challenge the paper against a tuned classical baseline, and stress-test a peer artifact under shifted clocks, non-UTF-8 locales, and read-only mounts. In the Defend phase, patch all drift defects, ship a 5-minute `make smoke` suite, emit complete CycloneDX SBOM and AgBOM manifests, and seal the release under SLSA v1.2 Build L3 provenance plus Source L3/L4 two-party review. In the Litigate phase, compile a Shadow AEC consensus dossier under ACM v1.1 badges, an EU CRA Art. 14 and Art. 24(3) OSS stewardship analysis, an EU AI Act Art. 50/Annex III technical-documentation brief, and a Linux Foundation CVD draft for any uncovered upstream defect.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "flake.nix",
+      "flake.lock",
+      "scripts/reproduce_all.py",
+      "clean_room/replica.py",
+      "attestations/sbom_agbom.json",
+      "aec/shadow_review_dossier.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: air-gapped pinned Nix/OCI pipeline, deterministic make reproduce-all, and clean-room core replica",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: zero-byte diffoscope build proof, anti-leakage assertions, bootstrap CIs, and Holm-Bonferroni stats",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: 10-seed ablation, Arp et al. 10-pitfall audit, stronger baseline test, and peer host-drift stress test",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: zero-drift patching, smoke suite, CycloneDX SBOM/AgBOM, and SLSA v1.2 Build L3 + Source L4 attestations",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: ACM v1.1 Shadow AEC consensus report, CRA Art. 14/24(3) & AI Act brief, and LF CVD memo",
+        "weight": 15
+      }
+    ]
+  }
+}

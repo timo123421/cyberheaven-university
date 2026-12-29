@@ -1,0 +1,382 @@
+{
+  "code": "SEC-321",
+  "title": "Software Supply Chain Security, Provenance & SLSA v1.2",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-3/sec-321/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Which statement correctly describes the structure of SLSA v1.2?",
+      "options": [
+        "A Deploy track replacing Build and Source",
+        "A Build track with levels L0 to L3 and a separate Source track with levels L1 to L4, where Source L3 adds continuous technical controls and Source L4 adds two-party review",
+        "A single Build track with levels L0 to L4",
+        "A single Deploy track with levels L0 to L4 where each level adds one more reviewer, and a Build track that is optional for open-source projects and has no relationship to source-control or review practices"
+      ],
+      "answer": 1,
+      "explanation": "SLSA v1.2 has no Build L4; the Build track spans L0 to L3 and the Source track spans L1 to L4, with two-party review at Source L4."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What does SLSA Build L3 require beyond Build L2 for the build platform?",
+      "options": [
+        "Only that the build runs on a hosted service with a logged audit trail, because provenance signed by the platform is already unforgeable at Build L2 and the extra level concerns reproducible output",
+        "A hardened, isolated build platform where tenants cannot influence signing material and provenance is unforgeable by the build steps",
+        "An internet connection during all builds",
+        "A graphical interface"
+      ],
+      "answer": 1,
+      "explanation": "Build L3 hardens the platform so that user-defined build steps cannot forge provenance or access the signing secrets, which makes provenance trustworthy evidence."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What is the purpose of an SLSA provenance attestation?",
+      "options": [
+        "To list marketing claims",
+        "To encrypt the artifact so that only the intended deployment cluster can read it, with the attestation carrying the decryption key wrapped to the cluster admission controller's public key",
+        "To compress the artifact",
+        "To state verifiably which artifact digest was produced from which source, by which builder, with which inputs, so consumers can verify before use"
+      ],
+      "answer": 3,
+      "explanation": "Provenance binds a subject digest to build inputs and the builder identity, enabling policy verification at deploy time."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What do the Sigstore components Fulcio and Rekor provide in keyless signing?",
+      "options": [
+        "Fulcio issues short-lived certificates tied to an OIDC identity, and Rekor is a public transparency log that records signing events",
+        "Fulcio is a transparency log of signed artifacts and Rekor issues short-lived certificates tied to OIDC identity, so both rely on a long-lived private key held by the project maintainers",
+        "Fulcio stores private keys forever and Rekor deletes logs",
+        "Both are container runtimes"
+      ],
+      "answer": 0,
+      "explanation": "Keyless signing avoids long-lived keys: an ephemeral key is certified by Fulcio and the signature is recorded in the Rekor transparency log for later audit."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why is bit-for-bit reproducible building valuable for supply chain defense?",
+      "options": [
+        "Independent rebuilders can compare digests, so a compromised build environment that injects code produces a mismatch that is detected",
+        "It removes the need for source control",
+        "It hides the build inputs",
+        "It makes the build output smaller by removing debug symbols, which lowers the exposure to compromised toolchains because the artifact contains less code for an attacker to modify"
+      ],
+      "answer": 0,
+      "explanation": "Reproducibility turns trust in a single builder into verification by multiple independent parties."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What does a Verification Summary Attestation (VSA) communicate to a downstream consumer?",
+      "options": [
+        "The color of the logo",
+        "The list of every vulnerability found in the artifact's dependency tree at build time, so downstream consumers need not run their own scanners for any later disclosure",
+        "The size of the repository",
+        "That an artifact was verified against a policy and what SLSA level it met, so consumers need not re-verify the full chain"
+      ],
+      "answer": 3,
+      "explanation": "A VSA summarizes the result of verification by a trusted verifier, reducing repeated verification cost while retaining accountability."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does a Vulnerability Exploitability eXchange (VEX) statement help consumers using an SBOM?",
+      "options": [
+        "It states whether a product is actually affected by a listed vulnerability, reducing noise from non-exploitable findings",
+        "It replaces the SBOM",
+        "It deletes vulnerabilities",
+        "It signs the SBOM with a keyless certificate so that consumers can verify the component list, and thereby proves that none of the listed components is vulnerable at present"
+      ],
+      "answer": 0,
+      "explanation": "VEX adds an exploitability status such as not affected with a justification, which lets teams prioritize real risk."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What attack is mitigated by pinning dependencies by cryptographic digest rather than by a mutable tag?",
+      "options": [
+        "Phishing of users",
+        "Cross-site scripting",
+        "Denial of service on the registry",
+        "Silent replacement of a tag with different content, since a digest identifies exact content"
+      ],
+      "answer": 3,
+      "explanation": "Tags can be moved to point at different content, whereas a digest is a content-addressed identifier."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act, what does Article 24(3) address?",
+      "options": [
+        "Medical device approval",
+        "Export licensing of dual-use goods",
+        "Obligations for open-source software stewards, applicable with full CE obligations from 11 December 2027",
+        "Financial entity incident reporting"
+      ],
+      "answer": 2,
+      "explanation": "Article 24(3) defines the lighter regime for open-source software stewards, with full obligations applying from 11 December 2027."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is a risk of relying on provenance alone without verifying it at admission time?",
+      "options": [
+        "The registry becomes faster",
+        "Nothing meaningful, because every registry already refuses to store any artifact that lacks provenance attached by its builder",
+        "An attacker can deploy an unattested or tampered artifact because no policy gate rejects it",
+        "Signatures expire immediately"
+      ],
+      "answer": 2,
+      "explanation": "Attestations only protect if a verifier enforces policy at deployment; otherwise artifacts without valid provenance still run."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A project enforces signed commits, protected branches, and mandatory review by a second independent human for every change to protected branches. Which Source track level does this most directly describe?",
+        "options": [
+          "Source L4, because two-party review is its distinguishing control",
+          "Source L2, because the hosting platform retains an immutable history and issues provenance for each revision",
+          "Source L1, because version control with signed commits is the control that makes review mandatory",
+          "Source L3, because continuous technical controls on the branch history are the distinguishing feature of the highest level"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A team claims SLSA Build L4. What is the correct response?",
+        "options": [
+          "Ask for a new Build L5",
+          "Correct it: the SLSA v1.2 Build track ends at L3; two-party review belongs to the Source track at L4",
+          "Accept it if the build uses a hermetic platform, because Build L3 in SLSA v1.2 is the first level that includes two-party review and a fourth level is only an alias",
+          "Accept the claim"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "An admission controller verifies a signature but not the identity of the signer or the builder. What attack remains?",
+        "options": [
+          "The cluster restarts",
+          "The signature becomes invalid",
+          "An attacker can sign a malicious artifact with their own valid key; the policy must bind the signature to the expected OIDC identity and builder",
+          "None, because a valid signature already proves that the artifact came from the trusted builder, so checking signer identity or the builder reference adds no further protection at admission time"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Two independent rebuilds of the same commit produce different digests. What is the appropriate action?",
+        "options": [
+          "Disable the check",
+          "Ship either build, since digests of different rebuilds are expected to vary with timestamps and file ordering, and reproducibility only needs to hold within a single builder",
+          "Pick the smaller artifact",
+          "Investigate sources of nondeterminism or tampering, such as timestamps, ordering, and environment, and do not promote until resolved"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A dependency is updated by a transitive package that gains a new maintainer and adds an install script. Which control reduces risk?",
+        "options": [
+          "Remove logging from the package manager and accept all updates automatically after a seven-day cooling period, because a delay is the only control that reliably detects malicious maintainers",
+          "Disable the lock file",
+          "Automatically accept all updates",
+          "Pin by digest, review dependency diffs, disable install scripts where possible, and use a quarantine period with policy checks"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why is a transparency log such as Rekor useful after a signing key identity is compromised?",
+        "options": [
+          "It encrypts artifacts",
+          "It stops all compromises",
+          "It provides an append-only public record so defenders can detect unexpected signing events and scope affected artifacts",
+          "It stores the private signing keys of every identity in an encrypted vault, so that defenders can revoke and reissue them quickly after a compromise has been confirmed"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A Merkle inclusion proof in a transparency log convinces a verifier of what?",
+        "options": [
+          "That the entry is correct",
+          "That the entry is correct and the artifact it refers to is free of malware, since the signed root hash covers the contents of every leaf in the log",
+          "That a specific entry is included in a log with a given signed root, using a logarithmic number of sibling hashes",
+          "That the artifact has no vulnerabilities"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is the best use of an SBOM during an incident involving a newly disclosed library vulnerability?",
+        "options": [
+          "Deleting the SBOM",
+          "Ignoring it until a CVE with a published exploit exists, because component lists contain too many entries to be useful before exploit code is available",
+          "Publishing secrets",
+          "Quickly identify which products and versions include the component, then use VEX status to prioritize remediation"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Under EU CRA Article 14 effective 11 September 2026, what timings apply to an actively exploited vulnerability?",
+        "options": [
+          "A 4-hour early warning and a 24-hour final report, copied from the DORA two-limb rule, because CRA reporting is aligned with financial-sector incident timelines",
+          "A 24-hour early warning, a 72-hour notification, and a final report 14 days after a corrective measure is available",
+          "A 4-hour early warning only",
+          "Only a 30-day report"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which of the following best describes a hermetic build?",
+        "options": [
+          "A build without tests",
+          "A build that runs on a developer laptop with all dependencies cached in the local package manager, so that results depend on the machine's own configuration and the build can be repeated offline",
+          "A build with internet access",
+          "A build whose inputs are declared and fetched ahead of time, with no network access during execution, so results depend only on pinned inputs"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "A deployment policy requires a VSA from the organization verifier. A developer has a valid Build L3 provenance but no VSA. What should the admission policy do?",
+        "options": [
+          "Deny until verification produces a VSA, or define explicitly that policy accepts direct provenance verification",
+          "Allow and log nothing",
+          "Allow because provenance exists",
+          "Delete the provenance"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which statement about the role of a maintainer account compromise is correct for Source track controls?",
+        "options": [
+          "Only encryption helps",
+          "Source controls cannot help",
+          "Branch protection, signed commits, and two-party review make it harder for one compromised account to land malicious code unnoticed",
+          "Two-party review is useless"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does the CRA treat open-source stewards differently from manufacturers under Article 24(3)?",
+        "options": [
+          "To impose proportionate duties such as a security policy and cooperation on vulnerability handling while supporting the open-source ecosystem",
+          "To exempt them from every obligation",
+          "To ban open source",
+          "To require CE marking of every commit"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A build platform lets build steps read the signing credential from the environment. Which SLSA concern follows?",
+        "options": [
+          "The registry rejects tags",
+          "Provenance can be forged by a malicious step, which prevents Build L3 unforgeability",
+          "Builds become faster",
+          "No concern, since the platform operator is trusted and provenance created by build steps carries the same assurance as platform-signed attestations"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A transparency-log monitor reports an unexpected signing event for your repository identity. What is the right first step?",
+        "options": [
+          "Treat it as a potential compromise: investigate the event, revoke trust as needed, and scope affected artifacts through log records",
+          "Delete the log",
+          "Rotate the logo",
+          "Ignore it unless the signing event comes from a repository owner outside the organization, since insiders cannot cause compromise"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Merkle-tree transparency log has \\(2^{20} = 1{,}048{,}576\\) leaves. Compute the number of sibling hashes in an inclusion proof for one leaf (exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Each sibling hash in the proof is a SHA-256 digest of \\(32\\) bytes. For an inclusion proof with \\(20\\) sibling hashes, compute the total number of proof hash bytes (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A scanner reports \\(240\\) alerts for an SBOM. VEX statements mark \\(198\\) of them as not affected. Compute the percentage reduction in actionable alerts, rounded to 1 decimal place."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An organization classifies \\(3.2\\%\\) of its \\(2{,}500\\) packages as Tier-1 critical. Compute the number of Tier-1 packages (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Compute the number of whole calendar months between CRA Article 14 reporting (11 September 2026) and full CE and Article 24(3) obligations (11 December 2027) (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hermetic SLSA v1.2 Build L3 and Source L4 Foundry Pipeline",
+    "brief": "Build, verify, stress-test, harden, and defend a complete software delivery pipeline inside an isolated Foundry environment using only synthetic code and your own signing identities. In Build, assemble a self-hosted repository control plane enforcing signed commits, immutable protected branches, and two-party review to reach SLSA v1.2 Source L4; a hermetic, ephemeral, network-disabled build factory targeting SLSA v1.2 Build L3 that emits provenance, an SBOM, and VEX statements; a keyless Sigstore-style signing and transparency stack; and a deployment admission controller that verifies provenance, signer identity, builder identity, and a VSA before running anything. In Prove, show bit-for-bit reproducibility of the same commit on two nodes, verify an offline inclusion-proof chain from artifact digest to log root, and pass positive and negative admission tests. In Break, simulate synthetic maintainer compromise, typosquatted or tag-swapped dependencies, and build-step credential theft, documenting where controls fail. In Defend, tighten identity binding, digest pinning, quarantine windows, and credential isolation, and rerun the scenarios. In Litigate, map the pipeline to the EU Cyber Resilience Act Article 14 reporting timings and Article 24(3) open-source steward duties, and write a coordinated disclosure and incident notification procedure.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "pipeline/build_definition",
+      "attestations/provenance_and_vsa.json",
+      "policy/admission_policy.rego",
+      "tests/negative_admission_cases"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build source controls, hermetic factory, signing stack, and admission gate",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove reproducibility, inclusion-proof verification, and admission tests",
+        "weight": 25
+      },
+      {
+        "criterion": "Break synthetic compromise and dependency-attack analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend identity binding, pinning, isolation, and re-test evidence",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate CRA mapping and disclosure procedure",
+        "weight": 10
+      }
+    ]
+  }
+}

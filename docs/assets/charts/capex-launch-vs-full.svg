@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="989.980812pt" height="530.607875pt" viewBox="0 0 989.980812 530.607875" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>CHU Quantitative Models v1.1</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 530.607875 
+L 989.980812 530.607875 
+L 989.980812 -0 
+L 0 -0 
+z
+" style="fill: #0b132b"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 219.542812 444.878 
+L 900.302812 444.878 
+L 900.302812 67.886 
+L 219.542812 67.886 
+z
+" style="fill: #1c2541"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 219.542812 444.878 
+L 219.542812 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="md0afa00436" d="M 0 0 
+L 0 3.5 
+" style="stroke: #94a3b8; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md0afa00436" x="219.542812" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="219.542812" y="459.475656" transform="rotate(-0 219.542812 459.475656)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 311.537407 444.878 
+L 311.537407 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#md0afa00436" x="311.537407" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="311.537407" y="459.475656" transform="rotate(-0 311.537407 459.475656)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 403.532002 444.878 
+L 403.532002 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#md0afa00436" x="403.532002" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="403.532002" y="459.475656" transform="rotate(-0 403.532002 459.475656)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 495.526596 444.878 
+L 495.526596 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#md0afa00436" x="495.526596" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="495.526596" y="459.475656" transform="rotate(-0 495.526596 459.475656)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 587.521191 444.878 
+L 587.521191 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#md0afa00436" x="587.521191" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="587.521191" y="459.475656" transform="rotate(-0 587.521191 459.475656)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 679.515785 444.878 
+L 679.515785 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md0afa00436" x="679.515785" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="679.515785" y="459.475656" transform="rotate(-0 679.515785 459.475656)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 771.51038 444.878 
+L 771.51038 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md0afa00436" x="771.51038" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="771.51038" y="459.475656" transform="rotate(-0 771.51038 459.475656)">12</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 863.504975 444.878 
+L 863.504975 67.886 
+" clip-path="url(#pa86bf6cad9)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #334155; stroke-opacity: 0.65; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#md0afa00436" x="863.504975" y="444.878" style="fill: #94a3b8; stroke: #94a3b8; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #94a3b8" x="863.504975" y="459.475656" transform="rotate(-0 863.504975 459.475656)">14</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10.5px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #cbd5e1" x="559.922812" y="477.856359" transform="rotate(-0 559.922812 477.856359)">Indicative Equipment &amp; Lab Fit-Out CapEx (USD Millions, Q4 2026 Basis)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17">
+      <defs>
+       <path id="m6dc9d2e56b" d="M 0 0 
+L -3.5 0 
+" style="stroke: #cbd5e1; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="416.0492" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="419.848419" transform="rotate(-0 212.542812 419.848419)">Aegis Commons 24/7 Live SOC</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="371.6972" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="375.496419" transform="rotate(-0 212.542812 375.496419)">Formal Verification &amp; SLSA Foundry</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="327.3452" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="331.144419" transform="rotate(-0 212.542812 331.144419)">Hague-Style Moot Court &amp; War Room</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="282.9932" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="286.792419" transform="rotate(-0 212.542812 286.792419)">OT/ICS, Automotive &amp; Drone Twin</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="238.6412" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="242.440419" transform="rotate(-0 212.542812 242.440419)">RF Anechoic, 5G/6G SA &amp; CubeSat</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="194.2892" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="198.088419" transform="rotate(-0 212.542812 198.088419)">Silicon / Photonics &amp; Side-Channel Lab</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="149.9372" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="153.736419" transform="rotate(-0 212.542812 153.736419)">Tartarus Tier-4 Bare-Metal Range</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m6dc9d2e56b" x="219.542812" y="105.5852" style="fill: #cbd5e1; stroke: #cbd5e1; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #f8fafc" x="212.542812" y="109.384419" transform="rotate(-0 212.542812 109.384419)">Prometheus Sovereign GPU Cluster</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 219.542812 416.0492 
+L 297.738218 416.0492 
+L 297.738218 400.08248 
+L 219.542812 400.08248 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 219.542812 371.6972 
+L 316.137137 371.6972 
+L 316.137137 355.73048 
+L 219.542812 355.73048 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 219.542812 327.3452 
+L 325.336596 327.3452 
+L 325.336596 311.37848 
+L 219.542812 311.37848 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 219.542812 282.9932 
+L 375.933623 282.9932 
+L 375.933623 267.02648 
+L 219.542812 267.02648 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 219.542812 238.6412 
+L 431.13038 238.6412 
+L 431.13038 222.67448 
+L 219.542812 222.67448 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 219.542812 194.2892 
+L 500.126326 194.2892 
+L 500.126326 178.32248 
+L 219.542812 178.32248 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 219.542812 149.9372 
+L 527.724704 149.9372 
+L 527.724704 133.97048 
+L 219.542812 133.97048 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 219.542812 105.5852 
+L 789.909299 105.5852 
+L 789.909299 89.61848 
+L 219.542812 89.61848 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 219.542812 432.01592 
+L 260.94038 432.01592 
+L 260.94038 416.0492 
+L 219.542812 416.0492 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 219.542812 387.66392 
+L 270.13984 387.66392 
+L 270.13984 371.6972 
+L 219.542812 371.6972 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 219.542812 343.31192 
+L 274.739569 343.31192 
+L 274.739569 327.3452 
+L 219.542812 327.3452 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 219.542812 298.95992 
+L 302.337948 298.95992 
+L 302.337948 282.9932 
+L 219.542812 282.9932 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 219.542812 254.60792 
+L 329.936326 254.60792 
+L 329.936326 238.6412 
+L 219.542812 238.6412 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 219.542812 210.25592 
+L 366.734164 210.25592 
+L 366.734164 194.2892 
+L 219.542812 194.2892 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 219.542812 165.90392 
+L 380.533353 165.90392 
+L 380.533353 149.9372 
+L 219.542812 149.9372 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 219.542812 121.55192 
+L 518.525245 121.55192 
+L 518.525245 105.5852 
+L 219.542812 105.5852 
+z
+" clip-path="url(#pa86bf6cad9)" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 219.542812 444.878 
+L 219.542812 67.886 
+" style="fill: none; stroke: #475569; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 219.542812 444.878 
+L 900.302812 444.878 
+" style="fill: none; stroke: #475569; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="306.017731" y="410.456043" transform="rotate(-0 306.017731 410.456043)">$1.7M</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="324.41665" y="366.104043" transform="rotate(-0 324.41665 366.104043)">$2.1M</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="333.61611" y="321.752043" transform="rotate(-0 333.61611 321.752043)">$2.3M</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="384.213137" y="277.400043" transform="rotate(-0 384.213137 277.400043)">$3.4M</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="439.409894" y="233.048043" transform="rotate(-0 439.409894 233.048043)">$4.6M</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="508.40584" y="188.696043" transform="rotate(-0 508.40584 188.696043)">$6.1M</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="536.004218" y="144.344043" transform="rotate(-0 536.004218 144.344043)">$6.7M</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #48cae4" x="798.188812" y="99.992043" transform="rotate(-0 798.188812 99.992043)">$12.4M</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="269.219894" y="426.370802" transform="rotate(-0 269.219894 426.370802)">$0.9M</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="278.419353" y="382.018802" transform="rotate(-0 278.419353 382.018802)">$1.1M</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="283.019083" y="337.666802" transform="rotate(-0 283.019083 337.666802)">$1.2M</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="310.617461" y="293.314802" transform="rotate(-0 310.617461 293.314802)">$1.8M</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="338.21584" y="248.962802" transform="rotate(-0 338.21584 248.962802)">$2.4M</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="375.013677" y="204.610802" transform="rotate(-0 375.013677 204.610802)">$3.2M</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="388.812867" y="160.258802" transform="rotate(-0 388.812867 160.258802)">$3.5M</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #fbbf24" x="526.804758" y="115.906802" transform="rotate(-0 526.804758 115.906802)">$6.5M</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #94a3b8" x="219.542812" y="39.6116" transform="rotate(-0 219.542812 39.6116)">Illustrative laboratory fit-out estimates &amp; secondary 2026 OEM GPU bands (Nvidia publishes no official list prices)</text>
+   </g>
+   <g id="text_35">
+    <g id="patch_21">
+     <path d="M 649.855787 431.6184 
+L 890.091412 431.6184 
+Q 895.681412 431.6184 895.681412 426.0284 
+L 895.681412 340.5444 
+Q 895.681412 334.9544 890.091412 334.9544 
+L 649.855787 334.9544 
+Q 644.265787 334.9544 644.265787 340.5444 
+L 644.265787 426.0284 
+Q 644.265787 431.6184 649.855787 431.6184 
+z
+" style="fill: #0b132b; opacity: 0.96; stroke: #f59e0b; stroke-width: 1.35; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(651.247912 349.780666)">SCOPE EXCLUSION — REAL ESTATE &amp; CLEANROOM MEP</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(660.013194 361.235462)">• Totals cover lab equipment &amp; technical fit-out ONLY.</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(669.164131 373.447462)">• Building shell, land, Faraday/anechoic civil works,</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(649.855787 385.659462)">  liquid cooling &amp; cleanroom MEP (~$40M–$120M extra)</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(657.089194 397.871462)">  are budgeted separately in campus capital planning.</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(665.003881 410.083462)">• Full-scale rounding note: 1.9 × $20.6M = $39.14M</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; fill: #f8fafc" transform="translate(686.307694 422.557494)">  ($39.1M); sum of rounded lab rows = $39.3M.</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #f8fafc" x="219.542812" y="29.886" transform="rotate(-0 219.542812 29.886)">HeavenForge Labs CapEx: Launch Fleet ($20.6M) vs. Full Scale ($39.14M Exact 1.9× / $39.3M Row Sum)</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_22">
+     <path d="M 225.632812 61.65104 
+L 855.848578 61.65104 
+Q 857.588578 61.65104 857.588578 59.91104 
+L 857.588578 47.692298 
+Q 857.588578 45.952298 855.848578 45.952298 
+L 225.632812 45.952298 
+Q 223.892812 45.952298 223.892812 47.692298 
+L 223.892812 59.91104 
+Q 223.892812 61.65104 225.632812 61.65104 
+z
+" style="fill: #0b132b; opacity: 0.92; stroke: #475569; stroke-linejoin: miter"/>
+    </g>
+    <g id="patch_23">
+     <path d="M 227.372812 56.081001 
+L 244.772812 56.081001 
+L 244.772812 49.991001 
+L 227.372812 49.991001 
+z
+" style="fill: #00b4d8; stroke: #48cae4; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_37">
+     <text style="font-size: 8.7px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #cbd5e1" x="251.732812" y="56.081001" transform="rotate(-0 251.732812 56.081001)">Full Scale (800–1,200 students): $39.14M exact 1.9×  |  $39.3M rounded row sum</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 625.505203 56.081001 
+L 642.905203 56.081001 
+L 642.905203 49.991001 
+L 625.505203 49.991001 
+z
+" style="fill: #f59e0b; stroke: #fbbf24; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_38">
+     <text style="font-size: 8.7px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #cbd5e1" x="649.865203" y="56.081001" transform="rotate(-0 649.865203 56.081001)">Launch Fleet (200–400 students): $20.6M total</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_39">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Segoe UI', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #94a3b8" x="118.526813" y="508.526" transform="rotate(-0 118.526813 508.526)">CyberHeaven University (CHU) — Founding Charter Edition v1.1 (verified 2026-12-29) • Deterministic model generated by models/run_all.py</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa86bf6cad9">
+   <rect x="219.542812" y="67.886" width="680.76" height="376.992"/>
+  </clipPath>
+ </defs>
+</svg>

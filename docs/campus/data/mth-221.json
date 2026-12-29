@@ -1,0 +1,375 @@
+{
+  "code": "MTH-221",
+  "title": "Lattice Cryptography, Coding Theory & Quantum Threat Math",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "MTH",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-2/mth-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What geometric quantity of a full-rank lattice \\(\\Lambda = \\mathcal{L}(B) \\subset \\mathbb{R}^n\\) is invariant under multiplication of the basis matrix \\(B\\) by any unimodular matrix \\(U \\in \\mathrm{GL}_n(\\mathbb{Z})\\)?",
+      "options": [
+        "\\(\\det(\\Lambda) = |\\det(B)|\\), since \\(|\\det(U)| = 1\\)",
+        "The Euclidean norm of the longest vector in any chosen basis, since unimodular maps preserve every length",
+        "The orthogonality defect of the basis matrix",
+        "The pairwise inner products between the first and last basis vectors under any change of basis"
+      ],
+      "answer": 0,
+      "explanation": "A change of lattice basis multiplies \\(B\\) by a unimodular integer matrix \\(U\\) satisfying \\(|\\det(U)| = 1\\), leaving the fundamental parallelepiped volume \\(\\det(\\Lambda) = |\\det(B)|\\) strictly unchanged while basis vector lengths and orthogonality defect can vary arbitrarily."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In Regev's Learning With Errors (LWE) problem over \\(\\mathbb{Z}_q\\), what breaks immediately if the small error vector \\(\\mathbf{e}\\) is omitted (set identically to \\(\\mathbf{0}\\))?",
+      "options": [
+        "Gaussian elimination over \\(\\mathbb{Z}_q\\) recovers \\(\\mathbf{s}\\) in polynomial time",
+        "Shor's algorithm becomes mandatory because the noiseless system collapses into factoring a composite modulus",
+        "The modulus \\(q\\) must become composite to preserve the worst-case lattice reductions of Regev",
+        "The public matrix \\(A\\) loses full column rank with probability 1"
+      ],
+      "answer": 0,
+      "explanation": "Without the noise vector \\(\\mathbf{e}\\), the samples \\((A, A\\mathbf{s} \\bmod q)\\) form an exact system of linear equations over \\(\\mathbb{Z}_q\\), which Gaussian elimination solves in polynomial time \\(O(n^3)\\), completely destroying one-wayness."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why did NIST standardize both lattice-based ML-KEM (FIPS 203) and, in March 2025, select code-based HQC as a backup Key Encapsulation Mechanism?",
+      "options": [
+        "ML-KEM is broken by Shor's algorithm whereas HQC is provably immune to every quantum query strategy",
+        "FIPS 203 cannot execute on CPUs lacking AVX-512 extensions, so a fallback KEM was needed for embedded targets",
+        "Assumption diversity: quasi-cyclic codes versus module lattices, in case structured lattices fall",
+        "HQC has strictly smaller public keys and ciphertexts than ML-KEM at every NIST security category"
+      ],
+      "answer": 2,
+      "explanation": "HQC rests on the quasi-cyclic syndrome decoding problem in Hamming-metric coding theory rather than module lattice hardness, ensuring an independent cryptographic fallback if future cryptanalysis weakens Module-LWE."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What is the asymptotic effect of Grover's quantum search algorithm on an unstructured key space of size \\(N = 2^k\\) (such as symmetric block-cipher key search or preimage search)?",
+      "options": [
+        "Quadratic speedup to \\(O(2^{k/2})\\) queries, so 256-bit keys keep strong margins",
+        "Exponential speedup to \\(O(\\mathrm{poly}(k))\\) queries, which breaks every symmetric key length",
+        "No asymptotic advantage over classical brute force, because oracle queries cannot be superposed",
+        "It breaks AES-256 in fewer than \\(2^{40}\\) quantum gates by amplifying the correct key amplitude"
+      ],
+      "answer": 0,
+      "explanation": "Grover's algorithm achieves a provably optimal quadratic speedup of \\(\\Theta(\\sqrt{N})\\) queries for unstructured search, which halves effective bit-security asymptotically rather than causing the exponential collapse that Shor's algorithm inflicts on factoring and discrete logarithms."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Which structural mathematical problem does Shor's quantum algorithm solve in polynomial time via the Quantum Fourier Transform (QFT) to break RSA and Elliptic Curve Cryptography?",
+      "options": [
+        "Shortest Vector Problem on arbitrary high-dimensional lattices via quantum Fourier sampling of the dual",
+        "Syndrome decoding of random binary linear codes at the Gilbert-Varshamov distance bound",
+        "Collision finding in SHAKE256 sponge constructions",
+        "Period (order) finding, an Abelian Hidden Subgroup instance"
+      ],
+      "answer": 3,
+      "explanation": "Shor's algorithm uses QFT phase estimation to recover the multiplicative order \\(r\\) of an element modulo \\(N\\) (or the period of an abelian group homomorphism for ECDLP), reducing RSA and ECC to the Abelian Hidden Subgroup Problem."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What does the LLL lattice basis reduction algorithm guarantee in polynomial time for an \\(n\\)-dimensional lattice \\(\\Lambda\\)?",
+      "options": [
+        "An exact shortest nonzero vector achieving \\(\\lambda_1(\\Lambda)\\) for every dimension \\(n\\) in polynomial time",
+        "Polynomial-time solution of Module-LWE whenever the modulus \\(q\\) is prime and the rank is small",
+        "Elimination of Gram-Schmidt orthogonalization from Babai's nearest-plane step through integer-only rounding",
+        "First vector satisfies \\(\\|\\mathbf{b}_1\\| \\le 2^{(n-1)/2}\\lambda_1(\\Lambda)\\) in polynomial time"
+      ],
+      "answer": 3,
+      "explanation": "LLL runs in polynomial time and guarantees an exponential approximation factor \\(2^{(n-1)/2}\\) to the first successive minimum \\(\\lambda_1(\\Lambda)\\), which is weak in high dimensions (e.g., \\(n \\ge 512\\)) but devastating against low-dimensional or biased cryptographic instances."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why is FIPS 205 (SLH-DSA / SPHINCS+) valued as a conservative post-quantum digital signature standard alongside ML-DSA (FIPS 204)?",
+      "options": [
+        "It produces the shortest signatures of any NIST post-quantum scheme and the fastest signing speed",
+        "Stateless, hash-based security with no lattice or algebraic structure",
+        "It relies on stateful one-time key indices kept in non-volatile hardware counters across restarts",
+        "It removes any need for collision or second-preimage resistance in the underlying hash function"
+      ],
+      "answer": 1,
+      "explanation": "SLH-DSA is a stateless hash-based signature scheme whose security reduces strictly to symmetric hash-function assumptions (e.g., SHA-2 or SHAKE), trading larger signatures and slower signing for minimal algebraic attack surface."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In lattice cryptography, how does the Fujisaki-Okamoto (FO) transform strengthen an IND-CPA public-key encryption scheme (such as the underlying ML-KEM PKE) into an IND-CCA2 KEM?",
+      "options": [
+        "By increasing the LWE modulus \\(q\\) by a factor of \\(2^{128}\\) during key generation",
+        "By deterministically re-encrypting the recovered message during decapsulation and applying implicit rejection if the recomputed ciphertext mismatches",
+        "By replacing Gaussian error sampling with deterministic zero-noise rounding",
+        "By revealing the decryption error vector \\(\\mathbf{e}\\) so the receiver can verify linearity"
+      ],
+      "answer": 1,
+      "explanation": "The FO transform derives encapsulation randomness by hashing the message and public key, then re-encrypts during decapsulation; on any ciphertext mismatch, implicit rejection derives a pseudorandom key from a secret seed and the ciphertext, neutralizing adaptive chosen-ciphertext oracles."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is the Quantum Random Oracle Model (QROM) required instead of the classical Random Oracle Model (ROM) when proving security of post-quantum KEMs like ML-KEM?",
+      "options": [
+        "Classical hash functions like SHA-3 cannot execute on quantum computers without exponential overhead",
+        "Classical ROM proofs only apply to elliptic-curve groups of prime order",
+        "A quantum adversary can query a publicly implemented hash function on a coherent superposition of inputs, invalidating classical query-recording reductions",
+        "The QROM assumes the adversary can invert SHA-256 in constant time"
+      ],
+      "answer": 2,
+      "explanation": "Because hash functions are public algorithms, a quantum attacker can evaluate them in quantum superposition; QROM proofs explicitly handle superposition queries without relying on classical query-list inspection or straightforward reprogramming tricks."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In the BKZ-\\(\\beta\\) lattice reduction algorithm, how does increasing the block size \\(\\beta\\) affect attack quality and runtime?",
+      "options": [
+        "Larger \\(\\beta\\) reduces runtime polynomially while worsening the Hermite root factor",
+        "Larger \\(\\beta\\) produces exponentially shorter vectors (smaller Hermite root factor) at the cost of exponential runtime in \\(\\beta\\) via SVP calls on \\(\\beta\\)-dimensional blocks",
+        "Setting \\(\\beta = 2\\) solves exact SVP in dimension \\(n = 1024\\)",
+        "BKZ-\\(\\beta\\) runs in linear time \\(O(n\\beta)\\) for all block sizes \\(\\beta \\le n\\)"
+      ],
+      "answer": 1,
+      "explanation": "BKZ-\\(\\beta\\) generalizes LLL (\\(\\beta = 2\\)) by invoking an exact SVP oracle (sieving or enumeration) on projected sublattices of dimension \\(\\beta\\), improving vector shortness while incurring cost exponential in \\(\\beta\\) (roughly \\(2^{0.292\\beta}\\) classically via sieving)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "According to Minkowski's First Theorem, every full-rank lattice \\(\\Lambda \\subset \\mathbb{R}^n\\) contains a nonzero vector \\(\\mathbf{v} \\in \\Lambda \\setminus \\{\\mathbf{0}\\}\\) whose Euclidean norm satisfies which upper bound?",
+        "options": [
+          "\\(\\|\\mathbf{v}\\|_2 \\le \\frac{1}{n}\\,\\det(\\Lambda)^{n}\\)",
+          "\\(\\|\\mathbf{v}\\|_2 \\le \\det(\\Lambda)^{2}\\)",
+          "\\(\\|\\mathbf{v}\\|_2 \\le \\sqrt{n}\\,\\det(\\Lambda)^{1/n}\\)",
+          "\\(\\|\\mathbf{v}\\|_2 \\le 2^{n}\\,\\det(\\Lambda)\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What mathematical structure underlies NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) over the cyclotomic polynomial ring \\(R_q = \\mathbb{Z}_q[X]/(X^{256} + 1)\\)?",
+        "options": [
+          "Module-LWE, plus Module-SIS for ML-DSA",
+          "Supersingular isogeny graphs over quadratic extension fields \\(\\mathbb{F}_{p^2}\\) with a fixed starting curve",
+          "Multiplicative subgroups of \\(\\mathbb{Z}_N^*\\) for an RSA semiprime \\(N = pq\\) of 3072 bits",
+          "Unstructured binary Goppa codes of length 8192 hidden by a random permutation matrix"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does ML-KEM use the modulus \\(q = 3329\\) in \\(R_q = \\mathbb{Z}_q[X]/(X^{256}+1)\\) instead of an arbitrary 12-bit prime?",
+        "options": [
+          "\\(3329\\) is a Mersenne prime, allowing division-free modular reduction in every polynomial multiplication",
+          "\\(3329 \\equiv 1 \\pmod{256}\\) enables an NTT splitting \\(X^{256}+1\\) into 128 quadratics",
+          "\\(3329\\) is composite, so CRT-based trapdoor inversion becomes available to the key generation algorithm",
+          "\\(3329\\) removes every decryption failure even for unbounded Gaussian noise"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Ajtai's Short Integer Solution (SIS) problem, given a uniformly random matrix \\(A \\in \\mathbb{Z}_q^{n \\times m}\\), what must an adversary find?",
+        "options": [
+          "A large vector \\(\\mathbf{x}\\) with \\(\\|\\mathbf{x}\\|_2 > q^n\\) that maximizes \\(\\|A\\mathbf{x}\\|_2\\) over \\(\\mathbb{Z}_q^m\\)",
+          "A secret error vector \\(\\mathbf{e}\\) satisfying \\(\\mathbf{b} = A\\mathbf{s} + \\mathbf{e}\\) with \\(\\mathbf{s} \\neq \\mathbf{0}\\) given only \\(\\mathbf{b}\\)",
+          "An invertible \\(n \\times n\\) submatrix of \\(A\\) over \\(\\mathbb{Z}_q\\) together with its explicit inverse matrix",
+          "A nonzero \\(\\mathbf{z}\\) with \\(\\|\\mathbf{z}\\|_2 \\le \\beta\\) and \\(A\\mathbf{z} \\equiv \\mathbf{0} \\pmod{q}\\)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does ML-DSA (FIPS 204, derived from Dilithium) employ Fiat-Shamir with Aborts (rejection sampling) during signature generation?",
+        "options": [
+          "Rejection sampling makes \\(\\mathbf{z} = \\mathbf{y} + c\\mathbf{s}_1\\) independent of \\(\\mathbf{s}_1\\)",
+          "To compress signatures below 64 bytes by discarding the high-order bits of the hash challenge before output",
+          "To convert a stateful hash tree into a stateless signature scheme by randomizing every leaf index",
+          "To prevent Grover search against the public verification key by adding a random abort probability"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What major implementation challenge distinguishes draft FIPS 206 (FN-DSA / FALCON, built on NTRU lattices with fast Fourier trapdoor sampling) from ML-DSA?",
+        "options": [
+          "FN-DSA relies on integer factoring hardness rather than lattice assumptions, so Shor-resistant parameters differ",
+          "FN-DSA produces megabyte-sized signatures exceeding UDP packet limits at every security category",
+          "Floating-point FFT sampling and constant-time Gaussian sampling over NTRU trapdoors",
+          "FN-DSA was broken in polynomial time by LLL in dimension 512, forcing a larger NTRU ring degree"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In code-based cryptography such as HQC (selected by NIST in March 2025), how is the decryption noise controlled compared to Classic McEliece?",
+        "options": [
+          "HQC requires a one-megabyte public key to prevent every known syndrome-decoding speedup",
+          "HQC eliminates error-correcting codes altogether and relies solely on SHAKE256 expansion of the seed",
+          "HQC hides the algebraic structure of a secret Goppa code inside a scrambled generator matrix",
+          "A public fixed code (Reed-Muller/Reed-Solomon) with random quasi-cyclic decoding hardness"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does a non-negligible decryption failure rate (DFR) in a lattice or code-based PKE threaten the security of the resulting FO-transformed KEM?",
+        "options": [
+          "Decryption failures directly reveal the modulus q",
+          "Decryption failures make Shor's algorithm run twice as fast on the lattice instance",
+          "Crafted failure oracles gradually leak secret key components (failure-boosting)",
+          "Decryption failures invalidate the Number Theoretic Transform used during key generation"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When evaluating concrete lattice security via the core-SVP methodology (primal and dual uSVP attacks via BKZ-\\(\\beta\\)), why is the conservative classical sieving exponent often approximated as \\(2^{0.292\\beta}\\)?",
+        "options": [
+          "It approximates BDGL lattice sieving cost in dimension \\(\\beta\\), ignoring polynomial overheads",
+          "It measures the memory footprint of Gaussian elimination over \\(\\mathbb{Z}_q\\) when sieving blocks of dimension \\(\\beta\\)",
+          "It equals the exact gate count of Grover's algorithm run against a \\(\\beta\\)-bit symmetric key",
+          "It equals Minkowski's bound raised to the power \\(\\beta\\) for the unit-covolume lattice case"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How does Babai's Nearest Plane algorithm solve an approximate Closest Vector Problem (CVP) given a reduced lattice basis \\(B = [\\mathbf{b}_1, \\dots, \\mathbf{b}_n]\\) and target \\(\\mathbf{t}\\)?",
+        "options": [
+          "By inverting the LWE error distribution using Maximum Likelihood Estimation",
+          "By iteratively projecting the residual vector onto the Gram-Schmidt orthogonalized vectors \\(\\mathbf{b}_i^*\\) from \\(i = n\\) down to \\(1\\) and rounding each coordinate to the nearest integer",
+          "By exhaustively enumerating all \\(q^n\\) points in \\(\\mathbb{Z}_q^n\\)",
+          "By applying Shor's period-finding subroutine to the Gram matrix \\(B^T B\\)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Suppose an organization stores sensitive clinical records with confidentiality shelf-life \\(X = 15\\) years and needs \\(Y = 5\\) years to complete enterprise PQC migration. Under Mosca's inequality, when must the organization begin migration to defeat Harvest-Now-Decrypt-Later (HNDL) threats if a cryptanalytically relevant quantum computer (CRQC) might arrive in \\(Z = 18\\) years?",
+        "options": [
+          "Immediately (in fact, migration is already overdue), because \\(X + Y = 20 > Z = 18\\), meaning traffic captured before migration completes will be decrypted within its confidentiality lifetime",
+          "Never, because HNDL affects digital signatures rather than key encapsulation",
+          "In 13 years, since \\(Z - Y = 13\\)",
+          "Only after a CRQC is publicly demonstrated, because symmetric ciphers remain secure"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does Harvest-Now-Decrypt-Later (HNDL) create immediate urgency for migrating key exchange (KEMs) before authentication signatures on short-lived TLS handshakes?",
+        "options": [
+          "Because Shor's algorithm can only break KEMs and cannot break digital signatures",
+          "Because ML-KEM keys are shorter than ECDSA signatures",
+          "Because lattice signatures are already quantum-vulnerable today",
+          "Because recorded ciphertext from a classical key exchange can be retroactively decrypted years later once a CRQC exists, whereas forging a signature after a past handshake has ended cannot retroactively spoof that completed session"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Regev's quantum worst-case to average-case reduction for LWE, solving average-case LWE instances with modulus \\(q\\) and Gaussian error parameter \\(\\alpha q > 2\\sqrt{n}\\) implies a quantum algorithm for which worst-case lattice problem?",
+        "options": [
+          "Exact decoding of arbitrary linear codes beyond the Singleton bound",
+          "\\(\\mathrm{GapSVP}_\\gamma\\) and \\(\\mathrm{SIVP}_\\gamma\\) for polynomial approximation factor \\(\\gamma = \\tilde{O}(n/\\alpha)\\)",
+          "Exact NP-hard \\(\\mathrm{SVP}_1\\) with approximation factor \\(\\gamma = 1\\)",
+          "Integer factorization of arbitrary RSA moduli in classical linear time"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which attack breaks ECDSA when an implementation reuses the same per-signature nonce \\(k\\) or leaks a few most-significant bits of \\(k\\) across signatures, directly illustrating lattice cryptanalysis on classical schemes?",
+        "options": [
+          "Grover preimage search on SHA-256",
+          "The Hidden Number Problem (HNP) reduced to CVP/SVP and solved via LLL/BKZ lattice basis reduction",
+          "Information-set decoding over binary Goppa codes",
+          "Fujisaki-Okamoto implicit rejection oracle recovery"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Compute the determinant (covolume) \\(\\det(\\Lambda) = |\\det(B)|\\) of the two-dimensional integer lattice \\(\\Lambda \\subset \\mathbb{R}^2\\) generated by basis vectors \\(\\mathbf{b}_1 = (5, 1)\\) and \\(\\mathbf{b}_2 = (2, 3)\\)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Compute the Gram-Schmidt orthogonalization coefficient \\(\\mu_{2,1} = \\frac{\\langle \\mathbf{b}_2, \\mathbf{b}_1 \\rangle}{\\langle \\mathbf{b}_1, \\mathbf{b}_1 \\rangle}\\) for the lattice basis \\(\\mathbf{b}_1 = (4, 0)\\) and \\(\\mathbf{b}_2 = (6, 3)\\). Express your answer as an exact decimal."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Evaluate the classical worst-case LLL shortest-vector approximation factor \\(2^{(n-1)/2}\\) for a lattice of dimension \\(n = 9\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In Shor's factoring algorithm for \\(N = 15\\) with chosen base \\(a = 2\\), compute the multiplicative order \\(r\\) (the smallest positive integer such that \\(2^r \\equiv 1 \\pmod{15}\\))."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Estimate the optimal number of Grover oracle queries \\(\\frac{\\pi}{4}\\sqrt{N}\\) required to find a single marked item in an unstructured search space of size \\(N = 2^{20}\\) (where \\(\\sqrt{N} = 1024\\)). Round your answer to the nearest integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An enterprise financial archive requires confidentiality shelf-life \\(X = 10\\) years and a full post-quantum cryptography migration window of \\(Y = 4\\) years. Under Mosca's inequality (\\(X + Y > Z\\)), compute the critical horizon \\(X + Y\\) (in years) below which any CRQC arrival time \\(Z\\) exposes recorded traffic to Harvest-Now-Decrypt-Later compromise."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Foundry PQC Cryptanalysis Crucible: Lattice Reduction, Toy LWE/HQC Audit & Mosca Migration Analysis",
+    "brief": "In this capstone Open Campus assignment, you will execute the full five-phase Foundry PQC Cryptanalysis Crucible on isolated synthetic cryptographic primitives and toy parameters. First (Build), implement an exact-arithmetic Python LLL lattice basis reducer (with explicit Lovasz condition and size-reduction assertions) alongside a toy Module-LWE / Ring-LWE key encapsulation demonstrator and a Mosca-inequality migration risk calculator. Second (Prove), derive and verify the covolume invariance of unimodular basis changes, Gram-Schmidt bounds on your reduced bases, and the formal decryption correctness condition relating the error norm to the modulus \\(q\\). Third (Break), construct controlled, synthetic weak-parameter test instances (low-dimensional LWE with oversized bias or a toy ECDSA Hidden Number Problem with 8 leaked nonce bits) and recover the synthetic secret via LLL/Babai nearest-plane reduction, recording Hermite root factors and runtime scaling. Fourth (Defend), harden the synthetic KEM against adaptive chosen-ciphertext queries using Fujisaki-Okamoto implicit rejection, enforce NIST FIPS 203 (ML-KEM-768) parameter floors, and evaluate mathematical assumption diversity by contrasting ML-KEM against code-based HQC (NIST March 2025 selection) and stateless hash-based SLH-DSA (FIPS 205). Fifth (Litigate), author a concise executive compliance brief mapping your HNDL Mosca timeline to NIST IR 8547 disallowance milestones (2030 deprecation / 2035 disallowance) and EU CRA / NIS2 state-of-the-art cryptographic resilience duties. All cryptanalysis must target strictly synthetic local parameters.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "lattice_lll.py",
+      "mosca_audit.csv",
+      "pqc_migration_brief.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Correct exact-arithmetic LLL reducer, toy LWE demonstrator, and reproducible Mosca calculator",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Rigorous covolume invariance, Lovasz/Gram-Schmidt bounds, and LWE decryption correctness proof",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: Controlled synthetic HNP/weak-LWE lattice recovery with empirical Hermite-factor measurements",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Sound FO implicit-rejection mitigation, FIPS 203/204/205 vs. HQC diversity analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Accurate NIST IR 8547 (2030/2035) and EU CRA/NIS2 HNDL cryptographic migration brief",
+        "weight": 15
+      }
+    ]
+  }
+}

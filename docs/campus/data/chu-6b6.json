@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B6",
+  "title": "Cryptographic Standardization & Migration Studies",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under **IETF PQUIP RFC 9794** (*Terminology for Post-Quantum Traditional Hybrid Schemes*, Driscoll, Parsons, and Hale, June 2025), what exact security property defines a **PQ/T Hybrid** key exchange scheme?",
+      "options": [
+        "It strictly forbids combining any NIST-standardized FIPS 203 ML-KEM parameter set with classical elliptic-curve Diffie-Hellman",
+        "It combines traditional and post-quantum algorithms so confidentiality holds if at least one component stays unbroken",
+        "It guarantees session confidentiality only when BOTH the classical and post-quantum components stay simultaneously unbroken",
+        "It negotiates classical RSA-2048 first and switches automatically to dedicated Quantum Key Distribution (QKD) fiber links"
+      ],
+      "answer": 1,
+      "explanation": "RFC 9794 standardized precise PQ/T Hybrid terminology specifically to prevent ambiguity across IETF protocols: a properly constructed PQ/T hybrid hedges against both future quantum breaks of traditional algorithms and unforeseen classical cryptanalysis or implementation bugs in newer post-quantum schemes."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is TLS 1.3 `X25519MLKEM768` (`draft-ietf-tls-ecdhe-mlkem`, Kwiatkowski et al.) secure even though it feeds plain shared-secret concatenation `ss_MLKEM || ss_X25519` into the TLS 1.3 key schedule, whereas a **standalone** hybrid KEM combiner using naive `H(ss_1 || ss_2)` can fail IND-CCA2 security?",
+      "options": [
+        "Elliptic-curve `X25519` Diffie-Hellman already achieves full post-quantum IND-CCA2 resistance against Shor's algorithm without any lattice component",
+        "TLS 1.3 transcript hashing binds both shares and ciphertexts; standalone combiners need explicit ciphertext/key binding",
+        "Standalone hybrid KEM combiners are explicitly prohibited by IETF PQUIP RFC 9794 outside interactive TLS 1.3 sessions",
+        "TLS 1.3 skips hashing `ClientHello` and `ServerHello` key-share extensions whenever hybrid named groups are negotiated"
+      ],
+      "answer": 1,
+      "explanation": "Context matters critically in combiner proofs: plain concatenation inside TLS 1.3 inherits transcript binding from the handshake hash, `X-Wing` relies on ML-KEM's built-in ciphertext binding to omit `ct_PQ`/`pk_PQ`, and standalone general-purpose combiners (ETSI TS 103 744 `CatKDF`/`CasKDF`) explicitly bind ciphertexts and public keys to defeat CCA2 mauling."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Under **NIST IR 8547** (*Transition to Post-Quantum Cryptography Standards*, Initial Public Draft November 2024), what transition timeline is proposed for quantum-vulnerable 112-bit and classical public-key algorithms (RSA, DH, ECDH, ECDSA)?",
+      "options": [
+        "Deprecated after 2035 and disallowed after 2045",
+        "Permitted indefinitely for all TLS and code-signing roots",
+        "Deprecated after 2030 and disallowed after 2035",
+        "Deprecated immediately in 2025 and disallowed in 2027"
+      ],
+      "answer": 2,
+      "explanation": "NIST IR 8547 proposes deprecating 112-bit / quantum-vulnerable public-key schemes after 2030 and disallowing quantum-vulnerable public-key algorithms completely after 2035, setting the benchmark horizon for enterprise and federal migration planning."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why can enabling `X25519MLKEM768` in TLS 1.3 cause legacy stateful firewalls or middleboxes to drop connections, and why is silently falling back to classical `X25519` upon failure an active security vulnerability?",
+      "options": [
+        "Legacy stateful middleboxes automatically decrypt ML-KEM-768 shared secrets in hardware ASICs and inject TCP resets",
+        "Enabling `X25519MLKEM768` shrinks `ClientHello` below the minimum 64-byte Ethernet frame size, triggering router drops",
+        "The 1,216-byte hybrid share splits `ClientHello` across two TCP MSS segments (breaking naive DPI parsers), and silent fallback lets active attackers drop segment 2 to force classical HNDL-vulnerable negotiation",
+        "TLS 1.3 `X25519MLKEM768` key exchanges must run over UDP port 53 rather than standard TCP port 443 enterprise firewalls"
+      ],
+      "answer": 2,
+      "explanation": "Silent fallback turns middlebox intolerance into a trivial active downgrade attack that strips post-quantum confidentiality without triggering monitoring alerts; Tier-1 HNDL assets must enforce strict hybrid policies and alert immediately on unexpected classical fallback."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How do **Merkle-Tree Certificates** (`draft-ietf-plants-merkle-tree-certs`, IETF PLANTS WG, formerly `draft-davidben-tls-merkle-tree-certs`) address post-quantum certificate-chain bloat in TLS 1.3 and QUIC?",
+      "options": [
+        "By reverting all TLS leaf and intermediate CA signing keys back to compact classical RSA-1024 certificates during transition",
+        "Replacing intermediate CA post-quantum signatures with compact logarithmic Merkle inclusion proofs anchored to synced trees",
+        "By compressing 3,309-byte FIPS 204 `ML-DSA-65` signatures down to 32 bytes via lossless RFC 1950 zlib stream compression",
+        "By replacing ASN.1 X.509 certificate chains completely with unauthenticated raw IPv6 addresses inside QUIC Initial packets"
+      ],
+      "answer": 1,
+      "explanation": "Full 3-tier X.509 chains signed with `ML-DSA-65` or `SLH-DSA` add 10–50+ KB to handshakes, violating QUIC's 3x amplification budget before client validation; Merkle-Tree Certificates eliminate redundant intermediate PQ signatures on the wire."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why does running a package-manager SBOM scan (`Cargo.lock` / `pom.xml`) alone fail to produce a complete **CycloneDX 1.6 Cryptography Bill of Materials (`CBOM`)**?",
+      "options": [
+        "Manifest scans miss statically linked stripped binaries, OS/HSM/appliance configs, and live wire-negotiated cipher suites",
+        "The OWASP CycloneDX 1.6 specification lacks native JSON array primitives for representing nested cryptographic algorithms",
+        "Standard Rust `Cargo.lock` and Maven `pom.xml` manifests record post-quantum dependencies while ignoring classical ciphers",
+        "CycloneDX 1.6 CBOM inventories are restricted by NIST SP 1800-38 to manual spreadsheets prohibited from CI automation"
+      ],
+      "answer": 0,
+      "explanation": "High-assurance cryptographic discovery (aligned with NIST SP 1800-38 and CycloneDX 1.6 `cryptographic-asset` schemas) must fuse static source scanning, binary ELF/OID symbol probing, and passive wire-handshake capture to uncover invisible legacy crypto."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does **Roger Grimes's** Harvest-Now-Decrypt-Later (HNDL) and **Mosca's Theorem** (\\(x + y > z\\)) prioritize 25-year regulated archival encryption and 12-year HSM firmware signing roots ahead of ephemeral 5-minute web session tokens?",
+      "options": [
+        "Ephemeral five-minute web session tokens bypass TLS 1.3 transport encryption and rely solely on plaintext HTTP cookies",
+        "Hardware firmware roots rely exclusively on symmetric AES-256 keys while web browsers still negotiate classical RSA-1024 for every TLS session",
+        "Shor's quantum algorithm breaks static RSA key transport but cannot factor or invert ephemeral ECDHE key agreements",
+        "Long-life archives face immediate HNDL exposure if \\(x+y>z\\), and firmware/CA roots carry decade-long replacement lead times"
+      ],
+      "answer": 3,
+      "explanation": "If data must stay confidential for \\(x = 25\\) years and migration takes \\(y = 4\\) years, adversaries harvesting ciphertext today already threaten that confidentiality if a CRQC arrives within 29 years; meanwhile hardware root anchors demand early hash-based (`SLH-DSA` / `LMS` / `XMSS`) planning due to physical replacement lifecycles."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How does **ETSI TS 103 744** (V1.2.1 March 2025; V1.2.2 February 2026) relate to European national agency positions (**BSI**, **ANSSI**, **AIVD/NL NCSC**) and U.S. **NSA CNSA 2.0**?",
+      "options": [
+        "ETSI TS 103 744 imposes a binding pan-European statutory ban prohibiting standalone pure ML-KEM deployments worldwide",
+        "European national agencies including Germany's BSI and France's ANSSI strictly forbid hybrid key exchanges during transition",
+        "U.S. NSA CNSA 2.0 mandates triple-hybrid RSA-4096 + ECDHE + HQC encapsulation across all consumer web browsers by 2027",
+        "ETSI TS 103 744 specifies technical hybrid combiners (`CatKDF`/`CasKDF`) without a legal mandate, supporting European national agencies favoring transition hybrids while NSA CNSA 2.0 leans toward direct pure-PQC targets"
+      ],
+      "answer": 3,
+      "explanation": "Distinguishing technical specifications (ETSI TS 103 744) from national policy guidance (BSI/ANSSI/CNSA 2.0) enables pan-Atlantic architects to design crypto-agile gateways that support PQ/T hybrids now and cleanly pivot to pure PQC when policy regimes converge."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does merely renaming a configuration string from `ML-KEM-768` to `HQC-128` NOT prove genuine **crypto-agility** in a production network protocol stack?",
+      "options": [
+        "`HQC-128` has 2x larger keys (2,241 B) and 4x larger ciphertexts (4,433 B) plus distinct decoder/MTU profiles",
+        "NIST IR 8545 selected `HQC` as a symmetric 256-bit block cipher rather than a drop-in public-key encapsulation mechanism",
+        "Round 4 `HQC-128` uses the exact 32-byte encapsulation key and ciphertext wire format as classical `X25519` Diffie-Hellman",
+        "NIST IR 8545 explicitly prohibited deploying `HQC` inside IETF TLS 1.3 or RFC 9370 IKEv2 network negotiation protocols"
+      ],
+      "answer": 0,
+      "explanation": "True crypto-agility requires dynamic buffer sizing, protocol framing resilient to multi-KB ciphertexts/signatures, automated CBOM tracking, and verified constant-time implementations across heterogeneous mathematical families."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What post-quantum hybrid capability did **IETF RFC 9370** (Tjhai et al., May 2023) standardize for enterprise VPN and backbone infrastructure?",
+      "options": [
+        "Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (`IKEv2`), allowing classical Diffie-Hellman to combine with one or more post-quantum KEMs using intermediate exchanges",
+        "Replacing UDP DNSSEC zone-signing elliptic-curve keys with stateless hash-based FIPS 205 SLH-DSA signatures globally",
+        "Formal OWASP CycloneDX 1.6 JSON schema definitions for auditing Python and Rust cryptographic software dependencies",
+        "Hardware Tunable Replica Circuit (TRC) fault-injection glitch detection registers for enterprise IPsec backbone routers"
+      ],
+      "answer": 0,
+      "explanation": "RFC 9370 extended IKEv2 with `IKE_INTERMEDIATE` exchanges so large post-quantum KEM encapsulations can be combined with classical DH without exceeding legacy single-packet IKE_SA_INIT UDP fragmentation constraints."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In **X-Wing** (Barbosa, Connolly, Duarte, Kaiser, Schwabe, Varner, and Westerbaan, IACR Communications in Cryptology, 2024), why can the hybrid combiner safely omit `ML-KEM-768`'s ciphertext `ct_PQ` and public key `pk_PQ` from its final SHA3-256 combiner hash while still including `ct_T` and `pk_T` from `X25519`?",
+        "options": [
+          "`X-Wing` targets non-authenticated IND-CPA encryption exclusively and omits CCA2 ciphertext-mauling defenses altogether in its specification",
+          "`ML-KEM-768` already enforces internal FO ciphertext/key binding, whereas `X25519` needs explicit `ct_T`/`pk_T` hashing",
+          "NIST FIPS 202 SHA3-256 sponge absorption cannot securely process concatenated byte inputs exceeding sixty-four bytes",
+          "`X-Wing` drops classical `X25519` Diffie-Hellman entirely and hashes only pure FIPS 203 `ML-KEM-768` shared secrets"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Consider a **standalone** hybrid KEM combiner (outside TLS/IKEv2 transcript binding) that computes \\(K = \\mathrm{SHA3\\text{-}256}(\\text{ss}_1 \\| \\text{ss}_2)\\) without hashing either ciphertext, where Component 1 is a malleable KEM whose ciphertext \\(c_1\\) can be modified into \\(c_1^* \\neq c_1\\) decapsulating to the exact same \\(\\text{ss}_1\\). How does an IND-CCA2 adversary win with probability 1?",
+        "options": [
+          "By brute-forcing the 256-bit SHA3-256 preimage of \\(K\\) directly using classical birthday-paradox collision tables",
+          "By transmitting a zero-length unpadded QUIC `ClientHello` Initial datagram to bypass server key-share validation",
+          "By submitting modified ciphertext \\((c_1^*, c_2) \\neq (c_1, c_2)\\) to the decapsulation oracle, which legally returns the exact challenge session key \\(K\\) because \\(\\text{ss}_1\\) and \\(\\text{ss}_2\\) are unchanged",
+          "The IND-CCA2 adversary cannot win with non-negligible probability because SHA3-256 is collision- and preimage-resistant"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In **TLS 1.3**, which protocol mechanism proves that an active man-in-the-middle attacker cannot silently downgrade a mutually authenticated `X25519MLKEM768` client and server to classical `X25519` without breaking handshake verification?",
+        "options": [
+          "Transcript hashing binds `ClientHello` through `ServerHello` into `CertificateVerify` and both peers' `Finished` MACs",
+          "The IETF RFC 8446 TLS 1.3 specification strictly forbids negotiating classical `X25519` on any production connection after 2025",
+          "Random 32-bit TCP initial sequence numbers cryptographically authenticate every handshake segment against tampering",
+          "Enterprise deep-packet-inspection middleboxes attach out-of-band ML-DSA signatures to every forwarded TCP payload"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "When evaluating **stateless (`FIPS 205 SLH-DSA`)** versus **stateful (`LMS` / `XMSS`)** hash-based signatures for 15-year embedded hardware or automotive ECU firmware signing roots, what acute operational hazard makes stateful schemes risky outside tightly controlled HSMs?",
+        "options": [
+          "Stateful hash-based Merkle trees (`LMS` and `XMSS`) are broken in polynomial time by Shor's quantum algorithm",
+          "Stateful `LMS` and `XMSS` signatures exceed ten megabytes per firmware image, exhausting embedded ECU flash memory",
+          "Reusing even one one-time leaf index (after HSM backup restore, VM snapshot rollback, or crash) breaks the signing key",
+          "Stateful `LMS`/`XMSS` signers require 53-bit IEEE-754 floating-point NTRU Gaussian sampling unsupported by microcontrollers"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In **QUIC (RFC 9000)**, what causes a handshake deadlock or multi-RTT stall when a server presents a multi-certificate `ML-DSA-65` X.509 chain in response to a single 1,200-byte unvalidated client Initial packet?",
+        "options": [
+          "IETF RFC 9000 QUIC transport replaces the TLS 1.3 handshake key schedule with an incompatible classical DH exchange",
+          "QUIC's 3x anti-amplification cap (`3,600` B) stalls large flights before IP validation unless `RETRY` or MTCs mitigate it",
+          "QUIC packet coalescing strips `ML-DSA-65` public keys from server handshake frames whenever MTU drops below 1,500 bytes on the path",
+          "The QUIC transport specification prohibits carrying UDP datagrams exceeding 128 bytes during initial connection setup"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **OWASP CycloneDX 1.6** `CBOM` JSON records, which component type and property object canonically capture cryptographic algorithm families, parameter sets, and `nistQuantumSecurityLevel`?",
+        "options": [
+          "`type: \"cryptographic-asset\"` with `cryptoProperties` (including `algorithmProperties` and `protocolProperties`)",
+          "`type: \"license-asset\"` with `spdxProperties` recording open-source cryptographic patent grants across vendored dependencies",
+          "`type: \"hardware-enclave\"` with `tdxProperties` logging confidential-compute attestation quotes",
+          "`type: \"operating-system\"` with `osProperties` enumerating kernel TLS cipher-suite sysctl flags"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why do historical cryptographic migrations (such as SHA-1 deprecation, RC4 removal, and the 2016–2026 NIST PQC process traced against Grimes's 2020 Round 2 baseline) emphasize open peer review and transparent candidate elimination (e.g., SIKE and Rainbow)?",
+        "options": [
+          "Open analysis catches subtle flaws pre-deployment, prevents Dual_EC_DRBG trust failures, and vets multi-family portfolios",
+          "Closed proprietary cryptographic standards consistently deliver tenfold faster hardware throughput than open NIST FIPS",
+          "IETF RFC publication policies prohibit external academic cryptanalysts from auditing draft key-exchange combiners",
+          "NIST disqualified all structured Euclidean lattice candidates during Round 3 in favor of isogeny and multivariate schemes with no hash-based exceptions"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does **DNSSEC** face an especially tight operational migration constraint when transitioning from `ECDSA P-256` to post-quantum signatures (`ML-DSA` or `SLH-DSA`)?",
+        "options": [
+          "Public DNSSEC zone records are exempt from Shor's algorithm because authoritative DNS answers are never confidential",
+          "DNSSEC zone authentication relies exclusively on symmetric AES-256-GCM MACs shared between root servers and resolvers",
+          "UDP DNS faces the ~1,232 B EDNS0 fragmentation limit, so multi-KB PQ signatures force TCP fallback or `FN-DSA` study",
+          "Recursive DNSSEC validating resolvers are restricted by RFC 4034 to MD5 and cannot parse SHA-256 or SHAKE256 digests"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is the exact structural distinction between **Post-Quantum Cryptography (PQC)** standardized by NIST/IETF/ETSI and physics-based **Quantum Key Distribution (QKD)** contrasted in Grimes (2020) and `CHU-6B6`?",
+        "options": [
+          "Quantum Key Distribution drops directly into standard TLS 1.3 web browsers over campus Wi-Fi without dedicated hardware",
+          "NIST-standardized PQC requires entangled photon emitters fabricated inside every smartphone and cloud server motherboard",
+          "PQC runs on classical networks via math hardness; QKD needs optical channels (plus auth) with distance/repeater limits",
+          "Quantum Key Distribution eliminates the requirement for digital signatures, PKI certificates, or peer authentication"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In an automated Foundry CI pipeline enforcing **CycloneDX 1.6 CBOM** governance and canonical **SLSA v1.2** provenance, what combination of controls blocks legacy cryptographic regressions before production cutover?",
+        "options": [
+          "Permitting silent downgrade to classical `X25519` without logging whenever legacy stateful firewalls drop segmented packets",
+          "Disabling X.509 certificate chain verification across staging and production clusters during hybrid cutover windows",
+          "Tracking cryptographic inventories in manual quarterly spreadsheets paired with unverified SLSA v1.2 Build L0 artifacts",
+          "Automated multi-modal CBOM generation failing CI on forbidden legacy primitives (`RSA < 2048`, `SHA-1`, non-hybrid Tier-1 HNDL TLS), paired with SLSA v1.2 Build L3 provenance and Source L4 two-party review"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Who are the exact authors and publication date of **IETF PQUIP RFC 9794** (*Terminology for Post-Quantum Traditional Hybrid Schemes*)?",
+        "options": [
+          "CJ. Tjhai, M. Tomlinson, G. Bartlett, et al. (May 2023)",
+          "F. Driscoll, M. Parsons, and B. Hale (June 2025)",
+          "A. Langley, M. Hamburg, and S. Turner (January 2016)",
+          "D. Connolly, C. Komlo, I. Goldberg, and C. A. Wood (June 2024)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What specific resource did **NIST SP 1800-38C** (NCCoE, December 2023) contribute within NIST's *Migration to Post-Quantum Cryptography* practice-guide series?",
+        "options": [
+          "Reference RTL schematics and HVM fuse-calibration tables for Intel Tunable Replica Circuit glitch-detection monitors used in Xeon processors",
+          "The final normative mathematical specification and ACVP Known Answer Test vectors for NIST FIPS 205 SLH-DSA",
+          "The statutory European Union legal text and Article 14 notification deadlines of the EU Cyber Resilience Act",
+          "Interoperability and testing guidance for draft PQC standards and automated enterprise cryptographic discovery tools"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Suppose a European banking group discovers at `09:00 CET` that an active downgrade flaw in its hybrid TLS gateway is being exploited and classifies it as a major ICT incident at `11:00 CET`. Which synchronized EU regulatory clocks apply?",
+        "options": [
+          "DORA RTS initial notice by 15:00 CET (4h post-classification, <=24h aware); NL Cbw + CRA Art. 14 24h alerts by 09:00 next day",
+          "DORA RTS initial notice is due within 72 hours of incident closure only, while EU CRA Art. 14 begins on January 1, 2030 for all entities",
+          "Only a voluntary 14-day post-mortem root-cause memorandum is required because no plaintext private key was exfiltrated",
+          "The EU AI Act Omnibus Art. 50(2) watermarking clock supersedes both DORA RTS and NL Cbw (NIS2) reporting obligations"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why must **PKCS#11 v3.2** and hardware security module (HSM) firmware lifecycles be planned years ahead of the **NIST IR 8547** 2030/2035 deadlines?",
+        "options": [
+          "The OASIS PKCS#11 v3.2 cryptoki interface forbids exporting or wrapping symmetric AES-256-GCM transport keys",
+          "FIPS 140-3 / EUCC side-channel recertification (`CHU-6B2`), HSM firmware/hardware replacement, and multi-year PKI root ceremonies cannot be compressed into a single software sprint",
+          "Hardware security modules cannot store private encapsulation or signing keys whose byte lengths exceed 128 bits",
+          "NIST IR 8547 mandates replacing all dark-fiber inter-datacenter links with dedicated QKD optical repeaters by 2030"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "If a critical cryptanalytic breakthrough suddenly reduced `ML-KEM-512` security margins tomorrow, which exact `CycloneDX 1.6` CBOM fields allow a crypto-agile SRE team to query all impacted services in under 60 seconds and roll forward to `ML-KEM-768` + `HQC-128`?",
+        "options": [
+          "Unstructured free-text developer release notes inside repository `README.md` headers scanned with manual keywords",
+          "Legacy MD5 message digests computed over individual committer email addresses in Git commit metadata records",
+          "Ephemeral TCP source port numbers logged by perimeter stateless firewalls during dropped TLS handshake retries",
+          "`cryptoProperties.algorithmProperties.parameterSetIdentifier` across CBOM `dependencies` plus TLS `supported_groups`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In `draft-ietf-tls-ecdhe-mlkem`, an `X25519MLKEM768` client `KeyShareEntry` concatenates an `ML-KEM-768` encapsulation key (`1,184` bytes) and an `X25519` public key (`32` bytes). Compute the exact total byte length of the `X25519MLKEM768` client key share."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Comparing the current Round 4 `HQC-1` / `HQC-128` ciphertext size (`4,433` bytes) against the FIPS 203 `ML-KEM-768` ciphertext size (`1,088` bytes), compute the exact ciphertext expansion ratio `4433 / 1088` rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A regulated European archive requires a confidentiality shelf-life of \\(x = 12\\) years, and the bank's engineering roadmap requires \\(y = 4\\) years to complete its archival PKI and HSM migration. Under Mosca's HNDL inequality (\\(x + y > z\\)), compute the exact minimum time-to-CRQC horizon \\(z\\) (in years) at which the HNDL safety condition \\(x + y \\le z\\) is first satisfied."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A QUIC server receives a `1,200`-byte Initial packet from an unvalidated client IP, imposing a strict \\(3\\times\\) anti-amplification cap of `3,600` bytes before address validation. A single `ML-DSA-65` (FIPS 204) certificate contains a `3,309`-byte signature and a `1,952`-byte public key (excluding ASN.1 wrapper bytes). By how many exact bytes does just that single signature plus public key (`3,309 + 1,952`) exceed the `3,600`-byte QUIC amplification cap?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A European clearinghouse becomes aware of an active hybrid-TLS downgrade incident at hour `0` and formally classifies it as a major ICT-related incident `22` hours later (at hour `22`). Under the two-limb rule of **DORA RTS (`Del. Reg. (EU) 2025/301` Art. 4(1)(a))** (within `4` hours from classification as major AND no later than `24` hours from becoming aware), at what exact hour after awareness (exact integer hours since hour `0`) does the binding statutory deadline for the initial notification expire?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Enterprise CycloneDX 1.6 CBOM Discovery, Hybrid TLS/QUIC Migration & Moot Court Crucible",
+    "brief": "Architect, formally analyze, fault-test, and defend a zero-downtime enterprise post-quantum migration stack inside an isolated local or Foundry multi-container network twin (zero live external scanning or interception). First (`Build`), implement: (1) a multi-modal **CycloneDX 1.6 CBOM** discovery pipeline fusing static manifest scanning, stripped ELF binary OID/symbol probing, and passive TLS/QUIC handshake capture to tag `cryptographic-asset` entries with `nistQuantumSecurityLevel` and Mosca HNDL priority tiers; (2) a hybrid TLS 1.3 and QUIC gateway supporting `X25519MLKEM768` (`draft-ietf-tls-ecdhe-mlkem`), a standalone `ETSI TS 103 744` (`CatKDF`/`CasKDF`) and `X-Wing` combiner module, and a crypto-agile policy switch ready to pivot between `ML-KEM-768` and `HQC-128`; and (3) a packet-capture latency and MTU fragmentation telemetry harness across synthetic lossy links. Second (`Prove`), derive the IND-CCA2 security of standalone ciphertext-bound hybrid combiners (contrasting TLS 1.3 transcript binding and `X-Wing`'s reliance on `ML-KEM` binding), TLS 1.3 handshake transcript downgrade resistance, and Mosca CBOM risk prioritization invariants. Third (`Break`), demonstrate four isolated synthetic migration failures: silent hybrid-to-classical downgrade triggered by dropping segmented `ClientHello` packets, CCA2 mauling on an unbound standalone naive combiner, a vendored stripped `RSA-1024`/`SHA-1` binary evading manifest-only SBOM scans, and QUIC 3x amplification deadlock under `ML-DSA-65` certificate flights. Fourth (`Defend`), disable silent fallback, enforce `ETSI TS 103 744` / `RFC 9794` hybrid policies, tune QUIC `RETRY` and MTU handling, gate CI on multi-modal CBOM compliance, and attest builds under canonical SLSA v1.2 Build L3 / Source L4 (two-party review). Finally (`Litigate`), author a Moot Court reconciliation brief covering `NIST IR 8547`, `NSA CNSA 2.0`, European national hybrid recommendations (`BSI`/`ANSSI`/`NL NCSC`), `EU CRA Art. 14` / CE conformity, `NIS2/NL Cbw`, and the `DORA Del. Reg. (EU) 2025/301` two-limb clock in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/cbom_scanner.py",
+      "src/hybrid_combiners.rs",
+      "infra/tls_quic_testbed.py",
+      "tests/test_migration_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: multi-modal CycloneDX 1.6 CBOM scanner, hybrid TLS/QUIC gateway, and HQC-agile swap layer",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: standalone vs. transcript-bound IND-CCA2 combiner proofs, TLS 1.3 downgrade proof, and Mosca prioritization",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible diagnosis of silent downgrade, naive standalone combiner, blind-spot binary, and QUIC deadlock",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened hybrid policy, QUIC RETRY tuning, blocking CI CBOM gate, and SLSA v1.2 Build L3 / Src L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Moot Court cross-regime transition reconciliation (NIST IR 8547/EU/CRA/DORA 4h-24h) & RFC 9794 draft",
+        "weight": 15
+      }
+    ]
+  }
+}

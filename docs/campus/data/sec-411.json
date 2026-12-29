@@ -1,0 +1,382 @@
+{
+  "code": "SEC-411",
+  "title": "Sovereign & Enterprise Security Architecture",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/sec-411/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How do **DORA (Reg. (EU) 2022/2554) Articles 28–30** and **Chapter VI (Articles 23–31) of the EU Data Act (Reg. (EU) 2023/2854)** interact to operationalize sovereign cloud exit for European regulated enterprises?",
+      "options": [
+        "The EU Data Act repeals DORA's Register of Information and removes mandatory exit-testing duties for European financial institutions",
+        "Both DORA Articles 28–30 and EU Data Act Chapter VI apply exclusively to physical semiconductor fabrication foundries",
+        "DORA requires tested ICT exit plans, while Data Act Ch. VI compels providers to enable switching (30-day transition/retrieval, open portability, no egress fees)",
+        "DORA prohibits all regulated financial entities from adopting cloud computing, while EU Data Act Chapter VI mandates consolidating critical workloads onto a single sovereign hyperscaler"
+      ],
+      "answer": 2,
+      "explanation": "DORA imposes exit-readiness duties on the regulated enterprise, whereas EU Data Act Ch. VI dismantles commercial and technical lock-in on the cloud-provider side (capping notice periods, mandating transition assistance and open formats, and eliminating switching/egress charges)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In NIST SP 800-207 (*Zero Trust Architecture*), which three logical control-plane components mediate every resource access request?",
+      "options": [
+        "Policy Engine (PE), Policy Administrator (PA), and Policy Enforcement Point (PEP)",
+        "Certificate Authority, BGP Route Reflector, and Recursive DNS Resolver",
+        "SIEM Collector, Ticket Queue, and Annual Compliance Auditor",
+        "Perimeter Stateful Firewall, Site-to-Site IPSec VPN Concentrator, and Static Layer-3 Access Control List Table"
+      ],
+      "answer": 0,
+      "explanation": "NIST SP 800-207 decomposes Zero Trust control into the Policy Engine (makes trust/grant decisions), Policy Administrator (establishes or shuts down communication paths and session tokens), and Policy Enforcement Point (enables, monitors, and terminates connections)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does storing encrypted data inside an EU-located region using *provider-managed* KMS keys NOT fully eliminate extraterritorial compulsion or hyperscaler control-plane compromise risk, compared to **Hold-Your-Own-Key (HYOK)** with TEE-attested key release?",
+      "options": [
+        "Because Hold-Your-Own-Key routing eliminates optical propagation latency across European continental fiber backbones",
+        "Data locality is not cryptographic custody if the provider can unwrap keys; HYOK keeps root custody in customer HSMs with instant revocation",
+        "Because authenticated AES-256-GCM ciphers cannot legally operate inside European regional cloud data centers without an external hardware security module proxy",
+        "Because cloud-provider-managed KMS architectures prohibit enforcing TLS 1.3 forward secrecy on in-transit traffic"
+      ],
+      "answer": 1,
+      "explanation": "Sovereignty requires cryptographic custody and control-plane independence, not merely regional disk placement. HYOK plus hardware-attested TEE key release ensures that revoking the external key lease renders residual primary-cloud snapshots cryptographically unreadable."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "According to OECD Digital Economy Paper No. 331 (*Security of the Domain Name System*), what orthogonal security guarantees do **DoH/DoT** and **DNSSEC** provide?",
+      "options": [
+        "DoH/DoT cryptographically signs authoritative root zones and makes DNSSEC validation redundant across enterprise resolvers",
+        "DNSSEC encrypts end-user query metadata between stub clients and ISP recursive resolvers, whereas DoH prevents authoritative registrar hijacking and cache poisoning",
+        "Both DoH/DoT and DNSSEC solely encrypt authoritative zone transfers between root-server operators and national registries",
+        "DoH/DoT encrypts the stub-to-resolver hop (confidentiality), whereas DNSSEC signs authoritative zone records (origin integrity)"
+      ],
+      "answer": 3,
+      "explanation": "DoH/DoT protects confidentiality between stub and recursive resolver but provides zero cryptographic assurance that authoritative answers were not poisoned upstream; DNSSEC protects end-to-end origin integrity and requires both zone signing and resolver validation."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How can a compromised on-premise Active Directory or federated SAML/OIDC token-signing key undermine cloud workloads even when interactive phishing-resistant MFA is enforced on user sign-in screens?",
+      "options": [
+        "It forces all federated cloud workloads to downgrade TLS 1.3 transport connections to unencrypted HTTP/1.0 sessions across external transit networks",
+        "It automatically corrupts BGP RPKI Route Origin Authorizations and drops peering sessions at regional IXPs",
+        "Holding the federation signing key lets an attacker forge identity assertions accepted by cloud relying parties, bypassing interactive MFA",
+        "It remotely purges offline immutable WORM backup snapshots stored on decoupled air-gapped storage arrays"
+      ],
+      "answer": 2,
+      "explanation": "Forged federation assertions (\"Golden SAML\" / signing-key compromise) exploit transitive trust between the on-premise IdP and cloud tenants. Tiered identity isolation decouples cloud control-plane break-glass authentication from on-premise directory signing keys."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "An enterprise splits workloads across 8 isolated compute cells, yet all 8 cells depend on one shared global identity provider and one single-region container registry. What happens to the effective failure-concentration risk?",
+      "options": [
+        "Shared-fate control planes (global IdP, registry, DNS) collapse cell isolation back into a global single point of failure unless cellularized",
+        "Compute cell boundaries automatically shield running microservices from global identity-provider or registry outages",
+        "Issuing SPIFFE SVIDs eliminates any need to cache local trust bundles or mirror container artifacts regionally",
+        "Concentration risk drops strictly linearly by a factor of eight to 12.5% because independent compute cells remain fully isolated even when a global identity provider fails"
+      ],
+      "answer": 0,
+      "explanation": "True cell-based blast-radius isolation requires eliminating hidden shared-fate control planes (global IdP, single-region registry, monolithic DNS) through regionalized control planes, short-lived cached trust bundles, and local verified artifact mirrors."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Under **NIST SP 800-82 Rev. 3** and the **U.S. DOE National Cyber-Informed Engineering Strategy**, why is installing a cloud-managed auto-updating enterprise EDR or Zero Trust inline proxy directly onto a safety-critical substation PLC network architecturally flawed?",
+      "options": [
+        "NIST SP 800-82 Rev. 3 explicitly forbids network segmentation between corporate enterprise IT networks and industrial substation OT loops to maximize telemetry visibility",
+        "Real-time safety determinism and certification limits bar cloud latency or auto-reboots in OT loops; brokered/unidirectional conduits and analog failsafes are needed",
+        "Industrial substation PLCs communicate exclusively over IPv6 multicast packets incompatible with TLS proxies",
+        "Critical industrial OT environments are statutorily exempt from both NIS2 security measures and IEC 62443 zoning"
+      ],
+      "answer": 1,
+      "explanation": "Converged IT/OT defense enforces deterministic Purdue/IEC 62443 zones, brokered or unidirectional conduits, and consequence-driven mechanical/analog failsafes rather than transplanting cloud-dependent IT agents onto deterministic physical control hardware."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What core problem does the **ENISA Interoperable EU Risk Management Toolbox (Feb 2023, Vol. 02)** solve for European multinational enterprises and competent authorities?",
+      "options": [
+        "It legally outlaws ISO/IEC 27005, FAIR, EBIOS RM, and NIST RMF across Member States and forces every operator to replace them with one mandatory European spreadsheet",
+        "It replaces cryptographic workload attestation and continuous monitoring with standardized self-signed vendor questionnaires",
+        "A semantic translation hub (shared taxonomies, mappings, scenario workflows) making heterogeneous national/sector risk frameworks cross-border comparable",
+        "It waives NIS2 supervisory audits for energy Distribution System Operators that submit an annual qualitative checklist"
+      ],
+      "answer": 2,
+      "explanation": "ENISA's Toolbox is a non-replacing reference translation layer allowing EU entities to retain native methods (ISO 27005, NIST RMF, EBIOS RM, BSI, FAIR) while reporting comparable posture on shared authority-defined incident scenarios (illustrated by its Annex VIII DSO case study)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "When prioritizing enterprise migration to post-quantum cryptography along the **NIST IR 8547** roadmap (post-2030 deprecation, post-2035 disallowance), which asset class faces the most urgent *Harvest-Now-Decrypt-Later (HNDL)* exposure and should transition first to hybrid `ML-KEM` (`FIPS 203`)?",
+      "options": [
+        "Hash-based build checksums inside local developer caches",
+        "External TLS/VPN key-exchange gateways protecting long-confidentiality financial, healthcare, or national-security data archives",
+        "Ephemeral 60-second internal Kubernetes health-check signatures and public static CSS assets served over unauthenticated commercial marketing CDNs",
+        "Public static CSS files served over a marketing CDN"
+      ],
+      "answer": 1,
+      "explanation": "Adversaries can record classically encrypted traffic today and decrypt it once cryptanalytically relevant quantum computers arrive; therefore long-shelf-life confidentiality traffic and external key agreements require hybrid ML-KEM transition before short-lived authentication keys."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How did the **12 independent DNS root server operators** cited in OECD Digital Economy Paper No. 331 mitigate systemic monoculture and single-operator concentration risk?",
+      "options": [
+        "By standardizing every root server worldwide onto one identical BIND software binary hosted inside a single global commercial hyperscaler availability region",
+        "By routing all global queries through a single browser-embedded public resolver",
+        "By disabling DNSSEC validation across all European TLD registries",
+        "By maintaining deliberate organizational, hardware, DNS-server software, and Anycast routing diversity across independent operators"
+      ],
+      "answer": 3,
+      "explanation": "Unlike browser/OS-embedded public resolver concentration (~65% browser / ~72% mobile OS share) or historic BIND monoculture, the 12 root operators enforce multi-layer implementation and organizational diversity to prevent correlated systemic failure."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the **World Economic Forum Global Cybersecurity Outlook 2026**, which empirical finding directly anchors `SEC-411`'s emphasis on geopolitical sovereignty and concentration-risk engineering?",
+        "options": [
+          "Zero large European enterprises rely on non-EU commercial hyperscalers for core regulated workloads as of 2026",
+          "Only 10% of the largest global enterprises consider geopolitical volatility relevant to security architecture, while 90% report zero third-party supply-chain exposure",
+          "91% of large organizations reshaped strategy for geopolitical volatility, and 65% cite third-party/supply-chain risk as top challenge",
+          "Public-cloud migration eliminated systemic third-party concentration risk across financial and energy sectors by 2025"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which architectural pattern replaces static long-lived cloud IAM API keys across a hybrid cloud-plus-bare-metal enterprise fabric without binding workload identity to one hyperscaler's proprietary IAM service?",
+        "options": [
+          "Federated SPIFFE/SPIRE workload identity issuing short-lived mTLS X.509 SVIDs coupled with vendor-neutral OPA/Cedar policy decision points",
+          "Embedding plaintext database passwords inside Git-committed Terraform state files",
+          "Sharing a single long-lived root hyperscaler IAM access key stored in cluster ConfigMaps across every regional Kubernetes namespace and bare-metal host",
+          "Trusting source IP addresses inside a flat corporate VPN tunnel"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "During a simulated DORA cloud exit, an enterprise discovers that its core settlement ledger relies on a proprietary hyperscaler serverless trigger and closed database dialect with zero open-format export tooling. Which statutory instrument and architectural practice directly prevent this lock-in?",
+        "options": [
+          "Disabling cross-region transport encryption and storing unencrypted database dumps on public mirrors to reduce migration bandwidth",
+          "Static DNS cache pinning paired with manual imperative server configuration scripts stored on local administrator laptops",
+          "EU AI Act Article 5 emotion-recognition provisions paired with proprietary vendor-specific serverless SDK wrappers and non-portable database triggers",
+          "EU Data Act Ch. VI portability paired with open abstractions (Kubernetes, PostgreSQL, S3-compatible storage, OpenTofu/Terraform IaC)"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What specific threat class did state-sponsored **DNSpionage** and **Sea Turtle** campaigns (documented in OECD DNS Security Paper No. 331) demonstrate against enterprise and sovereign infrastructure?",
+        "options": [
+          "Stolen registrar/reseller credentials hijacking authoritative DNS records—mitigated by registry locks, EPP MFA, and DNSSEC",
+          "Practical quantum factoring of 2048-bit RSA zone-signing keys deployed against European TLD authoritative name servers",
+          "Physical laser fault-injection attacks targeting hardware security module silicon dies inside Tier-4 colocation vaults to extract root signing keys",
+          "Coordinated physical severing of transatlantic subsea optical-fiber amplifiers during regional conflict escalations"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `SEC-411`'s Zero-Trust admission architecture, an emergency zero-day hits at 03:00 and requires deploying a patch faster than standard **SLSA v1.2 Source L4 (two-party review)** wait windows. What break-glass architecture preserves cryptographic accountability without deadlocking incident response?",
+        "options": [
+          "Grant the primary commercial hyperscaler permanent out-of-band root bypass credentials across all sovereign clusters",
+          "Time-bounded break-glass exception with dual cryptographic sign-off, immutable transparency logging, and 24h post-incident Source L4 reconciliation",
+          "Permit any on-call engineer to push unsigned hotfix binaries straight to production worker nodes over interactive SSH",
+          "Permanently disable the Zero-Trust admission controller across all production clusters so emergency hotfixes never encounter cryptographic provenance verification delays"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "How does modeling enterprise IAM, Kubernetes RBAC, and identity federation rules as a directed **privilege graph** improve architectural assurance during `SEC-411`'s `Prove` phase?",
+        "options": [
+          "Static reachability proofs verifying no single compromised workload or cloud admin can reach the HYOK root or backup vault without quorum",
+          "It mathematically guarantees zero kernel memory-safety vulnerabilities and eliminates all TLS transport encryption requirements inside regional microservice meshes",
+          "It eliminates the operational need for mutual TLS transport encryption between microservices inside the same VPC",
+          "It replaces hardware-backed FIDO2/WebAuthn tokens with stateless SMS one-time passwords for cloud administrators"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under **NSA's Network Infrastructure Security Guide**, why must network-device management interfaces (routers, switches, BGP pods, hypervisor BMCs) reside on a physically or cryptographically isolated **Out-of-Band (OOB)** management plane?",
+        "options": [
+          "To accelerate BGP route-table convergence speed during normal consumer internet browsing and allow direct public-internet CLI troubleshooting on core routers",
+          "Compromising the in-band data plane or triggering routing/DDoS collapse cannot hijack device administration or block recovery",
+          "To expose router and hypervisor BMC command-line interfaces directly on the public internet for rapid remote triage",
+          "Because dedicated out-of-band management NICs automatically enforce post-quantum ML-DSA packet signatures in hardware"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "According to Roger Grimes's defender-framed evaluation of authentication mechanisms, why does **FIDO2/WebAuthn** resist adversary-in-the-middle (AiTM) reverse-proxy phishing attacks that routinely defeat SMS OTP, TOTP authenticator codes, and push notifications?",
+        "options": [
+          "FIDO2 rotates 12-digit numeric one-time passcodes every 10 minutes across SMS and email channels simultaneously",
+          "FIDO2 disables browser Same-Origin Policy enforcement so legitimate reverse proxies can rewrite session cookies",
+          "FIDO2 transmits the user's static password encrypted inside DNSSEC TXT records while refreshing a 12-digit numeric one-time code every 10 minutes",
+          "FIDO2 binds a hardware asymmetric signature to the exact TLS origin (Relying Party ID), blocking lookalike reverse-proxy replay"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `SEC-411`'s ransomware-resilient sovereign recovery design, why MUST authentication to the immutable WORM backup vault be **cryptographically decoupled** from the enterprise's primary Active Directory / OIDC identity provider?",
+        "options": [
+          "Because offline immutable backup vaults are statutorily exempt from phishing-resistant multi-factor authentication",
+          "Because cryptographically decoupled backup vaults eliminate the need to encrypt archived database snapshots at rest",
+          "Otherwise an attacker compromising enterprise IdP admin credentials can wipe or encrypt backup snapshots before detonating ransomware",
+          "Because OIDC identity tokens cannot legally authenticate HTTPS connections to immutable object-storage vaults or support multi-factor authentication checks"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "When an automated Policy Decision Point (PDP) or SPIRE Server suffers a transient denial of service in a NIST SP 800-207 enterprise fabric, why is a pure *fail-open* policy dangerous, and how do architects avoid an instant global blackout under *fail-closed* rules?",
+        "options": [
+          "Architects issue 10-year static X.509 certificates to every microservice so PDP outages never disrupt handshakes",
+          "Architects disable mutual TLS authentication globally across all cells whenever PDP verification latency exceeds 5 ms",
+          "Pure fail-open strips authorization under attack; combine short-lived cached SVIDs/policies, local cell PDPs, and fail-closed expiry",
+          "Pure fail-open is always optimal in regulated enterprise architectures because continuous application availability strictly supersedes confidentiality, integrity, and authorization checks"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which European national legislation transposed the **EU NIS2 Directive (Dir. (EU) 2022/2555)** into Dutch law, taking effect on **August 15, 2026**, and binding essential and important entities to supply-chain and continuity architecture duties?",
+        "options": [
+          "Wet computercriminaliteit III",
+          "Cyberbeveiligingswet (Cbw)",
+          "Wet op het hoger onderwijs en wetenschappelijk onderzoek (WHW)",
+          "Digital Omnibus Regulation (EU) 2026/1744"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `SEC-411`'s Week 5 post-quantum enterprise architecture studio, what is the primary operational purpose of generating a living **Cryptography Bill of Materials (CBOM)**?",
+        "options": [
+          "To formally prove constant-time instruction scheduling inside proprietary hyperscaler CPU microcode updates",
+          "To publish raw private HSM root-signing keys in unencrypted JSON manifests so external compliance auditors can verify key entropy manually",
+          "An automated inventory of algorithms, key sizes, TLS/PKI endpoints, and dependencies guiding FIPS 203–205 / HQC migration",
+          "To replace SPDX/CycloneDX software vulnerability scanning and SLSA build provenance checks completely"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In **ENISA's Interoperable EU Risk Management Toolbox (Annex VIII)**, what European critical-infrastructure sector serves as the worked logical-network attack-path example demonstrating cross-framework risk harmonization?",
+        "options": [
+          "Consumer video-streaming social networks operating global content delivery edge caches",
+          "An energy-grid Distribution System Operator (DSO) spanning converged IT/OT assets",
+          "Public university library book-lending portals and open-access catalog indices",
+          "Retail e-commerce loyalty-card mobile applications processing consumer discounts"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What specific failure mode occurs during an emergency sovereign cloud exit if an enterprise triggers cutover to its bare-metal failover cluster while asynchronous database replication still has a 20-minute lag and no consensus fencing token revokes writes on the primary cloud cluster?",
+        "options": [
+          "Zero RPO and zero RTO are mathematically guaranteed",
+          "BGP RPKI automatically rolls back SQL transactions",
+          "Global DNSSEC validation signatures automatically reconcile and merge divergent database transaction logs without requiring fencing tokens or manual intervention",
+          "Split-brain data corruption, where both primary and sovereign clusters accept conflicting writes concurrently without deterministic reconciliation"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which exact three formal prerequisites in `registry/courses.yaml` feed into `SEC-411` (`Sovereign & Enterprise Security Architecture`)?",
+        "options": [
+          "`SYS-221`, `SEC-221`, and `SEC-321`",
+          "`SYS-111`, `NET-121`, and `GLP-111`",
+          "`AIS-311`, `PRG-221`, and `SYS-311`",
+          "`SYS-322`, `GLP-321`, and `FRG-351`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under **Chapter VI (Articles 23–31) of the EU Data Act (Reg. (EU) 2023/2854)**, what is the standard statutory default cloud-switching transition period (and minimum post-termination data retrieval window) in calendar days, absent a justified technical-unfeasibility extension? Enter the exact integer number of days."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A sovereign enterprise partitions services across \\(8\\) independent blast-radius cells, each experiencing an independent annual outage probability of \\(p = 0.05\\). Compute the probability (in percent, rounded to 2 decimal places) that *at least one* cell experiences an outage during a given year using \\(1 - (1 - p)^8\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "During a DORA cloud-exit rehearsal, an enterprise must replicate \\(180{,}000\\,\\mathrm{MB}\\) of open-format PostgreSQL WAL and object snapshots over a dedicated sovereign interconnect delivering \\(40\\,\\mathrm{MB/s}\\) effective sustained throughput. Compute the exact transfer duration in minutes."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A sovereign SPIFFE/SPIRE mesh secures \\(12\\) regional microservices, each rotating its short-lived X.509 SVID \\(4\\) times per hour. Compute the exact total number of SVID issuances across a \\(24\\)-hour day."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Prior to executing a sovereign DNSSEC cutover, an enterprise's authoritative `A`/`NS` records have a legacy TTL of \\(3{,}600\\) seconds and secondary zone-transfer propagation takes \\(300\\) seconds. Compute the minimum lead time in minutes required after lowering the authoritative TTL to \\(60\\) seconds so that every compliant recursive cache expires the old \\(3{,}600\\)-second record before cutover."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sovereign Cloud-Exit & Zero-Trust Fabric Architecture Crucible",
+    "brief": "Architect, formally verify, stress-test, and document a portable sovereign enterprise security fabric modeling `SEC-411`'s Cloud-Exit & Zero-Trust Crucible inside an isolated local container/VM or synthetic Tartarus twin. First, build declarative Infrastructure-as-Code (Terraform/OpenTofu, Docker Compose/Kubernetes manifests, and OPA/Cedar policy bundles) modeling two failure domains—a primary commercial cloud twin and a sovereign bare-metal destination cluster—connected via vendor-neutral abstractions (standard PostgreSQL/S3-compatible state, SPIFFE/SPIRE-style short-lived workload identity, FIDO2/OIDC human auth policy, HYOK external key-release gateway, DNSSEC-signed cutover zone files, and SLSA v1.2 Build L3 / Source L4 admission policy checks). Second, write a Python graph-reachability verifier over your IAM/RBAC/trust-bundle policy files proving that compromising any primary-cloud workload or regional admin role cannot reach the sovereign HYOK root or decoupled immutable backup vault without dual-party quorum, and prove zero hard proprietary PaaS lock-in via a portability audit. Third, execute three synthetic Break faults inside your isolated twin: (1) primary-cloud API freeze, (2) forged federation token injection, and (3) stale DNS/BGP cutover conflict. Fourth, demonstrate deterministic Defend recovery—triggering the HYOK cryptographic kill-switch, rotating compromised trust bundles, failing over cleanly to the sovereign cluster within measured RTO/RPO bounds, and preventing split-brain writes via fencing tokens. Finally, deliver a DORA Art. 28–30 Exit Test Attestation, EU Data Act Chapter VI interoperability brief, and NIS2/Dutch Cbw supply-chain risk record aligned with ENISA's Interoperable EU Risk Toolbox.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "iac/sovereign_fabric.yaml",
+      "policy/admission_and_zta.rego",
+      "scripts/verify_privilege_graph.py",
+      "scripts/cloud_exit_drill.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: portable multi-region ZTA, HYOK custody, SPIFFE/FIDO2 identity, and SLSA v1.2 admission manifests",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: automated privilege-graph isolation proof, zero residual cloud keys, and portability audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic injection of cloud API freeze, federation forgery, and DNS/BGP conflict",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: timed sovereign cutover, HYOK kill-switch, trust rotation, and split-brain fencing verification",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: accurate DORA Art. 28–30 exit report, EU Data Act Ch. VI brief, and NIS2/ENISA mapping",
+        "weight": 15
+      }
+    ]
+  }
+}

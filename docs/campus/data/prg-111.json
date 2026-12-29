@@ -1,0 +1,376 @@
+{
+  "code": "PRG-111",
+  "title": "Algorithmic Thinking & Memory-Centric Data Structures",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "PRG",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/prg-111/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "An API parser allocates a dynamic buffer with `chu_malloc(count * elem_size)` where `count` and `elem_size` are attacker-influenced 64-bit unsigned integers. What exact defensive check prevents wrap-around allocation truncation without triggering division by zero?",
+      "options": [
+        "Casting both `count` and `elem_size` to 32-bit signed integers so overflow raises a hardware exception before allocation",
+        "`if (elem_size != 0 && count > SIZE_MAX / elem_size) return NULL;`",
+        "`if (count * elem_size < MAX_ALLOC)` checked immediately after computing the unsigned 64-bit product",
+        "`if (count + elem_size > SIZE_MAX / 2) return NULL;` checked before invoking the allocator"
+      ],
+      "answer": 1,
+      "explanation": "Evaluating `count * elem_size` directly can wrap modulo \\(2^{64}\\) to a small number that passes a post-multiplication ceiling check. Pre-checking `elem_size != 0 && count > SIZE_MAX / elem_size` guarantees the multiplication cannot overflow."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does an open-addressed hash table using deterministic unkeyed DJB2 or FNV-1a hashing expose an internet-facing service to Algorithmic Complexity Denial of Service (HashDoS)?",
+      "options": [
+        "Attackers precompute \\(n\\) colliding keys in one bucket, degrading \\(n\\) inserts from \\(O(n)\\) to \\(\\Theta(n^2)\\)",
+        "Unkeyed polynomial hash functions cannot map variable-length UTF-8 or binary strings without silently dropping trailing null bytes at bucket indexing",
+        "Open-addressed hash tables only guarantee \\(O(1)\\) amortized lookups when backed by Red-Black tree buckets",
+        "Deterministic unkeyed hashes corrupt slab freelist pointers and trigger immediate heap double-frees on collisions"
+      ],
+      "answer": 0,
+      "explanation": "As formalized by Crosby and Wallach (2003), known unkeyed hash functions allow trivial multi-collision generation that collapses probing chains into worst-case \\(\\Theta(n^2)\\) CPU exhaustion; seeding a keyed PRF such as SipHash per table instance neutralizes precomputed collisions."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In a dynamic array that doubles capacity on full insertion, why does shrinking capacity by half *immediately* whenever `len < cap / 2` destroy \\(O(1)\\) amortized complexity?",
+      "options": [
+        "Integer division by 2 truncates odd capacities, leaking one element slot on every second resize cycle",
+        "Potential-method amortized analysis applies strictly to pointer-linked lists rather than contiguous backing arrays",
+        "Alternating push/pop across `cap / 2` triggers an \\(O(n)\\) reallocation copy on every single step (thrashing)",
+        "Halving the buffer immediately fragments virtual address space exponentially, pushing lookup cost to \\(O(2^n)\\)"
+      ],
+      "answer": 2,
+      "explanation": "Without hysteresis, pushing at `cap/2` doubles the buffer and immediately popping drops back below `cap/2` and halves it, yielding \\(\\Theta(n)\\) per operation. Shrinking to `cap/2` only when `len <= cap/4` preserves \\(O(1)\\) amortized time."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What primary security advantage does storing heap allocator metadata (allocation bitmaps, size classes, free lists) **out-of-band** provide over classic inline boundary-tag allocators?",
+      "options": [
+        "Linear buffer overflows inside a chunk cannot directly overwrite adjacent size headers or free-list pointers",
+        "Out-of-band bitmaps are stored inside dedicated CPU debug registers, reducing the allocator's RAM overhead to zero bytes entirely for any slab",
+        "Separating chunk metadata into distinct pages eliminates L1/L2 cache misses and TLB walks during `free()`",
+        "Out-of-band heap tables automatically prevent stack return-address overwrites across all active threads"
+      ],
+      "answer": 0,
+      "explanation": "Separating chunk metadata into isolated slab tables removes in-band control structures from user payload neighborhoods, blocking direct chunk-header corruption from linear heap overflows (at a modest metadata/TLB cost)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does a standard 6-line recursive Depth-First Search (DFS) pose a reliability and DoS hazard on attacker-controlled graphs even though its asymptotic time complexity is \\(O(V + E)\\)?",
+      "options": [
+        "An adversarial path graph of depth \\(200{,}000\\) allocates \\(200{,}000\\) frames, exhausting fixed OS thread stacks",
+        "Recursive DFS cannot traverse unweighted directed graphs at all unless every edge weight is first initialized to a positive integer cost value",
+        "Recursive DFS visits every tree edge twice and enters an infinite loop on acyclic dependency DAGs without weights",
+        "Standard C and Rust compilers cap recursive call chains at 1,024 frames and abort compilation on deeper graphs"
+      ],
+      "answer": 0,
+      "explanation": "Linear time complexity does not protect bounded call stacks. Converting DFS to an explicit heap-allocated iterative worklist with a hard memory ceiling prevents stack exhaustion on adversarial deep graphs."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What exact failure occurs in a naive singly linked free list if buggy application code calls `chu_free(p)` twice on the same pointer without an out-of-band allocation bitmap?",
+      "options": [
+        "The allocator promotes the freed block into a 4096-byte page-aligned slab, wasting memory without corruption",
+        "The kernel detects the duplicate pointer dereference inside `chu_free` and remaps the entire heap read-only",
+        "The singly linked list automatically deduplicates matching head pointers so the second `free` becomes a safe no-op",
+        "A self-cycle (`head -> p -> p`) forms, making two later allocations return the same aliased chunk"
+      ],
+      "answer": 3,
+      "explanation": "Pushing `p` onto the head twice links `p->next = p`, corrupting the allocator's disjointness invariant so independent callers simultaneously write to aliased memory—a classic CWE-415 double-free corruption vector."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a Count-Min sketch tracking non-negative packet-flow counts using \\(d\\) hash rows and width \\(w\\), why does the query estimator \\(\\hat{a}_i = \\min_{1 \\le j \\le d} C[j, h_j(i)]\\) NEVER underestimate the true flow count \\(a_i\\)?",
+      "options": [
+        "Count-Min sketches buffer and sort incoming packet streams before committing exact frequency totals to each row",
+        "Nonnegative updates mean hash collisions only add nonnegative noise, so every row satisfies \\(C[j, h_j(i)] \\ge a_i\\)",
+        "Pairwise-independent hash rows guarantee every active flow receives at least one collision-free dedicated bucket",
+        "Taking the minimum across all \\(d\\) rows subtracts the empirical mean bucket load from each counter, cancelling every upward collision bias exactly"
+      ],
+      "answer": 1,
+      "explanation": "Each bucket sums \\(a_i\\) plus nonnegative counts of colliding keys; therefore the minimum across all \\(d\\) rows tightly minimizes upward collision noise while preserving strict one-sided overestimation (\\(\\hat{a}_i \\ge a_i\\))."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does a Struct-of-Arrays (SoA) layout dramatically outperform an Array-of-Structs (AoS) layout when linearly scanning 8-byte IPv6 prefix keys attached to 120 bytes of cold metadata?",
+      "options": [
+        "Struct-of-Arrays layouts allow the compiler to remove all conditional branch instructions from prefix comparisons",
+        "Array-of-Structs records exceed 64 bytes and therefore cannot be indexed directly using 64-bit unsigned offsets",
+        "SoA packs 8 contiguous 8-byte keys per 64-byte cache line, whereas AoS pulls cold metadata on every key",
+        "Struct-of-Arrays lowers the asymptotic scan complexity from linear \\(O(n)\\) to constant \\(O(1)\\) hardware time"
+      ],
+      "answer": 2,
+      "explanation": "CPU caches load memory in 64-byte cache lines. Separating hot keys from cold metadata avoids wasting memory bandwidth and cache capacity streaming unused bytes."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does Introsort defeat McIlroy's deterministic \"anti-quicksort\" adversarial pivot killer sequence?",
+      "options": [
+        "By hashing every input key into an \\(O(n^2)\\) auxiliary bucket table prior to selecting the median-of-three pivot",
+        "By replacing deterministic element comparisons with randomized coin flips whenever two adjacent keys match",
+        "By sorting strictly the first 1,024 records in L1 cache and deferring remaining elements to lazy insertion sort",
+        "By switching to Heapsort once recursion depth exceeds \\(2\\lfloor\\log_2 n\\rfloor\\), bounding time to \\(O(n \\log n)\\)"
+      ],
+      "answer": 3,
+      "explanation": "Introsort retains Quicksort's cache-friendly fast path on benign inputs while guaranteeing strict \\(O(n \\log n)\\) worst-case time via Heapsort fallback whenever adversarial inputs cause degenerate partitioning."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is the defensive security purpose of a FIFO **quarantine ring** combined with byte poisoning (`0xDE`) inside a hardened memory allocator?",
+      "options": [
+        "To compress recently freed heap chunks with Huffman coding before returning unused physical pages to the kernel",
+        "To delay slot reuse after `free()`, disrupting heap grooming and exposing use-after-free reads via poison bytes",
+        "To keep recently freed allocations legally readable by stale pointers until the calling thread exits cleanly",
+        "To intentionally throttle `chu_malloc` to \\(O(n^2)\\) runtime so brute-force spray loops time out automatically"
+      ],
+      "answer": 1,
+      "explanation": "Immediate LIFO reuse makes use-after-free bugs silently corrupt newly allocated objects. Delaying reuse via a bounded FIFO quarantine and overwriting freed bytes with poison markers helps sanitizers and runtime checks catch temporal memory faults early."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Using the potential function \\(\\Phi(D) = 2 \\cdot \\mathrm{len} - \\mathrm{cap}\\) for a doubling dynamic array starting at \\(\\mathrm{cap} = 1\\), what is the exact amortized cost of an `append` operation (counting 1 unit per element write)?",
+        "options": [
+          "\\(\\log_2 n\\)",
+          "\\(n\\)",
+          "\\(1\\)",
+          "\\(3\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In a Red-Black tree, which two structural invariants directly force the tree height \\(h\\) on \\(n\\) internal nodes to satisfy \\(h \\le 2\\log_2(n + 1)\\)?",
+        "options": [
+          "All nil leaves and the root node are colored red so every root-to-leaf path alternates color strictly",
+          "No adjacent red nodes and uniform black-height \\(bh\\) force \\(bh \\ge h/2\\) and \\(n \\ge 2^{bh} - 1\\)",
+          "Every internal node must have exact degree 2 and store strictly prime integer keys to prevent skew",
+          "Every subtree satisfies the binary min-heap ordering invariant so rotations maintain exact completeness"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which exact property makes a compressed binary radix trie (Patricia tree) well-suited for IPv4/IPv6 CIDR longest-prefix routing lookup?",
+        "options": [
+          "Path compression flattens every CIDR prefix into a single contiguous array requiring zero pointer dereferences",
+          "Lookup depends only on address bit-width \\(W\\) (32 or 128), independent of routing-table size \\(N\\)",
+          "Compressed tries rely on a cryptographic keyed hash function that eliminates bucket collisions on all routes",
+          "Binary radix nodes embed RPKI ROA signatures automatically, preventing BGP route leaks at lookup time"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is the exact failure semantics mandated for a fail-safe `chu_realloc(ptr, new_size)` implementation when the backing arena lacks sufficient space to grow `ptr`?",
+        "options": [
+          "Return `NULL` while leaving the original allocation at `ptr` completely intact",
+          "Overwrite the adjacent live slab allocation temporarily so the caller receives contiguous memory without failure",
+          "Free `ptr` immediately, zero its bytes, and return `NULL` so the caller cannot leak the original buffer",
+          "Truncate the requested growth to the remaining arena bytes and return a non-`NULL` pointer with smaller capacity"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why can an adversary who knows the unkeyed hash seeds of a Count-Min sketch deployed inside a DDoS rate-limiter cause a targeted Denial-of-Service against a benign victim IP?",
+        "options": [
+          "By injecting specially crafted colliding flows that cause the Count-Min sketch to undercount the victim's legitimate traffic",
+          "By reversing the row-minimum estimator into a row-maximum query, zeroing out the victim's active flow counter",
+          "By crafting negative-weight packet headers that decrement and erase the victim IP's entries directly from the sketch",
+          "By flooding dummy keys colliding into the victim's \\(d\\) buckets to inflate its count past the block threshold"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does Compressed Sparse Row (CSR) representation significantly accelerate read-only graph traversal over 1,000,000-edge dependency graphs compared to pointer-chasing linked adjacency lists?",
+        "options": [
+          "CSR supports constant-time \\(O(1)\\) arbitrary edge insertions and deletions without shifting neighbor offset arrays",
+          "CSR lowers the asymptotic worst-case complexity of Breadth-First Search from \\(O(V + E)\\) down to \\(O(\\log V)\\)",
+          "CSR compresses away zero-weight and self-loop edges automatically so graphs occupy zero dynamic heap storage",
+          "CSR packs neighbor indices contiguously in flat arrays, boosting cache locality and cutting pointer overhead"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In differential fuzzing of a custom memory allocator `chu_alloc`, what serves as the primary correctness oracle catching overlapping allocations, corruptions, and missed frees?",
+        "options": [
+          "Asserting that every successive `chu_malloc` call returns a strictly higher virtual address than the previous call",
+          "An independent shadow interval map verifying spatial disjointness, alignment, and payload preservation on every step",
+          "Compiling the allocator at `-O0` with all compiler warnings suppressed to ensure deterministic stack layouts",
+          "Measuring wall-clock throughput to verify that 100,000 randomized allocator calls complete in under one second"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which algorithm computes all Strongly Connected Components (SCCs) of a directed dependency graph \\(G = (V, E)\\) in \\(O(V + E)\\) time to detect cyclic trust dependencies?",
+        "options": [
+          "Bellman-Ford single-source shortest-path edge relaxation",
+          "Dijkstra's priority-queue greedy shortest-path search",
+          "Tarjan's DFS low-link (or Kosaraju's two-pass DFS)",
+          "Prim's cut-property minimum spanning tree construction"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In a Bloom filter of \\(m\\) bits with \\(k\\) independent hash functions storing \\(n\\) items, which type of query error is mathematically possible?",
+        "options": [
+          "False positives only (absent elements may hit bits set by other items)",
+          "False negatives only (previously inserted items can read back as absent when hash buckets collide)",
+          "Both false positives and false negatives whenever load exceeds half of the filter's bit array",
+          "Strictly zero false positives or false negatives whenever \\(k \\ge 3\\) independent hash functions are used"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why can iterator invalidation on a contiguous dynamic vector (`Vec` / `std::vector`) cause silent memory corruption in manual memory languages?",
+        "options": [
+          "Standard C++ and C vector iterators are stored as 16-bit signed offsets that wrap around past 32,767 elements",
+          "Resizing a contiguous vector reverses element ordering in place, inverting every active pointer offset silently",
+          "Growing a full vector reallocates and frees the old buffer, leaving surviving pointers or iterators dangling",
+          "Raw element pointers into contiguous vectors cannot be compared with stack addresses under strict pointer provenance"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What exact vulnerability class (CWE) does an algorithmic-complexity HashDoS or unbounded recursive parser trigger?",
+        "options": [
+          "CWE-79 (Improper Neutralization of Input During Web Page Generation / Cross-Site Scripting)",
+          "CWE-415 (Double Free of Dynamically Allocated Heap Memory)",
+          "CWE-400 (Uncontrolled Resource Consumption) / CWE-407 (Algorithmic Complexity)",
+          "CWE-327 (Use of a Broken or Risky Cryptographic Algorithm in Protocol Handshakes)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In a segregated size-class slab allocator supporting classes \\(16, 32, 64, \\dots, 4096\\) bytes, what is the primary trade-off between power-of-two size classes and finer-grained size classes?",
+        "options": [
+          "Finer-grained size classes violate 16-byte System V pointer alignment on all allocations below 256 bytes",
+          "Power-of-two classes simplify indexing (`clz`) and cut external fragmentation, at up to ~50% internal waste",
+          "Power-of-two size classes eliminate internal fragmentation completely while increasing external fragmentation slightly",
+          "Segregated slab allocators support bump allocation only and cannot reclaim memory cleanly through `free()`"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does `PRG-111` require checking AddressSanitizer (`ASan`) and UndefinedBehaviorSanitizer (`UBSan`) traces during `libFuzzer` campaigns rather than relying solely on unit tests?",
+        "options": [
+          "Fuzzing explores malformed paths while sanitizers trap silent OOB writes, overflows, and UAFs that rarely crash plain runs",
+          "Standard unit-test harnesses cannot execute compiled C or Rust allocator libraries without dynamic loader instrumentation",
+          "Running `libFuzzer` with sanitizers automatically synthesizes verified patches for every memory fault it uncovers",
+          "Combining `ASan` and `UBSan` on a fuzzing corpus provides a formal mathematical proof that zero logic bugs remain"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does Dijkstra's shortest-path algorithm with a binary heap fail to guarantee correct shortest paths when a directed graph contains negative edge weights?",
+        "options": [
+          "Negative edge weights cause Dijkstra's priority-queue relaxations to degrade to \\(O(V^3)\\) time while staying exact",
+          "Standard binary min-heaps cannot maintain partial ordering whenever vertex distance keys become negative numbers",
+          "Dijkstra greedily finalizes the closest frontier vertex assuming no later path can shorten it—false with negative edges",
+          "Introducing any negative edge weight automatically creates an infinite cycle even in directed acyclic graphs"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "A recursive DFS executes on an adversarial path graph of depth \\(32{,}768\\), allocating exactly \\(64\\) bytes of call-stack frame per recursive call. Compute the total stack memory consumed in KiB (where \\(1\\,\\mathrm{KiB} = 1024\\) bytes). Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Using the Red-Black tree height bound \\(h \\le 2\\log_2(n + 1)\\), compute the exact maximum possible height \\(h\\) of a Red-Black tree containing \\(n = 1023\\) internal nodes. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "For a Bloom filter with \\(m = 10{,}000\\) bits storing \\(n = 1{,}000\\) distinct elements, compute the optimal integer number of independent hash functions \\(k = \\operatorname{round}\\!\\left(\\frac{m}{n}\\ln 2\\right)\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "For a Count-Min sketch guaranteeing additive overestimation error at most \\(\\varepsilon \\|a\\|_1\\) with \\(\\varepsilon = 0.01\\), compute the canonical required table width \\(w = \\lceil e / \\varepsilon \\rceil\\) (using \\(e \\approx 2.718281828\\)). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Struct-of-Arrays (SoA) packet-filter table stores \\(512\\) contiguous 8-byte IPv6 prefix keys aligned to a 64-byte boundary. How many 64-byte CPU cache lines are fetched during a complete linear scan of all \\(512\\) keys? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In unsigned 32-bit modular arithmetic, an unchecked buffer allocation computes `(count * 4) mod 2^32` for `count = 2^30 + 1` (`1073741825`). Compute the exact wrapped allocation size in bytes. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hardened Custom Allocator & Adversarial Data-Structure Crucible",
+    "brief": "Engineer, mathematically verify, stress-test, and harden the complete PRG-111 Hardened Custom Allocator and Adversarial Data-Structure Crucible inside an isolated local or Foundry workspace without delegating container storage to the host system allocator. First, build a segregated size-class and large-block coalescing memory allocator (`chu_alloc`) managing a raw 64 MiB byte pool with strict 16-byte alignment, out-of-band allocation metadata bitmaps, redzone canaries, byte-poisoning on free (`0xDE`), FIFO quarantine, and fail-safe `chu_realloc` semantics; then build three adversarial-resistant containers strictly atop `chu_alloc`: a per-instance SipHash keyed open-addressed hash table, an iterative stack-safe Red-Black tree, and a fixed-memory Count-Min heavy-hitter sketch. Second, prove four structural invariants in `report.md`: spatial disjointness and 16-byte alignment by induction, \\(O(1)\\) amortized growth with checked overflow bounds, Red-Black worst-case height \\(h \\le 2\\log_2(n+1)\\), and analytical Bloom and Count-Min error bounds. Third, construct synthetic Break harnesses demonstrating \\(O(n^2)\\) HashDoS amplification against an unkeyed baseline table, stack exhaustion against naive recursive DFS, and differential fuzzing faults (`ASan`/`UBSan`) against an intentionally flawed toy allocator. Fourth, validate your hardened `chu_alloc` and containers cleanly across differential fuzzing and adversarial complexity benchmarks. Finally, deliver a CWE-190/400/415/787 engineering remediation and EU CRA Annex I resilience dossier.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chu_alloc.c",
+      "src/containers.c",
+      "tests/fuzz_diff_alloc.c",
+      "tests/test_complexity.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: 16-byte aligned segregated allocator with out-of-band bitmaps plus SipHash table, iterative RB-tree, and Count-Min sketch",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous proofs of spatial disjointness, amortized growth with checked overflow, RB height bound, and sketch bounds",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible HashDoS amplification, recursive stack-exhaustion demo, and differential fuzzing harness",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: zero ASan/UBSan faults, double-free detection, redzone/quarantine hardening, and worst-case complexity regression checks",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: CWE-190/400/415/787 root-cause classification and EU CRA Annex I resilience sign-off brief",
+        "weight": 10
+      }
+    ]
+  }
+}

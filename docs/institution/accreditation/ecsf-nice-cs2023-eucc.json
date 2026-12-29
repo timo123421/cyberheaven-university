@@ -1,0 +1,4926 @@
+{
+  "schema_version": "1.1.0",
+  "institution": "CyberHeaven University (CHU)",
+  "edition": "v1.1",
+  "last_verified": "2026-12-29",
+  "total_registered_units": 115,
+  "frameworks": {
+    "enisa_ecsf": {
+      "name": "ENISA European Cybersecurity Skills Framework (ECSF) & EN 16234-1 (e-CF)",
+      "profiles_count": 12,
+      "revision_note": "Aligned to Dec 2024 ECSF XLSX/JSON release; ready for Git-CI ingestion of late-2026 skills-level revision",
+      "profiles": [
+        {
+          "id": "ECSF-1",
+          "name": "Chief Information Security Officer (CISO)",
+          "ecf": [
+            "A.1",
+            "D.1",
+            "E.3",
+            "E.8",
+            "E.9"
+          ]
+        },
+        {
+          "id": "ECSF-2",
+          "name": "Cyber Incident Responder",
+          "ecf": [
+            "B.3",
+            "C.4",
+            "E.3",
+            "E.8"
+          ]
+        },
+        {
+          "id": "ECSF-3",
+          "name": "Cyber Legal, Policy & Compliance Officer",
+          "ecf": [
+            "D.1",
+            "D.8",
+            "E.3",
+            "E.8",
+            "E.9"
+          ]
+        },
+        {
+          "id": "ECSF-4",
+          "name": "Cyber Threat Intelligence Specialist",
+          "ecf": [
+            "A.7",
+            "D.7",
+            "D.10",
+            "E.3"
+          ]
+        },
+        {
+          "id": "ECSF-5",
+          "name": "Cybersecurity Architect",
+          "ecf": [
+            "A.5",
+            "A.6",
+            "B.6",
+            "D.1",
+            "E.8"
+          ]
+        },
+        {
+          "id": "ECSF-6",
+          "name": "Cybersecurity Auditor",
+          "ecf": [
+            "B.3",
+            "D.2",
+            "E.6",
+            "E.8",
+            "E.9"
+          ]
+        },
+        {
+          "id": "ECSF-7",
+          "name": "Cybersecurity Educator",
+          "ecf": [
+            "D.3",
+            "D.9",
+            "D.10"
+          ]
+        },
+        {
+          "id": "ECSF-8",
+          "name": "Cybersecurity Implementer",
+          "ecf": [
+            "B.1",
+            "B.2",
+            "B.4",
+            "B.6",
+            "C.2",
+            "C.5"
+          ]
+        },
+        {
+          "id": "ECSF-9",
+          "name": "Cybersecurity Researcher",
+          "ecf": [
+            "A.7",
+            "A.9",
+            "B.3",
+            "D.7",
+            "D.10"
+          ]
+        },
+        {
+          "id": "ECSF-10",
+          "name": "Cybersecurity Risk Manager",
+          "ecf": [
+            "A.3",
+            "D.1",
+            "E.1",
+            "E.3",
+            "E.8"
+          ]
+        },
+        {
+          "id": "ECSF-11",
+          "name": "Digital Forensics Investigator",
+          "ecf": [
+            "B.3",
+            "B.5",
+            "C.4",
+            "D.7",
+            "D.10"
+          ]
+        },
+        {
+          "id": "ECSF-12",
+          "name": "Penetration Tester",
+          "ecf": [
+            "B.3",
+            "B.5",
+            "E.3",
+            "E.8"
+          ]
+        }
+      ]
+    },
+    "nist_nice": {
+      "name": "NIST NICE Workforce Framework for Cybersecurity (SP 800-181r1)",
+      "version": "2.2.0",
+      "categories": {
+        "DD": "Design and Development",
+        "IO": "Implementation and Operation",
+        "PD": "Protection and Defense",
+        "OG": "Oversight and Governance",
+        "IN": "Investigation"
+      }
+    },
+    "acm_ieee_cs2023": {
+      "name": "ACM/IEEE-CS/AAAI Computer Science Curricula 2023 (CS2023)",
+      "security_ka_core_hours": 43,
+      "knowledge_areas": {
+        "AI": "Artificial Intelligence",
+        "AL": "Algorithmic Foundations",
+        "AR": "Architecture and Organization",
+        "DM": "Data Management",
+        "FPL": "Foundations of Programming Languages",
+        "HCI": "Human-Computer Interaction",
+        "MSF": "Mathematical and Statistical Foundations",
+        "NC": "Networking and Communication",
+        "OS": "Operating Systems",
+        "PDC": "Parallel and Distributed Computing",
+        "SDF": "Software Development Fundamentals",
+        "SE": "Software Engineering",
+        "SEC": "Security",
+        "SEP": "Society, Ethics, and the Profession",
+        "SF": "Systems Fundamentals"
+      }
+    },
+    "eucc": {
+      "name": "European Common Criteria-based Cybersecurity Certification Scheme (EUCC)",
+      "legal_basis": "Commission Implementing Regulation (EU) 2024/482 (adopted 31 Jan 2024; applicable 27 Feb 2025) under Regulation (EU) 2019/881 (EU Cybersecurity Act)",
+      "assurance_levels_note": "EU Cybersecurity Act defines Basic, Substantial, High; EUCC operational certificates cover Substantial (AVA_VAN.1-2) and High (AVA_VAN.3-5)."
+    },
+    "nsa_dhs_ncae_c": {
+      "status": "Design reference only (US federal program closed to non-US institutions)",
+      "designations_referenced": [
+        "CAE-CD",
+        "CAE-R",
+        "CAE-CO"
+      ]
+    }
+  },
+  "coverage_summary": {
+    "by_ecsf_profile": {
+      "Chief Information Security Officer (CISO)": 10,
+      "Cyber Incident Responder": 10,
+      "Cyber Legal, Policy & Compliance Officer": 18,
+      "Cyber Threat Intelligence Specialist": 8,
+      "Cybersecurity Architect": 50,
+      "Cybersecurity Auditor": 15,
+      "Cybersecurity Educator": 5,
+      "Cybersecurity Implementer": 35,
+      "Cybersecurity Researcher": 63,
+      "Cybersecurity Risk Manager": 12,
+      "Digital Forensics Investigator": 5,
+      "Penetration Tester": 11
+    },
+    "by_nice_category": {
+      "DD": 91,
+      "IN": 4,
+      "IO": 16,
+      "OG": 48,
+      "PD": 36
+    },
+    "by_cs2023_ka": {
+      "AI": 20,
+      "AL": 6,
+      "AR": 20,
+      "DM": 1,
+      "FPL": 14,
+      "HCI": 2,
+      "MSF": 30,
+      "NC": 19,
+      "OS": 17,
+      "PDC": 8,
+      "SDF": 1,
+      "SE": 30,
+      "SEC": 112,
+      "SEP": 36,
+      "SF": 16
+    },
+    "by_eucc_tier": {
+      "Basic": 12,
+      "Foundational": 7,
+      "High": 59,
+      "Substantial": 37
+    }
+  },
+  "courses": [
+    {
+      "code": "MTH-111",
+      "title": "Discrete Structures, Proof & Symbolic Logic",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "MTH",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-2",
+        "A.9:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Foundational (Pre-EUCC)"
+    },
+    {
+      "code": "MTH-112",
+      "title": "Linear Algebra for Crypto, ML & Signals",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "MTH",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-2",
+        "D.7:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AI"
+      ],
+      "eucc_assurance_alignment": "Foundational (Pre-EUCC)"
+    },
+    {
+      "code": "PRG-111",
+      "title": "Algorithmic Thinking & Memory-Centric Data Structures",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "PRG",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-2",
+        "B.3:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AL",
+        "SDF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Foundational (Pre-EUCC)"
+    },
+    {
+      "code": "SYS-111",
+      "title": "From Transistors to Processes: Computer Systems & OS Foundations",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "SYS",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-2",
+        "C.5:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-005",
+          "work_role_title": "Systems Administration",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "OS",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (CSA Baseline)"
+    },
+    {
+      "code": "SEC-111",
+      "title": "Adversarial Foundations & Threat Modeling",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Risk Manager"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-2",
+        "E.3:e-2",
+        "E.8:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "SE"
+      ],
+      "eucc_assurance_alignment": "Basic (CSA Baseline)"
+    },
+    {
+      "code": "GLP-111",
+      "title": "Cyber Law, Ethics, Epistemology & Technical Writing",
+      "program": "bsc",
+      "semester": 1,
+      "discipline": "GLP",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cybersecurity Educator"
+      ],
+      "ecf_en_16234_1": [
+        "B.5:e-2",
+        "D.1:e-2",
+        "E.9:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-005",
+          "work_role_title": "Cybersecurity Instruction",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (CSA Baseline)"
+    },
+    {
+      "code": "MTH-121",
+      "title": "Number Theory, Abstract Algebra & Applied Crypto Math",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "MTH",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-2",
+        "A.9:e-3",
+        "B.3:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Crypto Core)"
+    },
+    {
+      "code": "STA-121",
+      "title": "Probability, Information Entropy & Adversarial Decision Theory",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "STA",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Risk Manager",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "D.7:e-2",
+        "E.3:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Foundational (Pre-EUCC)"
+    },
+    {
+      "code": "PRG-121",
+      "title": "C, Assembly, Linkers & Compiler Internals",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "PRG",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Penetration Tester"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-3",
+        "B.3:e-2",
+        "B.6:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "FPL",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.1-2)"
+    },
+    {
+      "code": "PRG-122",
+      "title": "Memory-Safe Systems Programming in Rust",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "PRG",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-3",
+        "B.3:e-3",
+        "B.6:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.1-2)"
+    },
+    {
+      "code": "NET-121",
+      "title": "Packet-to-Backbone Networking & Modern Protocols",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "NET",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cyber Incident Responder"
+      ],
+      "ecf_en_16234_1": [
+        "B.2:e-2",
+        "B.6:e-3",
+        "C.5:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-004",
+          "work_role_title": "Network Operations",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-004",
+          "work_role_title": "Infrastructure Support",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.1-2)"
+    },
+    {
+      "code": "GLP-122",
+      "title": "Economics of Security, Risk Quantification & Incentives",
+      "program": "bsc",
+      "semester": 2,
+      "discipline": "GLP",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Risk Manager",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.3:e-2",
+        "E.1:e-2",
+        "E.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (CSA Baseline)"
+    },
+    {
+      "code": "MTH-211",
+      "title": "Computability, Complexity Theory & Information Theory",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "MTH",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-3",
+        "D.7:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AL",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Foundational (Pre-EUCC)"
+    },
+    {
+      "code": "STA-211",
+      "title": "Statistical Inference, Anomaly Detection & Causal Analysis",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "STA",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Threat Intelligence Specialist",
+        "Cybersecurity Risk Manager"
+      ],
+      "ecf_en_16234_1": [
+        "D.7:e-3",
+        "E.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AI",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (CSA Baseline)"
+    },
+    {
+      "code": "PRG-211",
+      "title": "Secure Software Architecture, Testing & Reproducible Builds",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "PRG",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.6:e-3",
+        "B.2:e-3",
+        "B.3:e-3",
+        "B.4:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (ALC/CM)"
+    },
+    {
+      "code": "SYS-211",
+      "title": "Operating System Kernels, Isolation & Microkernels",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "SYS",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.6:e-3",
+        "C.5:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.3-5 / ADV)"
+    },
+    {
+      "code": "NET-211",
+      "title": "Wireless, RF, 5G/6G Core & Non-Terrestrial Networks",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "NET",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-3",
+        "A.7:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-004",
+          "work_role_title": "Network Operations",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.1-2)"
+    },
+    {
+      "code": "SEC-211",
+      "title": "Offensive Engineering: Binary, Web & Protocol Exploitation",
+      "program": "bsc",
+      "semester": 3,
+      "discipline": "SEC",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Penetration Tester",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-3",
+        "B.5:e-3",
+        "E.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "OS",
+        "NC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.2)"
+    },
+    {
+      "code": "MTH-221",
+      "title": "Lattice Cryptography, Coding Theory & Quantum Threat Math",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "MTH",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-3",
+        "A.9:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (PQC Assurance)"
+    },
+    {
+      "code": "PRG-221",
+      "title": "Formal Verification: Theorem Provers & Verified Rust",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "PRG",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.1:e-3",
+        "B.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "SE",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (ADV_FSP / Formal)"
+    },
+    {
+      "code": "SYS-221",
+      "title": "Distributed Systems, Cloud Control Planes & Zero-Trust",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "SYS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.2:e-3",
+        "B.4:e-3",
+        "C.5:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-005",
+          "work_role_title": "Systems Administration",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "PDC",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.2)"
+    },
+    {
+      "code": "SEC-221",
+      "title": "Applied Cryptography, PQC Migration & Protocol Proofs",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "SEC",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.1:e-3",
+        "B.3:e-3",
+        "E.8:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "MSF",
+        "NC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.3-5)"
+    },
+    {
+      "code": "AIS-221",
+      "title": "Machine Learning Foundations & Adversarial AI",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "AIS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-3",
+        "D.7:e-3",
+        "B.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AI Robustness)"
+    },
+    {
+      "code": "GLP-221",
+      "title": "EU & Global Cyber Regulation: CRA, NIS2/Cbw, DORA & AI Act",
+      "program": "bsc",
+      "semester": 4,
+      "discipline": "GLP",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cybersecurity Risk Manager"
+      ],
+      "ecf_en_16234_1": [
+        "D.1:e-3",
+        "D.8:e-3",
+        "E.8:e-3",
+        "E.9:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Regulatory Alignment)"
+    },
+    {
+      "code": "FRG-251",
+      "title": "Summer Forge I: Operational Residency / Open-Source Hardening",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "FRG",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cyber Incident Responder"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-3",
+        "B.4:e-3",
+        "C.4:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "Substantial (Operational)"
+    },
+    {
+      "code": "STA-311",
+      "title": "Stochastic Processes, Extreme Value & Tail-Risk Modeling",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "STA",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Risk Manager",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "D.7:e-4",
+        "E.1:e-3",
+        "E.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AI",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Quantitative Risk)"
+    },
+    {
+      "code": "SYS-311",
+      "title": "Trusted Hardware, Confidential Computing & Attestation",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "SYS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.6:e-3",
+        "E.8:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "OS",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (TEE / AVA_VAN.4-5)"
+    },
+    {
+      "code": "SEC-311",
+      "title": "Live Red/Blue/Purple Operations & Detection Engineering",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cyber Incident Responder",
+        "Penetration Tester"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-3",
+        "C.4:e-3",
+        "E.8:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "NC",
+        "OS"
+      ],
+      "eucc_assurance_alignment": "Substantial (AVA_VAN.2)"
+    },
+    {
+      "code": "SEC-312",
+      "title": "Digital Forensics, Incident Response & Threat Intelligence",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Digital Forensics Investigator",
+        "Cyber Incident Responder",
+        "Cyber Threat Intelligence Specialist"
+      ],
+      "ecf_en_16234_1": [
+        "B.5:e-3",
+        "C.4:e-4",
+        "D.10:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-002",
+          "work_role_title": "Digital Forensics",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "IN-WRL-002",
+          "work_role_title": "Digital Evidence Analysis",
+          "category": "IN"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "OS",
+        "DM"
+      ],
+      "eucc_assurance_alignment": "Substantial (Forensic Integrity)"
+    },
+    {
+      "code": "AIS-311",
+      "title": "Agentic AI Security & Cyber Reasoning Systems (CRS)",
+      "program": "bsc",
+      "semester": 5,
+      "discipline": "AIS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-4",
+        "B.1:e-3",
+        "D.7:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (AI CRS)"
+    },
+    {
+      "code": "PRG-321",
+      "title": "Verified Compilers, Sandboxing & WebAssembly Runtimes",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "PRG",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.1:e-4",
+        "B.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "OS",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Compiler / SFI)"
+    },
+    {
+      "code": "SYS-321",
+      "title": "Silicon Security, Side-Channels & CHERI Compartments",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "SYS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.6:e-4",
+        "B.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.4-5 HW)"
+    },
+    {
+      "code": "SYS-322",
+      "title": "Cyber-Physical Systems: OT/ICS, Mobility & Space Security",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "SYS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.6:e-4",
+        "E.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-009",
+          "work_role_title": "Operational Technology (OT) Cybersecurity Engineering",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SF",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (CPS / Safety-Sec)"
+    },
+    {
+      "code": "SEC-321",
+      "title": "Software Supply Chain Security, Provenance & SLSA v1.2",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Auditor",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.2:e-4",
+        "B.4:e-4",
+        "D.2:e-3",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (ALC Supply Chain)"
+    },
+    {
+      "code": "SEC-322",
+      "title": "Privacy-Enhancing Technologies & High-Assurance Evaluation",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Auditor",
+        "Cybersecurity Researcher",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-4",
+        "D.2:e-4",
+        "E.6:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "MSF",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Core EUCC AVA_VAN.3-5)"
+    },
+    {
+      "code": "GLP-321",
+      "title": "Geopolitics, Dual-Use Controls & Epistemic Security",
+      "program": "bsc",
+      "semester": 6,
+      "discipline": "GLP",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cyber Threat Intelligence Specialist"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-3",
+        "D.1:e-4",
+        "E.3:e-4",
+        "E.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Dual-Use & EUCC Policy)"
+    },
+    {
+      "code": "FRG-351",
+      "title": "Summer Forge II: Frontier Engineering / National-Lab Attachment",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "FRG",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-4",
+        "B.4:e-4",
+        "E.2:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Frontier Attachment)"
+    },
+    {
+      "code": "SEC-411",
+      "title": "Sovereign & Enterprise Security Architecture",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "SEC",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.1:e-4",
+        "A.5:e-4",
+        "D.1:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-002",
+          "work_role_title": "Enterprise Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "PDC",
+        "NC"
+      ],
+      "eucc_assurance_alignment": "High (Enterprise/Sovereign)"
+    },
+    {
+      "code": "AIS-411",
+      "title": "Autonomous Defense, Guardrails & Multi-Agent Governance",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "AIS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "A.9:e-4",
+        "D.7:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Autonomous Guardrails)"
+    },
+    {
+      "code": "GLP-411",
+      "title": "Crisis Command, Cyber Litigation & Hague-Style Moot Court",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "GLP",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cyber Incident Responder",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "D.1:e-4",
+        "E.3:e-4",
+        "E.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "IN-WRL-001",
+          "work_role_title": "Cybercrime Investigation",
+          "category": "IN"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Evidentiary & Litigation)"
+    },
+    {
+      "code": "ELC-4xx-A",
+      "title": "Technical Concentration Elective Slot I",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-3",
+        "B.1:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "SE"
+      ],
+      "eucc_assurance_alignment": "Substantial (Track-Dependent)"
+    },
+    {
+      "code": "FRG-412",
+      "title": "Project Phoenix I: Threat Proof, Formal Spec & Architecture",
+      "program": "bsc",
+      "semester": 7,
+      "discipline": "PHX",
+      "ects": 7,
+      "us_ch": 3.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "A.9:e-4",
+        "B.5:e-4",
+        "E.2:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-006",
+          "work_role_title": "Systems Requirements Planning",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (ASE / ADV Spec)"
+    },
+    {
+      "code": "SEC-421",
+      "title": "Independent Adversarial Audit & Coordinated Disclosure",
+      "program": "bsc",
+      "semester": 8,
+      "discipline": "SEC",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Penetration Tester",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-4",
+        "B.5:e-4",
+        "E.6:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "SE",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.3-5 Audit)"
+    },
+    {
+      "code": "SYS-421",
+      "title": "Chaos Engineering, SRE & Cyber Resilience Operations",
+      "program": "bsc",
+      "semester": 8,
+      "discipline": "SYS",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cyber Incident Responder"
+      ],
+      "ecf_en_16234_1": [
+        "B.4:e-4",
+        "C.3:e-4",
+        "C.4:e-4",
+        "C.5:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-004",
+          "work_role_title": "Infrastructure Support",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "IO-WRL-005",
+          "work_role_title": "Systems Administration",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "PDC",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Resilience Ops)"
+    },
+    {
+      "code": "GLP-421",
+      "title": "Boardroom Governance, Cyber Liability & Capstone Ethics",
+      "program": "bsc",
+      "semester": 8,
+      "discipline": "GLP",
+      "ects": 4,
+      "us_ch": 2.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Chief Information Security Officer (CISO)",
+        "Cybersecurity Risk Manager",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.1:e-4",
+        "D.1:e-4",
+        "E.3:e-4",
+        "E.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-016",
+          "work_role_title": "Technology Program Auditing",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Board Governance)"
+    },
+    {
+      "code": "ELC-4xx-B",
+      "title": "Technical Concentration Elective Slot II",
+      "program": "bsc",
+      "semester": 8,
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-4",
+        "A.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "SE"
+      ],
+      "eucc_assurance_alignment": "High (Track-Dependent)"
+    },
+    {
+      "code": "FRG-421",
+      "title": "Project Phoenix II: Production Hardening, Open Release & Defense",
+      "program": "bsc",
+      "semester": 8,
+      "discipline": "PHX",
+      "ects": 14,
+      "us_ch": 7.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.1:e-4",
+        "B.3:e-4",
+        "B.4:e-4",
+        "E.6:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-013",
+          "work_role_title": "Systems Authorization",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Full Assurance Capstone)"
+    },
+    {
+      "code": "GATE-I",
+      "title": "Qualifying Gate I: Bare-Metal, Algorithms & Proof Crucible",
+      "program": "gate",
+      "semester": 2,
+      "discipline": "GATE",
+      "ects": 0,
+      "us_ch": 0.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-2",
+        "B.3:e-2",
+        "B.6:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AL",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Gate Verification)"
+    },
+    {
+      "code": "GATE-II",
+      "title": "Qualifying Gate II: Integrated Build-Prove-Break-Litigate & 4+1 Honors Gate",
+      "program": "gate",
+      "semester": 4,
+      "discipline": "GATE",
+      "ects": 0,
+      "us_ch": 0.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Penetration Tester",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-3",
+        "B.3:e-3",
+        "E.8:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "NC",
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "Substantial (Gate Verification)"
+    },
+    {
+      "code": "GATE-III",
+      "title": "Qualifying Gate III: 48-Hour Full-Stack Tartarus Crisis Crucible",
+      "program": "gate",
+      "semester": 6,
+      "discipline": "GATE",
+      "ects": 0,
+      "us_ch": 0.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Incident Responder",
+        "Digital Forensics Investigator",
+        "Cybersecurity Risk Manager"
+      ],
+      "ecf_en_16234_1": [
+        "C.4:e-4",
+        "E.3:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-002",
+          "work_role_title": "Digital Forensics",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "PDC",
+        "SF",
+        "AI",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Crisis Crucible)"
+    },
+    {
+      "code": "GATE-IV",
+      "title": "Qualifying Gate IV: Project Phoenix Public Adversarial Defense & Sovereign Oath",
+      "program": "gate",
+      "semester": 8,
+      "discipline": "GATE",
+      "ects": 0,
+      "us_ch": 0.0,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Auditor",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "E.6:e-4",
+        "E.8:e-4",
+        "E.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-013",
+          "work_role_title": "Systems Authorization",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Capstone Sovereign Bar)"
+    },
+    {
+      "code": "ELC-401",
+      "title": "Quantum Networking, QKD & Post-Quantum Embedded Constraints",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-4",
+        "A.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (PQC/QKD)"
+    },
+    {
+      "code": "ELC-402",
+      "title": "Kernel & Hypervisor Vulnerability Research & Mitigation",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Penetration Tester",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-4",
+        "A.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.4-5)"
+    },
+    {
+      "code": "ELC-403",
+      "title": "Advanced Rust Formal Verification (Verus, Aeneas & Charon)",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-4",
+        "B.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Formal Verification)"
+    },
+    {
+      "code": "ELC-404",
+      "title": "GPU, TPU & AI-Accelerator Architecture Security",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.6:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "AI",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Accelerator TEE)"
+    },
+    {
+      "code": "ELC-405",
+      "title": "Smart-Contract, DeFi, MEV & Cryptoeconomic Security",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Auditor",
+        "Penetration Tester"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-4",
+        "E.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "PDC",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Smart Contract Audit)"
+    },
+    {
+      "code": "ELC-406",
+      "title": "Bio-Cybersecurity, Genomic Privacy & Medical Device Engineering",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "E.3:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-009",
+          "work_role_title": "Operational Technology (OT) Cybersecurity Engineering",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SF",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Medical Safety-Sec)"
+    },
+    {
+      "code": "ELC-407",
+      "title": "Maritime, Aviation & Rail Cyber-Physical Defense",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.6:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-009",
+          "work_role_title": "Operational Technology (OT) Cybersecurity Engineering",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SF",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Transport CPS)"
+    },
+    {
+      "code": "ELC-408",
+      "title": "Anonymity Networks, Mixnets & Anti-Censorship Systems",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-4",
+        "A.5:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "Substantial (Privacy Networks)"
+    },
+    {
+      "code": "ELC-409",
+      "title": "Subsea Cables, ISP Core Defense & Anycast DDoS Engineering",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cyber Incident Responder"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-4",
+        "C.4:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "IO-WRL-004",
+          "work_role_title": "Network Operations",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-004",
+          "work_role_title": "Infrastructure Support",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "PDC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Backbone Resilience)"
+    },
+    {
+      "code": "ELC-410",
+      "title": "Malware Research, Threat Actor Reversing & Emulation",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Digital Forensics Investigator",
+        "Cyber Threat Intelligence Specialist"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-4",
+        "D.10:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-002",
+          "work_role_title": "Digital Forensics",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "IN-WRL-002",
+          "work_role_title": "Digital Evidence Analysis",
+          "category": "IN"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Malware Analysis)"
+    },
+    {
+      "code": "ELC-411",
+      "title": "Usable Privacy, UX Engineering & Human-Subjects Research",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Educator",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.10:e-4",
+        "D.3:e-4",
+        "D.11:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-005",
+          "work_role_title": "Cybersecurity Instruction",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-006",
+          "work_role_title": "Systems Requirements Planning",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "HCI",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Human Factors)"
+    },
+    {
+      "code": "ELC-412",
+      "title": "Open-Source Silicon Tape-Out Studio",
+      "program": "elective",
+      "semester": [
+        7,
+        8
+      ],
+      "discipline": "ELC",
+      "ects": 3,
+      "us_ch": 1.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-4",
+        "A.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Silicon RoT Tape-Out)"
+    },
+    {
+      "code": "PHY-131",
+      "title": "Calculus-Based Mechanics & Waves",
+      "program": "eac",
+      "semester": 1,
+      "discipline": "PHY",
+      "ects": 6,
+      "us_ch": 3.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-2",
+        "B.3:e-2"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SF"
+      ],
+      "eucc_assurance_alignment": "Foundational (EAC Basic Science)"
+    },
+    {
+      "code": "PHY-231",
+      "title": "Electromagnetism & Circuits",
+      "program": "eac",
+      "semester": 3,
+      "discipline": "PHY",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-3",
+        "A.7:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "NC",
+        "SF"
+      ],
+      "eucc_assurance_alignment": "Foundational (EAC Basic Science)"
+    },
+    {
+      "code": "PHY-331",
+      "title": "Semiconductor & Photonics Lab",
+      "program": "eac",
+      "semester": 5,
+      "discipline": "PHY",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "B.6:e-3",
+        "A.9:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Hardware Physical Assurance)"
+    },
+    {
+      "code": "CHU-500",
+      "title": "Pre-Term Diagnostic Bridge",
+      "program": "msc",
+      "semester": 0,
+      "discipline": "MSC-BRIDGE",
+      "ects": 0,
+      "us_ch": 0.0,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Educator"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-3",
+        "D.3:e-3"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-005",
+          "work_role_title": "Cybersecurity Instruction",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "OS",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Graduate Diagnostic)"
+    },
+    {
+      "code": "CHU-501",
+      "title": "Frontier Threat Calculus & Geopolitics",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-CORE",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Threat Intelligence Specialist",
+        "Cybersecurity Risk Manager",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-4",
+        "E.1:e-4",
+        "E.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "MSF",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "Substantial (Strategic Threat)"
+    },
+    {
+      "code": "CHU-502",
+      "title": "Formal Assurance & Specification Science",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-CORE",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Auditor",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-4",
+        "B.3:e-5",
+        "D.2:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "SE",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Formal Assurance Core)"
+    },
+    {
+      "code": "CHU-503",
+      "title": "Autonomous Cyber Systems & Evaluation",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-CORE",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "D.7:e-4",
+        "B.3:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Autonomous Eval)"
+    },
+    {
+      "code": "CHU-504",
+      "title": "Research Methods, Ethics & Dual-Use Governance",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-CORE",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cybersecurity Researcher",
+        "Cybersecurity Educator"
+      ],
+      "ecf_en_16234_1": [
+        "D.1:e-4",
+        "D.10:e-4",
+        "E.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-004",
+          "work_role_title": "Cybersecurity Curriculum Development",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Dual-Use Governance)"
+    },
+    {
+      "code": "CHU-6A1",
+      "title": "Advanced Fuzzing & Symbolic Execution",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Penetration Tester"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "B.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AL",
+        "FPL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Automated AVA_VAN)"
+    },
+    {
+      "code": "CHU-6A2",
+      "title": "Multi-Agent CRS Architecture",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "A.9:e-5",
+        "B.1:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Autonomous CRS)"
+    },
+    {
+      "code": "CHU-6A3",
+      "title": "Runtime Policy & ACS/AgBOM Enforcement",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "B.4:e-4",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-001",
+          "work_role_title": "Defensive Cybersecurity",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SEC",
+        "SE"
+      ],
+      "eucc_assurance_alignment": "High (Runtime Enforcement)"
+    },
+    {
+      "code": "CHU-6A4",
+      "title": "Benchmark Design & Anti-Contamination",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "D.7:e-5",
+        "E.6:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Benchmark Integrity)"
+    },
+    {
+      "code": "CHU-6A5",
+      "title": "Mechanistic Interpretability for Attack Detection",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cyber Threat Intelligence Specialist"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "D.7:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Model Auditing)"
+    },
+    {
+      "code": "CHU-6A6",
+      "title": "Autonomous Patch Verification",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-A",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-5",
+        "B.3:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "FPL",
+        "AI",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Verified Patching)"
+    },
+    {
+      "code": "CHU-6B1",
+      "title": "Advanced Lattice & Code-Based Cryptography",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "A.7:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (PQC Cryptanalysis)"
+    },
+    {
+      "code": "CHU-6B2",
+      "title": "Constant-Time Hardware/Software Cryptography",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-5",
+        "B.6:e-5",
+        "B.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.5 CT Crypto)"
+    },
+    {
+      "code": "CHU-6B3",
+      "title": "Threshold & MPC Protocols",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "PDC",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Threshold/MPC)"
+    },
+    {
+      "code": "CHU-6B4",
+      "title": "Zero-Knowledge Proofs & Verifiable Compute",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "B.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "AL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Verifiable Compute)"
+    },
+    {
+      "code": "CHU-6B5",
+      "title": "Differential Privacy for LLMs",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "D.7:e-5",
+        "A.9:e-5",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Privacy Guarantee)"
+    },
+    {
+      "code": "CHU-6B6",
+      "title": "Cryptographic Standardization & Migration Studies",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-B",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "D.1:e-5",
+        "E.8:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "NC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Standards Migration)"
+    },
+    {
+      "code": "CHU-6C1",
+      "title": "Microarchitectural & Optical Fault Injection",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Penetration Tester"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "B.6:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.5 Physical)"
+    },
+    {
+      "code": "CHU-6C2",
+      "title": "CHERI/CHERIoT Pure-Capability OS Porting",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Implementer",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-5",
+        "B.6:e-5",
+        "A.5:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Capability HW/OS)"
+    },
+    {
+      "code": "CHU-6C3",
+      "title": "Confidential GPU & Rack-Scale Architecture",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "B.6:e-5",
+        "A.7:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "PDC",
+        "AI",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Confidential GPU TEE)"
+    },
+    {
+      "code": "CHU-6C4",
+      "title": "Industrial Control & Energy Grid Security (IEC 62443)",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "B.6:e-5",
+        "E.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-009",
+          "work_role_title": "Operational Technology (OT) Cybersecurity Engineering",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SF",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (IEC 62443 Grid)"
+    },
+    {
+      "code": "CHU-6C5",
+      "title": "Automotive & Avionics Safety-Security Co-Design",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "D.2:e-5",
+        "E.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-009",
+          "work_role_title": "Operational Technology (OT) Cybersecurity Engineering",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SF",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (ISO 26262 Co-Design)"
+    },
+    {
+      "code": "CHU-6C6",
+      "title": "6G Non-Terrestrial & Orbital Networks",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-C",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "A.7:e-5",
+        "B.6:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "IO-WRL-004",
+          "work_role_title": "Network Operations",
+          "category": "IO"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "NC",
+        "SF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Orbital/6G NTN)"
+    },
+    {
+      "code": "CHU-6D1",
+      "title": "Machine-Checked OS Verification (seL4)",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "B.3:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "FPL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (seL4 Formal EAL7/High)"
+    },
+    {
+      "code": "CHU-6D2",
+      "title": "RefinedRust 2, Verus & Lean 4 Backends",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-5",
+        "B.3:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Verified Rust)"
+    },
+    {
+      "code": "CHU-6D3",
+      "title": "Hypervisor & TEE Model Checking",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "A.5:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "FPL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (ADV_TDS/TEE Model)"
+    },
+    {
+      "code": "CHU-6D4",
+      "title": "Verified Compilers & LLVM Soundness",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.1:e-5",
+        "B.3:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Verified Compilers)"
+    },
+    {
+      "code": "CHU-6D5",
+      "title": "Agentic Proof Generation",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "D.7:e-5",
+        "B.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "FPL",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Automated ProofGen)"
+    },
+    {
+      "code": "CHU-6D6",
+      "title": "Rocq 9.3 Metaprogramming",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-D",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "B.1:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "FPL",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Proof Kernel Engineering)"
+    },
+    {
+      "code": "CHU-6E1",
+      "title": "Kernel, Browser & Baseband Vulnerability Research",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Penetration Tester",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (AVA_VAN.5 Analysis)"
+    },
+    {
+      "code": "CHU-6E2",
+      "title": "Zero-Day Triage & Automated PoV Validation",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Penetration Tester",
+        "Cyber Incident Responder"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "C.4:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-005",
+          "work_role_title": "Software Security Assessment",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (PoV Triage)"
+    },
+    {
+      "code": "CHU-6E3",
+      "title": "Firmware Reverse Engineering",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Digital Forensics Investigator",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "B.6:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-002",
+          "work_role_title": "Digital Forensics",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "PD-WRL-007",
+          "work_role_title": "Vulnerability Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AR",
+        "OS",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Firmware Assurance)"
+    },
+    {
+      "code": "CHU-6E4",
+      "title": "State-Actor CTI & Campaign Attribution",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cyber Threat Intelligence Specialist",
+        "Digital Forensics Investigator"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "D.7:e-5",
+        "D.10:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "IN-WRL-001",
+          "work_role_title": "Cybercrime Investigation",
+          "category": "IN"
+        },
+        {
+          "work_role_id": "PD-WRL-005",
+          "work_role_title": "Insider Threat Analysis",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "Substantial (CTI Attribution)"
+    },
+    {
+      "code": "CHU-6E5",
+      "title": "SLSA v1.2 Ecosystem Hardening",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Auditor",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "B.2:e-5",
+        "B.4:e-5",
+        "E.8:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-003",
+          "work_role_title": "Secure Software Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (ALC Supply Chain SLSA v1.2)"
+    },
+    {
+      "code": "CHU-6E6",
+      "title": "Dual-Use & Responsible Disclosure Architecture",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-E",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cybersecurity Risk Manager"
+      ],
+      "ecf_en_16234_1": [
+        "D.1:e-5",
+        "E.3:e-5",
+        "E.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (CVD & Export)"
+    },
+    {
+      "code": "CHU-6F1",
+      "title": "Comparative Cyber Law",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "D.1:e-5",
+        "D.8:e-5",
+        "E.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (EU Statutory Law)"
+    },
+    {
+      "code": "CHU-6F2",
+      "title": "International Cyber Diplomacy & Sanctions",
+      "program": "msc",
+      "semester": 1,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.1:e-5",
+        "D.1:e-5",
+        "E.4:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Diplomacy/Policy)"
+    },
+    {
+      "code": "CHU-6F3",
+      "title": "Cyber Insurance & Supply-Chain Shocks",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Risk Manager",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.3:e-5",
+        "E.1:e-5",
+        "E.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-017",
+          "work_role_title": "Cybersecurity Supply Chain Risk Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "IO-WRL-001",
+          "work_role_title": "Data Analysis",
+          "category": "IO"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Systemic Risk)"
+    },
+    {
+      "code": "CHU-6F4",
+      "title": "Epistemic Warfare & C2PA Provenance",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cyber Threat Intelligence Specialist",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "D.10:e-5",
+        "E.8:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "PD-WRL-006",
+          "work_role_title": "Threat Analysis",
+          "category": "PD"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (C2PA Provenance)"
+    },
+    {
+      "code": "CHU-6F5",
+      "title": "Crisis Communication & Director Liability",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0",
+      "enisa_ecsf_profiles": [
+        "Chief Information Security Officer (CISO)",
+        "Cyber Incident Responder",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "A.1:e-5",
+        "C.4:e-5",
+        "E.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-006",
+          "work_role_title": "Cybersecurity Legal Advice",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "PD-WRL-003",
+          "work_role_title": "Incident Response",
+          "category": "PD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Crisis & NIS2 Art. 20)"
+    },
+    {
+      "code": "CHU-6F6",
+      "title": "AI Compliance Audit of High-Risk Systems",
+      "program": "msc",
+      "semester": 2,
+      "discipline": "MSC-F",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Auditor",
+        "Cyber Legal, Policy & Compliance Officer"
+      ],
+      "ecf_en_16234_1": [
+        "D.2:e-5",
+        "E.6:e-5",
+        "E.8:e-5",
+        "E.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-016",
+          "work_role_title": "Technology Program Auditing",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-008",
+          "work_role_title": "Privacy Compliance",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (High-Risk AI Audit)"
+    },
+    {
+      "code": "CHU-6S1",
+      "title": "Paper Replication & Artifact Evaluation",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "B.3:e-5",
+        "D.10:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-007",
+          "work_role_title": "Systems Testing and Evaluation",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "MSF",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Reproducibility)"
+    },
+    {
+      "code": "CHU-6S2",
+      "title": "Security Economics & Mechanism Design",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Risk Manager",
+        "Chief Information Security Officer (CISO)"
+      ],
+      "ecf_en_16234_1": [
+        "A.3:e-5",
+        "E.3:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-007",
+          "work_role_title": "Executive Cybersecurity Leadership",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "MSF",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Economic Mechanism)"
+    },
+    {
+      "code": "CHU-6S3",
+      "title": "Usable Security & Human Factors Research",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Educator",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.10:e-5",
+        "D.3:e-5",
+        "D.9:e-4"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-005",
+          "work_role_title": "Cybersecurity Instruction",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-003",
+          "work_role_title": "Cybersecurity Workforce Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-004",
+          "work_role_title": "Cybersecurity Curriculum Development",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "HCI",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Basic (Human Factors)"
+    },
+    {
+      "code": "CHU-6S4",
+      "title": "AI Governance & Frontier Evals",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cyber Legal, Policy & Compliance Officer",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "D.1:e-5",
+        "E.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "AI",
+        "SEP",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "Substantial (Frontier AI Gov)"
+    },
+    {
+      "code": "CHU-6S5",
+      "title": "Systems Security Reading Group",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "A.9:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "OS",
+        "AR",
+        "NC",
+        "SEC"
+      ],
+      "eucc_assurance_alignment": "High (Systems Research)"
+    },
+    {
+      "code": "CHU-6S6",
+      "title": "Cryptographic Standardization Practicum",
+      "program": "msc",
+      "semester": [
+        2,
+        3
+      ],
+      "discipline": "MSC-SEM",
+      "ects": 5,
+      "us_ch": 2.5,
+      "ai_tier": "Tier 0/1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher"
+      ],
+      "ecf_en_16234_1": [
+        "A.7:e-5",
+        "B.5:e-5",
+        "D.1:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-001",
+          "work_role_title": "Communications Security (COMSEC) Management",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-002",
+          "work_role_title": "Cybersecurity Policy and Planning",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SEC",
+        "MSF",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Crypto Standards)"
+    },
+    {
+      "code": "CHU-701",
+      "title": "Graduate Residency / Lab Rotation",
+      "program": "msc",
+      "semester": 3,
+      "discipline": "MSC-CAP",
+      "ects": 20,
+      "us_ch": 10.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Architect",
+        "Cybersecurity Researcher",
+        "Cybersecurity Implementer"
+      ],
+      "ecf_en_16234_1": [
+        "A.5:e-5",
+        "B.4:e-5",
+        "E.2:e-5",
+        "E.8:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-004",
+          "work_role_title": "Secure Systems Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-014",
+          "work_role_title": "Systems Security Management",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Graduate Residency)"
+    },
+    {
+      "code": "CHU-702",
+      "title": "M.Sc. Thesis / Landmark Artifact & Defense",
+      "program": "msc",
+      "semester": 4,
+      "discipline": "MSC-CAP",
+      "ects": 30,
+      "us_ch": 15.0,
+      "ai_tier": "Tier 1",
+      "enisa_ecsf_profiles": [
+        "Cybersecurity Researcher",
+        "Cybersecurity Architect",
+        "Cybersecurity Auditor"
+      ],
+      "ecf_en_16234_1": [
+        "A.9:e-5",
+        "B.5:e-5",
+        "E.6:e-5",
+        "E.8:e-5"
+      ],
+      "nist_nice_v2_2_0": [
+        {
+          "work_role_id": "DD-WRL-008",
+          "work_role_title": "Technology Research and Development",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "DD-WRL-001",
+          "work_role_title": "Cybersecurity Architecture",
+          "category": "DD"
+        },
+        {
+          "work_role_id": "OG-WRL-012",
+          "work_role_title": "Security Control Assessment",
+          "category": "OG"
+        },
+        {
+          "work_role_id": "OG-WRL-013",
+          "work_role_title": "Systems Authorization",
+          "category": "OG"
+        }
+      ],
+      "acm_ieee_cs2023_ka": [
+        "SE",
+        "SEC",
+        "SEP"
+      ],
+      "eucc_assurance_alignment": "High (Landmark M.Sc. Thesis)"
+    }
+  ]
+}

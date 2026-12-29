@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6C5",
+  "title": "Automotive & Avionics Safety-Security Co-Design",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-c/chu-6c5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why can a naive fail-closed security policy—immediately dropping all braking actuator frames after three dropped CAN-FD frames desynchronize AUTOSAR SecOC freshness counters at 120 km/h—constitute a catastrophic `ASIL D` safety violation?",
+      "options": [
+        "Because ISO 26262 explicitly prohibits symmetric cryptographic message authentication on `ASIL D` vehicle buses",
+        "Because CAN-FD transceivers disable hardware error framing above 50 km/h highway velocity",
+        "Because AUTOSAR SecOC authenticates only aviation AFDX Ethernet frames and omits automotive CAN-FD",
+        "Halting braking is an Unsafe Control Action; co-design needs bounded resync and fail-operational fallback"
+      ],
+      "answer": 3,
+      "explanation": "Security controls in safety-critical vehicles must satisfy safety non-interference (NIST SP 800-82r3 Ch. 4.2.2; ISO 26262). Dropping actuation abruptly turns a minor transient or DoS into a physical crash, requiring bounded resync and fail-operational degraded modes."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How does **STPA-Sec** (derived from Nancy Leveson's STPA) uncover catastrophic cyber-physical accidents that traditional bottom-up component-reliability FMEA frequently misses?",
+      "options": [
+        "STPA-Sec models safety and security as hierarchical control, exposing Unsafe Control Actions even when every part meets spec",
+        "STPA-Sec replaces dual-channel hardware redundancy with stateless network firewalls across zonal gateways",
+        "STPA-Sec scopes exclusively to `QM` passenger infotainment displays and excludes powertrain or flight loops",
+        "STPA-Sec models only random hardware wearout and assumes adversaries cannot alter bus frame timing"
+      ],
+      "answer": 0,
+      "explanation": "Modern cyber-physical failures often occur with zero broken parts—for instance, an attacker triggering a valid diagnostic mode during highway driving. STPA-Sec analyzes inadequate control enforcement across loops rather than only random part failures."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In **Griffor's** *Handbook of System Safety and Security* (2017, Ch. 3 — Bialy et al.), why are executable Simulink/Stateflow models explicitly distinguished from formal system requirements in safety-critical embedded software engineering?",
+      "options": [
+        "Because executable Simulink charts automatically satisfy ISO/SAE 21434 TARA audits without human review",
+        "Executable models are design, not requirements; tabular specs allow completeness/consistency proofs",
+        "Because Simulink/Stateflow blocks cannot represent continuous-time plant dynamics or discrete state guards",
+        "Because ISO 26262 bans model-based software generation across all `ASIL C/D` controllers"
+      ],
+      "answer": 1,
+      "explanation": "Confusing a design model with a formal requirement hides missing corner cases and ambiguous control laws. Tabular formal requirements permit automated completeness/consistency checks and runtime-error verification on generated embedded code."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In the **Uptane** automotive OTA software-update standard, why are cryptographic signing responsibilities strictly split between an offline-rooted **Image Repository** and an online **Director Repository**?",
+      "options": [
+        "To guarantee redundant dual-carrier cellular downloads whenever an ECU updates in low-signal garages",
+        "Because automotive HSMs can verify only one RSA root signature per calendar year of driving",
+        "To eliminate hardware monotonic anti-rollback counters inside ECU bootloaders during workshop diagnostics",
+        "Compromising the online Director alone cannot forge fleet firmware, while dual metadata blocks rollbacks"
+      ],
+      "answer": 3,
+      "explanation": "If a single online server signs firmware binaries directly, one server compromise yields fleet-wide remote code execution. Uptane separates per-vehicle targeting (online Director) from offline-signed verified firmware images (Image Repository)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why can two partitions (`QM` infotainment/diagnostics and `ASIL D` actuation) executing on the same multicore automotive SoC still violate **ISO 26262 Freedom from Interference (FFI)** even when CHERIoT or MMU hardware enforces strict spatial memory isolation?",
+      "options": [
+        "Shared LLC eviction, DRAM bandwidth saturation, and interrupt storms can make `ASIL D` miss deadlines",
+        "Because ISO 26262 Freedom from Interference applies exclusively to mechanical hydraulic steering linkages",
+        "Because CHERIoT and ARM MMU tables enforce spatial isolation only on single-core lockstep microcontrollers",
+        "Because ISO 26262 forbids placing `QM` and `ASIL D` software inside the same vehicle chassis"
+      ],
+      "answer": 0,
+      "explanation": "Freedom from Interference encompasses spatial, temporal, and I/O isolation. Spatial bounds alone do not stop cache/DRAM bandwidth starvation or interrupt floods without cache coloring, bandwidth throttling, and deterministic ARINC 653 / polling-based time partitioning."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In civil aviation airworthiness security, how do **RTCA DO-326A / ED-202A**, **DO-356A / ED-203A**, and **DO-355 / ED-204** partition lifecycle responsibility against Intentional Unauthorized Electronic Interaction (IUEI)?",
+      "options": [
+        "`DO-355` governs passenger cabin Wi-Fi encryption while `DO-326A` regulates automotive CAN-FD gateway firewalls",
+        "All three standards cover airport terminal IT networks exclusively and exclude airborne flight-control buses",
+        "`DO-326A/ED-202A` defines airworthiness security process, `DO-356A/ED-203A` defines SAL assurance methods, and `DO-355/ED-204` governs operations",
+        "`DO-326A/ED-202A` supersedes `DO-178C` and replaces software structural-coverage verification with penetration tests"
+      ],
+      "answer": 2,
+      "explanation": "The RTCA/EUROCAE trilogy mirrors and complements DO-178C/DO-254 across development process (`DO-326A/ED-202A`), assurance methods/verification (`DO-356A/ED-203A`), and in-service continuing airworthiness (`DO-355/ED-204`)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does a hardwired **zero-velocity interlock** (in road vehicles) or **Weight-on-Wheels discrete signal** (in aircraft) gating flash memory write-enable lines embody Cyber-Informed Engineering (CIE)?",
+      "options": [
+        "It increases CAN-FD baud rates dynamically so wireless OTA flashing completes faster at highway cruise",
+        "It bridges classical CAN 2.0B safety frames into deterministic FlexRay static bus slots",
+        "It replaces asymmetric cryptographic manifest signatures on firmware updates with analog voltage thresholds",
+        "It enforces a physical precondition outside software, blocking in-motion flashing even if creds leak"
+      ],
+      "answer": 3,
+      "explanation": "Physical-state hardware gating ensures no remote cyber compromise can place safety-critical ECUs or flight computers into bootloader/programming mode while a vehicle is moving or an aircraft is airborne."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Craig Smith's *The Car Hacker's Handbook* (2016), what safe software architecture enables engineers to build, replay, and validate automotive CAN intrusion-detection systems with zero risk to physical vehicles?",
+      "options": [
+        "Injecting mutated diagnostic fuzzing frames directly onto a moving passenger test vehicle via an OBD-II adapter",
+        "Disabling the anti-lock braking ECU temporarily on closed roads to measure bus error rates",
+        "Linux `SocketCAN` virtual interfaces (`vcan0` + `can-utils`) emulating bus streams in isolated software",
+        "Replacing wired CAN transceivers with unshielded Bluetooth Low Energy radios inside a bench harness"
+      ],
+      "answer": 2,
+      "explanation": "Linux `SocketCAN` (`vcan0`) provides deterministic, hardware-free virtual CAN bus emulation ideal for reproducible defensive IDS, SecOC, and anomaly-detection verification inside isolated sandboxes."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does Craig Smith (2016) flag **OBD-III** automated wireless diagnostic transponders as a significant privacy and cybersecurity governance concern alongside classic OBD-II?",
+      "options": [
+        "Because OBD-III transponders operate strictly on commercial airliners and conflict with ARINC 429 buses",
+        "Wireless VIN, DTC, and station-ID broadcasts enable mass location tracking and remote immobilization abuse",
+        "Because OBD-III requires unshielded 1064 nm optical fibers routed across passenger cabins",
+        "Because OBD-III erases emissions and safety fault logs automatically whenever an unauthenticated reader polls the ECU"
+      ],
+      "answer": 1,
+      "explanation": "Automated wireless vehicle-to-roadside transponder reporting expands the remote attack and privacy surface dramatically, raising regulatory and abuse-prevention challenges around tracking and unauthorized remote shutdown."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, which statutory conformity deadline governs high-risk AI safety components embedded inside regulated road vehicles and civil aircraft (**Annex I** harmonized product-safety legislation)?",
+      "options": [
+        "August 2, 2026",
+        "December 11, 2027",
+        "August 2, 2028",
+        "December 2, 2027"
+      ],
+      "answer": 2,
+      "explanation": "Digital Omnibus Regulation (EU) 2026/1744 sets December 2, 2027 for standalone Annex III high-risk AI systems and **August 2, 2028** for Annex I embedded product-safety AI components (such as automotive and aviation safety systems)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In **ISO/SAE 21434** (*Road Vehicles — Cybersecurity Engineering*) paired with **UNECE Regulations No. 155 and No. 156**, what distinct lifecycle mandates do R155 and R156 impose on automotive OEMs for European type approval?",
+        "options": [
+          "R155 disables all onboard UDS vehicle diagnostics while R156 bans wireless over-the-air software updates",
+          "R155 mandates a certified `CSMS` (lifecycle risk/TARA), while R156 mandates an authenticated `SUMS`",
+          "R155 regulates avionics radar allocation across Europe while R156 governs low-Earth-orbit satellite links",
+          "Both R155 and R156 remain optional industry guidelines without EU type-approval enforcement"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does **AUTOSAR SecOC** authenticate classic CAN / CAN-FD frames with truncated CMACs (e.g., `24–32 bits`) paired with monotonic freshness counters rather than full 128-bit MACs on every legacy 8-byte CAN 2.0B frame, and what prevents online brute-force forgery?",
+        "options": [
+          "Truncated 24-bit CMACs are information-theoretically unforgeable even without freshness counters or rate limits",
+          "Full 16-byte MACs exceed 8-byte CAN payloads; truncated MACs fit real-time budgets while freshness, rate limits, and bus IDS bound forgery",
+          "AES-128-CMAC produces a fixed 24-bit digest natively and cannot be configured for longer authentication tags",
+          "CAN 2.0B controllers already encrypt every frame payload in hardware with AES-256, making longer MACs redundant"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In **Griffor's** *Handbook of System Safety and Security* (2017, Ch. 2 — Sztipanovits et al., DARPA AVM / `OpenMETA`), what role does a formal **Semantic Backplane** play in composing heterogeneous automotive or avionics subsystem models?",
+        "options": [
+          "It replaces copper CAN-FD and FlexRay harnesses with encrypted Wi-Fi links across zonal vehicle domains",
+          "It formalizes cross-domain interfaces so syntactic conversions do not silently break safety/security invariants",
+          "It signs Goal Structuring Notation certification PDFs inside an offline hardware enclave",
+          "It generates randomized mutation fuzzing payloads automatically for automotive OBD-II and aviation ARINC 429 bench testing"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **Craig Smith's** three-level automotive attack-surface threat-modeling decomposition (Levels 0–2), what specific technical layer is analyzed at **Level 2**?",
+        "options": [
+          "Internal OS, driver, and software-component breakdowns of a subsystem (e.g., `udev`, CAN bridge)",
+          "Whole-vehicle external RF, cellular, GNSS, and physical entry points mapped before subsystem selection",
+          "Regional mobile-carrier BGP peering tables and cloud telematics backend API routing configurations",
+          "Semiconductor wafer photolithography masks used inside Tier-1 microcontroller foundries"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "How does **FlexRay** structurally differ from classical **CAN 2.0B** for safety-critical x-by-wire automotive control loops?",
+        "options": [
+          "Up to 254-byte frames in deterministic time-triggered dual-channel slots, avoiding priority starvation",
+          "FlexRay is a low-cost single-wire 9.6 kbps body-electronics bus slower than LIN used for window switches",
+          "FlexRay natively runs TLS 1.3 and X.509 certificate revocation lists inside every hardware bus transceiver",
+          "FlexRay eliminates ISO 26262 functional safety verification by enforcing hardware encryption"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In civil aircraft network architecture governed by **DO-326A / ED-202A**, why is strict domain separation enforced between the **Aircraft Control Domain (ACD)** and the **Passenger Information and Entertainment Services Domain (PIESD)**?",
+        "options": [
+          "Because ARINC 653 time-and-space partitioning forbids executing any software inside commercial cabins",
+          "To prevent passenger seatback entertainment units from rendering high-bitrate 4K video",
+          "Because cabin PIESD switches run strictly on 24 V DC while Aircraft Control Domain buses require 240 V AC",
+          "To block untrusted cabin connectivity from propagating IUEI onto flight-control ARINC 429/AFDX"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In a **Goal Structuring Notation (GSN)** joint safety-security assurance case for a zonal ECU, a Tier-1 HSM firmware update unexpectedly doubles SecOC MAC verification latency from `1.2 ms` to `2.6 ms`. What is the correct certification engineering action?",
+        "options": [
+          "Disable SecOC authentication on braking frames silently to restore the original `1.2 ms` verification budget",
+          "Trace upward from the invalidated latency node through schedulability/FFI/UCA goals, re-verify WCET, and re-authorize under R156/DO-355",
+          "Downgrade the zonal braking controller from `ASIL D` to `QM` without revisiting Hazard Analysis and Risk",
+          "Leave the approved GSN assurance case unchanged because AES-CMAC cryptographic bit-strength did not decrease"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "An adversary spoofs a single automotive wheel-speed sensor (or UAV pitot airspeed tube) by injecting a slow ramp drift that remains strictly inside valid min/max sensor range bounds. How does **kinematic plausibility voting** defeat this attack before an Unsafe Control Action occurs?",
+        "options": [
+          "By triggering a deterministic watchdog reboot of the flight or braking computer every 100 milliseconds",
+          "By checking strictly that raw ADC sensor voltages stay inside nominal 0 V to 5 V limits",
+          "Cross-checking independent physical modalities (e.g., wheel speed vs. IMU/GNSS) via kinematic residuals",
+          "By authenticating each raw ADC sensor voltage sample with SHA-256 inside the transducer before CAN-FD transmission"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In **Unified Diagnostic Services (`UDS`, ISO 14229)** on an automotive zonal controller, which pair of defenses stops unauthorized remote firmware flashing via diagnostic sessions?",
+        "options": [
+          "Static 16-bit XOR seed-key challenges paired with diagnostic programming sessions enabled at all speeds",
+          "Disabling Diagnostic Trouble Code (DTC) logging across all zonal microcontrollers at boot",
+          "Asymmetric/HSM security-access authentication paired with zero-velocity interlocks and gateway filters",
+          "Tunneling unauthenticated ISO 14229 UDS diagnostic frames over vehicle Wi-Fi to offload CAN-FD load"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What key empirical finding did the U.S. GAO (*Weapon Systems Cybersecurity*, `GAO-19-128`, 2018) report regarding embedded defense and aerospace systems, directly reinforcing `CHU-6C5`'s co-design mandate?",
+        "options": [
+          "Operational tests repeatedly found mission-critical flaws from late security bolting and shared buses",
+          "All surveyed aerospace weapon platforms had already completed full Isabelle/HOL formal kernel proofs",
+          "Embedded software vulnerabilities in defense platforms were isolated to logistics and never hit safety",
+          "Bespoke aerospace processors proved completely immune to cyber compromise without testing"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In Koscher et al. (IEEE S&P 2010) and Checkoway et al. (USENIX Security 2011), what paradigm shift did experimental analyses of modern automobiles prove?",
+        "options": [
+          "Production automotive ECUs already ran formally verified separation microkernels across all vehicle buses",
+          "Classic CAN 2.0B hardware natively authenticates steering and braking frames at Layer 2",
+          "Remote interfaces (cellular, Bluetooth, RF, media) can bridge onto unauthenticated internal safety buses",
+          "Manipulating automotive braking or engine ECUs requires physically removing and bench-flashing the block"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "When combining **CHERIoT pure-capability compartmentalization** (`CHU-6C2`) with **ARINC 653** scheduling on a mixed-criticality embedded controller, how are spatial and temporal isolation responsibilities cleanly divided?",
+        "options": [
+          "ARINC 653 encrypts pointers using AES-128 while CHERIoT configures deterministic CAN-FD bus bitrates",
+          "Both mechanisms enforce external Ethernet firewall rules without constraining local memory",
+          "CHERIoT enforces hardware spatial/temporal bounds; ARINC 653 enforces deterministic CPU time slots",
+          "CHERIoT disables ARINC 653 major/minor frame partition switches in favor of cooperative thread yielding"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6C5` strictly require that any Tier 1 AI-generated code or test harness touching an `ASIL D` / `DAL A` synthetic partition undergo independent static/WCET verification and **SLSA v1.2 `Source L4` (Two-party review)**?",
+        "options": [
+          "Because LLM-generated Rust or C code fails syntax compilation on 32-bit ARM and RISC-V cross-toolchains",
+          "Because ISO 26262 grants automatic tool-qualification credit to frontier LLMs once prompt logs are stored",
+          "Because SLSA v1.2 replaced Source L4 two-party review with automated single-commit signing",
+          "Unverified stochastic LLM output gets zero DO-178C/ISO 26262 credit and can break timing or memory"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In **STPA-Sec**, which four canonical failure modes classify every **Unsafe Control Action (UCA)** issued by a digital controller?",
+        "options": [
+          "(1) Not provided when needed, (2) Unsafe action provided, (3) Wrong timing/order, (4) Stopped too soon/late",
+          "(1) Stack buffer overflow, (2) Heap use-after-free, (3) SQL command injection, and (4) Reflected cross-site scripting",
+          "(1) Confidentiality breach, (2) Integrity tamper, (3) Availability lockout, and (4) Non-repudiation loss",
+          "(1) Requirements capture, (2) Static compilation, (3) Fault injection, and (4) Litigation"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why must automotive Uptane and avionics ARINC 615A firmware-signing architectures plan migration toward post-quantum signatures (**NIST FIPS 204 ML-DSA** or stateful/stateless hash-based signatures **FIPS 205 SLH-DSA** / LMS-XMSS) for vehicle and aircraft platforms entering production in 2028–2030?",
+        "options": [
+          "Because FIPS 204 ML-DSA signatures compress under 16 bytes, fitting directly inside legacy 8-byte CAN frames",
+          "Because UNECE Regulation No. 156 formally prohibited SHA-256 and AES-128 across all vehicles starting in 2025",
+          "Because classical ECDSA hardware root keys automatically expire after 30 days inside automotive HSM boot ROMs",
+          "15–30 year platform lifetimes span past NIST IR 8547's post-2030 deprecation and post-2035 disallowance, making non-PQC ROM roots obsolete"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A 64-byte CAN-FD safety frame carries \\(28\\text{ bytes}\\) of steering/braking control payload, a \\(4\\text{-byte}\\) (32-bit) truncated AUTOSAR SecOC AES-CMAC tag, and a \\(2\\text{-byte}\\) freshness value. Compute the exact number of unused payload bytes remaining in the 64-byte CAN-FD frame. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "On a classical CAN 2.0B bus operating at exactly \\(500\\text{ kbps}\\) (\\(500{,}000\\) bits per second), compute the exact wire transmission duration in **milliseconds** of a single \\(125\\text{-bit}\\) frame. Enter the exact decimal value (to 2 decimal places)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An ARINC 653 Integrated Modular Avionics (IMA) major frame of \\(20.0\\text{ ms}\\) allocates \\(6.5\\text{ ms}\\) to Partition A (`DAL A` flight-envelope supervisor), \\(4.5\\text{ ms}\\) to Partition B (`DAL B` navigation voter), \\(3.0\\text{ ms}\\) to Partition C (`DAL D` diagnostic/OTA parser), and \\(1.0\\text{ ms}\\) total kernel partition-switch overhead. Compute the exact unallocated timing margin in milliseconds (to 1 decimal place)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "ISO 26262 sets the `ASIL D` random-hardware Probabilistic Metric for Hardware Failures (PMHF) ceiling at \\(10\\text{ FIT}\\), where \\(1\\text{ FIT} = 10^{-9}\\) failures per operating hour. Compute the exact expected number of random failures over \\(10^8\\text{ operating hours}\\) (\\(100{,}000{,}000\\) hours) at \\(10\\text{ FIT}\\). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under classical Byzantine fault tolerance (\\(n \\ge 3f + 1\\)) for independent sensor-channel voting without an external trusted kinematic oracle, compute the exact minimum number of independent sensor channels \\(n\\) required to tolerate \\(f = 2\\) simultaneously spoofed (Byzantine) channels. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Mixed-Criticality Zonal Controller & IMA Co-Design: STPA-Sec, SecOC, Uptane & GSN Assurance Case",
+    "brief": "Engineer, formally analyze, adversarially stress-test, and certify a software-emulated Mixed-Criticality Zonal Controller / IMA Node modeled jointly on an `ASIL D` automotive steer/brake-by-wire zone and a `DAL A` synthetic UAV flight-envelope supervisor strictly inside an isolated local `SocketCAN` (`vcan0`) or Hardware-in-the-Loop (HIL) sandbox (zero road vehicles or live airspace). First, implement four coupled components: (1) hardware-partitioned compute separation (CHERIoT-style capability bounds + deterministic ARINC 653 time-slot scheduler) isolating a low-criticality UDS/OTA partition (`QM`/`DAL D`) from the high-criticality actuation loop (`ASIL D`/`DAL A`); (2) an AUTOSAR SecOC-aligned CAN-FD authenticated bus engine (truncated AES-128-CMAC + monotonic freshness counter + bounded freshness resynchronization + passive bus-timing IDS); (3) an Uptane dual-repository (Director + Image Repository) OTA verifier with monotonic anti-rollback counters and hardware zero-velocity / weight-on-wheels gating; and (4) a multi-sensor kinematic plausibility voter with fail-operational degraded-mode fallback. Second, construct a complete STPA-Sec UCA-to-control traceability matrix, prove CAN-FD and ARINC 653 schedulability (`>= 15%` WCET margin), and prove NIST SP 800-82 Rev. 3 safety non-interference (showing freshness desync or certificate expiry never halts safe actuation). Third, execute a synthetic Break suite injecting SecOC frame drops/replays, UDS programming abuse while in motion, Uptane rollback images, low-criticality interrupt floods, and gradual sensor-drift spoofing. Fourth, harden resync recovery, physical-state gating, deterministic polling slots, and SLSA v1.2 Build L3 / Source L4 review controls. Finally, assemble a Goal Structuring Notation (GSN) assurance case mapping UNECE R155/R156, DO-326A/ED-202A, and EU AI Act Annex I (August 2, 2028) conformity inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/zonal_ima_controller.py",
+      "src/secoc_vcan_bus.py",
+      "src/uptane_verifier.py",
+      "assurance/stpa_sec_gsn.md",
+      "tests/test_codesign_hil.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: partitioned zonal/IMA controller, AUTOSAR SecOC bus, Uptane dual-repo verifier, and kinematic plausibility voter",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: STPA-Sec UCA traceability, real-time CAN/ARINC-653 schedulability (>=15% margin), and safety non-interference proof",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic HIL tests covering SecOC desync, UDS/rollback abuse, partition flood, and sensor drift",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: bounded freshness resync, physical-state gating, deterministic polling, and zero missed deadlines",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Goal Structuring Notation (GSN) joint assurance case spanning UNECE R155/R156, DO-326A, and EU AI Act Annex I",
+        "weight": 10
+      }
+    ]
+  }
+}

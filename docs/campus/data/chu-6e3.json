@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6E3",
+  "title": "Firmware Reverse Engineering",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "When handed a raw, stripped, headerless ARM Cortex-M flash dump with no ELF metadata, which structural feature at offset `0x00` and `0x04` of the vector table provides the strongest initial clue to the firmware's true flash base address?",
+      "options": [
+        "Offset 0x00 holds an ASCII JSON manifest naming every function symbol, so the base address is read directly from the first manifest field after parsing it",
+        "Word 0 holds the initial stack pointer (SRAM) and later words hold odd-valued Thumb handler pointers clustered just above the flash base",
+        "Offset 0x00 always contains the magic string ELF64 followed by the program header table, which states the exact load address of the first segment",
+        "Offset 0x04 stores an x86-64 CR3 page-directory value"
+      ],
+      "answer": 1,
+      "explanation": "ARM Cortex-M images begin with the initial stack pointer (in SRAM) followed by reset and exception handler pointers whose bit 0 is set to `1` for Thumb execution. Aligning string cross-references and Thumb vector pointers recovers the exact flash load address."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is verifying an Ed25519 signature over firmware residing in external SPI NOR flash and then executing-in-place (XIP) or re-reading that same external flash vulnerable to a hardware TOCTOU attack even though Ed25519 itself is cryptographically sound?",
+      "options": [
+        "A bus attacker can serve authentic bytes during signature verification and swap in modified bytes on the later fetch",
+        "Ed25519 signatures expire after a few milliseconds, so any delay between verification and execution invalidates the check and forces a fresh signature",
+        "SPI NOR flash cannot store 64-byte signatures, so the bootloader must truncate them and thereby accepts any image whose first bytes match",
+        "External SPI buses invert every second bit during burst reads, so a signature computed over the stored bytes never equals the one over the fetched bytes"
+      ],
+      "answer": 0,
+      "explanation": "Verifying data across an untrusted external bus without copying it into trusted on-chip SRAM allows bus interposition to swap bytes between check and use. Secure bootloaders copy the entire image once into internal SRAM, verify the signature in SRAM, and execute strictly from that verified internal copy."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A connected gateway signs every firmware release properly with Ed25519, yet fails to enforce a hardware monotonic anti-rollback counter. What security failure results?",
+      "options": [
+        "An attacker can replay an older but validly signed image with a known flaw, downgrading the device without forging any signature",
+        "The bootloader refuses to boot any newly signed update, so the device stays on its factory image and never receives security fixes",
+        "The Ed25519 public key leaks over the UART console during boot, so an attacker can derive the private key and sign arbitrary firmware",
+        "SquashFS decompression stops working on the device, so every new image fails to unpack and only the A bank can ever run"
+      ],
+      "answer": 0,
+      "explanation": "Because old firmware versions still carry valid vendor signatures, preventing downgrade attacks requires binding a security version number into the signed header and rejecting any image whose version is strictly lower than an irreversible hardware OTP/eFuse monotonic counter."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "According to Kim et al.'s FirmAE study of automated embedded Linux firmware rehosting in QEMU, what are the primary categories of boot/network failure that automated arbitration heuristics resolve?",
+      "options": [
+        "Missing kernel modules for the radio chipset that QEMU cannot emulate at all",
+        "Firmware signature checks that fail whenever the image is booted outside the original vendor hardware",
+        "Unsupported instruction set extensions that stop QEMU from executing any ARM code",
+        "Boot stalls, bridge mismatches, missing NVRAM defaults, and absent device stubs"
+      ],
+      "answer": 3,
+      "explanation": "Embedded Linux images frequently hang or skip starting network daemons in QEMU because vendor-specific NVRAM values, proprietary `/dev` ioctl stubs, or board-specific interface names are absent; FirmAE systematically arbitrates boot, network, NVRAM, and filesystem environment quirks inside isolated emulation."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In x86 UEFI firmware, why must every System Management Interrupt (SMI) handler validate that caller-supplied communication buffer pointers do NOT overlap SMRAM before writing output?",
+      "options": [
+        "SMRAM is stored on an external USB flash drive",
+        "UEFI disables virtual memory for user space",
+        "SMM runs above the kernel and hypervisor, so a caller-chosen pointer overlapping SMRAM lets the handler corrupt privileged SMM state",
+        "SMI handlers run inside unprivileged browser renderers, so the buffer could expose cross-origin data unless its origin is checked"
+      ],
+      "answer": 2,
+      "explanation": "SMM (\"Ring -2\") has privileged access to SMRAM that the OS kernel cannot directly touch. If an SMI handler fails to check pointer bounds (`SmmIsBufferOutsideSmmValid`), a caller can pass an address inside SMRAM and trick the handler into overwriting privileged SMM state."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What key operational trade-off distinguishes permanent production JTAG/SWD debug-fuse blowing from cryptographically authenticated debug unlock?",
+      "options": [
+        "Permanent fuse blowing slows the CPU clock by about half",
+        "Fusing maximizes resistance but hinders RMA diagnostics; authenticated unlock keeps service possible",
+        "Authenticated debug unlock automatically disables verified boot, so devices with it cannot meet any CRA secure-by-default requirement",
+        "JTAG and SWD fuses are mandatory only on x86 cloud hypervisors"
+      ],
+      "answer": 1,
+      "explanation": "Permanently disabling debug ports eliminates an entire class of physical readout avenues, whereas challenge-response authenticated unlock enables authorized factory diagnostics and post-incident forensics if—and only if—its per-device keys and revocation controls are rigorously engineered."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How can a defensive firmware auditor empirically verify whether a supplier's stripped binary firmware image genuinely matches its declared CycloneDX SBOM claim of `mbedTLS 3.6.x`?",
+      "options": [
+        "Verify that the SBOM is signed by the supplier and accept its component list as ground truth",
+        "Compare embedded constants and function hashes against clean reference builds",
+        "Scan the binary with a vulnerability scanner that reports CVEs by library name only",
+        "Compare the update's SHA-256 with the hash published in the supplier's release notes"
+      ],
+      "answer": 1,
+      "explanation": "Binary-to-source SBOM verification pairs deterministic reproducible builds (when source is contractually provided) with constant/symbol fingerprinting, binary diffing, and P-Code structural matching to expose stale vulnerable third-party libraries hidden inside stripped firmware."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How do ARM Memory Protection Units (MPUs) and hardware capability designs such as CHERIoT Rust harden MMU-less microcontrollers against firmware memory corruption?",
+      "options": [
+        "They emulate a full 64-bit Linux kernel inside flash, which gives the microcontroller page tables and process isolation in software",
+        "They replace all network sockets with static pages, which removes the remote attack surface and the need for isolation inside the image",
+        "They disable all hardware interrupts permanently, so no asynchronous handler can corrupt another compartment's memory regions",
+        "They enforce spatial isolation, such as execute-never data regions, or attach hardware-checked bounds and permissions to every pointer"
+      ],
+      "answer": 3,
+      "explanation": "Even without virtual-memory page tables, an ARM MPU partitions SRAM/flash/MMIO into isolated access regions (preventing code execution from data buffers via `XN`), while CHERIoT attaches hardware-enforced spatial/temporal bounds and compartment isolation directly to capabilities at minimal overhead."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why can a simple intra-procedural Ghidra P-Code taint script searching for unchecked `memcpy` lengths produce false negatives on real embedded firmware?",
+      "options": [
+        "Ghidra cannot disassemble ARM Cortex-M instructions, so every script operating on such images silently skips the whole binary",
+        "P-Code deletes all call instructions during lifting, so inter-procedural flows can never be analyzed with any slicing script",
+        "Compilers inline memcpy and split length checks across wrappers hiding the flow",
+        "Embedded firmware never uses structs or heap buffers"
+      ],
+      "answer": 2,
+      "explanation": "Compiler inlining replaces library `memcpy` calls with unrolled load/store loops, and inter-procedural or function-pointer dispatch hides dataflow across function boundaries. Robust firmware audits combine inter-procedural P-Code slicing with pattern matching on inlined copy idioms and rehosted dynamic fuzzing."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`)** (full CE conformity effective December 11, 2027), which concrete firmware-engineering artifacts from `CHU-6E3` directly support statutory conformity for a connected industrial gateway?",
+      "options": [
+        "Signed OTA updates with anti-rollback, disabled debug consoles, matching CycloneDX or SPDX SBOMs, and active vulnerability handling",
+        "Hardcoded default root credentials on the telnet service",
+        "Plaintext credential storage in external SPI flash, since encryption would prevent field technicians from recovering configuration after resets",
+        "A contractual ban on external vulnerability reports"
+      ],
+      "answer": 0,
+      "explanation": "CRA Annex I essential cybersecurity requirements mandate secure-by-default configuration, authenticated security updates throughout the support period, attack-surface minimization, machine-readable SBOMs, and structured vulnerability handling (including Art. 14 active-exploit reporting already live since September 11, 2026)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "When unpacking a raw embedded Linux gateway flash dump during `CHU-6E3`'s Break phase, which signature-scanning diagnostic best separates compressed/encrypted blobs from uncompressed executable code and plaintext configuration partitions?",
+        "options": [
+          "Counting uppercase ASCII letters in each partition name, because compressed regions contain more capital letters than plaintext regions do",
+          "Running the raw flash file directly on the analyst's host kernel, since executable partitions then reveal themselves by their exit codes",
+          "Assuming every partition begins at a fixed 10 MiB boundary",
+          "Sliding-window entropy profiling combined with filesystem magic-header parsing such as SquashFS, JFFS2, UBIFS, and uImage"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A bootloader stores its anti-rollback counter inside a writable sector of the same external SPI NOR flash chip that holds the firmware image rather than in on-chip OTP eFuses or an authenticated RPMB partition. Why does this design fail under physical or bus-level threat models?",
+        "options": [
+          "SPI NOR flash cannot store 32-bit integers",
+          "Ed25519 verification fails whenever external flash is writable, so the bootloader falls back to unsigned images in that case",
+          "An attacker with flash access can restore an older full backup that contains both the older signed image and the older counter",
+          "Writing a counter to SPI flash doubles the CPU clock"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In a two-stage verified boot chain (Immutable Boot ROM -> Stage-1 Bootloader -> Main Firmware), why must the public verification key hash be anchored in immutable ROM or one-time-programmable eFuses rather than in mutable external flash?",
+        "options": [
+          "A root key in mutable flash can be replaced together with the firmware",
+          "Keys in flash cannot be rotated while keys in ROM can be rotated by signed update",
+          "A key in mutable flash would be erased by the first OTA update and the device would not boot",
+          "ROM keys are required because Ed25519 verification cannot run from external flash"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "During bare-metal ARM Cortex-M firmware rehosting in QEMU, why do unmodified firmware images frequently spin indefinitely inside early peripheral-initialization loops?",
+        "options": [
+          "QEMU refuses to execute ARM Thumb-2 instructions, so every Cortex-M image halts on its first instruction until it is recompiled",
+          "Cortex-M processors require an active internet connection at reset, so rehosting needs a simulated cellular modem before boot can complete",
+          "The firmware polls MMIO status registers, such as PLL-lock or UART-ready bits, that never assert unless a peripheral model supplies them",
+          "ELF symbols are mandatory for QEMU instruction decoding, so stripped images loop until a symbol table is injected into flash"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In an OTA dual-bank (A/B) firmware update architecture, what critical operational and security guarantee does atomic A/B bank switching with watchdog fallback provide?",
+        "options": [
+          "It eliminates the need to verify signatures on bank B",
+          "It makes updates power-loss safe and verifies the new bank's signature and version before committing the boot pointer",
+          "It doubles the usable SRAM for applications",
+          "It lets unsigned third-party plugins execute in bank B, since only bank A is covered by the bootloader's signature policy"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does an Ed25519 firmware-signing architecture benefit from explicit **domain separation** (e.g., distinct context prefixes for bootloader images, application partitions, and debug unlock tokens) even if the same root hierarchy issues them?",
+        "options": [
+          "Domain separation shrinks Ed25519 signatures from 64 bytes to 16 bytes",
+          "Domain separation removes the need for SHA-512 inside Ed25519, which makes verification cheaper on microcontrollers without hash hardware",
+          "Domain separation is required only for IPv4 routing tables, so it matters for gateways but not for boot-chain signing keys",
+          "Domain separation stops a signature made for a configuration or debug token from being replayed as a bootable image"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When auditing a UEFI DXE/SMM firmware image using Ghidra, which subtle callout defect allows an OS-level caller to hijack SMM execution even if SMRAM itself is locked?",
+        "options": [
+          "Using SquashFS inside the EFI System Partition, which lets the OS replace handler code while SMRAM remains locked",
+          "Storing ACPI tables in read-only ROM, which stops SMM from validating pointers into firmware volumes during runtime",
+          "An SMI handler dereferences a function pointer or protocol table that lives in OS-writable memory outside SMRAM",
+          "Enabling TPM 2.0 PCR measurements during early PEI"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which ARM Cortex-M MPU attribute directly blocks code execution from SRAM data buffers (such as network packet rings or stack frames) even if a parser defect writes arbitrary bytes into SRAM?",
+        "options": [
+          "The execute-never (XN) region attribute",
+          "Disabling the SysTick hardware timer, since the timer interrupt is the only path by which data can be executed",
+          "Setting all flash pages to read-write-execute, because uniform permissions remove the need to track per-region attributes",
+          "Enabling unauthenticated SWD debug access, which lets the MPU verify code in SRAM by comparing it to a reference image"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A hardware supplier ships an industrial controller whose binary contains an unpatched `2019`-era C TLS library with known CVEs, yet its accompanying CycloneDX SBOM omits that library entirely. How should the `CHU-6E3` Litigate-phase procurement clause prevent this supply-chain failure?",
+        "options": [
+          "Prohibit suppliers from using any open-source software, since every external component necessarily carries unpatched vulnerabilities",
+          "Require reproducible-build manifests, complete verified SBOMs, CRA Article 14 notices, and independent binary audit rights",
+          "Rely on annual self-attestation questionnaires and skip inspection of firmware images",
+          "Accept unsigned firmware updates so internal IT can hex-edit binaries"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In `CHU-6E3`, why does running a rehosted QEMU firmware image inside a zero-egress Tartarus pod with virtualized serial/Ethernet taps satisfy CHU's safety boundary?",
+        "options": [
+          "QEMU automatically blocks all buffer overflows in emulated C code",
+          "All analysis targets synthetic or emulated firmware with no radio or external network",
+          "Embedded Linux images cannot open TCP sockets inside QEMU",
+          "Tartarus converts C binaries into verified Rocq proofs before execution"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What structural clue inside a stripped little-endian firmware binary helps Ghidra identify cryptographic routines (such as AES or SHA-256) even when all function symbols have been stripped?",
+        "options": [
+          "Large numbers of conditional branches and loops per function in the disassembly",
+          "Imported function names resolved through the dynamic symbol table",
+          "Immutable constant tables such as the AES S-box or SHA-256 constants",
+          "A high-entropy section located at the end of the flash image"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "During `CHU-6E3`'s Defend phase, why should an exposed embedded configuration/diagnostics TLV daemon be migrated from raw C pointer arithmetic to bounded `no_std` Rust (or strictly compartmentalized under an MPU)?",
+        "options": [
+          "Embedded devices do not need network protocols",
+          "Removing memory corruption at the protocol edge limits a parser flaw reach",
+          "Rust compiles directly into hardware eFuses",
+          "C compilers cannot generate ARM Thumb-2 code, so any parser written in C must run in the emulator instead of on silicon"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a hardware teardown audit (studied via Andrew Huang and Jasper van Woudenberg / Colin O'Flynn's hardware security foundations), why does leaving an active root UART serial shell unpopulated on PCB pads (without disabling the software console or locking fuses) still fail EU CRA secure-by-default design?",
+        "options": [
+          "Hiding a UART header is bypassed with probes; debug consoles must be disabled or authenticated",
+          "Unpopulated pads cause electromagnetic interference with Ethernet cables, so the product fails radio-emission testing",
+          "UART interfaces run faster than PCIe 5.0, so an open console lets attackers exhaust the bus bandwidth of the device",
+          "The CRA forbids all serial ports on industrial gateways even during factory testing, so any header is a violation"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under **EU Dual-Use Regulation `(EU) 2021/821`** (including the November 20, 2026 Annex I update), why must a firmware-research lab screen non-public fault-injection or firmware extraction toolkits before transferring them to external non-EU partners?",
+        "options": [
+          "Non-public intrusion-related technology can trigger Intangible Technology Transfer duties under the lab's ICP",
+          "Because every open-source security tool is a controlled item under Annex I",
+          "Because ITT rules apply only when the physical media crosses the EU border",
+          "Because export controls cover only hardware items and never technology"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When a stripped binary contains a third-party open-source embedded library flaw discovered during `CHU-6E3`'s Break phase, what is the responsible Litigate-phase disclosure sequence?",
+        "options": [
+          "Post the raw crash blobs anonymously on a public forum, since upstream maintainers cannot be trusted to patch without public pressure",
+          "Sell exclusive early knowledge of the flaw to a third-party exploit broker, because it funds further defensive research at the lab",
+          "Withhold the bug indefinitely so competitors remain vulnerable",
+          "File a CVD advisory with the upstream maintainer and vendor with minimal emulator evidence"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In a stripped little-endian ARM Cortex-M firmware image loaded at flash base address `0x08000000`, the second 32-bit word of the vector table (`Reset_Handler` at offset `0x04`) contains the four raw bytes `0x81 0x04 0x00 0x08` (little-endian word `0x08000481`). Clearing the ARM Thumb-mode indicator bit (`bit 0 = 1`), what is the exact **decimal byte offset** of the first instruction of `Reset_Handler` relative to flash base `0x08000000`? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A `64 KiB` firmware configuration partition contains exactly `16` distinct byte values, each occurring with exact uniform probability \\(p_i = 1/16\\). Compute its exact **Shannon entropy** \\(H = -\\sum_{i=1}^{16} p_i \\log_2(p_i)\\) in **bits per byte**. Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "On an ARMv7-M Cortex-M microcontroller, an MPU region of size `32 KiB` (`0x8000` bytes) must be aligned to an exact multiple of its own size (`0x8000`). If a firmware telemetry buffer starts at `0x20003400` inside SRAM (base `0x20000000`), what is the **smallest valid `32 KiB`-aligned region start address strictly greater than `0x20003400`**, expressed as a decimal offset in **KiB** from SRAM base `0x20000000`? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A microcontroller provides a `64`-bit One-Time Programmable (OTP) monotonic anti-rollback fuse bank starting at `0` burned bits for factory firmware version `0`, where each mandatory anti-rollback security update burns exactly `1` additional fuse bit. If the manufacturer commits to a `5`-year EU CRA support period with `4` mandatory anti-rollback security updates per year, how many unused OTP fuse bits remain at the end of Year `5`? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "To prevent external SPI flash TOCTOU during verified boot, a bootloader copies a `512 KiB` (`524,288` bytes) firmware image into internal SRAM over a `1`-bit SPI bus clocked at `8 MHz` (`1` bit per clock cycle, `8` bits per byte, ignoring command overhead). How many **milliseconds** does reading the full `512 KiB` image take? Round to `2` decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Connected Industrial Gateway Firmware Audit, Rehosting & CRA Hardening Lab",
+    "brief": "Build, formally verify, reverse-engineer, harden, and document a complete synthetic **Connected Industrial Gateway Firmware Stack** strictly inside isolated QEMU and zero-egress Tartarus emulation (zero real hardware RF transmission or external targets). First (Build), implement: (1) a two-stage verified bootloader and A/B OTA updater using Ed25519 signatures and a simulated hardware monotonic OTP anti-rollback counter; (2) an embedded Linux (`SquashFS`) + companion ARM Cortex-M/RISC-V bare-metal telemetry service exposing a synthetic serial/Ethernet diagnostic protocol; and (3) a reproducible Python + headless Ghidra P-Code auditing suite paired with a QEMU rehosting launcher and CycloneDX SBOM generator. Second (Prove), produce a state-transition chain-of-trust proof ensuring single-copy SRAM verification (eliminating external SPI TOCTOU) and monotonic anti-rollback, verify deterministic QEMU rehosting inside zero-egress pods, and demonstrate cryptographic hash equivalence between declared CycloneDX SBOM components and flash partitions. Third (Break), unpack a stripped target flash image without source access, recover load addresses via vector-table and entropy profiling, and use headless Ghidra P-Code slicing plus FirmAE/FirmWire-style rehosting fuzzing to isolate at least three verified root-cause defects with minimal emulator crash or signature-bypass traces. Fourth (Defend), enforce single-copy SRAM verification, domain-separated Ed25519 keys, OTP anti-rollback, ARM MPU `XN` data regions, production UART/JTAG lockout flags, and safe Rust parser migration, confirming zero high-severity sinks on re-audit. Fifth (Litigate), compile an EU CRA (`Reg. (EU) 2024/2847`) conformity and support-period brief plus a Linux Foundation CVD advisory and reproducible-build supplier procurement clause in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "firmware/bootloader/",
+      "firmware/telemetry_service/",
+      "analysis/ghidra_firmware_audit.py",
+      "analysis/qemu_rehost.py",
+      "sbom/gateway.cdx.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: two-stage Ed25519 bootloader, A/B OTA updater, emulated telemetry firmware, and CycloneDX SBOM toolchain",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: single-copy SRAM verified-boot proof, deterministic QEMU rehosting, and binary-to-SBOM hash equivalence",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: stripped flash extraction, base-address recovery, P-Code slicing, and >=3 minimal root-cause diagnostics",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: anti-rollback, domain separation, MPU XN/debug lockouts, safe Rust parser rewrite, and clean re-audit",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA conformity/support-period dossier, Linux Foundation CVD report, and supplier build clause",
+        "weight": 15
+      }
+    ]
+  }
+}

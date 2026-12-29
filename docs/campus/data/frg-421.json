@@ -1,0 +1,383 @@
+{
+  "code": "FRG-421",
+  "title": "Project Phoenix II: Production Hardening, Open Release & Defense",
+  "program": "bsc",
+  "semester": 8,
+  "discipline": "PHX",
+  "track": null,
+  "ects": 14,
+  "us_ch": 7.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/frg-421/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How many ECTS does FRG-421 carry on its own, and what is the combined ECTS total of Project Phoenix across FRG-412 (Semester 7) and FRG-421 (Semester 8)?",
+      "options": [
+        "15 ECTS for FRG-421; 30 ECTS combined (15 + 15)",
+        "14 ECTS for FRG-421; 21 ECTS combined (7 + 14)",
+        "12 ECTS for FRG-421; 18 ECTS combined (6 + 12)",
+        "7 ECTS for FRG-421; 14 ECTS combined"
+      ],
+      "answer": 1,
+      "explanation": "FRG-421 carries 14 ECTS (7.0 US CH at 2:1; 392 student hours), combining with FRG-412 (7 ECTS) for an exact 21-ECTS (10.5 US CH; 588-hour) Project Phoenix capstone."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Which two Semester 7 prerequisites must be passed before enrolling in FRG-421 (Project Phoenix II)?",
+      "options": [
+        "SEC-411 (Sovereign Architecture) and AIS-411 (Autonomous Defense & Guardrails)",
+        "ELC-4xx-A (Concentration Elective I) and GLP-411 (Hague-Style Moot Court)",
+        "GATE-I (Year 1 Bare-Metal Crucible) and PRG-121 (C & Low-Level Systems)",
+        "FRG-412 (Project Phoenix I) and FRG-351 (Summer Forge II)"
+      ],
+      "answer": 3,
+      "explanation": "FRG-421 formally requires FRG-412 (delivering the passed PDR and v0.9 prototype) and FRG-351 (certifying clean-room Foundry delivery and host-IP hygiene)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Under canonical SLSA v1.2, which exact track-and-level combination does FRG-421's hermetic Foundry release pipeline enforce for the v1.0.0 open release?",
+      "options": [
+        "SLSA v1.2 Build L3 (isolated ephemeral builder + provenance) and Source L3/L4 (branch controls + two-party review)",
+        "SLSA v1.0 legacy monolithic Level 4 signed manually with long-lived developer PGP keys on local laptops without ephemeral CI build isolation",
+        "SLSA v1.2 Build L1 and Source L1 self-reported local manifests without isolated runners or branch protection",
+        "Unsigned release tarballs mirrored publicly without Rekor transparency-log entries or builder attestation"
+      ],
+      "answer": 0,
+      "explanation": "Canonical SLSA v1.2 separates Build Track (L0–L3, capped at Build L3) from Source Track (L1–L4, where Source L3 enforces continuous technical controls and Source L4 adds cryptographic two-party review)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What strict soundness condition applies to Project Phoenix II's machine-checked formal proofs (Rocq 9.3.0, Lean 4, Verus, or TLA+) on the exact v1.0.0 release tag in Foundry CI?",
+      "options": [
+        "Up to 15% of core security lemmas may remain unproved if documented in the technical monograph, and CI proof verification may be disabled after Week 8 CDR once 24-hour fuzzing passes cleanly.",
+        "Proof checks are optional whenever 24-hour fuzzing finishes without crashes.",
+        "Teams may disable CI proof checking after Week 8 Critical Design Review to speed up hotfixes.",
+        "100% of core proofs must verify automatically in Foundry CI with zero unproved placeholders and strictly audited TCB boundaries."
+      ],
+      "answer": 3,
+      "explanation": "ILO-2 and the Prove phase mandate zero-stub machine-checked proofs passing cleanly in Foundry CI on the exact v1.0.0 Git tag, with zero unreviewed axiom or unsafe escapes."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What is the mandatory disposition standard for confirmed Critical and High vulnerabilities delivered via SARIF v2.1.0 + minimal PoV by the paired independent SEC-421 peer audit cell?",
+      "options": [
+        "100% of Critical/High findings patched at root cause under Source L4 review with regression tests and independent SEC-421 closure.",
+        "The FRG-421 development team self-certifies all security patches internally without submitting fixes for SEC-421 re-audit.",
+        "High-severity audit findings are closed automatically by disabling the affected API endpoints' observability logging.",
+        "Critical and High peer-audit findings may be deferred indefinitely to a post-graduation v2.0 roadmap as long as the FRG-421 team lists them transparently inside public release notes and disables noisy logs."
+      ],
+      "answer": 0,
+      "explanation": "FRG-421 requires root-cause remediation of 100% of confirmed Critical and High SEC-421 findings, automated Foundry regression tests, Source L4 two-party review, and independent SEC-421 closure attestation."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which mandatory pre-publication lock blocks any Project Phoenix II repository from moving from private CHU Foundry storage to public open-source hosting?",
+      "options": [
+        "Removal of all SPDX/CycloneDX SBOM and OpenVEX manifests to minimize release size paired with a mandatory five-year closed-source moratorium approved by an external commercial marketing board",
+        "Formal public-relations clearance from an external commercial social-media marketing review board",
+        "CHU ICP sign-off under EU Dual-Use Reg. (EU) 2021/821 (Nov 20, 2026 Annex I) plus zero FRG-351 host-IP contamination check",
+        "A statutory institutional moratorium requiring all Project Phoenix repositories to remain closed-source for five years"
+      ],
+      "answer": 2,
+      "explanation": "No FRG-421 repository may be published openly until CHU's ICP clears EU Dual-Use Regulation (EU) 2021/821 export controls and verifies zero FRG-351 host-IP contamination."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which machine-readable software bill of materials and exploitability standards must accompany the signed v1.0.0 release in FRG-421?",
+      "options": [
+        "Static PDF screenshots of terminal dependency listings captured manually on a developer workstation",
+        "Proprietary vendor binary manifest dumps incompatible with automated OpenVEX reachability parsers",
+        "Plain-text dependency lists edited manually without cryptographic digests alongside proprietary binary manifest dumps incompatible with automated VEX exploitability tooling",
+        "SPDX (ISO/IEC 5962) and/or CycloneDX (ECMA-424) SBOMs paired with OpenVEX statements (plus a signed AgBOM whenever AI/agent components are present)"
+      ],
+      "answer": 3,
+      "explanation": "FRG-421 releases ship with standardized SPDX (ISO/IEC 5962) / CycloneDX (ECMA-424) SBOMs, OpenVEX exploitability statements, and signed AgBOMs wherever AI or multi-agent subsystems exist."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847) dates tracked in FRG-421, when did Art. 14 vulnerability/incident reporting take effect, and when do full CE conformity and Art. 24(3) open-source software steward obligations enter into force?",
+      "options": [
+        "Art. 14 vulnerability reporting entered into force on December 11, 2027, whereas full CE conformity and Art. 24(3) OSS steward rules took effect earlier on September 11, 2026 across Member States",
+        "Both Art. 14 and Art. 24(3) take effect on August 2, 2028",
+        "Art. 14 reporting took effect September 11, 2026 (via ENISA SRP / NL MijnNCSC), and full CE conformity plus Art. 24(3) OSS steward rules enter into force December 11, 2027",
+        "Art. 14 on January 1, 2025; full CE conformity on January 1, 2026"
+      ],
+      "answer": 2,
+      "explanation": "CRA Art. 14 active-exploitation reporting took effect September 11, 2026 (24h/72h/14d), whereas full CE conformity and Art. 24(3) open-source software steward obligations apply from December 11, 2027."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What ACM Artifact Review and Badging v1.1 quality tier is targeted by the Week 15 open-release archival package of Project Phoenix II?",
+      "options": [
+        "ACM v1.1 Abstract-Only archival tier containing prose summaries without compilable source code",
+        "Draft screenshot evaluation tier exempt from clean-room Foundry rebuilding or artifact replication",
+        "ACM v1.1 Reusable tier (complete, well-documented, pinned, and independently reproducible with replication scripts)",
+        "Proprietary binary-only archival tier exempt from clean-room Foundry rebuilding, dependency pinning, and independent replication script verification by external evaluators"
+      ],
+      "answer": 2,
+      "explanation": "FRG-421 targets ACM Artifact Review and Badging v1.1 Reusable-tier reproducibility using pinned lockfiles/Nix flakes, vendored/mirrored hashes, and deterministic replication scripts."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In FRG-421's 16-week schedule, what occurs at Week 8 (CDR) and Week 14 (Pre-Gate IV Rehearsal)?",
+      "options": [
+        "Week 8 initiates greenfield capstone brainstorming and preliminary spec drafting, while Week 14 replaces Qualifying Gate IV completely with an asynchronous self-graded release checklist.",
+        "Week 8 holds the CDR freezing external APIs (v1.0-rc1); Week 14 runs a 48h Tartarus red-team survival check on v1.0-rc3.",
+        "Week 8 administers the Sovereign Engineer's Oath, and Week 14 purges all signed AI prompt audit trails.",
+        "Week 8 waives CI proof verification permanently, and Week 14 replaces Qualifying Gate IV completely."
+      ],
+      "answer": 1,
+      "explanation": "Week 8 is the Critical Design & Release-Readiness Review (CDR, freezing v1.0-rc1), and Week 14 executes a 48-hour pre-Gate IV live red-team survival rehearsal inside Tartarus."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "An external enterprise verifier has only your published FRG-421 v1.0.0 binary digest and Sigstore bundle. Which cryptographic chain correctly verifies SLSA v1.2 Build L3 and Source L4 without trusting a developer's laptop?",
+        "options": [
+          "Verify Fulcio OIDC cert + Rekor proof -> isolated Foundry Build L3 provenance -> exact Git commit SHA -> Source L3/L4 VSA.",
+          "Verify that the lead student uploaded an unsigned SHA-256 checksum manifest from a personal laptop alongside the gzip release tarball and confirm the Git commit timestamp was not visibly altered locally.",
+          "Trust the local Git commit timestamp alone because commit metadata cannot be forged without network access.",
+          "Verify that the tarball was compressed with gzip and hosted on a public mirror without transparency-log checks."
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does FRG-421 pair machine-checked formal proofs (Rocq 9.3.0 / Lean 4 / Verus / TLA+) with 72-hour continuous fuzzing, sanitizers (ASan/TSan/Miri), timing checks (dudect), and Week 7 Tartarus chaos engineering?",
+        "options": [
+          "Because Foundry CI runs fuzzing only when formal proof scripts contain unproved placeholders.",
+          "Formal proofs hold only relative to their TCB (compiler, OS, FFI, hardware, timing); fuzzing, timing checks, and chaos harden that boundary.",
+          "Because formal proofs never catch protocol or logic bugs and are used purely for visual diagrams.",
+          "Because EU CRA prohibits citing formal verification theorems in technical files unless continuous fuzzing first uncovers at least ten reproducible sanitizer crashes during pre-release testing."
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Six months after a Project Phoenix v1.0.0 open-source release, a researcher privately discloses a critical flaw in a transitive dependency. Which response accurately integrates OpenVEX, ISO/IEC 29147/30111, and EU CRA legal boundaries?",
+        "options": [
+          "File a false OpenVEX not_affected statement before checking whether the vulnerable function is reachable.",
+          "Immediately delete the public GitHub repository and publish a blanket OpenVEX not_affected statement prior to checking function reachability so downstream integrators do not raise liability claims.",
+          "Check reachability, issue honest OpenVEX, patch via SECURITY.md (CVD / ISO 29147 & 30111), and separate non-commercial vs. Art. 14 / 24(3) duties.",
+          "Wait until an annual major release before notifying affected maintainers or updating the SBOM."
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Under Directive (EU) 2024/2853 (Revised Product Liability Directive), which set of versioned artifacts inside a FRG-421 v1.0.0 release tag provides concrete state-of-the-art engineering due-diligence evidence for commercial integrators?",
+        "options": [
+          "A polished commercial marketing slide deck promising 100% unhackable operation paired with informal verbal assurances recorded during Week 8 CDR and locally compiled unversioned binaries",
+          "Informal verbal engineering assurances delivered during Week 8 CDR without versioned artifacts or signed logs",
+          "Versioned threat proof, zero-stub proofs, SEC-421 closure, SBOM+OpenVEX, SLSA v1.2 provenance, and update/CVD policy",
+          "Unversioned compiled binaries uploaded directly from a local student workstation without provenance records"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What explicit regulatory transparency caveat does FRG-421 document regarding EU Cyber Resilience Act Annex VII and NANDO notified-body readiness as of late 2026?",
+        "options": [
+          "EU CRA Annex VII technical-file rules were abolished in 2025 in favor of voluntary vendor self-attestation, and NANDO notified bodies had already certified all European software products by June 2026.",
+          "EU CRA technical documentation files are required exclusively for air-gapped hardware appliances lacking network stacks.",
+          "European NANDO notified bodies completed mandatory CRA certification of all commercial software releases by June 2026.",
+          "Exact CRA Annex VII checklist details stay flagged pending primary verification, while Nov 2026 NANDO/RvA (BSI NL) context is tracked transparently."
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "How does FRG-421's AI Policy operationalize Tier 1 (Audited AI Orchestration) in light of VeriContest (May 2026: 13.95% ProofGen validity) and ISC2 2026 practitioner accountability findings?",
+        "options": [
+          "Operating under Tier 1 audited AI rules automatically waives the 20-minute closed Tier 0 interrogation at GATE-IV.",
+          "Tier 1 permits teams to share a single anonymous AI account without mapping commits to individual authors.",
+          "All AI-assisted work is logged per student in signed prompt trails and never bypasses proof checkers, SEC-421 re-audit, or Source L4 review.",
+          "AI-generated proofs and fuzz harnesses bypass Foundry proof checking and SLSA Source L4 review whenever the team shares a single anonymous prompt account and asks the model to output bug-free code."
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What ensures that an independent researcher pulling your FRG-421 v1.0.0 archival release in 2031 can still verify proofs and replicate benchmarks despite five years of upstream ecosystem package churn?",
+        "options": [
+          "Storing only screenshots of 2026 benchmark charts inside the monograph",
+          "Requiring future researchers to email the original student team for private build credentials",
+          "Relying on floating latest dependency version tags pulled dynamically from public package registries at build time while archiving static 2026 benchmark screenshots inside the technical monograph",
+          "Pinned Nix flakes or declarative lockfiles, vendored/mirrored dependency hashes, deterministic container image digests, and a self-contained ACM v1.1 Reusable archival bundle"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which safety rule governs the PoV regression tests shipped inside Project Phoenix II's public v1.0.0 repository after closing SEC-421 audit findings?",
+        "options": [
+          "All SEC-421 PoV regression tests must be permanently deleted before v1.0.0 tagging so adversaries never inspect them.",
+          "CI regression harnesses should actively probe external production internet services during nightly Foundry test runs.",
+          "Open-released PoVs remain minimal benign unit/sanitizer regression tests scoped solely to Project Phoenix, never third-party offensive chains.",
+          "All discovered PoV regression tests must be expanded into full multi-stage remote post-exploitation chains against external third-party services or permanently deleted before open release."
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which exact four assessment components and weights constitute FRG-421's official grading rubric (summing to 100%, with a >= 70% passing floor on each)?",
+        "options": [
+          "40% Closed-Book Written Exam; 30% Formal Spec Essay; 20% Attendance; 10% Weekly Lab Quizzes",
+          "25% Build; 25% Prove; 25% Break; 25% Litigate with compensatory grading and zero component floors",
+          "45% Code Volume & Feature Velocity; 25% Public Slide Deck; 20% Peer Popularity Rating; 10% Automated Style Linter Score with no minimum component passing floors",
+          "35% Artifact & Proofs; 25% SLSA v1.2 & CRA Dossier; 25% SEC-421 Remediation & Red-Team; 15% Open Release & Monograph"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How are Project Phoenix II's 14 ECTS distributed in the canonical Semester 8 contact structure (L-Lab-S) across HeavenForge labs?",
+        "options": [
+          "6-0-8 purely classroom-based regulatory policy lectures with no Foundry engineering studio",
+          "0-12-2 (0 traditional lecture hours, 12 weekly mentored studio/lab engineering hours, 2 weekly seminar/critique/review hours) across Tartarus, Foundry, Prometheus, and Moot Court",
+          "10-2-2 (10 weekly classroom lecture hours, 2 lab hours, and 2 seminar hours) executed exclusively inside the Silicon and Moot Court policy auditoriums without Foundry CI pipelines",
+          "4-4-6 executed exclusively inside the Silicon hardware tape-out lab without Tartarus ranges"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "During Week 7 of FRG-421 (Chaos Engineering & Resilience Hardening coupled with SYS-421), what concrete evidence demonstrates successful graceful degradation rather than brittle failure?",
+        "options": [
+          "Tartarus fault drills (crashes, partitions, cert rotation, memory pressure) linking telemetry (p99, quorum) to graceful-degradation commits",
+          "Running deterministic happy-path unit tests over mocked in-memory network sockets without fault injection",
+          "Disabling mutual TLS authentication, killing noisy OpenTelemetry monitoring dashboards, and dropping concurrency quotas whenever CPU load exceeds 70% so synthetic happy-path unit tests remain green",
+          "Disabling TLS encryption and caller authentication whenever host CPU utilization crosses 70% under load"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the exact relationship between passing FRG-421 (14 ECTS) and passing Qualifying Gate IV (GATE-IV, 0 ECTS) for B.Sc. ASCE degree conferral?",
+        "options": [
+          "Only 4+1 Honors candidates sit GATE-IV; standard B.Sc. students graduate immediately upon finishing FRG-421.",
+          "Earning at least 85% across FRG-421 components automatically waives Qualifying Gate IV, the 20-minute closed Tier 0 interrogation, and the Sovereign Engineer's Oath for standard B.Sc. ASCE graduation.",
+          "Passing Qualifying Gate IV retroactively grants all 21 Project Phoenix ECTS without completing FRG-412 or FRG-421.",
+          "Both passing FRG-421 (>= 70% per component) AND passing GATE-IV separately (public defense, Tier 0 viva, Oath) are mandatory."
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which EU AI Act Digital Omnibus (Reg. (EU) 2026/1744) compliance rules must be addressed inside the FRG-421 Litigate dossier whenever a Project Phoenix artifact incorporates AI or autonomous defense agents?",
+        "options": [
+          "Art. 5 bans, Art. 14 human oversight, Art. 50 disclosure (Aug 2, 2026), and Omnibus Annex III (Dec 2, 2027) / Annex I (Aug 2, 2028) records",
+          "Blanket exemption of all defensive cybersecurity AI agents from EU AI Act Art. 5 prohibitions and Art. 50 disclosure duties paired with mandatory automated emotion monitoring of SOC human operators",
+          "Unconditional deferral of all EU AI Act compliance obligations until December 31, 2032 for open-source projects",
+          "Mandatory automated facial emotion-recognition scoring of human operators to demonstrate Art. 14 oversight"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "For an admitted 4+1 Integrated Honors candidate (Gate II >= 85%), how does Honors Project Phoenix differ in ECTS allocation and scope from the standard 21-ECTS FRG-412/FRG-421 sequence?",
+        "options": [
+          "Honors candidates skip Project Phoenix implementation entirely, dropping formal verification and SLSA provenance in favor of a 5-ECTS literature survey and extra written multiple-choice exams.",
+          "Elevated 20-ECTS dual-qualified Honors Phoenix with graduate paper-replication/artifact evaluation fulfilling M.Sc. Seminar equivalence.",
+          "Honors candidates submit a 5-ECTS theoretical literature survey without implementing or auditing a working system.",
+          "Honors candidates waive machine-checked formal verification and SLSA v1.2 provenance to accelerate M.Sc. entry."
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "How should a FRG-421 team treat a confirmed Low or Informational finding reported by its paired SEC-421 audit cell if fixing it before the v1.0.0 freeze would destabilize a formally verified core interface?",
+        "options": [
+          "Record an explicit, honest risk-assessed disposition via OpenVEX and compensating operational controls in the release dossier while closing 100% of Critical and High findings at root cause",
+          "Silently erase the Low finding from the SARIF v2.1.0 audit ledger and downgrade accompanying Critical findings to Low so the public v1.0.0 release appears superficially defect-free without documenting trade-offs",
+          "Downgrade every Critical finding to Low to avoid patching",
+          "Ignore it silently without updating any release documentation"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Which exact fraction of the total 21-ECTS Project Phoenix capstone is carried by FRG-421 (Semester 8) versus FRG-412 (Semester 7), and what percentage of FRG-421 is allocated to the Living Syllabus Frontier Layer?",
+        "options": [
+          "50.0% in FRG-421 (10.5 of 21 ECTS) versus 50.0% in FRG-412; volatile_pct = 25% (above the 18% cap)",
+          "66.7% (14/21 ECTS) in FRG-421 vs. 33.3% (7/21) in FRG-412; volatile_pct = 16% (<= 18%)",
+          "33.3% in FRG-421 (7 of 21 ECTS) versus 66.7% in FRG-412 (14 ECTS); volatile_pct = 10% (<= 18%)",
+          "75.0% in FRG-421 (15.75 of 21 ECTS) versus 25.0% in FRG-412; volatile_pct = 18% (exact ceiling)"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using CHU's standard workload conversion of 28 student hours per ECTS, compute the total combined student workload in hours for the entire 21-ECTS Project Phoenix capstone across FRG-412 (7 ECTS) and FRG-421 (14 ECTS)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under CHU's primary 2:1 ECTS-to-US-credit-hour conversion ratio, what is the exact US credit-hour (US CH) value of FRG-421 (14 ECTS)?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A paired SEC-421 peer audit delivers 3 Critical, 5 High, 12 Medium, and 8 Low findings against a Project Phoenix release candidate. Before tagging v1.0.0, the FRG-421 team patches 100% of Critical and High findings plus 75% of Medium findings (documenting OpenVEX dispositions for the remaining deferred items). How many total audit findings were patched?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under FRG-421's official grading rubric (35% Hardened Artifact & Proofs, 25% SLSA/CRA Dossier, 25% SEC-421 Audit Remediation & Red-Team Survival, 15% Open Release & Monograph), a student earns component scores of 92, 88, 84, and 90 respectively. Compute the exact weighted composite percentage score (e.g., 85.4)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Project Phoenix II v1.0.0 Production Hardening, SLSA v1.2 Release & CRA Dossier",
+    "brief": "Take a Project Phoenix I (FRG-412) v0.9 prototype across the production last mile into a hardened, independently audited, regulator-ready v1.0.0 open-source release packaged inside Foundry and validated in an isolated Tartarus deployment. Complete all production error-handling, bounded resource quotas, structured OpenTelemetry observability, and fail-closed defaults, and configure an automated hermetic Foundry release pipeline achieving canonical SLSA v1.2 Build L3 (ephemeral isolated builder with unforgeable provenance) and Source L3/L4 (continuous branch controls plus cryptographic two-party review) signed via Sigstore/Cosign/Fulcio/Rekor with SPDX/CycloneDX SBOMs and OpenVEX statements. Discharge 100% of core formal security proofs in Rocq 9.3.0, Lean 4, Verus, or TLA+ with zero unproved placeholders, and back the unverified TCB boundary with 72-hour continuous fuzzing, sanitizers, timing checks, and Tartarus chaos drills. Ingest an independent SARIF v2.1.0 + minimal PoV audit report from a paired SEC-421 cell, patch 100% of Critical and High findings at root cause with minimal benign regression tests (strictly defensive, zero third-party offensive chains), and secure independent closure attestation. Assemble a complete EU CRA technical file (Art. 14 and Art. 24(3) workflows, flagging Annex VII checklist granularity honestly), Directive (EU) 2024/2853 due-diligence evidence, AI Act Omnibus conformity (where applicable), SECURITY.md CVD intake, EU 2021/821 ICP pre-release sign-off, and an ACM v1.1 Reusable archival bundle ready for GATE-IV public adversarial defense.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "release/slsa-v1.2-provenance-and-sbom.json",
+      "audit/sec-421-remediation-closure-ledger.json",
+      "compliance/cra-pld-icp-release-dossier.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Hardened Production Artifact v1.0.0 & Zero-Stub Machine-Checked Proofs",
+        "weight": 35
+      },
+      {
+        "criterion": "SLSA v1.2 Build L3 / Source L4 Release Pipeline & CRA/PLD/ICP Dossier",
+        "weight": 25
+      },
+      {
+        "criterion": "Independent SEC-421 Audit Remediation, Regression Gates & Chaos/Red-Team Survival",
+        "weight": 25
+      },
+      {
+        "criterion": "ACM v1.1 Reusable Open-Release Package, Monograph & Individual Tier 1 Provenance",
+        "weight": 15
+      }
+    ]
+  }
+}

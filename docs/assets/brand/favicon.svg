@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CyberHeaven University favicon">
+  <defs>
+    <linearGradient id="fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C2541"/>
+      <stop offset="100%" stop-color="#0B132B"/>
+    </linearGradient>
+    <linearGradient id="fav-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#68DEF4"/>
+      <stop offset="100%" stop-color="#00B4D8"/>
+    </linearGradient>
+    <linearGradient id="fav-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDCE56"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#fav-bg)" stroke="#00B4D8" stroke-width="2.4"/>
+  <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" fill="#0B132B" stroke="url(#fav-teal)" stroke-width="2.6"/>
+  <polyline points="14,20.5 32,32 50,20.5" fill="none" stroke="#00B4D8" stroke-width="2.0" stroke-opacity="0.85"/>
+  <line x1="32" y1="9" x2="32" y2="55" stroke="#00B4D8" stroke-width="1.8" stroke-opacity="0.7"/>
+  <polygon points="32,21.5 41.5,32 32,42.5 22.5,32" fill="url(#fav-amber)" stroke="#0B132B" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="2.8" fill="#FFF3CC"/>
+</svg>

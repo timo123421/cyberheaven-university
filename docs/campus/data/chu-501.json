@@ -1,0 +1,382 @@
+{
+  "code": "CHU-501",
+  "title": "Frontier Threat Calculus & Geopolitics",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-CORE",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/core/chu-501/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "According to Douglas Hubbard's critique (*The Failure of Risk Management*) and Cox's risk-matrix theorems, why can a standard \\(5 \\times 5\\) ordinal Likelihood \\(\\times\\) Impact risk matrix rank a strictly lower-expected-loss event higher than a catastrophic tail-risk event?",
+      "options": [
+        "Because probability frequencies in enterprise incident logs cannot be expressed as continuous decimal intervals without violating GDPR anonymization rules",
+        "Range compression, ambiguous labels, and invalid ordinal arithmetic invert continuous loss rankings",
+        "Because EU NIS2 and DORA legally mandate \\(5 \\times 5\\) qualitative risk matrices rather than probabilistic Loss Exceedance Curves for board reporting",
+        "Because Monte Carlo Loss Exceedance simulations cannot model positively skewed heavy-tailed breach distributions without discretizing them into ordinal cells"
+      ],
+      "answer": 1,
+      "explanation": "Multiplying ordinal rank integers violates measurement theory. Coarse buckets compress monetary losses spanning orders of magnitude into identical cells (\"range compression\"), producing mathematical risk inversions that continuous Loss Exceedance Curves eliminate."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In Richards Heuer's *Psychology of Intelligence Analysis* (1999), what empirical phenomenon does **\"The Myth of More Information\"** describe?",
+      "options": [
+        "Automated SIEM ingestion and alert correlation eliminate analyst confirmation bias once daily log volume exceeds ten thousand structured events",
+        "Beyond ~5 diagnostic variables, extra noisy data plateaus accuracy while inflating subjective confidence",
+        "Experienced intelligence analysts systematically become less confident as they accumulate additional corroborating indicators, causing analysis paralysis",
+        "Predictive attribution accuracy scales linearly with raw telemetry volume as long as analysts avoid applying explicit Bayesian prior weights"
+      ],
+      "answer": 1,
+      "explanation": "Heuer cites classic judgment studies showing that beyond a handful of high-diagnosticity indicators, extra data primarily feeds confirmation bias and overconfidence rather than improving accuracy—making structured methodology (like 8-step ACH) far more valuable."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Heuer's 8-step **Analysis of Competing Hypotheses (ACH)** procedure, how is the strongest working hypothesis selected from the Evidence \\(\\times\\) Hypothesis matrix?",
+      "options": [
+        "By pruning any hypothesis that invokes adversarial deception or false-flag indicators before scoring technical artifacts",
+        "By ranking hypotheses strictly by their raw count of confirming forensic indicators regardless of cross-hypothesis diagnosticity",
+        "By attempting to refute each hypothesis and favoring the one with the fewest weighted inconsistencies (explicitly accounting for diagnosticity and notable absences of expected evidence)",
+        "By computing an unweighted arithmetic mean of senior analysts' prior probability estimates prior to inspecting raw telemetry"
+      ],
+      "answer": 2,
+      "explanation": "ACH applies Popperian falsification: confirming evidence often agrees with many hypotheses (low diagnosticity), whereas genuinely inconsistent evidence—and the notable absence of expected artifacts—powerfully rules out competing explanations."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Thomas Rid and Ben Buchanan's **Q-Model** (*Attributing Cyber Attacks*, 2015), why can a government hold high confidence at the tactical attribution layer yet intentionally decline public attribution at the strategic layer?",
+      "options": [
+        "Because operational campaign analysis always contradicts tactical malware indicators whenever actors reuse commodity open-source implants across intrusions",
+        "Because *Tallinn Manual 2.0* prohibits sovereign states from issuing public attribution statements unless authorized by a binding UN Security Council resolution",
+        "Strategic attribution is a political judgment weighing source protection, escalation, and diplomacy beyond technical certainty",
+        "Because tactical forensic logs are inherently probabilistic and cannot meet any evidential threshold usable in inter-state diplomatic communications"
+      ],
+      "answer": 2,
+      "explanation": "The Q-Model separates technical intrusion evidence (tactical), campaign/organizational linkage (operational), and sovereign political decision-making (strategic), where revealing sensitive collection sources or escalating prematurely may outweigh public naming."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why is a **strictly proper scoring rule** (such as the Brier score or log-loss) essential for calibrating strategic threat-forecast ledgers?",
+      "options": [
+        "It replaces historical outcome backtesting with static expert consensus reviews so rare geopolitical events never require empirical scoring",
+        "Its expectation is uniquely optimized by reporting true subjective probabilities, penalizing both overconfidence and hedging",
+        "It maps continuous Bayesian posterior odds back into qualitative High/Medium/Low bands required for executive risk heatmaps",
+        "It mathematically guarantees that calibrated analysts achieve zero false negatives on extreme power-law tail incidents over short horizons"
+      ],
+      "answer": 1,
+      "explanation": "Proper scoring rules align incentives with truth-telling: an analyst who exaggerates confidence (e.g., predicting `0.99` when true belief is `0.75`) incurs a higher expected penalty on rare surprises than an analyst reporting calibrated probabilities."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In **Topological Vulnerability Analysis (TVA)** (Noel, Jajodia et al., `AFRL-RI-RS-TR-2010-078`), how is placing the minimum number of IDS sensors covering every multi-step attack path to critical assets formulated mathematically?",
+      "options": [
+        "As a constant-time hash-table lookup over host IP addresses sorted by their highest individual CVSS v4 base score",
+        "As an unconstrained ordinary least-squares regression fitting annual incident counts against perimeter firewall rule counts",
+        "As an independent Bernoulli coin-flip sampling model assuming every vulnerability exploit occurs with equal probability regardless of topology",
+        "As NP-hard Minimal Set Cover over attack paths, solved via greedy set-cover approximation"
+      ],
+      "answer": 3,
+      "explanation": "TVA models multi-step reachability paths in attack graphs/adjacency matrices and formulates minimum-sensor coverage of all paths to crown-jewel assets as Minimal Set Cover, using greedy approximation and MDL adjacency-matrix clustering to scale."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Under **Tallinn Manual 2.0**, why is proving that hostile packets originated from IP space inside State Z legally insufficient by itself to attribute an internationally wrongful act to State Z?",
+      "options": [
+        "State responsibility requires state-organ action or effective control, distinct from IP origin or due diligence",
+        "Customary international law and the UN Charter apply solely to kinetic armed conflict and exclude non-destructive peacetime cyber intrusions",
+        "Autonomous System numbers and routable IPv4 prefixes registered inside a sovereign state are shielded from forensic scrutiny by diplomatic immunity",
+        "Legal attribution of a hostile cyber operation under customary international law requires a prior unanimous determination by the UN General Assembly"
+      ],
+      "answer": 0,
+      "explanation": "Under customary international law reflected in *Tallinn Manual 2.0*, mere geographic IP origin does not prove state control (e.g., hijacked relay boxes or private proxies), though knowingly allowing territory to be used for harmful cyber operations may separately breach a state's due-diligence obligation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What critical limitation must crisis commanders recognize when deploying **C2PA 2.2/2.3/2.5** cryptographic content provenance during a synchronized hybrid cyber-disinformation crisis?",
+      "options": [
+        "C2PA cryptographic provenance manifests are prohibited for European public-sector agencies under the EU AI Act Digital Omnibus Regulation (EU) 2026/1744",
+        "C2PA 2.2 relies on legacy MD5 file digests that allow adversaries to craft colliding disinformation video frames in milliseconds",
+        "C2PA validates autonomous BGP routing paths alongside media frames, failing whenever CDN edge servers re-route packets across AS boundaries",
+        "C2PA verifies signed origin and edit history, not ground-truth veracity, and strips cleanly on screenshots or re-encoding"
+      ],
+      "answer": 3,
+      "explanation": "A validly signed C2PA manifest proves who signed the asset and what edits occurred—not that a staged or misleading claim inside the media is true. Defense requires pairing C2PA on official channels with out-of-band verification and rapid forensic triage."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a)**, what is the exact statutory deadline for submitting an initial notification of a major ICT-related incident?",
+      "options": [
+        "Within 72 hours from initial detection, matching the GDPR personal-data breach ceiling with no shorter early-warning clock",
+        "Within 14 calendar days after complete forensic root-cause determination and full production patch verification",
+        "Within 4 hours from classification of the incident as major AND no later than 24 hours from the time the financial entity became aware of the incident",
+        "Within 30 minutes of the first automated SIEM anomaly alert, prior to any triage confirmation or materiality classification"
+      ],
+      "answer": 2,
+      "explanation": "DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a) establishes a strict two-limb initial clock: no later than 4 hours from classifying the incident as major, and in any event no later than 24 hours from becoming aware of the incident."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In Florian Skopik's *Collaborative Cyber Threat Intelligence* (2017) documenting the European **ECOSSIAN** reference architecture, how are national and European situational-awareness tiers structured?",
+      "options": [
+        "Three-tier federated O-SOC -> N-SOC -> E-SOC hierarchy with privacy and TLP filtering",
+        "Direct mandatory streaming of unredacted operator packet captures to commercial threat-intelligence brokers for cross-sector enrichment",
+        "A single flat European cloud data lake ingesting raw customer PII from every critical-infrastructure operator without national filtering",
+        "Replacing local operator SOC monitoring with centralized quarterly manual incident digests authored exclusively by national regulators"
+      ],
+      "answer": 0,
+      "explanation": "ECOSSIAN demonstrates federated O-SOC -> N-SOC -> E-SOC intelligence sharing where sensitive personal data and liability exposure are scrubbed/TLP-tagged at each tier while preserving early-warning speed across critical infrastructures."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "According to Hubbard's **Risk Paradox** and **Measurement Inversion** (*The Failure of Risk Management*), what systematic mistake do enterprise threat-intelligence teams routinely make?",
+        "options": [
+          "They refuse to run computer-based Monte Carlo simulations because regulators forbid stochastic sampling in enterprise risk registers",
+          "They prohibit threat analysts from calibrating 90% confidence intervals on breach-loss estimates, insisting solely on single-point worst-case figures",
+          "They over-measure routine low-impact noise while leaving existential tail decisions to uncalibrated intuition",
+          "They allocate their entire cybersecurity research budget to formal machine-checked proofs while ignoring operational network monitoring"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **World Economic Forum Global Cybersecurity Outlook 2026**, which structural exposure was identified by `65%` of large organizations (rising from `54%` in 2025) as their sharpest operational challenge?",
+        "options": [
+          "Unpatched legacy symmetric cipher suites inside air-gapped industrial SCADA telemetry gateways",
+          "Physical insider exfiltration of unencrypted backup media from colocation data centers",
+          "Third-party and software/service supply-chain vulnerabilities",
+          "Exhaustion of routable IPv4 subnet allocations during emergency cloud failover drills"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does modeling compromises of two distinct European banks as statistically independent events severely underestimate systemic risk when both banks rely on the same third-party identity appliance built on one shared CI/CD pipeline?",
+        "options": [
+          "Because a latent common-cause parent node \\(S\\) induces strong marginal positive correlation (\\(P(A \\cap B) \\gg P(A)P(B)\\)) even when failures are conditionally independent given \\(S\\)",
+          "Because DORA prohibits two supervised European financial entities from contracting with the same software vendor or identity provider",
+          "Because statistically independent compromise events always yield a higher joint tail probability than positively correlated vendor compromises",
+          "Because conditional independence given a parent node forces the joint probability of simultaneous compromise to collapse to zero"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What specific sovereignty principle does **Rule 4** of *Tallinn Manual 2.0* affirm regarding cyber operations conducted by one state against infrastructure located in another state?",
+        "options": [
+          "Any passive espionage or metadata collection from public web servers automatically crosses the UN Charter Article 51 armed-attack threshold",
+          "Territorial sovereignty applies exclusively to military command-and-control networks and never extends to privately operated critical infrastructure",
+          "States must not violate another state's sovereignty via cyber operations against governmental or private infrastructure",
+          "Hyperscale commercial cloud providers enjoy independent sovereign statehood under customary international law for workloads hosted in their zones"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Ben Buchanan's *The Hacker and the State* (2020), how are state cyber operations predominantly characterized relative to Cold War nuclear deterrence?",
+        "options": [
+          "As single-use strategic deterrence weapons held strictly in reserve during peacetime and never deployed below full kinetic warfare",
+          "Continuous instruments of espionage, signaling, disruption, and shaping below the armed-conflict threshold",
+          "As unpredictable accidental infrastructure failures that cannot be linked to deliberate geopolitical strategy or intelligence competition",
+          "As purely commercial intellectual-property disputes governed exclusively by domestic copyright enforcement and trade tribunals"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "During a fast-moving crisis, an intelligence team feeds 50,000 raw synthetic intrusion logs into an LLM copilot and copies its confident 3-paragraph attribution summary straight into an ACH matrix without verifying raw timestamps. Which failure mode does this exemplify?",
+        "options": [
+          "Strict Popperian falsification eliminating competing hypotheses via verified absence of telemetry",
+          "Calibrated Bayesian likelihood updating across independent forensic evidence sources",
+          "Structured adversarial red-teaming isolating low-cost spoofable tactical indicators from structural evidence",
+          "Epistemic bifurcation / automation bias decoupling confidence from raw telemetry"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In the **Operation Meridian** Five-Phase Lab (`Defend` phase), why must a deception-resilient ACH evidence ledger assign substantially lower diagnostic weight to compilation timestamps and generic string artifacts than to persistent infrastructure lifecycles and cryptographic signing anomalies?",
+        "options": [
+          "Because low-cost tactical indicators are trivial for a false-flag adversary to forge, yielding Bayes factors near 1 across competing actors, whereas structural/cryptographic artifacts are costly to spoof",
+          "Because PE and ELF compilation timestamps are stripped by modern deterministic build toolchains and therefore cannot be parsed from captured binaries",
+          "Because threat actors encrypt compilation headers using post-quantum ML-KEM keys that defeat offline forensic extraction",
+          "Because *Tallinn Manual 2.0* evidentiary rules forbid citing host-level binary metadata inside inter-state attribution dossiers"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Following **DARPA AIxCC (August 2025)** demonstrating autonomous vulnerability discovery and patching at `~$152` and `~45` minutes per task, what becomes the primary determinant of defender-vs.-attacker asymmetry in 2030–2035?",
+        "options": [
+          "Enacting an international treaty banning open-source coverage-guided fuzzers and symbolic execution engines from public repositories",
+          "Achieving mathematical zero-defect verification across all legacy C/C++ operating systems so no zero-day flaws remain to discover",
+          "Regression-free patch verification, SBOM traceability, and deployment speed vs. attacker weaponization",
+          "Disconnecting critical-infrastructure control planes from all automated software-update channels to prevent supply-chain patch regressions"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which four synchronized disinformation mechanisms characterize modern converged cyber-cognitive hybrid operations?",
+        "options": [
+          "Autonomous BGP route flapping, DNSSEC key-rollover exhaustion, TLS session-ticket replay, and TCP window clamping",
+          "Micro-targeting, geofencing, crisis-synchronized narratives, and bot-driven illusory consensus",
+          "Address space layout randomization, data execution prevention, stack canaries, and hardware control-flow integrity",
+          "Supply-chain dependency confusion, unsigned kernel driver sideloading, credential stuffing, and encrypted ransomware double extortion"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Didier Sornette's heavy-tailed risk framework, how do **\"Dragon Kings\"** differ from ordinary power-law tail events?",
+        "options": [
+          "Dragon Kings are narrow Gaussian fluctuations around an enterprise's historical mean incident cost with bounded variance",
+          "Dragon Kings are purely theoretical mathematical artifacts that cannot arise in tightly coupled critical-infrastructure networks",
+          "Dragon Kings describe strictly independent random shocks whose arrival times follow a memoryless Poisson process with no warning signs",
+          "Dragon Kings are extreme outliers generated by endogenous positive-feedback systemic phase transitions that stand out even above power-law tails, often exhibiting pre-failure structural signatures"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which exact activation dates govern the **Dutch Cyberbeveiligingswet (NL NIS2 transposition)** and **EU Cyber Resilience Act (CRA) Article 14** active-exploitation reporting?",
+        "options": [
+          "Neither statute establishes binding incident-reporting clocks, leaving notification timelines entirely to voluntary sector ISAC agreements",
+          "Dutch Cbw: Aug 15, 2026; EU CRA Art. 14: Sep 11, 2026 (CE/Art. 24(3): Dec 11, 2027)",
+          "Both statutes defer mandatory active-exploitation reporting until January 1, 2035 to align with NIST IR 8547 post-quantum migration",
+          "Dutch Cbw entered force October 17, 2024 alongside the NIS2 directive deadline, while CRA Art. 14 took effect January 17, 2025 with DORA"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In Heuer's taxonomy of attribution biases, what error does **\"mirror-imaging\"** describe?",
+        "options": [
+          "Projecting one's own rationality, risk tolerance, and command structure onto a foreign adversary",
+          "Double-counting identical forensic indicators across two separate intelligence feeds without deduplicating their shared upstream source",
+          "Preserving bit-for-bit mirrored forensic disk captures so red-cell analysts can independently verify chain-of-custody hashes",
+          "Evaluating competing attribution hypotheses side-by-side in a symmetric matrix that assigns equal prior probabilities to every actor"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under **SLSA v1.2** (approved November 2025), which combination of Build Track and Source Track levels defends an enterprise's sovereign software supply chain against BOTH compromised build runners and unilateral insider code injection?",
+        "options": [
+          "Source L2 (immutable version history) paired with unsigned local workstation builds and manual checksum spreadsheets",
+          "Build L3 (isolated ephemeral builder + unforgeable provenance) paired with Source L3 (continuous technical controls) and Source L4 (enforced two-party review)",
+          "Build L2 on shared persistent developer build runners paired with Source L1 basic version control",
+          "Build L1 provenance generation alone without isolated builders or protected-branch code-review enforcement"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does **Value of Information (VoI)** analysis in quantitative threat calculus often recommend investing in targeted telemetry on one uncertain high-impact supply-chain node rather than buying broader alert volume across noisy perimeter logs?",
+        "options": [
+          "Because Value of Information theorems prove that perimeter network telemetry always introduces negative information utility in Bayesian attack graphs",
+          "Because Value of Information is defined strictly as the licensing price of the most expensive endpoint-detection platform under consideration",
+          "Because expanding noisy perimeter log retention increases SIEM storage latency without affecting conditional likelihood ratios in the attack graph",
+          "VoI quantifies expected decision-loss reduction from resolving uncertainty that can flip optimal defense allocation"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which date marks the full replacement of the **Annex I** dual-use control list under **EU Dual-Use Regulation (EU) 2021/821**?",
+        "options": [
+          "November 20, 2026",
+          "December 2, 2027 (EU AI Act Omnibus Annex III conformity date)",
+          "January 17, 2025 (DORA primary application date)",
+          "August 2, 2026 (EU AI Act Article 50 transparency date)"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A forensic artifact matches Actor X with likelihood \\(P(E \\mid H_X) = 0.40\\), while a rival Actor Y routinely plants the same false-flag string with likelihood \\(P(E \\mid H_Y) = 0.35\\). Compute the Bayes factor \\(\\Lambda = P(E \\mid H_X) / P(E \\mid H_Y)\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Two mutually exclusive attribution hypotheses \\(H_X\\) and \\(H_Y\\) start with equal priors \\(P(H_X) = P(H_Y) = 0.50\\). A verified structural artifact has likelihoods \\(P(E \\mid H_X) = 0.80\\) and \\(P(E \\mid H_Y) = 0.20\\). Compute the posterior probability \\(P(H_X \\mid E)\\) expressed as a **percentage** rounded to 2 decimal places (enter `75.00` for `75%`)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Two European critical-infrastructure operators \\(A\\) and \\(B\\) depend on a shared CI/CD vendor \\(S\\) with compromise probability \\(P(S) = 0.05\\). Given \\(S\\) is compromised, \\(A\\) and \\(B\\) fail conditionally independently with \\(P(A \\mid S) = P(B \\mid S) = 0.80\\), and \\(P(A \\mid \\neg S) = P(B \\mid \\neg S) = 0\\). Compute the exact underestimation factor \\(P(A \\cap B) / (P(A) \\cdot P(B))\\) incurred by falsely assuming marginal independence."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the exact **Brier score** \\(\\mathrm{BS} = \\frac{1}{4}\\sum_{i=1}^{4}(f_i - o_i)^2\\) (rounded to 4 decimal places) for four strategic threat forecasts with `(probability, outcome)` pairs: `(0.8, 1)`, `(0.2, 0)`, `(0.6, 1)`, and `(0.9, 0)`."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a), what is the absolute outer ceiling in **hours** from becoming aware of a major ICT incident by which the initial notification must be submitted (the second limb alongside 4 hours from classification as major)? Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Operation Meridian: Probabilistic Threat-Calculus Workbench & Hague-Style Attribution Dossier",
+    "brief": "Build, mathematically validate, red-team, harden, and legally defend the `CHU-501` **Operation Meridian** sovereign threat-calculus and attribution workbench using 100% synthetic critical-infrastructure topologies and intelligence feeds in an isolated local or Prometheus workspace. First (`Build`), implement a reproducible Python package containing: (1) a 60-node topological Bayesian attack graph (using `NetworkX`) spanning synthetic cloud control planes, DNS/BGP transit, substation gateways, and a shared CI/CD vendor with explicit latent common-cause correlation nodes; (2) a seeded deterministic Monte Carlo Loss Exceedance Curve (LEC) and Value of Information (VoI) engine (`>= 50,000` trials) comparing attacker-defender ROI under human-paced vs. AIxCC-speed discovery; and (3) a machine-readable 8-step Analysis of Competing Hypotheses (ACH) and Q-Model evidence ledger computing Bayesian likelihood ratios while tracking notable absences of expected evidence. Second (`Prove`), prove that your Brier-score calibration evaluator is a strictly proper scoring rule, derive minimum defensive cut sets showing how common-cause correlation \\(\\rho > 0.5\\) shifts joint tail failure probability, and verify ACH falsifiability invariants. Third (`Break`), inject three synthetic red-cell perturbations—false-flag tactical IOCs, a subtly biased LLM summary omitting disconfirming timestamps, and an unmodeled shared certificate dependency—quantifying posterior probability drift. Fourth (`Defend`), harden evidence weighting against low-cost forgeable artifacts, enforce hash-linked raw telemetry verification gates, and identify the optimal SLSA v1.2 Build L3 / Source L4 / OT-isolation control portfolio minimizing 99th-percentile tail loss. Finally (`Litigate`), write a Hague-style attribution and escalation dossier mapping verified evidence to *Tallinn Manual 2.0* Rule 4 / state-responsibility thresholds and synchronized DORA (`Del. Reg. (EU) 2025/301` Art. 4(1)(a) 4h classification / <=24h awareness), NIS2/Cbw, EU CRA Art. 14, and EU Dual-Use Reg. 2021/821 obligations inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/attack_graph.py",
+      "src/lec_voi_engine.py",
+      "src/ach_ledger.py",
+      "tests/test_meridian.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible 60-node correlated attack graph, seeded Monte Carlo LEC/VoI engine, and ACH/Q-Model ledger",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: proper-scoring proof, correlated cut-set tail bounds, and ACH falsifiability verification",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: quantitative red-cell perturbation audit exposing false-flag, poisoned-AI, and shared-dependency blind spots",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: deception-resilient Bayesian weighting, raw-telemetry vigilance gate, and optimal tail-risk allocation",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Tallinn Manual 2.0 state-responsibility brief and exact DORA/NIS2/CRA/EU-2021-821 statutory escalation plan",
+        "weight": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A3",
+  "title": "Runtime Policy & ACS/AgBOM Enforcement",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does the `CaMeL` architecture (Debenedetti et al., 2025, `arXiv:2503.18813`) defeat indirect prompt injection structurally rather than relying on statistical prompt classifiers?",
+      "options": [
+        "By raising sampling temperature inside a single unified LLM context while filtering output tokens with regular expressions",
+        "By isolating a Privileged Planner from a tool-less Quarantined Reader via a capability-tracking runtime interpreter",
+        "By stripping all whitespace, punctuation, and numeric literals from external documents prior to embedding them in RAG stores",
+        "By replacing dynamic external tool calls with static shell scripts compiled ahead of time without provenance tracking"
+      ],
+      "answer": 1,
+      "explanation": "`CaMeL` extracts control flow solely from trusted user intent and isolates untrusted external data inside a tool-less quarantined reader while tracking provenance/capabilities across variables, preventing untrusted text from hijacking the control-flow graph."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What specific supply-chain attack does continuous SHA-256 hash pinning inside a signed **Agent Bill of Materials (`AgBOM`)** neutralize against Model Context Protocol (MCP) tool servers?",
+      "options": [
+        "Differential power analysis targeting L1 cache evictions during local open-weights transformer inference",
+        "Border Gateway Protocol (BGP) prefix hijacking along subsea transoceanic optical backbone routes",
+        "Mid-session MCP tool-description 'rug pulls' and tool shadowing via unattested schema drift",
+        "Unsigned integer wraparound inside TLS 1.3 hybrid key-schedule derivations"
+      ],
+      "answer": 2,
+      "explanation": "Pinning canonical digests of registered tool names, JSON schemas, and descriptions inside a cryptographically signed `AgBOM` causes the ACS proxy to fail closed immediately whenever an MCP server exhibits unattested schema drift."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Denning's information-flow lattice \\((\\mathcal{L}, \\sqsubseteq)\\) applied to `CaMeL-CHU` (`TrustedUser` \\(\\sqsubset\\) `VerifiedInternal` \\(\\sqsubset\\) `UntrustedExternal`), what taint label must be assigned to the result of concatenating a `TrustedUser` string with an `UntrustedExternal` ticket field?",
+      "options": [
+        "`TrustedUser`, because the authenticated human principal initiated the top-level execution plan",
+        "`VerifiedInternal`, averaging the trust levels of the two input operands across the lattice",
+        "Null provenance, clearing both labels once string concatenation crosses a function boundary",
+        "`UntrustedExternal`, applying the lattice join so untrusted taint propagates safely"
+      ],
+      "answer": 3,
+      "explanation": "Secure information-flow propagation assigns the join \\(\\ell_1 \\sqcup \\ell_2\\) to derived values. Mixing trusted and untrusted data yields `UntrustedExternal` unless passed through an explicitly authorized sanitizer/declassifier."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is the `Cedar` authorization language (Cutler et al., ACM OOPSLA 2024) particularly well suited as a Policy Decision Point (PDP) inside an **Agent Control Standard (ACS)** proxy?",
+      "options": [
+        "Its Lean 4–modeled core and Rust runtime give bounded-latency `forbid`-overrides-`permit` checks",
+        "It supports arbitrary Turing-complete outbound HTTP fetches inside policy expressions to query live threat feeds",
+        "It defaults safely to fail-open whenever a policy bundle contains an unrecognized entity attribute",
+        "It eliminates the need for cryptographic workload authentication by relying solely on LLM self-reported roles"
+      ],
+      "answer": 0,
+      "explanation": "`Cedar` avoids unbounded recursion/ReDoS hazards, enforces strict `forbid`-overrides-`permit` safety, executes in sub-millisecond Rust, and supports automated symbolic verification of policy safety properties."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In a multi-hop delegation chain where Human Principal A delegates to Agent B, which delegates to Agent C, what mathematical invariant prevents privilege escalation across agent hops (`OWASP ASI03`)?",
+      "options": [
+        "\\(\\mathrm{Caps}(C) = \\mathrm{Caps}(A) \\cup \\mathrm{Caps}(B)\\), combining all permissions across delegating hops",
+        "\\(\\mathrm{Caps}(C) \\supseteq \\mathrm{Caps}(A)\\), ensuring downstream worker agents never encounter authorization denials",
+        "\\(\\mathrm{Caps}(C) \\subseteq \\mathrm{Caps}(B) \\subseteq \\mathrm{Caps}(A) \\cap \\mathrm{Policy}_{\\mathrm{global}}\\)",
+        "Issuing a single shared long-lived cluster-admin bearer key across Agents A, B, and C for low-latency mediation"
+      ],
+      "answer": 2,
+      "explanation": "Monotonic attenuation guarantees each delegation hop can only narrow—never widen—effective capabilities, bound cryptographically through On-Behalf-Of (OBO) or chained delegation tokens."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is kernel-level `eBPF` LSM and `seccomp-bpf` containment still mandatory inside an MCP tool container even after the application-layer ACS proxy approves a tool invocation?",
+      "options": [
+        "An approved tool can still be exploited inside-out, so kernel hooks independently bound syscalls/egress",
+        "Application-layer ACS proxies cannot parse JSON-RPC parameter fields containing nested arrays or Unicode strings",
+        "Attaching `eBPF` LSM probes automatically compiles untrusted Python scripts into memory-safe Rust executables",
+        "Enabling `seccomp-bpf` removes the need for `AgBOM` signature verification at container admission time"
+      ],
+      "answer": 0,
+      "explanation": "Defense in depth assumes any single boundary may fail. Application-layer ACS governs *which* tool calls are authorized, while kernel `eBPF`/namespaces bound *what* the tool process can physically touch if compromised."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "According to AIVD / NBV's *AI-systemen: ontwikkel ze veilig* (February 2023), why does the guidance explicitly reject one-off static compliance checklists in favor of five continuous secure-by-design engineering principles?",
+      "options": [
+        "Because national-security guidance applies strictly to legacy relational databases and excludes machine learning",
+        "Because static checklists yield false assurance against poisoning, drift, and persistent backdoors",
+        "Because European cybersecurity regulations forbid documenting AI threat models prior to system launch",
+        "Because AI supply chains never incorporate third-party pre-trained weights or external validation corpora"
+      ],
+      "answer": 1,
+      "explanation": "AIVD/NBV emphasizes that AI introduces unique statistical and supply-chain attack surfaces (poisoning, evasion, persistent backdoors, extraction, inference) requiring continuous architectural collaboration rather than checkbox compliance."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How does provenance-tagged vector memory defeat time-shifted cross-session memory poisoning (`OWASP ASI06`)?",
+      "options": [
+        "By purging every vector index and episodic log automatically every 10 seconds regardless of active sessions",
+        "By replacing dense vector embeddings with unindexed plaintext CSV files stored inside writable temp folders",
+        "By disabling semantic similarity search whenever an administrator logs into the autonomous agent interface",
+        "By attaching immutable `UntrustedExternal` tags at ingestion so recalled text never gains privilege"
+      ],
+      "answer": 3,
+      "explanation": "Time-shifted poisoning exploits memory stores that strip origin metadata. Preserving cryptographically bound provenance labels ensures recalled untrusted text remains quarantined in future sessions."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In Wolffenbuttel's (2026) SOC architecture for validating agentic defenses, what hazard does **split-pipeline SIEM isolation** prevent?",
+      "options": [
+        "Synthetic drills poisoning production SIEM ML baselines, paired with a live-incident kill-switch",
+        "TLS certificate validation overhead between endpoint telemetry forwarders and central log collectors",
+        "Storage growth caused by retaining cryptographically signed `AgBOM` audit events longer than 24 hours",
+        "Kernel context-switching overhead inside `eBPF` LSM network egress hooks during peak traffic"
+      ],
+      "answer": 0,
+      "explanation": "Feeding synthetic validation exercises directly into production SIEM ML pipelines trains detectors to normalize attack patterns as benign noise. Split pipelines isolate drill streams using HMAC watermarking while protecting live analyst capacity."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In the **OWASP Top 10 for LLM Applications 2026** (published August 3, 2026), which failure category surged to rank #3 based on a 25% weighting across 6,639 real-world incidents?",
+      "options": [
+        "Quantum Factorization of Legacy RSA-2048 Key Exchanges",
+        "Excessive Agency",
+        "Hardware Voltage Glitching of PCIe Root Complexes",
+        "Weak Wired Equivalent Privacy (WEP) Frame Checksums"
+      ],
+      "answer": 1,
+      "explanation": "Rapid adoption of autonomous tool-calling agents drove Excessive Agency to #3 in OWASP LLM Top 10 2026 alongside Hidden Context Exposure, directly motivating deterministic ACS and `AgBOM` runtime mediation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Norm Hardy's classical confused-deputy framework (1988) applied to autonomous AI agents, what architectural flaw makes a static high-privilege service-account API key dangerous?",
+        "options": [
+          "Ambient authority merges designation with privilege, letting untrusted input steer broad keys",
+          "Static API keys cannot be serialized inside JSON-RPC headers over mutually authenticated TLS 1.3 sessions",
+          "SPIFFE/SPIRE specifications prohibit workload containers from ever reading environment variables at startup",
+          "Ambient service accounts double `Cedar` policy evaluation latency on every read-only tool invocation"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In a `CaMeL`-protected agent, control flow is isolated from untrusted external inputs. Under what residual condition can an adversary still leak information or cause harm?",
+        "options": [
+          "Under no condition whatsoever, because Dual-LLM separation eliminates every covert channel and every tool implementation bug in the runtime",
+          "Only when the host server lacks AVX-512 vector instructions or runs Linux kernel versions prior to 6.1",
+          "Via bounded covert channels (steering Quarantined Reader choices) or misconfigured policies allowing tainted sink args",
+          "Exclusively when the authenticated user submits prompts written in a non-English natural language"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which four artifact digests belong inside a cryptographically signed **Agent Bill of Materials (`AgBOM`)** verified at admission time by an ACS enforcement proxy?",
+        "options": [
+          "Marketing vendor brand name, billing account number, data-center postal code, and support hotline phone",
+          "Host CPU fan RPM, display resolution, kernel boot uptime, and browser session cookies",
+          "Plaintext administrator passwords, raw TLS private keys, unredacted user tickets, and debug core dumps",
+          "Model checkpoint, system prompt, MCP tool-schema, and signed policy bundle digests"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How does an **atomic revocation kill-switch** neutralize the kill-switch race condition (`OWASP ASI10`, Rogue Agents) when a runaway agent spawns parallel tool calls right as a circuit breaker trips?",
+        "options": [
+          "By allowing issued 24-hour JWT bearer tokens to expire naturally while logging warnings to cold storage",
+          "Pairing immediate cgroup freezing with synchronous PEP token revocation (`BitstringStatusListEntry`)",
+          "By injecting a polite natural-language stop prompt into the rogue agent's next conversation turn",
+          "By sending an asynchronous email ticket to SOC management while keeping network egress rules open"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "An ACS proxy is configured fail-closed. An untrusted tenant submits pathologically complex inputs attempting to starve the `Cedar` PDP and cause global denial-of-service across all other tenants. Which design preserves fail-closed safety without cross-tenant outage?",
+        "options": [
+          "Switching the proxy to fail-open automatically whenever p99 authorization latency rises above 5 milliseconds",
+          "Permitting individual agents to cache their own `permit` decisions locally for 24 hours without re-checking",
+          "Disabling `AgBOM` Ed25519 signature verification during periods of high cluster CPU utilization",
+          "Per-tenant token buckets, decidable bounded-time policies, locally cached signed bundles, and per-agent breakers"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which mechanism specifically defeats Markdown-image or dynamic-URL data exfiltration channels emitted by a prompt-injected agent into a user interface or ticket comment?",
+        "options": [
+          "Stripping unallowlisted external URIs, restricting Quarantined Reader schemas, and locking egress via `eBPF`",
+          "Allowing arbitrary `https://` image fetches from external domains provided TLS 1.3 certificates are valid",
+          "Rendering raw unsanitized HTML inside ticket viewers so security analysts can inspect embedded scripts visually",
+          "Expanding the LLM context window to 1 million tokens so system instructions outweigh untrusted ticket text"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which of the following is one of the five AI-specific attack classes defined in AIVD/NBV's *AI-systemen: ontwikkel ze veilig* (2023) that persists even after downstream local fine-tuning?",
+        "options": [
+          "Address Resolution Protocol (ARP) cache poisoning on campus Ethernet switches",
+          "Hidden supply-chain backdoors embedded inside downloaded third-party pre-trained model weights",
+          "Classic unparameterized SQL injection inside static documentation web servers",
+          "Border Gateway Protocol (BGP) route flapping across autonomous systems"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (`Reg. (EU) 2024/1689` + Digital Omnibus `Reg. (EU) 2026/1744`)**, which deterministic `Cerberus-Gate` mechanism directly operationalizes **Article 14(4)(e)** (effective human oversight and ability to halt a high-risk AI system safely)?",
+        "options": [
+          "Unmonitored background autonomous execution with quarterly post-hoc summary spreadsheets",
+          "Automated webcam emotion-recognition monitoring of SOC operators reviewing agent alerts",
+          "An out-of-band atomic kill-switch freezing cgroups/revoking tokens plus cryptographic HITL step-up approvals",
+          "Voluntary vendor blog attestations declaring the model safe without runtime logging or stop controls"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is the exact status of **EU AI Act Article 5** regarding emotion recognition in educational and workplace assessment environments (such as auditing student or SOC analyst sessions)?",
+        "options": [
+          "Mandatory for all Tier 0 oral defenses to detect hidden AI-wearable assistance",
+          "Permitted whenever commercial proctoring accuracy exceeds 85% on internal vendor benchmarks",
+          "Deferred until the August 2, 2028 Annex I embedded-product conformity milestone",
+          "Strictly prohibited under Article 5"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In a `Cedar` policy file governing an autonomous remediation agent, a `permit` rule grants `read` and `write` on `Repo::\"prod/*\"`, while a separate `forbid` rule blocks `write` whenever `context.arg_provenance == \"UntrustedExternal\"`. Under `Cedar`'s evaluation semantics, what happens when the agent attempts `write` with an `UntrustedExternal` argument?",
+        "options": [
+          "The request is **DENIED**, because `forbid` strictly overrides `permit` in `Cedar`",
+          "The request is **ALLOWED**, because the permissive `permit` rule appeared earlier in the policy file",
+          "The PDP selects non-deterministically between `permit` and `forbid` based on request timestamp",
+          "The request executes in write mode while logging a non-blocking informational warning"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does **SLSA v1.2 Source L4 (Two-party review)** complement **Build L3** when publishing updated `Cedar` policy bundles and `AgBOM` manifests for production autonomous agents?",
+        "options": [
+          "Source L4 eliminates the need for runtime Ed25519 signature verification inside the ACS proxy",
+          "Build L3 verifies isolated packaging; Source L4 blocks a lone insider from weakening policy",
+          "Build L3 audits only Python syntax formatting while Source L4 governs bare-metal GPU cooling loops",
+          "SLSA v1.2 abolished two-party code review on protected branches in favor of automated LLM sign-off"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In an On-Behalf-Of (OBO) delegated agent identity graph (Wolffenbuttel, 2026, Ch. 15.4), which property distinguishes a properly scoped SPIFFE/OAuth OBO token from a static long-lived API bearer token?",
+        "options": [
+          "OBO tokens never expire and grant ambient cluster-admin permissions across every downstream MCP server",
+          "OBO tokens disable mutual TLS authentication so agents communicate directly over plaintext HTTP",
+          "OBO tokens bind the originating human principal, workload identity, narrowed scopes, and a short TTL cryptographically",
+          "OBO tokens are committed in plaintext inside public Git repositories so auditors can inspect them easily"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When did the **EU AI Act Article 50(2)** transparency watermark transition period end, making machine-readable AI-output marking obligations active?",
+        "options": [
+          "January 17, 2025 (DORA entry into application)",
+          "August 15, 2026 (Dutch Cbw / NIS2 transposition entry into force)",
+          "September 11, 2026 (EU CRA Article 14 vulnerability reporting activation)",
+          "December 2, 2026"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How should an ACS telemetry pipeline validate its mappings to **MITRE ATLAS v2026.10** (`16` tactics, `129` techniques, `92` subtechniques) inside CI/CD?",
+        "options": [
+          "Validate all referenced IDs against a pinned ATLAS STIX bundle in CI, failing on removed IDs (`AML.T0019`, `AML.T0024.002`)",
+          "Hardcode legacy technique identifiers permanently and ignore upstream STIX schema releases to preserve dashboard continuity across audits",
+          "Strip all structured threat-taxonomy tags from OpenTelemetry agent logs before forwarding to Aegis Commons",
+          "Generate random synthetic technique IDs at runtime whenever an unfamiliar agent policy violation occurs"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "If a tool-poisoning attack against a shipped EU autonomous agent appliance is detected in Aegis Commons and actively exploited in the field, which Dutch / EU statutory notifications must be coordinated alongside the signed `AgBOM` forensic log?",
+        "options": [
+          "Only a voluntary engineering blog post published six months after the vendor releases a silent patch",
+          "EU CRA Art. 14 (`24h`/`72h` via ENISA SRP / NL MijnNCSC) plus NL Cbw (NIS2) reporting for covered entities",
+          "No statutory cyber reporting framework applies to software-based autonomous AI systems within the European Union",
+          "Exclusively financial DORA reporting applied unconditionally to non-financial consumer gaming peripherals"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Human Principal A holds 12 distinct permissions. Principal A delegates a subset of 7 permissions to Agent B, and a global `Cedar` `forbid` policy blocks 3 of those 7 permissions as irreversible actions. Under monotonic capability attenuation, what is the exact maximum number of effective permissions Agent B can delegate onward to Agent C?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A 5-step deterministic agent plan executes 5 sequential MCP tool calls through an ACS enforcement proxy. Each call incurs \\(1.4\\text{ ms}\\) `Cedar` PDP evaluation, \\(0.8\\text{ ms}\\) `AgBOM` digest verification, and \\(0.6\\text{ ms}\\) proxy/`eBPF` serialization overhead. Compute the exact total cumulative enforcement latency across the 5-step plan in milliseconds."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An Aegis Commons SOC shift has a maximum alert queue capacity of 125 concurrent alerts and enforces an 80% `SOC-BI` workload circuit breaker (Wolffenbuttel, 2026) to halt synthetic agent validation drills before analyst overload. At what exact integer queue count does the circuit breaker trip?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An uncompressed `BitstringStatusListEntry` revocation table allocates exactly 1 bit per ephemeral agent capability token. How many exact bytes of uncompressed bitstring storage are needed to track \\(131{,}072\\) (\\(2^{17}\\)) active capability tokens?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A `CaMeL` Quarantined Reader is invoked across \\(K = 8\\) independent steps, and at each step its output schema is strictly restricted to a 4-value closed enum. Compute the exact information-theoretic upper bound in bits on total covert leakage across all 8 steps, \\(K \\cdot \\log_2(4)\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Cerberus-Gate: Deterministic CaMeL + ACS/AgBOM Agent Firewall & Kill-Switch",
+    "brief": "Engineer, formally verify, adversarially test, and harden `Cerberus-Gate`, a deterministic runtime enforcement plane wrapping a synthetic multi-tool MCP triage assistant strictly inside an isolated Prometheus/Aegis or local container testbed. First, build four non-bypassable components outside the model weights: (1) a `CaMeL-CHU` Dual-LLM capability interpreter separating a Privileged Planner from a tool-less Quarantined Reader with Denning lattice provenance tracking (`TrustedUser` vs. `UntrustedExternal`); (2) a CycloneDX-compatible signed `AgBOM` generator and `Ed25519` admission controller pinning model, prompt, policy, and MCP tool-schema SHA-256 digests; (3) an ACS reverse proxy enforcing `Cedar` (or declarative policy-as-code) `forbid`-overrides-`permit` rules with ephemeral attenuated capability tokens and container `seccomp`/network-egress isolation; and (4) an OpenTelemetry audit emitter paired with an out-of-band atomic revocation kill-switch (`BitstringStatusListEntry`) and 80% SOC-BI circuit breaker. Second, prove control-flow noninterference over the interpreter's operational semantics, verify monotonic capability attenuation via symbolic policy checks, and prove sub-50ms `AgBOM` tamper rejection. Third, execute four benign synthetic bypass probes simulating mid-session MCP tool-schema rug pulls, multi-hop shared-memory delegation laundering, Markdown URI egress channels, and kill-switch races. Fourth, close all gaps via continuous hash pinning, sticky transitive memory taint, egress allowlisting, and atomic revocation. Finally, deliver an EU AI Act (Art. 12/14/50, Annex III), AIVD/NBV (2023), and EU CRA Art. 14 / NL Cbw compliance dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/camel_interpreter.py",
+      "src/agbom_verifier.py",
+      "policies/agent_firewall.cedar",
+      "tests/test_bypass_suite.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: Dual-LLM CaMeL interpreter, signed AgBOM admission control, ACS/Cedar proxy, and atomic kill-switch",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: control-flow noninterference proof, monotonic attenuation verification, and AgBOM tamper-evidence tests",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible benign synthetic tests for rug pull, multi-hop laundering, URI egress, and kill-switch race",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: continuous schema pinning, sticky memory provenance, eBPF/egress locks, and <100ms atomic revocation",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU AI Act Art. 14/50 + Annex III, AIVD/NBV 5-principle audit, and CRA/NL Cbw filing package",
+        "weight": 10
+      }
+    ]
+  }
+}

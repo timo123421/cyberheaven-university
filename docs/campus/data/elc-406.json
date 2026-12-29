@@ -1,0 +1,384 @@
+{
+  "code": "ELC-406",
+  "title": "Bio-Cybersecurity, Genomic Privacy & Medical Device Engineering",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-406/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why are even aggregate genomic statistics (for example allele frequencies of a case cohort) considered privacy-sensitive, according to the membership-inference work of Homer et al. (2008)?",
+      "options": [
+        "Aggregates are always encrypted by default, so the published frequencies cannot be linked to any individual genotype in the reference panel",
+        "Aggregate statistics cannot be computed without access to the raw data, so every published number reveals a person",
+        "Allele frequencies are never numbers but labels, so a published table cannot be compared with another genotype file",
+        "Given a genotype and reference frequencies, a statistical test can reveal whether that person contributed to the case pool"
+      ],
+      "answer": 3,
+      "explanation": "With many SNPs, small per-marker differences between the reference population and the published case mixture add up, so membership of a known individual can be inferred. This motivated restricted access and later formal privacy mechanisms."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A query returns the minor-allele frequency of one SNP over N = 250 diploid individuals. What is its L1 global sensitivity when one individual's record can change arbitrarily?",
+      "options": [
+        "1/250 = 0.004, because replacing one person changes at most two of the 500 alleles",
+        "1, because a single record can flip the frequency from zero to its maximum value",
+        "250, because every one of the 250 individuals may change the minor-allele count",
+        "500, because both alleles of every individual contribute to the global sensitivity"
+      ],
+      "answer": 0,
+      "explanation": "One diploid individual carries 0, 1 or 2 copies of the minor allele out of 2N alleles in the cohort, so replacing one person changes the frequency by at most 2/(2N) = 1/N."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which statement about the Laplace mechanism for epsilon-differential privacy is correct?",
+      "options": [
+        "Noise with scale sensitivity divided by epsilon, so smaller epsilon means stronger privacy and more noise",
+        "Noise with scale epsilon divided by sensitivity, so a larger sensitivity always reduces the noise added to answers",
+        "No noise is added; the records are only shuffled, so the published answer matches the exact statistic of the data",
+        "Larger epsilon always means stronger privacy, because the added noise grows with the privacy parameter of the mechanism"
+      ],
+      "answer": 0,
+      "explanation": "The Laplace scale b equals the L1 sensitivity divided by epsilon. A small epsilon means a strict privacy loss budget and therefore larger noise and lower accuracy."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "An analyst runs 6 mechanisms, each with epsilon = 0.3, on the same cohort. Under basic sequential composition, what is the total privacy loss?",
+      "options": [
+        "0.3, because each mechanism is evaluated on a separate query and the loss does not accumulate",
+        "1.0, because the largest budget plus a fixed overhead covers all remaining queries",
+        "1.8, because basic sequential composition adds 6 x 0.3 on the same cohort",
+        "6, because each of the six mechanisms is charged one full unit of privacy loss"
+      ],
+      "answer": 2,
+      "explanation": "Basic composition adds the epsilons of sequential mechanisms on the same data, so 6 x 0.3 = 1.8. A budget accountant must refuse further queries once the cap is reached."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why can a wireless insulin pump never rely on the radio link alone to enforce a dose limit?",
+      "options": [
+        "Radio links always deliver commands correctly, so a limit on the controller side would only duplicate the radio checks that already exist in the stack",
+        "An attacker or a bug could send valid-looking commands, so an isolated interlock must enforce hard ceilings and safe-stop",
+        "Dose limits are only a legal formality that regulators require on paper and not an engineering safety function",
+        "The battery cannot support a limit check, because comparison logic draws more current than the pump motor itself"
+      ],
+      "answer": 1,
+      "explanation": "Safety-critical limits belong in an isolated, simple, verifiable component that treats the communications controller as untrusted. This is defence in depth and matches FDA premarket cybersecurity expectations."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which FDA mechanism now requires medical-device manufacturers to submit cybersecurity information, including a software bill of materials, for cyber devices?",
+      "options": [
+        "Section 524B of the FD&C Act, added by the 2022 omnibus appropriations law",
+        "Section 510(k) of the FD&C Act, which clears a device that is substantially equivalent to a predicate and adds no security duty",
+        "The Health Insurance Portability and Accountability Act Security Rule, which binds device makers directly as covered entities",
+        "Section 515 of the FD&C Act, which requires a randomized clinical trial of the software for every cybersecurity patch"
+      ],
+      "answer": 0,
+      "explanation": "Section 524B requires a plan to monitor and address postmarket vulnerabilities, secure development processes and an SBOM for devices that meet the definition of a cyber device."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "An implant has a 1000 mAh primary cell and its average draw is 20 microamps. Which statement about lifetime and its security implication is correct?",
+      "options": [
+        "About 11.4 years, so the energy budget leaves room for a permanently open radio during every shift",
+        "About 2.9 years, so cryptographic work is irrelevant because the radio dominates the energy budget",
+        "About 5.7 years; every extra millisecond of radio or crypto work trades against longevity, so keep sessions short and rare",
+        "About 57 years, so battery life is not a design constraint for the protocol of the implant"
+      ],
+      "answer": 2,
+      "explanation": "At 20 microamps, 1000 mAh lasts about 5.7 years. Every extra millisecond of radio or crypto work trades against longevity, so protocols are designed with low duty cycle and pre-shared session establishment."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which controls belong in a tamper-evident audit log of genomic data access?",
+      "options": [
+        "Only the analyst's name and the query text, kept in a database table that administrators can edit when a correction is needed",
+        "A rotating plain-text file on the analysis server, deleted after thirty days to limit the privacy impact of the log itself",
+        "Aggregate counts of queries per day, without analyst identity, so that auditing does not itself create a new personal data set",
+        "Append-only entries with hash chaining, signed timestamps, purpose binding and access justification"
+      ],
+      "answer": 3,
+      "explanation": "A hash chain or Merkle log makes silent deletion and reordering detectable, while purpose and consent identifiers support GDPR accountability for special-category data."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the GDPR, genetic data is which category of personal data, and what is the consequence?",
+      "options": [
+        "Ordinary personal data under Article 6 only, processed on legitimate interests so long as the data subject has not objected",
+        "A special category under Article 9, prohibited by default unless an explicit condition such as explicit consent or a research safeguard applies",
+        "Anonymous data outside the GDPR once the name column is removed, since a sequence does not identify a living person by itself",
+        "Public data once a participant has published the sequence in a repository, so that any third party may reuse it without a legal basis or notice to the participant"
+      ],
+      "answer": 1,
+      "explanation": "Article 9 lists genetic data among special categories. Processing needs a specific legal basis plus an Article 9(2) condition, and a data protection impact assessment is typically required."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which practice keeps a hospital lab pipeline within safe, defender-only boundaries in this course?",
+      "options": [
+        "Using only synthetic or public-domain placeholder datasets in an isolated lab, with no real patient records and no wet-lab or pathogen work",
+        "Downloading real patient genomes from a public repository for experiments, provided the files are stored on an encrypted laptop that is kept in the research office",
+        "Testing attacks on a live hospital network outside office hours, provided the clinical staff have been informed in advance",
+        "Synthesising short dangerous sequences to test the screening software, provided the work is done under a biosafety cabinet"
+      ],
+      "answer": 0,
+      "explanation": "The course uses synthetic allele matrices, simulated device telemetry and toy sequence alphabets. Real patient data and any biological hazard work are out of scope."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which architecture gives a connected medical device the strongest safety guarantee against a compromised wireless stack?",
+        "options": [
+          "A single processor that runs all code with shared memory, so that the dose logic can inspect every wireless packet and filter malformed commands in software",
+          "A separate minimal interlock controller that enforces dose limits and safe-stop regardless of commands from the communications controller",
+          "A longer password for the mobile app, combined with a weekly forced rotation of credentials for all clinicians",
+          "Disabling the display of the device, so that attackers cannot observe the dose history on the screen of the patient"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which property does a break-glass emergency pairing mode need to preserve in an implant?",
+        "options": [
+          "Permanent unauthenticated access so that any clinician in the hospital can reach the implant without a programmer or a pairing procedure",
+          "Remote access from any country through the manufacturer's cloud, so specialists can help in an emergency",
+          "Fast emergency access only with proximity or physical confirmation, limited scope, short duration and a full audit trail",
+          "Deleting the logs after use so that the patient's privacy is preserved during and after the emergency procedure"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What distinguishes epsilon-delta differential privacy from pure epsilon-differential privacy?",
+        "options": [
+          "It allows a small failure probability delta, enabling mechanisms such as the Gaussian mechanism",
+          "It has no privacy parameter, because the delta term replaces epsilon in the definition of neighbouring datasets",
+          "It requires the data to be public, since the failure probability is measured against a published reference table",
+          "It forbids noise and relies on subsampling alone, so the guarantee holds only for uniformly random cohorts"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "A privacy-budget accountant for per-analyst queries should do which of the following when the cumulative epsilon would exceed the cap?",
+        "options": [
+          "Silently answer with the exact value, because the analyst has already been authenticated by the institution",
+          "Reset the budget at random, so that an analyst cannot learn how many queries are still available to them",
+          "Delete the cohort, so that no further queries can be answered and the data custodian avoids liability",
+          "Refuse the query, log the refusal and require an administrative review"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which linkage risk makes removing names from a genome dataset insufficient for anonymity?",
+        "options": [
+          "Genomes contain no information that is specific to a person, so removing names always yields anonymity in practice",
+          "Surnames can be inferred from Y-chromosome markers and combined with metadata and genealogy databases, re-identifying participants",
+          "Genomes are always encrypted at the sequencing facility, so a leak of the file reveals nothing without the key held by the lab and the funder",
+          "Genomes are too short to compare with a reference, so linkage attacks need a full-population database of sequences"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which secure-update design is appropriate for a long-lived implantable programmer?",
+        "options": [
+          "Unsigned updates delivered over email, because the clinician's mailbox is already protected by multi-factor login",
+          "Updates accepted from any radio at any time, so that urgent security fixes reach the implant without a visit",
+          "Signed, versioned images verified by a hardware root of trust, with rollback protection and a recovery slot",
+          "No updates at all, regardless of vulnerabilities, because every change would require a new regulatory approval and a new clinical trial"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In the NIST SP 800-82 Rev. 3 OT security guidance, which network principle applies to a hospital device network?",
+        "options": [
+          "A flat network for easier management, because clinical devices rarely need protection from the enterprise IT systems",
+          "Direct internet exposure of all devices, so that manufacturers can patch them without VPN access to the hospital",
+          "Shared administrator accounts on the device network, so staff can respond to alarms without delay",
+          "Segmentation and zoning, with controlled conduits between clinical device networks and enterprise IT"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which statement about the EU Medical Device Regulation (Regulation (EU) 2017/745) is correct for software and cybersecurity?",
+        "options": [
+          "Cybersecurity is excluded from scope, because the regulation covers only the electrical safety of devices and their casings",
+          "Only hardware parts are regulated, so the software of a device has no safety and performance obligations",
+          "General Safety and Performance Requirements cover software and IT-network security risks across the whole lifecycle",
+          "It applies only to veterinary devices, whereas human devices fall under national laws of the Member States"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is a sound way to test a genomic-privacy query engine in this course?",
+        "options": [
+          "Run it on a synthetic allele matrix and check noise calibration and budget refusals",
+          "Run it on volunteers' real genomes after collecting their written consent for the pilot",
+          "Test it directly on the hospital database during off-peak hours to measure realistic latency",
+          "Skip testing, because differential privacy is proven and the code cannot violate the guarantee"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why is replay protection necessary in the telemetry link of a connected pump?",
+        "options": [
+          "An attacker can record a genuine authenticated bolus command and resend it later; counters or timestamps in the MAC prevent acceptance",
+          "Replay improves battery life because repeated commands do not need new cryptographic computation on the implant, the phone or the programmer in the clinic",
+          "Replay is impossible over BLE, since the link layer already encrypts every packet with a fresh session key",
+          "Replay only affects video streams, so medical telemetry does not need freshness checks of any kind at all"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What does a software bill of materials (SBOM) give a hospital security team?",
+        "options": [
+          "A list of employee salaries and contractual obligations that the supplier must disclose to the hospital procurement office",
+          "A guarantee of zero vulnerabilities in every listed component, signed by the manufacturer's quality department",
+          "A way to avoid patching, because the inventory proves that the listed components are safe in this deployment",
+          "An inventory of third-party components that can be matched against vulnerability feeds to prioritise patching"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which approach lets two hospitals compute a joint statistic without exposing raw genomes to each other?",
+        "options": [
+          "Emailing spreadsheets of the genotype tables to each other over an encrypted mail gateway before analysis",
+          "Posting the genomes on a public website for a limited time so the partner can download and delete them after the analysis is finished",
+          "Secure multiparty computation, homomorphic encryption or federated analysis with differential privacy on the output",
+          "Printing the genomes on paper and sending them by courier to the partner hospital's data protection officer"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A reviewer finds that the insulin-pump mock accepts a bolus above the hourly ceiling when the command comes from a paired phone. What is the correct classification and fix?",
+        "options": [
+          "Cosmetic issue, document it in the backlog and fix it in the next scheduled release of the mock firmware after the demonstration",
+          "A battery fault, replace the phone and re-run the test because the ceiling is checked on the handset side",
+          "An accepted risk, because the paired phone is authenticated and therefore trusted by the pump firmware",
+          "Critical safety-control bypass; enforce limits in the isolated interlock and add boundary-value regression tests"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is the correct reading of an individual's re-identification risk when a dataset has k-anonymity with k = 5 on quasi-identifiers?",
+        "options": [
+          "Zero risk always, because five records are indistinguishable and attribute values cannot be linked to a person in the table",
+          "Every record is unique, because k counts the number of distinct quasi-identifier combinations in the table",
+          "Each quasi-identifier combination appears in at least five records, which limits linkage but not attribute disclosure",
+          "The data is encrypted, since k-anonymity is implemented by hashing the quasi-identifiers with a secret salt"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which EU instrument sets harmonised cybersecurity requirements for products with digital elements, including connected devices that are not already covered by a sector regime?",
+        "options": [
+          "The Cyber Resilience Act, Regulation (EU) 2024/2847, with Article 14 reporting duties starting 11 September 2026",
+          "The Dual-Use Regulation (EU) 2021/821, which sets export authorisation rules for listed items and not product security duties",
+          "The General Product Safety Regulation only, which addresses consumer injury hazards and excludes software vulnerabilities",
+          "The Radio Equipment Directive alone, which covers wireless devices but no medical products or their updates"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A cohort of N = 1000 diploid individuals publishes the minor-allele frequency of one SNP. The L1 global sensitivity of this frequency to replacing one individual is 2/(2N) = 1/N. Enter that sensitivity as a decimal number."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "The Laplace mechanism uses scale b = sensitivity / epsilon. For sensitivity 0.001 and epsilon = 0.5, compute b as a decimal number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An analyst runs 8 independent mechanisms on the same cohort, each with epsilon = 0.25. Under basic sequential composition, compute the total epsilon spent."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An implant has a battery of 876 mAh and an average constant draw of 0.01 mA (10 microamps). Using 8760 hours per 365-day year, compute the lifetime in years, rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An insulin-pump safety interlock caps total delivery at 6.0 units per hour. The active basal rate is 1.5 units per hour. Compute the maximum additional bolus headroom in units for that hour (ceiling minus basal)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Fail-Safe Connected Medical Device & Privacy-Preserving Genomic Pipeline",
+    "brief": "Build, verify, attack and defend a two-pillar healthcare engineering system that uses only synthetic data inside an isolated Tartarus and OT lab, with no real patient records and no biological material. First, construct a connected insulin-delivery mockup that separates an untrusted wireless telemetry controller, implementing mutual authentication, replay protection and a proximity break-glass mode, from an isolated safety interlock controller that enforces hourly and daily dose ceilings and a safe-stop default regardless of wireless input. Second, build a differentially private query engine over a synthetic allele matrix with a per-analyst privacy-budget accountant and a tamper-evident hash-chained audit log. Prove the sensitivity bound, noise calibration and composition accounting, and argue the interlock invariants and battery budget. Break both pillars with sandboxed tests: a replayed bolus command, a boundary-value dose bypass, a malformed frame fuzz run, a membership-inference simulation on synthetic data and a budget exhaustion attempt. Defend by applying remediation for every finding, adding signed updates with rollback protection and publishing an SBOM and a coordinated-disclosure policy. Litigate with a regulatory dossier mapping the design to FDA section 524B, EU MDR general safety and performance requirements, the Cyber Resilience Act and GDPR Article 9.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/medpump/",
+      "src/genpriv/",
+      "tests/test_dp_and_interlock.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: isolated interlock plus authenticated telemetry, DP engine with budget accountant and audit log",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: sensitivity, composition and interlock invariant arguments with battery budget",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible replay, boundary, fuzz, membership-inference and budget tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: remediation, signed updates with rollback protection, SBOM and disclosure policy",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: FDA 524B, EU MDR, Cyber Resilience Act and GDPR Article 9 dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

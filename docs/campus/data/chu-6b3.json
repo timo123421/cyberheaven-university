@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B3",
+  "title": "Threshold & MPC Protocols",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How do Feldman Verifiable Secret Sharing (VSS) and Pedersen VSS differ with respect to information-theoretic versus computational security guarantees?",
+      "options": [
+        "Feldman VSS achieves unconditional information-theoretic hiding, whereas Pedersen VSS reveals the secret \\(a_0\\) in plaintext",
+        "Both Feldman VSS and Pedersen VSS derive binding and hiding exclusively from structured Module-LWE lattice assumptions",
+        "Neither Feldman VSS nor Pedersen VSS permits share recipients to verify algebraic consistency of their received shares",
+        "Feldman VSS is computationally hiding and unconditionally binding; Pedersen VSS is unconditionally hiding and DLOG-binding"
+      ],
+      "answer": 3,
+      "explanation": "In Feldman VSS, publishing \\(C_0 = g^{a_0}\\) hides \\(a_0\\) only computationally (an unbounded adversary computes \\(\\log_g C_0\\)). In Pedersen VSS, random blinding \\(h^{b_j}\\) makes every commitment uniformly distributed regardless of \\(a_j\\) (information-theoretic hiding), while opening a commitment to two values solves \\(\\log_g h\\) (computational binding)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why can a single rushing adversary bias the final group public key in naive Pedersen Distributed Key Generation (DKG), and how does Gennaro-Jarecki-Krawczyk-Rabin (GJKR) DKG remediate the bias?",
+      "options": [
+        "A rushing adversary sees honest keys first and selectively disqualifies itself to bias the output; GJKR locks \\(Q\\) under Pedersen commitments before revealing \\(g^{a_{i,0}}\\)",
+        "Naive Pedersen DKG omits random masking polynomials altogether; GJKR fixes bias by encrypting share broadcasts under AES-256-GCM",
+        "GJKR eliminates the complaint broadcast phase completely by requiring an honest supermajority exceeding ninety-nine percent",
+        "A rushing adversary mutates the group prime modulus \\(p\\) mid-execution; GJKR prevents bias by fixing \\(p = 257\\) globally"
+      ],
+      "answer": 0,
+      "explanation": "Separating the complaint/qualification round (under unconditionally hiding Pedersen commitments) from the subsequent revelation of Feldman values \\(A_{i,0} = g^{a_{i,0}}\\) prevents any party from conditioning its own disqualification on the honest parties' public key shares."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does RFC 9591 (FROST, June 2024) defeat Benhamouda et al.'s (EUROCRYPT 2021) concurrent ROS attack against two-round threshold Schnorr signatures?",
+      "options": [
+        "By enforcing a strict sequential rate limit permitting threshold quorums to generate at most one group signature per day across all participating custodians",
+        "By replacing prime-order elliptic-curve signing groups with classical RSA-2048 moduli verified via PKCS#1 v1.5 padding",
+        "By broadcasting every participating signer's long-term secret share \\(s_i\\) inside Round 1 commitment messages for auditing",
+        "By binding each signer's nonce pair \\(R_i = D_i E_i^{\\rho_i}\\) to message \\(m\\) and commitment list \\(B\\) via \\(\\rho_i = H_1(i,m,B)\\)"
+      ],
+      "answer": 3,
+      "explanation": "Unbound two-round Schnorr allows an attacker running \\(\\ell > \\log_2 q\\) parallel sessions to combine fixed commitments linearly into a forged challenge. FROST binds each commitment pair \\((D_i, E_i)\\) nonlinearly to the full signing set \\(B\\) and target message \\(m\\) via \\(\\rho_i\\), reducing forgery to the One-More Discrete Logarithm (OMDL) assumption."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is constructing threshold ECDSA (such as Canetti et al.'s `CGGMP20`, ACM CCS 2020) structurally harder than constructing threshold Schnorr (`FROST`)?",
+      "options": [
+        "Standard ECDSA verification equations cannot be evaluated over the `secp256k1` elliptic curve when keys are distributed",
+        "ECDSA private scalar keys cannot be split via Shamir polynomial interpolation over prime-order finite fields \\(\\mathbb{F}_q\\)",
+        "ECDSA computes \\(s = k^{-1}(H(m)+rx)\\bmod q\\), needing interactive `MtA` share conversions and ZK range proofs",
+        "Threshold ECDSA requires three independent collision-resistant hash families rather than a single Fiat-Shamir oracle"
+      ],
+      "answer": 2,
+      "explanation": "Unlike Schnorr's linear equation \\(z = k + c x\\), ECDSA multiplies secret nonce inverse \\(k^{-1}\\) by secret key \\(x\\). Threshold ECDSA must convert products of additive shares into additive shares (`MtA` via Paillier or OT) while proving well-formedness to enforce active security and identifiable aborts."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What operational security guarantee does **identifiable abort** provide in a proactive threshold signing protocol (`CGGMP20`)?",
+      "options": [
+        "When a malicious signer injects malformed shares causing failure, honest parties output a publicly verifiable blame transcript pinpointing the cheater for eviction",
+        "Signing participants skip validating peer polynomial commitments during Round 1 to reduce interactive broadcast latency",
+        "The signing quorum silently emits a valid threshold signature even when all participating signers act maliciously",
+        "Every aborted signing session automatically rotates and publishes a brand-new group verification key across clients"
+      ],
+      "answer": 0,
+      "explanation": "Without identifiable abort, a single corrupt signer can mount persistent anonymous denial of service against a custody quorum. Identifiable abort provides cryptographic accountability so the remaining honest threshold quorum can exclude the cheater and restore liveness."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why does naively distributing FIPS 204 (`ML-DSA`) signing across multiple threshold parties introduce a severe security failure absent in threshold Schnorr?",
+      "options": [
+        "FIPS 204 ML-DSA omits the Fiat-Shamir hash challenge \\(c\\), preventing additive combination of partial signatures across the signing quorum",
+        "Rejection-sampling aborts correlate with share norms, leaking shares unless masked checks and trapdoor commitments are used",
+        "Threshold ML-DSA signing keys become trivially vulnerable to classical Pohlig-Hellman discrete-logarithm extraction",
+        "Ring polynomials over \\(R_q = \\mathbb{Z}_q[x]/(x^{256}+1)\\) cannot be summed componentwise across distributed signers"
+      ],
+      "answer": 1,
+      "explanation": "As analyzed by Damgård, Orlandi, Takahashi, and Tibouchi (Journal of Cryptology, 2022), naive local rejection checks leak share norms while combined noise grows with the party count and rushing signers break rewinding unless Round 1 uses equivocable/trapdoor commitments."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In dishonest-majority SPDZ multi-party computation over \\(\\mathbb{F}_p\\), how does the global information-theoretic MAC scheme catch an active adversary corrupting up to \\(n - 1\\) parties who injects a nonzero additive error \\(\\Delta \\neq 0\\) into an opened wire value?",
+      "options": [
+        "By broadcasting and cross-checking plaintext private inputs across all participants prior to evaluating arithmetic gates in the offline phase",
+        "Shared MACs \\(\\langle \\alpha x \\rangle\\) under hidden \\(\\alpha = \\sum \\alpha_i\\) cap forging \\(x+\\Delta\\) at probability \\(1/p\\)",
+        "By offloading the entire arithmetic circuit into a single hardware-attested Intel SGX enclave run by the coordinator",
+        "By requiring all \\(n\\) parties to reveal their private input shares in plaintext inside the batched `MACCheck` opening"
+      ],
+      "answer": 1,
+      "explanation": "Because at least one honest party holds a uniformly random unknown share \\(\\alpha_h\\), the corrupt coalition of \\(n - 1\\) parties has zero information about \\(\\alpha\\) prior to `MACCheck`; any nonzero error \\(\\Delta\\) passes the batched commit-then-open check with probability strictly bounded by \\(1/p\\)."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In `MASCOT` (Keller, Orsini, and Scholl, ACM CCS 2016), what role does the **sacrificing** step play during OT-extension-based Beaver triple generation?",
+      "options": [
+        "Consuming one authenticated auxiliary triple in a randomized linear check catches \\(c = ab + \\Delta\\) while keeping \\(a,b\\) secret",
+        "It permanently deletes half of each participant's private input rows to satisfy example-level differential privacy before generating any triples",
+        "It compresses interactive multi-party elliptic-curve threshold signatures into compact 32-byte SHA-256 hash digests",
+        "It replaces finite-field arithmetic triple evaluation with two-party Boolean Yao garbled-circuit preprocessing"
+      ],
+      "answer": 0,
+      "explanation": "Malicious OT-based multiplication can introduce selective errors into the product share \\([c]\\). Sacrificing an independent triple checks \\(t c - c' - \\rho b' - \\sigma a' - \\rho \\sigma = 0\\) with random challenge \\(t\\), aborting with probability \\(1 - 1/p\\) if either triple is corrupted while keeping the kept triple private."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In `Path ORAM` (Stefanov et al., ACM CCS 2013 / JACM 2018), what exact structural invariant guarantees that every logical block remains retrievable while hiding server access patterns?",
+      "options": [
+        "Every logical data block stays pinned at a static server bucket index equal to its deterministic cryptographic block ID",
+        "The entire encrypted server database is downloaded, decrypted, re-shuffled, and re-uploaded on every logical read",
+        "Every block mapped to leaf \\(x\\) resides either in the client stash or along the root-to-\\(x\\) path, and is remapped to a fresh uniform leaf upon every access",
+        "Only bottom leaf buckets hold encrypted logical blocks while all internal binary-tree nodes remain permanently empty"
+      ],
+      "answer": 2,
+      "explanation": "Maintaining the path invariant ensures reading the path to \\(x\\) always retrieves the block, while remapping to an independent uniform random leaf ensures the sequence of server paths revealed is identically distributed to independent uniform draws for any two equal-length request sequences."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How does single-server lattice `SimplePIR` (Henzinger et al., USENIX Security 2023) achieve near-memory-bandwidth server throughput compared to classical FHE-based single-server PIR?",
+      "options": [
+        "By partitioning the database across two strictly non-colluding servers that XOR additive secret shares of every record",
+        "Precomputing hint \\(\\mathbf{H} = \\mathbf{D}\\mathbf{A}\\) lets online queries run as one plain matrix-vector product \\(\\mathbf{D}\\mathbf{q}\\)",
+        "By replacing lattice Learning With Errors ciphertexts with Paillier additively homomorphic modular exponentiations",
+        "By sending the target database row index in plaintext inside a TLS 1.3 header while encrypting only the returned payload using a server-side AES-GCM session key"
+      ],
+      "answer": 1,
+      "explanation": "Viewing the \\(N\\)-entry database as a \\(\\sqrt{N} \\times \\sqrt{N}\\) matrix \\(\\mathbf{D}\\), the client downloads a compact hint \\(\\mathbf{H} = \\mathbf{D}\\mathbf{A} \\bmod q\\) offline; online, the server computes a raw matrix-vector product \\(\\mathbf{D}(\\mathbf{A}\\mathbf{s} + \\mathbf{e} + \\Delta \\mathbf{u}_i)\\) at gigabytes per second."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Shamir's \\((t, n)\\) threshold secret sharing over a finite field \\(\\mathbb{F}_p\\) (\\(p > n\\)), why do any \\(t - 1\\) shares reveal strictly zero information about the secret \\(s = f(0)\\) even to a computationally unbounded adversary?",
+        "options": [
+          "Reconstructing the constant term via Lagrange interpolation requires solving the Discrete Logarithm Problem over \\(\\mathbb{F}_p\\)",
+          "Any subset of \\(t - 1\\) shares determines only the least-significant parity bit \\(s \\bmod 2\\) while hiding upper bits",
+          "Shamir secret sharing wraps every individual share coordinate inside an authenticated AES-256-GCM symmetric envelope",
+          "For every candidate \\(s' \\in \\mathbb{F}_p\\), a unique degree-\\((t-1)\\) polynomial fits the \\(t-1\\) shares and \\((0, s')\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Universal Composability (UC) security proofs for threshold protocols, what fundamental property distinguishes UC security from standalone simulation security?",
+        "options": [
+          "UC requires a straight-line simulator indistinguishable to environment \\(\\mathcal{Z}\\), preserving security under concurrent composition",
+          "Standalone rewinding simulation security is strictly stronger than UC security across concurrent protocol executions",
+          "Universal Composability simulators are permitted to inspect honest parties' raw private inputs directly before execution",
+          "UC proofs prohibit defining ideal functionalities \\(\\mathcal{F}\\) and rely solely on game-hopping hybrid experiments"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Suppose a `FROST` signer receives a retried Round 2 signing request and accidentally reuses its cached single-use nonce commitment pair \\((d_i, e_i)\\) across two distinct challenges \\(c \\neq c'\\) under the same binding factor \\(\\rho_i\\). What immediate disaster occurs?",
+        "options": [
+          "The signing quorum threshold \\(t\\) automatically increments to \\(t + 1\\) to compensate for the duplicated nonce commitment",
+          "Only the SHA-512 message digest leaks to the coordinator while the signer's long-term secret share remains protected",
+          "Subtracting the two partial signatures \\(z_i - z_i' = (c - c')\\lambda_i s_i \\bmod \\ell\\) instantaneously exposes the signer's long-term secret share \\(s_i\\)",
+          "The FROST coordinator detects the duplicate commitment and aborts cleanly before any secret share information leaks"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How does **proactive secret sharing** defend a \\((t, n)\\) institutional custody quorum against a mobile adaptive adversary who compromises nodes slowly over months?",
+        "options": [
+          "By publishing all expired epoch secret shares onto a public append-only transparency ledger after every threshold signature",
+          "By monotonically reducing the signing quorum threshold \\(t\\) down to 1 after each scheduled proactive refresh epoch",
+          "By permanently revoking and replacing the external group public verification key every twenty-four hours across clients",
+          "Adding zero-constant polynomials (\\(g(0)=0\\)) preserves the group key while invalidating cross-epoch share combinations"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In an active arithmetic MPC protocol using Beaver multiplication triples \\(([a], [b], [c])\\) with \\(c = ab\\), how many interactive broadcast openings are required in the online phase to compute the product \\([x \\cdot y]\\) of two secret-shared values?",
+        "options": [
+          "Zero interactive communication rounds because multiplying two additively shared field elements is strictly local",
+          "One parallel opening of \\(d=x-a\\) and \\(e=y-b\\), followed by local \\([xy]=[c]+d[b]+e[a]+de\\)",
+          "Exactly \\(n^2\\) interactive zero-knowledge Paillier range proofs broadcast sequentially for every multiplication gate",
+          "Three sequential rounds of correlated Oblivious Transfer extension executed online for every arithmetic product gate"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why must the SPDZ batched `MACCheck` protocol commit to each party's check value \\(\\sigma_i = m_i - y \\alpha_i\\) before opening \\(\\sigma_i\\)?",
+        "options": [
+          "Additive finite-field shares cannot be summed modulo \\(p\\) across parties without cryptographic hash commitments",
+          "To stop a rushing cheater from seeing honest \\(\\sigma_j\\) first and choosing \\(\\sigma_k = -\\sum_{j\\neq k}\\sigma_j\\)",
+          "To compress every party's 128-bit field check value \\(\\sigma_i\\) down to a compact 16-bit broadcast checksum before the final opening round",
+          "To reveal the global information-theoretic MAC key \\(\\alpha\\) safely to all participants before closing the session"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What selective-failure attack must `MASCOT` defend against when generating authenticated Beaver triples from Correlated Oblivious Transfer?",
+        "options": [
+          "A malicious OT sender injecting inconsistent offsets to test receiver secret bits via whether a later consistency check aborts",
+          "Factoring the 128-bit SPDZ prime field modulus \\(p\\) using Pollard's rho algorithm during offline triple preprocessing on a dedicated GPU cluster",
+          "Triggering exponential `Path ORAM` client stash overflow by repeatedly requesting identical encrypted tree paths",
+          "Exploiting heap buffer overflows inside the Linux kernel TCP segmentation offload layer between MPC peers"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does `Path ORAM`'s eviction step greedily push stash blocks as close to the leaves as possible along the shared ancestor intersection of the accessed path and each block's assigned leaf path?",
+        "options": [
+          "To ensure server bucket access frequencies correlate directly with logical block popularity for better cache hits",
+          "Because the binary tree's root bucket is restricted by specification to holding at most one real encrypted block",
+          "To drain upper-tree congestion, preserving an exponential tail bound on stash overflow (\\(O(\\log N)\\) stash)",
+          "To avoid running authenticated AES-GCM re-encryption on blocks stored in the top three levels near the root"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is the primary operational cost trade-off of single-server lattice `SimplePIR` (Henzinger et al., USENIX Security 2023) that motivates follow-on constructions such as `DoublePIR` and `HintlessPIR`?",
+        "options": [
+          "The protocol requires at least three strictly non-colluding mirror servers holding identical database replicas for every query",
+          "The client must download an \\(O(\\sqrt{N})\\) offline hint \\(\\mathbf{H}=\\mathbf{D}\\mathbf{A}\\) and refresh it on updates",
+          "Online LWE query vectors leak the exact target database row index directly to the server via Gaussian noise variance",
+          "The server must execute one hundred sequential interactive communication rounds per single-element database retrieval"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Damgård, Orlandi, Takahashi, and Tibouchi's two-round lattice multi-signature construction (Journal of Cryptology, 2022), why are **trapdoor (equivocable) commitments** used in Round 1?",
+        "options": [
+          "To render multi-signature generation completely deterministic without sampling any fresh nonce polynomials per round",
+          "To let the reduction simulator program commitment openings after seeing the challenge without exponential rewinding",
+          "To compress post-quantum lattice multi-signatures below 64 bytes so they match classical Ed25519 signature lengths",
+          "To replace cyclotomic polynomial rings \\(R_q\\) with the classical `secp256k1` elliptic curve inside Round 1"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why do mixed-circuit MPC frameworks generate `daBits` / `edaBits` (doubly-authenticated random bits shared simultaneously in \\(\\mathbb{F}_p\\) and \\(\\mathbb{F}_2\\))?",
+        "options": [
+          "To switch efficiently between arithmetic circuits (linear ops) and binary circuits (comparisons, shifts, non-linearities) with active security",
+          "To allow a single dishonest participant to reconstruct the global SPDZ MAC key \\(\\alpha\\) during online wire openings",
+          "To compress offline `SimplePIR` LWE hint matrices by a factor of \\(2^{64}\\) before downloading them to mobile clients",
+          "To replace mutual-TLS X.509 certificate authentication across peer-to-peer multi-party computation network channels"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CGGMP20` threshold ECDSA, how does separating input-independent **presigning** (offline preprocessing) from the final single-round online signing step affect operational latency and security?",
+        "options": [
+          "It doubles the number of interactive network broadcast rounds required after the target message \\(m\\) becomes known",
+          "It allows quorums to reuse one cached presignature safely across arbitrarily many distinct messages without key loss",
+          "It removes long-term secret key shares completely so online signers need only public verification keys to sign once presigning completes",
+          "It moves `MtA` and ZK proofs offline so online signing takes one round—provided presignatures are strictly single-use"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When evaluating a European financial clearinghouse's \\((t, n)\\) threshold custody network under **DORA (`Reg. (EU) 2022/2554`)** and **DORA RTS (`Del. Reg. (EU) 2025/301` Art. 4(1)(a))**, what exact initial notification clock governs a major ICT incident (such as a live identifiable-abort attack halting quorum signing)?",
+        "options": [
+          "Within 72 hours after full technical incident closure and root-cause remediation, without any earlier initial alert",
+          "Within 4 hours from initial awareness regardless of when the entity formally classifies the incident as major",
+          "Within 4 hours from classification as major AND no later than 24 hours from becoming aware of the incident",
+          "Within 14 calendar days via an optional non-binding email summary transmitted to the national supervisory authority"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does deploying dishonest-majority `SPDZ`/`MASCOT` MPC for cross-bank threat-intelligence analytics NOT automatically eliminate statutory GDPR controller responsibilities?",
+        "options": [
+          "MPC hides intermediate inputs, yet joint outputs can still leak personal inferences and leave GDPR controller duties intact",
+          "European GDPR statutory provisions explicitly prohibit processing pseudonymized personal records inside MPC protocols",
+          "The `MASCOT` OT-extension protocol requires staging unencrypted participant input databases on public cloud object stores",
+          "Dishonest-majority SPDZ leaks every participant's raw private input rows in plaintext over unencrypted TCP sockets"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's verified Edition v1.1 architecture, what exact steady-state faculty oral-defense capacity and Foundry release provenance standard govern `CHU-6B3`?",
+        "options": [
+          "35.8 examiner-hours/year (excluding Qualifying Gates) paired with SLSA v1.2 Build L2 only",
+          "120.0 examiner-hours/year paired with legacy SLSA v1.0 Source L0 unverified provenance",
+          "62.7 examiner-hours/year and canonical SLSA v1.2 Build L3 + Source L4 (Two-party review)",
+          "26.9 examiner-hours/year paired with SLSA v1.2 Build L1 and Source L1 version control"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A \\((2, 3)\\) Shamir secret-sharing polynomial \\(f(x) = s + a_1 x \\bmod 97\\) over \\(\\mathbb{F}_{97}\\) yields shares \\(f(1) = 42\\) and \\(f(3) = 78\\). Compute the reconstructed secret \\(s = f(0) \\bmod 97\\) as an exact integer in \\([0, 96]\\)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In an `RFC 9591` (`FROST`) signing quorum \\(S = \\{1, 2, 4\\}\\) modulo prime \\(\\ell = 101\\), compute the exact Lagrange interpolation coefficient at \\(x = 0\\) for participant \\(i = 1\\), \\(\\lambda_{1, S} = \\prod_{j \\in S \\setminus \\{1\\}} \\frac{j}{j - 1} \\bmod 101\\), as an integer in \\([0, 100]\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In Benhamouda et al.'s (EUROCRYPT 2021) polynomial-time concurrent ROS attack against unbound threshold Schnorr signing over a prime-order group of bit-length \\(\\lceil \\log_2 q \\rceil = 256\\), what is the exact minimum number of parallel signing sessions \\(\\ell = \\lceil \\log_2 q \\rceil + 1\\) needed to construct the forgery? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a 3-party SPDZ protocol over \\(\\mathbb{F}_{97}\\), the global MAC key shares are \\(\\alpha_1 = 10\\), \\(\\alpha_2 = 25\\), and \\(\\alpha_3 = 40\\). Parties open value \\(y = 12\\) with honest MAC shares \\(m_1 = 50\\) and \\(m_2 = 30\\). Compute the exact honest MAC share \\(m_3 \\in [0, 96]\\) satisfying \\(\\sum_{i=1}^3 (m_i - y \\alpha_i) \\equiv 0 \\pmod{97}\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Consider a binary `Path ORAM` tree of height \\(L = 10\\) (spanning \\(L + 1 = 11\\) levels from root level 0 to leaf level 10) with bucket capacity \\(Z = 4\\) encrypted blocks per bucket. Compute the exact total number of encrypted blocks transferred from server to client during a single full-path read."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Threshold Signing & Malicious-MPC Distributed Protocol Crucible (FROST, SPDZ/MASCOT & PIR/ORAM)",
+    "brief": "Design, prove, attack, and harden an integrated distributed cryptography suite inside an isolated local or Foundry multi-node container cluster using deterministic synthetic network channels. First (`Build`), implement in Rust or Python/Rust hybrid: (1) a \\((t, n)\\) threshold custody engine combining bias-resistant GJKR Distributed Key Generation (Pedersen + Feldman commitments with complaint broadcast), `RFC 9591` (`FROST`) two-round signing with domain-separated binding factors \\(\\rho_i\\) passing official RFC 9591 vectors, and proactive zero-polynomial share refreshing; (2) a dishonest-majority authenticated arithmetic MPC core (`SPDZ` online engine + `MASCOT`-style OT triple generation with sacrificing and commit-then-open batched `MACCheck`) executing a synthetic multi-institution threat-score aggregation; and (3) an access-pattern-hiding retrieval benchmark comparing `Path ORAM` tree eviction and stash telemetry against single-server LWE `SimplePIR`. Second (`Prove`), derive Shamir/Pedersen VSS privacy and binding, `FROST` ROS-resistance and OMDL reduction, `SPDZ` \\(1/p\\) global-MAC soundness, and `Path ORAM` access-distribution obliviousness. Third (`Break`), demonstrate four isolated synthetic Foundry failures: concurrent ROS forgery on unbound Schnorr, selective-failure probing on unauthenticated SPDZ triples, rushing-adversary public-key bias on naive Pedersen DKG, and abort-oracle share leakage on a didactic threshold lattice signer. Fourth (`Defend`), enforce pre-transmission zeroized nonce deletion, `MASCOT` sacrificing, verifiable identifiable-abort blame transcripts, and canonical SLSA v1.2 Build L3 / Source L4 (two-party review) provenance. Finally (`Litigate`), author a DORA (`Reg. (EU) 2022/2554` + `Del. Reg. (EU) 2025/301` Art. 4(1)(a) two-limb clock), GDPR joint-controller MPC, and EU CRA Art. 14/24(3) governance dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/frost_dkg.rs",
+      "src/spdz_mascot.rs",
+      "src/oram_simplepir.py",
+      "tests/test_distributed_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: RFC 9591 FROST + GJKR DKG, SPDZ/MASCOT authenticated MPC, and Path ORAM / SimplePIR benchmark",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: VSS privacy/binding, FROST ROS resistance, SPDZ 1/p MAC soundness, and Path ORAM obliviousness",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible exploits across unbound ROS, unauthenticated SPDZ, rushing DKG, and leaky lattice abort",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: zeroized single-use nonces, identifiable aborts, sacrificing checks, and SLSA v1.2 Build L3 / Source L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: DORA RTS 4h/24h custody resilience brief, GDPR MPC boundary memo, and CRA stewardship compliance",
+        "weight": 10
+      }
+    ]
+  }
+}

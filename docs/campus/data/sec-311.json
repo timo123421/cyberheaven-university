@@ -1,0 +1,382 @@
+{
+  "code": "SEC-311",
+  "title": "Live Red/Blue/Purple Operations & Detection Engineering",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-3/sec-311/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In a Purple Team exercise inside the isolated synthetic Tartarus range, what is the primary engineering output that distinguishes it from a standalone red-team engagement?",
+      "options": [
+        "A single consolidated penetration-test report written by the red team after the exercise, containing exploited weaknesses and severity ratings, delivered to executives for budgeting while detection changes are scheduled for the next annual cycle",
+        "A confidential list of weaknesses delivered to executives only after the exercise ends",
+        "A closed-loop cycle in which every emulated adversary technique is paired with a measured detection outcome, and every gap becomes a version-controlled detection or telemetry fix that is re-tested",
+        "A single penetration-test report with no follow-up verification of remediations"
+      ],
+      "answer": 2,
+      "explanation": "Purple operations convert adversary emulation into a measurable defensive feedback loop: technique executed, detection observed or missed, rule or telemetry changed in version control, and the same behavior replayed to confirm coverage improved."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does the course treat detections as code (detection-as-code) stored in Git with CI tests rather than as rules edited by hand inside a SIEM console?",
+      "options": [
+        "Because code review, automated tests against recorded synthetic telemetry, and rollback history make each rule change attributable, testable, and reversible",
+        "Because detection logic must never be reviewed by a second analyst",
+        "Because SIEM consoles cannot store rules longer than one line",
+        "Because Git history lets the SIEM vendor audit rule contents remotely, and rules maintained in Git are automatically excluded from false positive review since each commit is cryptographically signed by the author"
+      ],
+      "answer": 0,
+      "explanation": "Version control gives peer review, an audit trail, regression tests over replayed telemetry (both malicious-pattern and benign-baseline corpora), and instant rollback of a noisy rule."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A detection fires on a very rare behavior, yet nearly all of its alerts are false. Which statistical effect explains this, given the extremely low prevalence of real intrusions among millions of benign events?",
+      "options": [
+        "The base-rate effect: even a tiny false positive rate multiplied by a huge benign population can outnumber true detections, so precision (PPV) collapses",
+        "Alert fatigue is caused by a low true positive rate rather than by base rates, so raising sensitivity to catch more rare events is the only way to improve precision when real intrusions are extremely infrequent",
+        "Alert fatigue disappears when the true positive rate is high",
+        "A high true positive rate always implies a high precision"
+      ],
+      "answer": 0,
+      "explanation": "By Bayes rule, \\(\\mathrm{PPV} = \\frac{\\mathrm{TPR} \\cdot \\pi}{\\mathrm{TPR} \\cdot \\pi + \\mathrm{FPR}(1-\\pi)}\\); when the prevalence \\(\\pi\\) is minuscule, the benign term dominates the denominator."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What does a Sigma rule provide in a detection engineering pipeline?",
+      "options": [
+        "A binary exploit payload format for delivery to targets",
+        "A vendor-neutral, YAML-based description of log-matching logic that can be compiled into backend-specific queries and unit-tested",
+        "A compiled detection binary that runs inside the endpoint kernel and blocks the matching process on the host, with its configuration expressed in YAML so that it can be audited by the change-control board",
+        "A hardware attestation quote for the logging server"
+      ],
+      "answer": 1,
+      "explanation": "Sigma abstracts detection logic away from any single SIEM query language, enabling shared rules, backend conversion, and CI testing on recorded synthetic logs."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Which defender advantage does kernel-level eBPF telemetry offer compared with purely user-space log shipping on a Tartarus Linux host?",
+      "options": [
+        "It guarantees that events are never dropped under any load",
+        "It runs entirely in user space as a log forwarder, which makes it faster than syslog but equally easy for an attacker with root to disable, so its main advantage is storage compression rather than coverage of kernel events",
+        "It removes the need for time synchronization between sensors",
+        "It observes process, file, and network events at the kernel boundary with low overhead, making it harder for user-space tampering to hide activity, provided drop counters are monitored"
+      ],
+      "answer": 3,
+      "explanation": "eBPF probes sit at the syscall and network boundaries; they are efficient and difficult to bypass from user space, but ring buffers can overflow, so loss counters must be alerting inputs."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How is the MITRE ATT&CK framework used responsibly in the Purple Crucible?",
+      "options": [
+        "As an exhaustive checklist in which every technique must have a production alert before the exercise can be declared complete, with the percentage of tagged rules used as the primary measure of detection quality",
+        "As a step-by-step manual for attacking production networks",
+        "As a scoreboard to prove that no further telemetry work is necessary",
+        "As a shared vocabulary for mapping emulated behaviors to detection coverage and prioritizing gaps, never as a substitute for validated, tested detections"
+      ],
+      "answer": 3,
+      "explanation": "ATT&CK tags describe behaviors for communication and coverage measurement; a technique being tagged does not mean a rule works, which is why each mapped rule needs replay evidence."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why must every offensive-emulation action in `SEC-311` be confined to the isolated synthetic Tartarus range under written rules of engagement?",
+      "options": [
+        "Because rules of engagement are optional for synthetic ranges",
+        "Because Tartarus has a faster simulated network, an isolated range allows exploit throughput to be measured accurately, and written rules of engagement are needed only when the exercise leaves the synthetic environment",
+        "Because authorization, scope, and containment are the legal and ethical foundation that separates defensive training from unauthorized access; real systems are never touched",
+        "Because Tartarus has faster network cards than production"
+      ],
+      "answer": 2,
+      "explanation": "Computer-misuse law turns on authorization. Written scope, an isolated range with no route to real networks, and kill-switch control make the exercise a safe defensive training activity."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "A SOC bounds analyst workload by routing alerts through a queue with a documented kill-switch. What should the kill-switch do when a newly deployed noisy rule floods the queue?",
+      "options": [
+        "Disable all detections across the enterprise until the next quarter",
+        "Delete all historical alerts to reset the queue",
+        "Auto-close every alert whose severity is above medium",
+        "Demote only the offending rule to log-only mode, preserve its raw telemetry for replay, and page the rule owner to tune it"
+      ],
+      "answer": 3,
+      "explanation": "A scoped circuit-breaker protects analysts while preserving evidence and coverage from all other rules, allowing retroactive replay once the rule is tuned."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which pair of metrics best summarizes the quality of a deployed detection rule?",
+      "options": [
+        "CPU temperature and disk size of the SIEM",
+        "Precision (alerts that were truly malicious) and recall or coverage (emulated behaviors detected), both measured on replayed corpora",
+        "Line count and number of regular expressions",
+        "Number of dashboards and number of colors used"
+      ],
+      "answer": 1,
+      "explanation": "Precision captures analyst burden from false positives, while recall or coverage captures missed behaviors; both must be measured against labeled synthetic and baseline data."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the course's regulatory framing, when a detection team classifies an ICT incident at a financial entity as major under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), which statement about the initial notification clock is correct?",
+      "options": [
+        "It is due within 72 hours of the first alert regardless of classification",
+        "It is due only after the final root-cause report is complete",
+        "It is due within 4 hours from classification as major AND no later than 24 hours from becoming aware, whichever limb expires first",
+        "It is due within 4 hours of the first suspicious log line even before classification"
+      ],
+      "answer": 2,
+      "explanation": "The two-limb rule gives 4 hours from classification as major but never later than 24 hours after the entity became aware of the incident; the earlier limb governs."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A detection engineer notices that a rule detecting a suspicious parent-child process pair passes its synthetic malicious test but also fires on a routine software installer in the 14-day baseline replay. What is the correct defensive response?",
+        "options": [
+          "Mark the rule as informational in the SIEM and suppress its alerts during software deployment windows by hard-coding the installer hash, since the baseline replay is too small to estimate a false positive rate for it",
+          "Add context conditions (signer, path, user, host role) or an allow-listed exception, re-run both the malicious and baseline corpora, and record the measured false positive rate",
+          "Raise the alert severity so analysts pay more attention",
+          "Ship the rule unchanged because a single true positive proves quality"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "On a Tartarus network tap, Zeek logs show a host making DNS requests with high-entropy subdomains at a very regular interval. Which defender hypothesis best fits and which evidence would strengthen it?",
+        "options": [
+          "Certain proof of a nation-state actor; no further evidence is required",
+          "Normal diurnal browsing; no additional analysis is needed",
+          "Possible DNS-based beaconing or tunneling; strengthen with query-length and entropy distributions, periodicity statistics, and process-to-socket attribution from host telemetry",
+          "Normal certificate-transparency monitoring by a browser extension; high-entropy labels at regular intervals are typical of content delivery networks, so no further analysis or host-level correlation is warranted"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which description correctly separates the three exercise roles in a Purple Crucible?",
+        "options": [
+          "Red and Blue must never communicate until the report is published",
+          "Red patches systems, Blue writes exploits, Purple approves budgets",
+          "Red emulates adversary behavior within scope, Blue operates and tunes detection and response, and Purple facilitates the shared measurement and the exchange of findings so each gap becomes a tested fix",
+          "Red patches discovered weaknesses directly in production, Blue writes new emulation scripts for the next round, and Purple signs the scope documents on behalf of both teams and handles only the legal review of findings after the exercise"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "A rule relies on an exact command-line string observed in one synthetic scenario. Which weakness is most likely, and how does a defender address it?",
+        "options": [
+          "The rule is too sensitive to YAML syntax; convert it to XML",
+          "The rule has too many ATT&CK tags; delete the tags",
+          "The rule is brittle to trivial variations; target the invariant behavior (relationship, privilege change, or network pattern) and validate across several equivalent variants",
+          "The rule runs too slowly on high-volume logs, so it should be rewritten as a scheduled batch query that executes daily instead of streaming, which removes sensitivity to command-line variation in the string match"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Suricata and Zeek are deployed on segmented VLAN taps in Tartarus. What is the principal reason to run both rather than only one?",
+        "options": [
+          "Suricata provides full-packet storage and Zeek provides flow export, so running both doubles retention capacity, and a SOC can drop either one without losing any detection or hunting capability for later analysis",
+          "Only Zeek can read packets and only Suricata can read logs",
+          "Suricata provides signature-driven alerting, while Zeek produces rich protocol logs for hunting and retrospective analysis; together they support detection and investigation",
+          "They are mutually exclusive and one will crash the other"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A team measures Purple coverage by counting techniques with at least one passing rule. Which caveat should the report state?",
+        "options": [
+          "Counting rules is meaningless and must be avoided entirely",
+          "Coverage counts are authoritative if each rule has at least one passing replay, so reporting the number of covered techniques is enough, and the false positive cost of rules does not affect coverage claims",
+          "Coverage counts are always sufficient evidence of real-world protection",
+          "Coverage depends on variants tested, telemetry quality, and false positive cost, so each covered technique must cite replay evidence and a known blind-spot list"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "An analyst queue receives far more alerts than the team can triage in a shift. Which control best preserves detection quality?",
+        "options": [
+          "Pause the lowest-severity rules for every host for the whole shift, close the oldest cases first, and measure analyst throughput by counting cases closed per hour rather than by checking precision",
+          "Prioritize by risk scoring and rule precision, deduplicate related alerts into cases, and enforce a queue-capacity kill-switch with owners accountable for tuning",
+          "Ask analysts to work unpaid overtime until the queue clears",
+          "Raise thresholds across every rule uniformly without measurement"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why is a Sigma rule alone insufficient for a production alert even when it compiles to the target SIEM query language?",
+        "options": [
+          "A compiled query still needs the right log source and field mappings, parsing fidelity, and tests; without them the rule may silently never match",
+          "Sigma rules are only valid on Windows hosts",
+          "Sigma rules cannot reference process fields",
+          "Sigma rules need no mapping because the compiler infers log sources automatically, but they are insufficient since each SIEM executes them in a slower interpreted mode that skips field indexing"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A synthetic Tartarus scenario emulates credential misuse. Which telemetry sources are most valuable for a defender to correlate to separate it from legitimate admin work?",
+        "options": [
+          "Authentication logs, host process lineage, network flow to the target, and change tickets, correlated by account, host, and time",
+          "Only the colors of the SOC dashboards",
+          "Only the endpoint antivirus verdicts and the vendor reputation score of the destination, since these two sources alone are authoritative for separating credential misuse from legitimate administration",
+          "Only the number of CPU cores on the server"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which practice makes an eBPF-based sensor trustworthy as evidence during incident response?",
+        "options": [
+          "Monitoring ring-buffer loss counters, synchronizing time, signing or hashing exported logs, and documenting sensor versions",
+          "Disabling clock synchronization to save resources",
+          "Letting each host choose its own timestamp format",
+          "Storing events only in local files on each sensor with the native timestamp format, and rotating them weekly, because centralised hashing of exports could alter evidence and so reduces their evidentiary value"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "After a Purple iteration, a gap in lateral-movement visibility is found. Which deliverable best closes the loop?",
+        "options": [
+          "Removal of the technique from the scenario list",
+          "A slide stating that the gap exists",
+          "A verbal promise to fix it next year",
+          "A new telemetry collection or detection rule committed with tests, replayed against the emulated behavior and the baseline, and tracked to completion"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What distinguishes a precision-optimized tuning from a recall-optimized tuning for a rule in a resource-limited SOC?",
+        "options": [
+          "Recall tuning always lowers the number of alerts",
+          "Precision tuning reduces false alerts but may miss more variants, whereas recall tuning catches more variants at the cost of more triage; the right balance depends on alert capacity and risk",
+          "Precision tuning increases the number of false positives",
+          "They are identical settings with different names"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under the EU CRA Article 14 reporting regime effective 11 September 2026, which timing applies to an actively exploited vulnerability reported by a manufacturer?",
+        "options": [
+          "No reporting duty before 11 December 2027",
+          "A single notification due within 30 days of awareness",
+          "A 4-hour early warning and a 24-hour final report",
+          "A 24-hour early warning, a 72-hour vulnerability notification, and a final report after the corrective measure is available"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why is the legal and ethical boundary of the Tartarus range stated explicitly in each lab brief?",
+        "options": [
+          "Because Tartarus is connected to the internet for realism",
+          "Because explicit scope, authorization, isolation, and defensive purpose prevent training techniques from being applied to systems the student does not own or have permission to test",
+          "Because lab briefs are required to be longer",
+          "Because the range has no logging"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A detection suite has `40` mapped techniques with `22` covered before an iteration. Which reporting practice is most defensible after the iteration?",
+        "options": [
+          "Report the numerator, denominator, and test variants for each technique plus the false positive measurement, and show before/after replay results",
+          "Report coverage as a color without numbers",
+          "Report only the final percentage without the denominator",
+          "Report only the techniques that improved"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Tartarus detection pipeline ingests \\(1{,}000{,}000\\) benign events per day. A rule has specificity \\(99.9\\%\\) (false positive rate \\(0.001\\)). Compute the expected number of false positive alerts per day (exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A replay corpus contains \\(100{,}000\\) benign timelines and \\(10\\) true synthetic intrusions. A rule has false positive rate \\(0.0001\\) per benign timeline and true positive rate \\(0.90\\). Compute the precision (positive predictive value) of the rule as a **percentage** rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A health policy raises an alert when a sensor drops more than \\(0.01\\%\\) of events. In a window of \\(5{,}000{,}000\\) events, compute the maximum number of dropped events that does not exceed this threshold (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Purple iteration raises technique coverage from \\(22\\) of \\(40\\) mapped techniques to \\(36\\) of \\(40\\). Compute the coverage gain in **percentage points**, rounded to 1 decimal place."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "The synthetic SOC alert queue has a capacity of \\(150\\) alerts. The kill-switch trips when the queue reaches \\(80\\%\\) of capacity. Compute the number of queued alerts at which it trips (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Detection-as-Code and Closed-Loop Purple Crucible in the Synthetic Tartarus Range",
+    "brief": "Design, validate, stress-test, harden, and defend a version-controlled detection-as-code and telemetry stack for a synthetic multi-tier enterprise inside the isolated Tartarus range, using only defensive and conceptual techniques with written rules of engagement. In Build, deploy a multi-layer sensor fabric (network tap sensors, an eBPF process and network telemetry agent, and host logs), then author a CI-tested portfolio of Sigma-style detections mapped to ATT&CK with documented log sources and field mappings. In Prove, replay recorded synthetic scenarios and at least 14 days of synthetic baseline traffic to report per-rule precision, coverage, and an empirical false positive bound, and show the dropped-event health metric for every sensor. In Break, run a controlled Purple iteration in which the instructor-provided adversary emulation plan exercises your defenses, identifying blind spots, brittle string matches, and noisy rules without ever touching a real target. In Defend, close every gap with a committed telemetry or rule fix, add a queue-capacity kill-switch and rollback plan, and re-run the replay to show the measured improvement as a before/after table. In Litigate, produce an incident-reporting memo that maps your detection workflow to DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb timing and EU CRA Article 14 reporting, and explains the authorization and scope limits that keep the exercise lawful.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "rules/sigma/",
+      "tests/replay_results.json",
+      "telemetry/sensor_health_report.md",
+      "purple/coverage_before_after.csv"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build sensor fabric and CI-tested detection-as-code quality",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove replay evidence, precision, coverage, and false positive bound",
+        "weight": 25
+      },
+      {
+        "criterion": "Break findings from the controlled synthetic Purple iteration",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend fixes, kill-switch, rollback, and measured before/after improvement",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate regulatory mapping, authorization scope, and ethical boundary",
+        "weight": 10
+      }
+    ]
+  }
+}

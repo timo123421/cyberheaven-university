@@ -1,0 +1,388 @@
+{
+  "code": "FRG-251",
+  "title": "Summer Forge I: Operational Residency / Open-Source Hardening",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "FRG",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-3/frg-251/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the CyberHeaven University credit standard (\\(1\\text{ ECTS} = 28\\text{ hours}\\)), how is the 6-ECTS `FRG-251` Summer Forge I residency scheduled relative to Semester 5 in-term coursework?",
+      "options": [
+        "It is a non-assessed observational internship requiring only a supervisor attendance sign-off",
+        "It is an intensive 6–8 week summer operational or open-source hardening residency (\\(168\\text{ hours}\\)) paired with \\(24\\text{ ECTS}\\) of in-term Semester 5 courses",
+        "It is a 12-week part-time overlay that runs beside the Semester 5 lectures at about 14 hours per week, so the in-term workload rises to 36 ECTS while the residency is graded only on a supervisor attendance sign-off and a short reflection note",
+        "It replaces the Qualifying Gate III crisis examination for students with an upstream PR"
+      ],
+      "answer": 1,
+      "explanation": "`FRG-251` carries 6 ECTS (\\(168\\text{ hours}\\)) executed across a 6–8 week summer residency (OSS hardening or Aegis Commons SOC operations), keeping the 16-week Semester 5 in-term load at \\(24\\text{ ECTS}\\) (\\(42\\text{ hours/week}\\)) so the combined semester totals \\(30\\text{ ECTS}\\)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "When rewriting a memory-unsafe C/C++ network or file-format parser in Rust behind a C FFI boundary during an `FRG-251` OSS hardening residency, which engineering practice is essential at the `extern \"C\"` boundary?",
+      "options": [
+        "Wrap each exported function in a mutex-guarded global state so that a single lock serializes all callers, and treat the resulting absence of data races as sufficient evidence that pointer lengths, nullability and error codes need no explicit validation at the boundary",
+        "Allow Rust panics to unwind directly across the C stack frame so the upstream caller catches them as POSIX signals",
+        "Validate raw pointers for nullity and explicit length bounds before constructing slices, catch unwinding panics before crossing FFI, and verify zero regressions with ASan/UBSan and fuzzing",
+        "Mark the entire Rust crate `unsafe` and disable bounds checks so performance matches unchecked C pointer arithmetic"
+      ],
+      "answer": 2,
+      "explanation": "Unwinding across an `extern \"C\"` boundary is undefined behavior, and constructing a Rust slice from an unchecked raw pointer or length violates memory safety. Defensive FFI wrappers validate pointers/lengths, prevent cross-FFI panics, and prove behavioral equivalence via regression and sanitizer-instrumented fuzzing harnesses."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Before promoting a new Aegis Commons SOC detection rule from staging to production alerting in `FRG-251`, what validation requirement must the resident satisfy?",
+      "options": [
+        "Replay the rule against at least 14 days of anonymized baseline telemetry to establish an empirical false-positive rate and document a rollback kill-switch",
+        "Replay the rule against a single recent day of the busiest weekday traffic, accept it once fewer than ten alerts fire, and defer the rollback kill-switch design until a production incident has shown which analysts and queues are actually affected",
+        "Run the rule only during non-business hours to avoid measuring baseline daytime traffic",
+        "Disable alert throttling so every matching event pages the on-call engineer immediately"
+      ],
+      "answer": 0,
+      "explanation": "Promoting uncalibrated detections induces alert fatigue and drops true intrusions. `FRG-251` requires a minimum 14-day anonymized baseline validation window to bound empirical false positives and a documented rollback kill-switch before production deployment."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), what is the exact statutory deadline for submitting the initial notification of a major ICT-related incident?",
+      "options": [
+        "Within 24 hours from classification as major and no later than 72 hours from becoming aware, with the first limb applying only to incidents that exceeded the entity's own internal materiality threshold in the previous reporting quarter",
+        "Within 4 hours from the initial packet arriving at the perimeter firewall regardless of awareness",
+        "Within 14 calendar days after the post-mortem remediation patch is deployed",
+        "Within 4 hours from the moment of classification as major AND no later than 24 hours from becoming aware of the incident"
+      ],
+      "answer": 3,
+      "explanation": "Delegated Regulation (EU) 2025/301 Article 4(1)(a) establishes a strict two-limb clock: the initial notification is due within 4 hours from classification of the incident as major, and in all cases no later than 24 hours from the moment the financial entity becomes aware of it."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act (Regulation (EU) 2024/2847), which two milestone dates govern active-exploitation vulnerability reporting (Article 14) and full CE / Open-Source Software Steward obligations (Article 24(3))?",
+      "options": [
+        "Article 14 applies only to closed-source vendors starting 2 August 2028; OSS Stewards are permanently exempt",
+        "Article 14 reporting applies from 11 December 2027 together with full CE obligations, whereas Article 24(3) Steward duties apply from 11 September 2026 and bind only commercial manufacturers with more than 250 employees",
+        "Both Article 14 and Article 24(3) entered into full legal force on 15 August 2026",
+        "Article 14 reporting applies from 11 September 2026; full CE obligations and Article 24(3) OSS Steward duties apply from 11 December 2027"
+      ],
+      "answer": 3,
+      "explanation": "Under Regulation (EU) 2024/2847, Article 14 reporting obligations (24h early warning, 72h notification) take effect on 11 September 2026, whereas full conformity/CE obligations and Article 24(3) Open-Source Software Steward duties take effect on 11 December 2027."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under the canonical SLSA v1.2 specification required for `FRG-251` residency commits and hardened release artifacts, how are the Build and Source tracks defined?",
+      "options": [
+        "Build Track spans L0–L3 (with no Build L4), and Source Track spans L1–L4 where Source L3 enforces continuous technical controls and Source L4 requires two-party review",
+        "Build Track spans L1–L4 where the top level requires a hardware-backed signing key on the build runner, and Source Track spans L0–L2 where the second level already mandates two-party review of every merge into the default branch",
+        "SLSA v1.2 merges Build and Source into a single 3-level maturity score focused solely on SBOM generation",
+        "Source Track spans L0–L2 and Build Track spans L1–L5 with mandatory hardware HSM signing at L1"
+      ],
+      "answer": 0,
+      "explanation": "SLSA v1.2 defines Build Track levels L0–L3 (isolated, hermetic, unforgeable provenance; no Build L4) alongside a distinct Source Track spanning L1–L4, where Source L3 enforces continuous technical controls on source history and Source L4 adds two-party review."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does `FRG-251` require coverage-guided fuzzing harnesses (`libFuzzer` / `AFL++`) to be paired with deterministic seed-corpus minimization (`-merge=1` / `afl-cmin`) before submitting an upstream hardening PR?",
+      "options": [
+        "Corpus minimization removes all inputs that trigger error paths, keeping only valid RFC messages",
+        "Corpus minimization re-encodes each seed so it passes strict RFC validation, which removes inputs that reach error-handling paths and thereby raises the share of valid messages that the continuous-integration regression run exercises",
+        "A minimized seed corpus preserves maximal branch/edge coverage in minimal disk footprint so CI regression suites stay fast and deterministic",
+        "Corpus minimization replaces sanitizer instrumentation so fuzzers run without ASan or UBSan"
+      ],
+      "answer": 2,
+      "explanation": "Uncurated fuzzing corpora accumulate thousands of redundant inputs covering identical edges. Minimizing the corpus retains the smallest input set achieving the same coverage, enabling fast continuous regression fuzzing in upstream CI pipelines."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "During a blameless operational post-mortem after a staging deployment outage in `FRG-251`, which artifact best prevents recurrence?",
+      "options": [
+        "A short statement closing the ticket once the service restarts without root-cause reconstruction",
+        "A causal timeline linking the triggering fault to missing automated guardrails, paired with concrete engineering action items (e.g., canary gate, invariant check, rollback test) and owners",
+        "Removing automated monitoring alerts so future transient outages do not generate incident tickets",
+        "An HR reprimand naming the junior engineer who clicked merge"
+      ],
+      "answer": 1,
+      "explanation": "Blameless post-mortems treat human mistakes as symptoms of brittle systems, reconstructing the exact causal chain and shipping durable technical guardrails (canary checks, schema validation, tested rollbacks) rather than assigning personal blame."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "If a student discovers a previously unknown, high-severity vulnerability in an upstream open-source dependency while hardening a target during `FRG-251`, what is the mandatory disclosure procedure?",
+      "options": [
+        "Follow the upstream project's `SECURITY.md` private channel for Coordinated Vulnerability Disclosure (CVD) with a reproducible minimal PoC, proposed fix, and agreed embargo timeline",
+        "Silent-patch the local fork and never inform the upstream maintainers",
+        "Test the vulnerability against third-party internet deployments first to confirm real-world impact",
+        "Publish a full exploit script on a public GitHub issue immediately so users know the software is unsafe"
+      ],
+      "answer": 0,
+      "explanation": "Responsible CVD routes privately through the project's documented security contact with a minimal reproducer and patch proposal under coordinated embargo, protecting downstream users and respecting strict legal authorization boundaries."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In `FRG-251`, why must every commit and release artifact be cryptographically signed (`git commit -S` / Sigstore provenance) from Week 1 of the residency?",
+      "options": [
+        "Cryptographic commit signatures automatically eliminate memory-safety bugs in C code",
+        "Signing commits compresses Git packfiles to save CI storage bandwidth",
+        "Upstream Git servers reject unsigned pull requests for all public repositories worldwide",
+        "Signed commits and build provenance establish non-repudiable attribution, prevent unauthorized source tampering, and prepare the artifact for SLSA v1.2 verification"
+      ],
+      "answer": 3,
+      "explanation": "Cryptographic commit signing and provenance attestations establish verifiable authorship and tamper-evident lineage from source review to built binary, directly satisfying SLSA v1.2 source-integrity and auditability requirements."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "An `FRG-251` resident deploys an eBPF syscall-telemetry agent in the Aegis Commons SOC staging cluster. Under load, the ring buffer begins dropping events silently. What is the primary architectural defect of silent ring-buffer drops?",
+        "options": [
+          "Silent drops create an unmonitored telemetry blind spot that breaks detection completeness and undermines forensic reconstruction unless drop counters trigger explicit health alerts",
+          "Ring-buffer eviction removes only the oldest events first, which are almost always benign kernel threads, so detection completeness is unaffected as long as the kernel's own audit log is retained for retrospective replay after the load subsides",
+          "Silent drops improve CPU utilization without affecting security guarantees",
+          "Silent drops only discard benign kernel threads and never drop attacker syscalls"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which Engineering Charter element MUST be signed off by both the residency mentor and the CHU faculty supervisor before Week 1 code changes begin in `FRG-251`?",
+        "options": [
+          "A waiver exempting the project from automated CI tests and peer code review",
+          "A statement that the resident will follow the upstream contribution guide and the reviewers' preferences, while scope boundaries, acceptance criteria and the vulnerability escalation policy are negotiated after the first merge request is open",
+          "A list of external internet IP ranges to scan for vulnerable instances",
+          "Explicit scope boundaries, measurable acceptance criteria (coverage, latency, or FP bounds), authorization limits, and a CVE/CVD escalation policy"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "When integrating a Rust parser replacement into an existing C library via `cbindgen` in `FRG-251`, which memory-ownership bug occurs if C code calls `free()` on a pointer allocated by Rust's global allocator?",
+        "options": [
+          "Automatic garbage collection of the leaked buffer on function return",
+          "A harmless no-op, because Rust allocations come from the same libc malloc arena as the C library, so free() merely returns the block; the only hazard is a double free if the exported Rust destructor is also invoked on that pointer later",
+          "Heap allocator mismatch causing undefined behavior or memory corruption; memory allocated by Rust must be freed via an exported Rust destructor function",
+          "Harmless no-op because all C and Rust allocators share identical metadata headers on every platform"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Under EU CRA Article 14 (effective 11 September 2026), once a manufacturer becomes aware of an actively exploited vulnerability in a product with digital elements, what is the statutory early-warning deadline to the designated CSIRT / ENISA Single Reporting Platform?",
+        "options": [
+          "24 hours after becoming aware",
+          "48 hours, counted from the moment a corrective patch is publicly available",
+          "12 hours after becoming aware",
+          "72 hours after becoming aware"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "During an `FRG-251` OSS hardening residency, AddressSanitizer (ASan) reports a `heap-buffer-overflow` of 1 byte inside a legacy C TLV parser triggered by a 19-byte fuzz input. What is the correct sequence of engineering actions?",
+        "options": [
+          "Allocate 1 extra padding byte at every `malloc` call without fixing the loop termination invariant",
+          "Suppress this report with a sanitizer blacklist entry for the parser source file, because a one-byte heap over-read cannot leak sensitive heap metadata and the fuzzer has already shown that the parser handles every other input without crashing",
+          "Minimize the reproducer, add it as a permanent regression test, patch the root bounds check (or replace the parser safely), verify clean ASan/UBSan runs, and submit an atomic reviewed PR",
+          "Disable ASan in CI because a 1-byte over-read cannot leak sensitive heap metadata"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In the canonical SLSA v1.2 framework, what distinguishes `Source L4` from `Source L3`?",
+        "options": [
+          "Source L3 enforces continuous technical controls over revision history and access, whereas Source L4 additionally mandates independent two-party review before changes enter protected branches",
+          "Source L4 applies only to closed-source proprietary binaries",
+          "Source L4 requires compiling inside a hardware Trusted Execution Environment",
+          "Source L4 requires every build to execute inside a hardware Trusted Execution Environment, whereas Source L3 only requires commits to be signed with keys registered in the organization identity provider and recorded in a transparency log"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "An Aegis Commons SOC resident builds a detection pipeline whose alert volume spikes from \\(15\\text{/day}\\) to \\(4{,}500\\text{/day}\\) after a benign OS package update alters a process command line. Which pre-built operational safeguard limits analyst overload while preserving incident visibility?",
+        "options": [
+          "Auto-closing all alerts from every rule whenever queue depth exceeds 100",
+          "A staged circuit-breaker / deduplication kill-switch that quarantines the noisy rule to log-only mode, pages detection engineering, and retains raw telemetry for retroactive replay after tuning",
+          "Raising the alert threshold of this rule tenfold across the whole fleet and silently auto-closing every alert that arrives within two hours after any package update, so that analysts never see transient noise produced by routine patch windows",
+          "Turning off the entire SIEM ingestion cluster until the next maintenance window"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), a SOC analyst becomes aware of an anomalous incident at `08:00 UTC` and classifies it as a major ICT-related incident at `10:00 UTC`. By what exact time MUST the initial notification be submitted?",
+        "options": [
+          "`18:00 UTC` the same day, because the 4-hour limb is measured from classification at `10:00 UTC` and is then extended by the 4 hours the analyst needed to finish the internal severity review before filing",
+          "`10:00 UTC` three days later (72 hours after classification)",
+          "`08:00 UTC` the following day (24 hours after awareness)",
+          "`14:00 UTC` the same day (within 4 hours of classification at `10:00 UTC`, which is earlier than the 24-hour awareness cap at `08:00 UTC` next day)"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does `FRG-251` evaluate both upstream-merged pull requests AND well-engineered unmerged PRs whose rejection stems solely from upstream maintainer inactivity?",
+        "options": [
+          "Because academic assessment must grade verifiable technical quality (spec compliance, test/fuzz rigor, reproducible provenance, and responsive review engagement) rather than external maintainer scheduling latency",
+          "Because students are forbidden from interacting with upstream maintainers",
+          "Because upstream projects commit to reviewing every pull request within 8 weeks, an unmerged PR always signals a technical defect that the grader must penalise, regardless of whether the maintainers were inactive or the contribution met every published acceptance criterion",
+          "Because upstream projects never review pull requests within 8 weeks"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (Regulation (EU) 2024/2847), how does Article 24(3) treat non-profit **Open-Source Software Stewards** compared to commercial manufacturers?",
+        "options": [
+          "It exempts stewards from every obligation, including cooperation with market surveillance authorities, whereas only commercial manufacturers must maintain a vulnerability-handling process and report actively exploited vulnerabilities to the CSIRT designated as coordinator under the regulation",
+          "It imposes a lighter-touch regime requiring a documented cybersecurity policy, vulnerability-handling cooperation, and vulnerability reporting, without full commercial CE conformity assessments or administrative fines under the manufacturer tier",
+          "It imposes identical CE-marking and 15-million-euro fine ceilings on individual hobbyist contributors",
+          "It requires every open-source maintainer to obtain an EUCC High hardware certificate"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which pair of sanitizers is best suited to detect both out-of-bounds heap accesses AND signed integer overflows during C/C++ fuzzing in `FRG-251`?",
+        "options": [
+          "Valgrind Memcheck paired with `-O0` and assertions disabled",
+          "AddressSanitizer (`-fsanitize=address`) paired with UndefinedBehaviorSanitizer (`-fsanitize=undefined`)",
+          "ThreadSanitizer paired with MemorySanitizer, because thread data-race reports also expose heap overflows and signed integer wrap-around whenever the fuzz target runs with two worker threads",
+          "Static `grep` searches paired with line-count metrics"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In an `FRG-251` SOC residency, a resident writes a Sigma rule whose test suite passes on 3 synthetic attack logs, yet fails during the post-mortem defense viva. Which defect most commonly invalidates such a rule in production?",
+        "options": [
+          "The rule includes ATT&CK technique tags in its metadata block",
+          "The rule file is stored in YAML instead of XML",
+          "The rule runs inside a version-controlled Git repository",
+          "The rule relies on brittle static strings (e.g., hardcoded temp filenames or exact CLI flag order) that miss trivial invariant-preserving variations while misfiring on routine admin scripts"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is the primary purpose of generating an SBOM (CycloneDX or SPDX) alongside an SLSA provenance attestation for an `FRG-251` residency release?",
+        "options": [
+          "To bypass open-source license obligations during commercial distribution",
+          "To replace unit testing and fuzzing in continuous integration",
+          "To provide a machine-readable inventory of direct and transitive components linked cryptographically to the exact hermetic build inputs and digest",
+          "To obfuscate third-party dependency versions from downstream consumers"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "During an operational residency handover in Week 8, why must a resident deliver a runnable `README.md`, deterministic build/deployment scripts, and an operational runbook?",
+        "options": [
+          "Because GitHub prohibits merging repositories smaller than 10 files",
+          "To inflate the repository line count before final grading",
+          "To eliminate single-person operational fragility (bus factor = 1) so the host team can rebuild, verify, tune, and roll back the deliverable without the resident present",
+          "Because operational artifacts are deleted at the end of Week 8"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When benchmarking a hardened Rust FFI parser against the original C parser in `FRG-251`, which experimental mistake invalidates the latency comparison?",
+        "options": [
+          "Verifying byte-for-byte identical structured outputs on all non-malformed test vectors",
+          "Comparing an unoptimized debug Rust build (`cargo build`) against an `-O3` release C build on unrepresentative tiny inputs",
+          "Pinning CPU frequency scaling and warming caches identically for both implementations",
+          "Reporting median, p95, and p99 latencies across realistic corpus payloads"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Under CHU's AI usage policy (`Tier 1` for `FRG-251`), what is required if a student uses an AI coding assistant to draft boilerplate fuzz-harness scaffolding during their residency?",
+        "options": [
+          "AI assistants are completely banned in `FRG-251` under `Tier 0`",
+          "The student must attribute the AI tool as the sole copyright holder of the pull request",
+          "The student may paste unreviewed AI output directly into upstream PRs without disclosure",
+          "The student must disclose AI assistance per course and upstream project policy, independently audit/verify every line and test, and defend every design invariant without aids during the oral post-mortem"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "`FRG-251` carries \\(6\\text{ ECTS}\\) under the CHU standard of \\(28\\text{ hours per ECTS}\\). If a resident spreads this workload uniformly across a \\(7\\)-week Summer Forge I residency, compute the exact average workload in hours per week (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An `FRG-251` OSS hardening harness runs `libFuzzer` at a steady throughput of \\(1{,}250\\text{ executions/second}\\) continuously for \\(4\\text{ hours}\\). Compute the total number of fuzzing executions performed, expressed in **millions** (e.g., enter `12.5` for \\(12.5\\text{ million}\\), rounded to 1 decimal place)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In Semester 5, `FRG-251` accounts for \\(6\\text{ ECTS}\\) over the summer while the remaining \\(24\\text{ ECTS}\\) of Semester 5 courses run across \\(16\\text{ teaching weeks}\\) (at \\(28\\text{ hours per ECTS}\\)). Compute the exact average weekly in-term study hours across those 16 weeks (rounded to 1 decimal place)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Before hardening, an upstream C parser executes \\(176\\) of \\(320\\) reachable branches under its regression suite. After your `FRG-251` minimized fuzz corpus and unit tests are added, \\(272\\) of \\(320\\) reachable branches are covered. Compute the absolute branch-coverage increase in **percentage points** (e.g., from 40% to 65% is `25.0`, rounded to 1 decimal place)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Summer Forge I Operational Residency & OSS Hardening Dossier",
+    "brief": "Execute and document a complete Five-Phase `FRG-251` hardening or operational-security deliverable inside an isolated synthetic Foundry or Aegis Commons staging environment. Choose either Track A (re-engineering a memory-unsafe C/C++ parser or protocol component behind a memory-safe Rust FFI boundary with sanitizer-instrumented fuzzing) or Track B (engineering a version-controlled eBPF/telemetry detection pipeline for the synthetic Aegis Commons SOC staging cluster). In Build, ship your production-grade code or detection-as-code pipeline under an approved Engineering Charter with cryptographically signed Git commits, deterministic build manifests, and an SBOM. In Prove, validate zero upstream functional regressions, measure branch coverage or 14-day anonymized baseline false-positive bounds, and verify SLSA v1.2 provenance chain integrity (Build L3 / Source L4 review controls). In Break, subject your own deliverable to adversarial stress testing—corpus-guided fuzzing, malformed boundary inputs, or synthetic telemetry burst and evasion tests—to surface edge-case crashes, allocator hazards, or silent drop conditions. In Defend, remediate every discovered flaw, harden FFI/memory or queue circuit-breaker safeguards, minimize your regression corpus, and document clean rollback runbooks. In Litigate, compile a formal residency post-mortem and regulatory compliance brief mapping your operational telemetry and vulnerability-handling workflows to EU CRA Article 14 and Article 24(3), DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb reporting, and responsible CVD protocols.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "charter/engineering_charter.md",
+      "src/",
+      "tests/regression_and_fuzz_summary.json",
+      "attestation/provenance_and_sbom.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build engineering quality, signed provenance & Engineering Charter alignment",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove verification rigor (regression, coverage/FP baseline & SLSA v1.2 checks)",
+        "weight": 25
+      },
+      {
+        "criterion": "Break stress-testing depth (fuzzing, malformed boundaries or telemetry bursts)",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend remediation completeness, rollback runbooks & operational handover",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate regulatory mapping (EU CRA, DORA two-limb, CVD) & reproducibility",
+        "weight": 10
+      }
+    ]
+  }
+}

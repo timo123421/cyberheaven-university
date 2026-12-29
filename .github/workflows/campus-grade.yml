@@ -1,0 +1,61 @@
+name: "Open Campus — Automated Grader & Certificate Issuer"
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: campus-grade
+  cancel-in-progress: false
+
+jobs:
+  process-submission:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'exam-submission') ||
+      contains(github.event.issue.labels.*.name, 'assignment-submission') ||
+      contains(github.event.issue.labels.*.name, 'campus-revoke')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install grading & credential dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography pyyaml qrcode
+
+      - name: Process Open Campus issue submission
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS_JSON: ${{ toJSON(github.event.issue.labels.*.name) }}
+          CHU_KEYS_PASSPHRASE: ${{ secrets.CHU_KEYS_PASSPHRASE }}
+          CHU_SIGNING_KEY: ${{ secrets.CHU_SIGNING_KEY }}
+        run: python -m tools.campus.grade --github-actions
+
+      - name: Commit and push updated records and certificates
+        run: |
+          git config user.name "chu-open-campus[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add records/ certificates/
+          if ! git diff --cached --quiet; then
+            git commit -m "campus: update records and certificates for issue #${ISSUE_NUMBER}"
+            git push origin HEAD:main
+          fi
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}

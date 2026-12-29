@@ -1,0 +1,384 @@
+{
+  "code": "ELC-408",
+  "title": "Anonymity Networks, Mixnets & Anti-Censorship Systems",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-408/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why do Tor clients use a small, long-lived set of entry guards rather than picking a fresh random first hop for every circuit?",
+      "options": [
+        "Guards make circuits faster by removing the middle relay, so the entry node can reach the exit directly",
+        "A fresh random entry per circuit eventually lets an adversary hold both ends; stable guards bound that exposure",
+        "Guards encrypt exit traffic with TLS 1.3, so a malicious exit relay cannot read the destination of the circuit",
+        "Guards remove the need for directory authorities, because each client learns relay keys from its guard instead"
+      ],
+      "answer": 1,
+      "explanation": "The predecessor and path-selection attacks improve with repeated circuit building. Sticking to a few guards means the probability of ever being observed at both ends is either very low or, if the guard is hostile, persistent but bounded and detectable."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A client builds 10 independent circuits and each entry relay is adversarial independently with probability f = 0.10. What is the probability that at least one circuit uses an adversarial entry relay?",
+      "options": [
+        "Exactly 10 percent, because each circuit is an independent trial with the same adversarial probability",
+        "About 35 percent, which is the chance that the adversary holds the entry relay of any single circuit",
+        "About 50 percent, because ten circuits at ten percent each average out to one adversarial entry relay",
+        "About 65 percent, which is the complement of the probability that all ten entries are honest, 1 - 0.9^10"
+      ],
+      "answer": 3,
+      "explanation": "The complement event is that all ten entry relays are honest, which has probability 0.9^10, about 0.349. Hence the probability of at least one adversarial entry is about 0.651. This accumulation across circuits is the reason for guard pinning."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What is the main advantage of a Loopix-style mixnet with Poisson per-hop delays compared with a low-latency onion-routing network such as Tor?",
+      "options": [
+        "Packet timing and order are decorrelated by random exponential delays and cover traffic, resisting global observers at the cost of latency",
+        "Lower latency than Tor for all traffic, because mix nodes forward packets immediately when their queue is short and the load is low",
+        "No need for any cryptography, because the random delays alone hide the sender and receiver of each message",
+        "Immunity to every denial-of-service attack, since cover traffic saturates the links of any flooding adversary"
+      ],
+      "answer": 0,
+      "explanation": "Continuous-time mixing with independent exponential delays and loop and drop cover traffic breaks the timing correlation that end-to-end confirmation attacks exploit, but adds seconds of latency, suitable for messaging rather than interactive browsing."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What property does the Sphinx packet format give each mix node in a mixnet?",
+      "options": [
+        "It sees the full route and the plaintext, but cannot link packets because the payload is padded to a fixed size and re-encrypted",
+        "It sees only the next hop, cannot link in and out packets by size or content, and detects replay and tampering via MAC and tag",
+        "It can modify the payload without detection, because the header MAC covers only the routing information",
+        "It sees the sender's identity, which is stripped only at the last hop where the exit mix removes the header"
+      ],
+      "answer": 1,
+      "explanation": "Sphinx uses group-element blinding, a layered MAC and constant-size packets, so a node learns only its immediate predecessor and successor and cannot correlate packets by length."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A mix node receives packets at lambda = 30 packets per second and each packet stays in the node for a mean of 0.5 s. By Little's law, how many packets does the node hold on average?",
+      "options": [
+        "About 0.017 packets, the ratio of the mean delay to the arrival rate",
+        "About 60 packets, the arrival rate divided by the mean delay of a packet",
+        "About 15 packets, the product of the arrival rate and the mean sojourn time",
+        "About 30.5 packets, the sum of the arrival rate and the mean sojourn time"
+      ],
+      "answer": 2,
+      "explanation": "Little's law states L = lambda x W = 30 x 0.5 = 15 packets. Memory dimensioning of a mix node follows directly from the arrival rate and the delay parameter."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which technique does obfs4 use to make a bridge handshake look like random bytes to a censor?",
+      "options": [
+        "Uniformly random-looking ephemeral keys with Elligator-style encodings, plus a bridge secret that probes cannot guess",
+        "Plain HTTP headers copied from a popular website, so the handshake blends in with ordinary browsing traffic of other users",
+        "A fixed magic string at the start of every stream, which the bridge uses to recognise legitimate clients quickly",
+        "The public key in cleartext ASCII, because a censor can only block protocols it can identify by their encryption"
+      ],
+      "answer": 0,
+      "explanation": "Elligator maps curve points to indistinguishable-from-random strings, and the out-of-band bridge secret prevents an active prober from completing the handshake, so no fingerprint or response is visible."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Active probing by a national censor was documented against Tor bridges and later against Shadowsocks servers. What is the right architectural response?",
+      "options": [
+        "Respond with an error banner that identifies the software, so that legitimate users can diagnose a misconfiguration quickly",
+        "Publish the bridge address on a poster, because secrecy of addresses never helps against a determined censor",
+        "Servers must not react distinguishably to malformed or replayed probes, and should require a prior secret",
+        "Disable all authentication, so that a probe cannot be told apart from a genuine client by its handshake result"
+      ],
+      "answer": 2,
+      "explanation": "Probe resistance means unauthenticated connections receive no protocol-specific reaction. Any distinct error, reset timing or banner becomes a fingerprint the censor can scan for."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What does website fingerprinting against Tor exploit?",
+      "options": [
+        "Weak RSA keys in the exit relay, which let an observer factor the circuit keys and read the visited URLs on the wire",
+        "The cleartext in HTTP headers that leaves the exit relay and identifies the browser of the visitor",
+        "A bug in the Tor directory protocol that lets an observer list the sites visited by each client",
+        "Patterns in packet sizes, directions and timing of an encrypted trace that identify the visited site"
+      ],
+      "answer": 3,
+      "explanation": "Even encrypted traffic leaks the burst structure of page loads. Defences include padding and traffic-shaping schemes that trade bandwidth for a smaller attacker accuracy."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What is the Shannon entropy in bits of an anonymity set of 32 equally likely senders?",
+      "options": [
+        "3 bits, because the entropy equals the number of digits in the set size",
+        "4 bits, because the entropy equals the base-2 logarithm of the number of relays in a circuit",
+        "5 bits, because the entropy is log2(32) for a uniform distribution over the senders",
+        "32 bits, because every candidate sender contributes one bit of uncertainty to the adversary"
+      ],
+      "answer": 2,
+      "explanation": "H = log2(32) = 5 bits. Entropy measures the adversary's remaining uncertainty after observation and is a better metric than the raw set size when probabilities differ."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which legal characterisation applies to the operator of a relay that merely transmits traffic under the EU Digital Services Act?",
+      "options": [
+        "The operator is the author of all content that passes through, and must therefore monitor it",
+        "A mere conduit under Article 4 of Regulation (EU) 2022/2065, if it does not initiate, select the recipient or modify the data",
+        "A hosting provider with a general duty to monitor all content stored on or relayed through the node, as for any storage service",
+        "A bank, because relays move value in the form of bandwidth and are subject to financial supervision"
+      ],
+      "answer": 1,
+      "explanation": "The mere-conduit safe harbour covers pure transmission and intermediate technical storage. Operators should still maintain an abuse contact and a documented takedown process for any hosted services."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "An adversary that observes traffic at both ends of a low-latency anonymity circuit can often link sender and receiver. Which attack is this?",
+        "options": [
+          "SQL injection against the directory authority, which reveals the relays used by the victim",
+          "Cross-site scripting in the exit relay, which lets the observer inject scripts into the victim's session",
+          "End-to-end traffic correlation (confirmation) using timing and volume patterns",
+          "DNS cache poisoning at the resolver of the exit relay, which redirects the victim to a hostile server"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In a stratified three-layer Loopix mixnet with per-hop delay Exp(mu) and mu = 10 per second, what is the expected total mixing delay across the three hops?",
+        "options": [
+          "300 ms, three hops each with a mean delay of 1/mu = 100 ms",
+          "30 ms, because the three delays are drawn in parallel and only the shortest one counts",
+          "3 s, because the rate mu is multiplied by the number of hops rather than inverted",
+          "100 ms, because only the first hop applies a random delay and later hops forward immediately"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why do clients in Loopix send loop and drop cover messages?",
+        "options": [
+          "To increase electricity consumption of the mix nodes so that adversaries cannot identify the idle ones",
+          "To advertise the presence of the client to the provider so that messages are stored while it is offline and the connection is down",
+          "To reduce the number of mix nodes that each message has to traverse before it reaches the recipient",
+          "To hide whether real traffic is sent and to detect active attacks such as blocking or delaying of their own messages"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is a statistical disclosure attack?",
+        "options": [
+          "A brute-force attack on AES keys used by the relays, repeated until a plausible traffic pattern emerges from the noise",
+          "Observing who sends and who receives in each round and using statistics over many rounds to infer partners",
+          "A virus that deletes the logs of the mix nodes so that nobody can reconstruct the path of a message",
+          "A buffer overflow in the packet parser that lets the observer read the key of the first-hop mix"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "After observing a mix, the adversary's posterior over four candidate senders is (0.7, 0.1, 0.1, 0.1). How does its Shannon entropy compare with that of a uniform distribution over the same four senders?",
+        "options": [
+          "It equals 2 bits, because the number of candidates is unchanged by the observation",
+          "It is zero, because one candidate has a probability well above the others",
+          "It is above 2 bits, because unequal probabilities spread the uncertainty over more outcomes",
+          "It is below 2 bits, so the adversary has gained information about the true sender"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which principle should guide a pluggable transport designed to survive deep packet inspection?",
+        "options": [
+          "Make traffic indistinguishable from the cover protocol or random bytes, avoid static fingerprints and resist active probing",
+          "Use a unique custom port and a descriptive banner, so that legitimate users can recognise the service",
+          "Reveal the transport name in the first packet, so that intermediate nodes can select the right decoder",
+          "Use a fixed packet size and a fixed interval, which makes the traffic pattern simple to shape and to verify"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How does a domain-fronting-style or meek-style transport defeat IP-based blocking, and what is its principal weakness?",
+        "options": [
+          "It encrypts the sender's IP address inside DNS queries so that the censor cannot see the destination",
+          "It uses the censor's own keys, which are published in a national certificate bundle for lawful inspection",
+          "It routes through a large CDN whose addresses the censor hesitates to block, but depends on provider policy and costs bandwidth",
+          "It uses quantum communication between client and server, which cannot be observed without detection by the censor's middlebox"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which component is responsible for distributing bridge addresses to users in a way that limits enumeration by a censor?",
+        "options": [
+          "A public list on a web page that is updated every hour with the newest working bridges for all users of the network",
+          "A distributor with rate limits, proof-of-work or social channels and a rotating pool, limiting enumeration",
+          "A DNS wildcard record that resolves every bridge name to a different address on each lookup request",
+          "An unauthenticated FTP server that offers the full bridge descriptor file for download on request"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which metric is best for judging the privacy of a mix when the adversary's probability distribution over senders is non-uniform?",
+        "options": [
+          "Shannon entropy or min-entropy of the posterior distribution over senders",
+          "Packet length, because longer packets carry more bits of information about the identity of the sender",
+          "Raw bandwidth of the network, since higher capacity means more users share the same mix nodes",
+          "The number of relays alone, because every additional relay linearly increases the anonymity of every message"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is a Sybil attack in the context of an anonymity network and what is a typical mitigation?",
+        "options": [
+          "Flooding the network with ICMP messages until the directory authorities stop listing honest relays",
+          "Stealing TLS keys of relays to read traffic, which is best addressed by rotating keys frequently",
+          "Changing the system clock of clients so that the consensus appears expired and they pick other relays",
+          "An adversary runs many relays to control both ends; authorities cap relays per address range and limit consensus weight"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which step of Sphinx processing at a mix node defends against replay?",
+        "options": [
+          "Forwarding every packet twice so that the second copy can be compared with the first by the next hop in the layer",
+          "Computing a per-packet tag from the shared secret and rejecting packets whose tag is already in the replay cache",
+          "Reading the payload at each node to check that its hash has not been seen before in this epoch",
+          "Removing the MAC after verification so that the next hop cannot detect that the packet was modified"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which of the following is an acceptable lab practice when testing anti-censorship transports in this course?",
+        "options": [
+          "Probing a national firewall from a campus connection to measure which transports are blocked in practice",
+          "Hosting a relay that carries third-party traffic from students without an abuse-response process in place",
+          "Using an isolated Tartarus network with a simulated censor middlebox applying DPI and active probes to synthetic traffic",
+          "Testing on the campus network without notice, since the traffic is encrypted and cannot disturb other users"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Increasing the mean per-hop delay of a mix improves anonymity against traffic analysis but has which cost?",
+        "options": [
+          "Higher end-to-end latency and larger buffers at each node, in exchange for stronger resistance to traffic analysis",
+          "Weaker encryption, because delayed packets must be stored in plaintext inside the node while they wait",
+          "A larger anonymity set for free, since the same number of users will always send fewer messages per second",
+          "No cost, because the delay is added only to cover traffic and never to messages the user actually wants delivered to the recipient"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which design decision helps users in censored regions without making them identifiable by their client software?",
+        "options": [
+          "A distinctive User-Agent string that lets the server recognise legitimate circumvention clients quickly",
+          "A client whose handshake looks like that of common applications, avoiding unique and easily scanned signatures",
+          "A dedicated protocol port reserved for the transport so that firewalls can allow it explicitly for users",
+          "A cleartext header that announces the transport name to intermediaries so that they can route it correctly to the right decoder"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When running an exit or relay for research, which governance step is advisable?",
+        "options": [
+          "Ignore abuse complaints, because relay operators are not responsible for what third parties send through them",
+          "Run it from a home network without telling anyone, to avoid attracting attention from the provider",
+          "Log all user traffic content so that abuse complaints can be answered with a complete record of each session on request",
+          "Operate under institutional approval with a published relay policy, abuse-response process and minimal logging"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A client builds 20 independent circuits and each entry relay is adversarial independently with probability f = 0.05. Compute the probability, as a percentage, that at least one circuit uses an adversarial entry relay: (1 - 0.95^20) x 100, rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "An anonymity set contains 64 equally likely senders. Compute the Shannon entropy H = log2(64) in bits."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A three-layer Loopix-style mixnet delays each packet at each hop by an independent exponential time with rate mu = 5 per second (mean 200 ms). Compute the expected total mixing delay over the three hops in milliseconds."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A single mix node receives packets at lambda = 25 packets per second and the mean time a packet spends in the node is W = 0.4 s. Using Little's law L = lambda x W, compute the expected number of packets in the node."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A posterior distribution over three candidate senders is (0.5, 0.25, 0.25). Compute its Shannon entropy in bits, using base-2 logarithms."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sphinx Continuous-Time Mixnet & Active-Probe-Resistant Transport",
+    "brief": "Engineer a two-component metadata-privacy and circumvention system in Rust inside the isolated Tartarus network, using only synthetic traffic and a simulated censor, never a real national firewall. Build a stratified three-layer Loopix-style mixnet over nine simulated nodes that implements clean-room Sphinx packets with group blinding, per-hop key derivation, MAC verification, constant-size headers and a replay-tag cache, together with Poisson per-hop delays and client loop and drop cover traffic. Add an obfs4-inspired pluggable transport that wraps client frames in uniformly random-looking bytes, requires an out-of-band bridge secret and absorbs malformed or replayed probes with timing-invariant behaviour. Prove Sphinx unlinkability and replay detection arguments, and derive the delay, buffer and anonymity entropy figures from the exponential and Little's-law models. Break the system with sandboxed attacks: a statistical disclosure experiment, a traffic-correlation trial, a website-fingerprinting classifier on synthetic traces and active probes from a simulated censor middlebox. Defend by tuning delay and cover rates, adding padding and probe resistance fixes, and publishing a measured anonymity report. Litigate by drafting a relay-operator policy and a legal memo on mere-conduit status under the Digital Services Act and on export-control treatment of circumvention software.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/mixnet/",
+      "src/pt/",
+      "tests/test_sphinx_and_probes.rs"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: Sphinx three-layer mixnet with cover traffic and probe-resistant transport",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: unlinkability and replay arguments with delay, buffer and entropy derivations",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible disclosure, correlation, fingerprinting and active-probe experiments",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: tuned delay and cover parameters, padding, probe fixes and anonymity report",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: relay-operator policy and DSA mere-conduit and export-control memo",
+        "weight": 10
+      }
+    ]
+  }
+}

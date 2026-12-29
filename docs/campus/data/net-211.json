@@ -1,0 +1,376 @@
+{
+  "code": "NET-211",
+  "title": "Wireless, RF, 5G/6G Core & Non-Terrestrial Networks",
+  "program": "bsc",
+  "semester": 3,
+  "discipline": "NET",
+  "track": null,
+  "ects": 4,
+  "us_ch": 2.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-2/net-211/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under **3GPP TS 33.501**, how does a 5G Standalone (SA) User Equipment (UE) prevent passive over-the-air IMSI-catcher tracking during initial network registration?",
+      "options": [
+        "It relies on rotating a locally randomized Wi-Fi-style MAC address in every 5G NR random-access preamble",
+        "SUPI is ECIES-encrypted into a SUCI under the home network public key",
+        "It disables mutual authentication so the visited AMF never learns any stable subscriber identifier",
+        "It transmits the permanent SUPI in cleartext but only on odd subframes of the paging occasion"
+      ],
+      "answer": 1,
+      "explanation": "3GPP TS 33.501 replaces cleartext 2G/3G/4G IMSI attach with ephemeral ECIES encryption of the SUPI into a SUCI on the USIM/UE, eliminating passive permanent-identity harvesting unless downgraded or misconfigured to the Null-Scheme."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What critical architectural shift between **3GPP Release 17** transparent (\"bent-pipe\") NTN satellites and **Release 19** regenerative satellites directly mandates strict **IPsec/IKEv2 Network Domain Security (NDS)** across satellite feeder links?",
+      "options": [
+        "Release 17 transparent payloads cannot forward SUCI messages",
+        "Release 19 puts the gNB on the satellite, exposing N2/N3 backhaul over RF feeder links",
+        "Release 19 removes encryption from the UE-to-satellite air interface, so feeder links must compensate with NDS",
+        "Release 19 requires geostationary orbits exclusively, whose long delay mandates IKEv2 certificate pinning"
+      ],
+      "answer": 1,
+      "explanation": "In Release 17 transparent payloads, the gNB sits safely on the ground; placing the gNB on board in Release 19 exposes inter-node N2/N3 backhaul over space RF links, requiring cryptographic IPsec ESP + IKEv2 certificate authentication."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does Galileo Open Service Navigation Message Authentication (**OSNMA**) rely on a **TESLA** delayed symmetric-key disclosure hash chain rather than attaching full asymmetric signatures to every 2-second civilian navigation subframe?",
+      "options": [
+        "TESLA requires zero cryptographic keys because authentication relies on signal power fingerprints alone",
+        "Asymmetric cryptography cannot function in vacuum",
+        "Civilian GNSS bitrates are tiny, so TESLA uses compact MACs with delayed key disclosure",
+        "OSNMA encrypts satellite ephemeris so only licensed receivers can read the navigation time field"
+      ],
+      "answer": 2,
+      "explanation": "TESLA provides broadcast source authentication with tiny per-subframe overhead by committing to a reverse hash chain and disclosing each MAC key strictly after the transmission window expires (assuming bounded receiver clock synchronization)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "A stealthy synthetic GNSS timing spoofer inside a shielded testbed transmits a coherent fake signal matching real ephemeris and gradually pulls a telecom clock by `30 ns/s` without jamming. Which combination of observables reliably catches this pull-off attack?",
+      "options": [
+        "Disable Galileo reception and trust single-frequency GPS L1 alone",
+        "Increase the antenna cable length so the spoofer's coherent signal is attenuated below the receiver noise floor",
+        "Check only whether the receiver still reports a valid 3D position fix with a healthy satellite count",
+        "Fuse C/N0 and correlation-peak anomalies, OSNMA cross-checks, and holdover-oscillator residuals"
+      ],
+      "answer": 3,
+      "explanation": "Gradual coherent pull-off avoids sudden loss-of-lock, so robust anti-spoofing fuses physical RF power/correlation-peak distortion, cryptographic OSNMA checks, multi-constellation consistency, and local oscillator drift bounds to trigger safe holdover mode."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does **WPA3-SAE** (Simultaneous Authentication of Equals / Dragonfly PAKE) defeat the offline GPU dictionary attacks that compromised legacy WPA2-PSK 4-way handshakes?",
+      "options": [
+        "By increasing the SSID length to 256 bytes so the PBKDF2 salt becomes impractical for GPU dictionary cracking",
+        "By broadcasting a hashed pre-shared key inside beacon frames so that clients can verify the access point offline",
+        "By removing AES-CCMP encryption in favor of an open network protected only by captive-portal login",
+        "An online elliptic-curve PAKE gives fresh per-handshake keys, forcing online guessing"
+      ],
+      "answer": 3,
+      "explanation": "In WPA2-PSK, the Pairwise Master Key depended solely on the static password and SSID, letting passive sniffers crack captured MICs offline at billions of guesses/second; Dragonfly PAKE provides forward secrecy and prevents offline dictionary verification."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In a cloud-native 5G SA Service-Based Architecture (SBA), what security risk arises if a compromised Network Function in a low-trust IoT slice forwards its NRF-issued OAuth 2.0 access token to a critical-infrastructure slice without mTLS certificate binding?",
+      "options": [
+        "Cross-slice token replay unless tokens are mTLS-bound and checked for audience and S-NSSAI",
+        "Only a harmless latency increase, since NRF-issued bearer tokens are already cryptographically bound to the requesting slice",
+        "Zero risk, because HTTP/2 stream multiplexing isolates slices automatically at the Service Communication Proxy",
+        "The token is rejected by the USIM, which refuses any OAuth bearer credential not minted"
+      ],
+      "answer": 0,
+      "explanation": "Bearer OAuth 2.0 tokens can be replayed across virtualized Network Functions unless bound to the presenter's mTLS certificate and checked against explicit slice (`S-NSSAI`) and target NF scopes at the Service Communication Proxy."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In CubeSat Telemetry, Tracking, and Command (TT&C) security using **CCSDS 355.0-B-2 Space Data Link Security (SDLS)**, how do spacecraft engineers balance strict monotonic anti-replay counters against the risk of permanent orbital lockout from a single-event radiation upset?",
+      "options": [
+        "Accept any replayed command whose counter is within 10 seconds of the spacecraft's onboard clock reading",
+        "Disable telecommand authentication entirely after any detected single-event upset until ground resets it",
+        "Store counters in TMR memory plus an authenticated resync challenge and safe-mode window",
+        "Rely solely on security through obscurity on UHF frequencies"
+      ],
+      "answer": 2,
+      "explanation": "Radiation-induced bit flips can desynchronize naive monotonic counters and brick a satellite; TMR storage plus cryptographically authenticated challenge-response resync preserves strict replay defense without an unauthenticated backdoor."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What physical-layer security lesson did **LaserShark** (Kühnapfel et al., ACSAC 2021) demonstrate regarding air-gapped facilities protected exclusively by RF Faraday cages?",
+      "options": [
+        "Optical fibers cannot carry Ethernet frames",
+        "Bidirectional optical covert channels modulated via commodity status LEDs and photodiodes can bypass purely electromagnetic RF shielding, requiring optical baffles and opaque enclosures alongside Faraday attenuation",
+        "Faraday cages amplify 5G signals",
+        "Laser links are immune to line-of-sight blocking"
+      ],
+      "answer": 1,
+      "explanation": "Faraday shielding blocks RF waves, not visible/infrared light through windows or line-of-sight gaps; CHU's Tier 0 halls and Silicon/RF labs combine RF shielding with strict optical containment."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why do **3GPP Release 17/18/19 NTN** deployments require explicit retuning of NAS and RRC authentication/retransmission timers defined in terrestrial 5G profiles?",
+      "options": [
+        "Because LEO (`~20–50 ms`) and GEO (`~500+ ms`) round-trip propagation delays can otherwise trigger premature authentication timeouts and connection drops during SUCI/5G-AKA registration",
+        "Because satellites do not support ECIES",
+        "Because Doppler shift changes the AES key length",
+        "Because NTN links operate strictly over Bluetooth Low Energy"
+      ],
+      "answer": 0,
+      "explanation": "Terrestrial 5G timers assume millisecond-scale fiber/RAN latencies; high orbital slant ranges add tens to hundreds of milliseconds of speed-of-light delay that must be accommodated in NAS, RRC, and HARQ timer configurations."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under Dutch and European spectrum law (RDI / EU Radio Equipment Directive) and CHU's Safety Policy, where is active SDR transmission (5G SA gNB, GNSS spoofing-detection testbench, or CubeSat flatsat RF link) strictly permitted during `NET-211` labs?",
+      "options": [
+        "Exclusively inside cabled coaxial attenuator loops or CHU's physically interlocked RF Anechoic Chamber (`> 100 dB` shielding), with the rooftop station strictly receive-only unless explicitly licensed",
+        "Over commercial aviation GNSS frequencies for 60 seconds maximum",
+        "In any public cellular band during evening hours",
+        "Anywhere on campus at up to 10 W transmit power"
+      ],
+      "answer": 0,
+      "explanation": "Unlicensed transmission, jamming, or GNSS spoofing outside shielded/cabled lab containment is a serious criminal offense endangering safety-of-life navigation and public telecoms."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In cellular authentication evolution (Liyanage et al., 2018; Sauter), what structural flaw in **2G GSM** enabled active false base stations (IMSI catchers), and which generation first introduced mutual authentication?",
+        "options": [
+          "1G AMPS introduced SUPI/SUCI concealment, and 2G GSM then dropped it to save air-interface bandwidth",
+          "2G GSM enforced mutual post-quantum authentication, which 4G LTE later removed",
+          "2G authenticated only the SIM; 3G added mutual AKA; 5G added SUPI/SUCI concealment",
+          "3G UMTS abolished all symmetric encryption in favor of a single public-key handshake per call"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **3GPP TS 33.501** 5G-AKA key hierarchy, which exact downward derivation chain links Home Network authentication down to the radio access base station key?",
+        "options": [
+          "\\(K_{\\mathrm{gNB}} \\to K_{\\mathrm{AMF}} \\to K_{\\mathrm{SEAF}} \\to K_{\\mathrm{AUSF}} \\to K_{\\mathrm{SUPI}}\\)",
+          "\\(K_{\\mathrm{UPF}} \\to K_{\\mathrm{SIM}} \\to K_{\\mathrm{SUCI}} \\to K_{\\mathrm{AMF}} \\to K_{\\mathrm{gNB}}\\)",
+          "\\(K_{\\mathrm{AUSF}} \\to K_{\\mathrm{SEAF}} \\to K_{\\mathrm{AMF}} \\to K_{\\mathrm{gNB}}\\)",
+          "\\(K_{\\mathrm{TLS}} \\to K_{\\mathrm{WiFi}} \\to K_{\\mathrm{DNS}} \\to K_{\\mathrm{gNB}} \\to K_{\\mathrm{UPF}}\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does an adversary still attempt active **bidding-down (downgrade)** attacks from 5G SA to legacy 2G/3G/4G radio access even when a subscriber's USIM supports full ECIES SUCI concealment?",
+        "options": [
+          "Because 5G-AKA transmits subscriber passwords in cleartext whenever the radio link is under heavy load",
+          "Because 5G SA operates at strictly lower bandwidth than 2G",
+          "Because ECIES Profile A cannot encrypt 15-digit IMSIs, so concealment silently fails for legacy SIM profiles",
+          "Legacy 2G/4G attach exposes cleartext IMSI and weaker ciphers unless legacy RATs are disabled"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "On a complex IQ constellation plot of a synthetic QPSK transmission inside a cabled SDR testbed, the four nominal constellation points smear smoothly into a concentric circle rotating around the origin. What physical impairment is directly indicated?",
+        "options": [
+          "Zero additive noise and perfect synchronization, so the QPSK points merely appear smeared by plot scaling",
+          "Residual carrier frequency offset (e.g., LEO Doppler) rotating phase; fix with a Costas loop/PLL",
+          "Complete disconnection of the receive antenna, leaving only thermal noise with a rotating random phase",
+          "A sampling-clock mismatch that duplicates every IQ sample and doubles the apparent symbol rate"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What specific Wi-Fi denial-of-service vector is blocked by mandating **IEEE 802.11w Protected Management Frames (PMF)** (required in WPA3)?",
+        "options": [
+          "DNS cache poisoning on upstream ISP recursive resolvers that redirect captive-portal logins",
+          "SQL injection in captive-portal login forms that steals pre-shared key material from the AP database",
+          "Physical-layer broadband RF barrage jamming that overwhelms the receiver front-end across all channels",
+          "Spoofed deauthentication and disassociation frames forged by an off-association attacker"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In Bluetooth Low Energy (BLE) pairing, why does legacy **Just Works** pairing fail against an active man-in-the-middle adversary compared to **LE Secure Connections** with Numeric Comparison or Out-of-Band (OOB) verification?",
+        "options": [
+          "Just Works uses unauthenticated ECDH/zero TK, so an active relay can MITM the link",
+          "LE Secure Connections disables link encryption completely to allow passive Numeric Comparison on-air",
+          "Just Works uses 2048-bit RSA keys whose handshake is too slow for constrained peripheral timing windows",
+          "Just Works is permitted only over wired USB"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In **5G Network Slicing** (Liyanage et al., 2018; Khondoker, 2018), why must SDN/NFV orchestrators enforce strict logical, cryptographic, and resource isolation between an `eMBB` consumer broadband slice, an `mMTC` massive IoT slice, and a `URLLC` critical-grid slice sharing one physical Cloud-RAN substrate?",
+        "options": [
+          "A compromised IoT slice could exhaust shared queues or pivot into URLLC control loops",
+          "SDN controllers have no network interfaces",
+          "Network slicing eliminates wireless path loss, which makes cross-slice interference impossible in theory",
+          "URLLC slices cannot carry IP packets, so isolation is guaranteed by lower-layer framing differences"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is the exact physical-layer security principle behind directional massive-MIMO beamforming and artificial-noise injection (Liyanage et al., Ch. 6)?",
+        "options": [
+          "Eliminating thermal noise k_B T B completely by cooling the receiver front-end to cryogenic temperature while keeping encryption keys unchanged",
+          "Broadcasting identical isotropic signals in all directions so no single receiver can be singled out by the transmitter",
+          "Replacing 3GPP encryption keys with physical antenna length so key distribution is no longer required at all",
+          "Beamforming plus artificial noise raises secrecy capacity against off-axis eavesdroppers, complementing cryptography"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In heterogeneous **5G–WiFi / 5G–LiFi** roaming deployments (Liyanage et al., Ch. 7), what primary security challenge arises as mobile devices hand off rapidly across radio and optical access points?",
+        "options": [
+          "Preventing IPv4 address exhaustion, since every handoff allocates a new public address per access point",
+          "Seamless mutual authentication and identity privacy with fresh forward-secret keys across trust domains",
+          "Disabling TLS 1.3 during roaming because handover latency budgets forbid any cryptographic handshake whatsoever",
+          "Eliminating the AUSF/AAA server because optical LiFi cells authenticate users purely by physical proximity"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does **CCSDS 355.0-B-2 (SDLS)** enforce authenticated encryption (AEAD) on spacecraft telecommand frames rather than encryption-only (unauthenticated stream/CTR mode)?",
+        "options": [
+          "Because satellites cannot compute XOR operations",
+          "Because unauthenticated encryption allows an adversary to flip arbitrary ciphertext bits (malleability) or replay valid commands, potentially altering satellite attitude, power, or thruster states",
+          "Because CCSDS mandates RSA-1024 on every byte",
+          "Because AEAD removes Doppler shift automatically"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under what rare condition does **3GPP TS 33.501** permit the `SUCI Null-Scheme` (transmitting the SUPI unencrypted), and why must production private 5G SA deployments disable it for normal subscribers?",
+        "options": [
+          "It is permitted only for unauthenticated emergency calls or explicit operator policy override; leaving it enabled in normal profiles silently nullifies 5G subscriber privacy and exposes permanent SUPIs over the air",
+          "It reduces cellular transmit power by 20 dB",
+          "It is mandatory for all Release 19 satellites",
+          "It provides stronger post-quantum security than ECIES Profile A"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "When an enterprise energy-grid or telecom timing node in the Netherlands suffers a verified GNSS timing-spoofing disruption causing significant service impact, which Dutch statutory reporting regime (active August 15, 2026) governs mandatory `24h/72h/1-month` notification?",
+        "options": [
+          "The Kraft-McMillan inequality",
+          "Only voluntary amateur radio logs",
+          "Dutch Cyberbeveiligingswet (`Cbw`, transposing EU NIS2 Directive `2022/2555`)",
+          "US HIPAA privacy rules"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What physical quantity does the thermal noise floor formula \\(N = k_B T B\\) represent in a satellite or wireless link budget?",
+        "options": [
+          "The irreducible receiver thermal noise power proportional to Boltzmann's constant \\(k_B\\), effective system noise temperature \\(T\\), and channel bandwidth \\(B\\)",
+          "The number of subcarriers in an OFDM frame",
+          "The maximum regulatory transmit power in watts",
+          "The cryptographic key length in bits"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does an optical/RF physical-containment audit verify BOTH RF attenuation (dB) AND optical line-of-sight baffles in CHU's Tier 0 halls and anechoic chamber?",
+        "options": [
+          "Because Faraday cages block only DC power lines",
+          "Because RF shielding alone does not block visible/IR optical covert channels (`LaserShark` class), and optical curtains alone do not attenuate radio waves",
+          "Because 5G NR requires optical lasers inside every UE",
+          "Because Wi-Fi operates exclusively at infrared wavelengths"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "According to the Friis free-space path loss equation, when the slant range between a LEO CubeSat and a ground station doubles from \\(600\\text{ km}\\) to \\(1200\\text{ km}\\) at fixed carrier frequency, by how many decibels (dB) does free-space path loss increase (\\(20 \\log_{10}(2)\\))? Round to 2 decimal places."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "By the Nyquist-Shannon sampling theorem, what is the minimum real-valued sampling rate (in megasamples per second, `MS/s`) required to avoid aliasing for a low-pass baseband signal of bandwidth \\(B = 20\\text{ MHz}\\)? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A Direct-Sequence Spread Spectrum (DSSS) telemetry link spreads a \\(R_b = 100\\text{ kbps}\\) data stream across a channel bandwidth of \\(B_{\\mathrm{spread}} = 10\\text{ MHz}\\). Compute the exact processing gain \\(G_p = 10 \\log_{10}(B_{\\mathrm{spread}} / R_b)\\) in decibels (dB)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A LEO CubeSat approaches a ground station with radial velocity \\(v = 7500\\text{ m/s}\\) transmitting at carrier frequency \\(f_c = 2.4\\text{ GHz}\\) (\\(2.4 \\times 10^9\\text{ Hz}\\)). Using \\(c = 3.0 \\times 10^8\\text{ m/s}\\), compute the exact first-order Doppler frequency shift \\(\\Delta f = (v / c) \\cdot f_c\\) in kilohertz (`kHz`)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the exact speed-of-light two-way propagation round-trip time (RTT, in milliseconds `ms`) between a terrestrial gateway and a LEO NTN satellite at slant range \\(d = 900\\text{ km}\\) (\\(9 \\times 10^5\\text{ m}\\)), using \\(c = 3.0 \\times 10^8\\text{ m/s}\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a satellite downlink budget with transmit power \\(P_t = 30\\text{ dBm}\\), transmit antenna gain \\(G_t = 6\\text{ dBi}\\), receive antenna gain \\(G_r = 12\\text{ dBi}\\), and total path loss \\(\\mathrm{FSPL} = 158\\text{ dB}\\) (ignoring miscellaneous losses), compute the exact received power \\(P_r = P_t + G_t + G_r - \\mathrm{FSPL}\\) in `dBm`."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Shielded RF, Private 5G SA, GNSS OSNMA & CubeSat SDLS Crucible",
+    "brief": "Build, mathematically analyze, stress-test, and harden a simulated converged terrestrial-to-orbital security pipeline inside an isolated local software-DSP / synthetic RF chamber simulator (strictly zero unlicensed over-the-air radio emission). First, implement three reproducible Python or Rust components: (1) an IQ baseband BPSK/QPSK demodulator and link-budget calculator modeling Friis path loss, thermal noise \\(k_B T B\\), and LEO Doppler offset with a Costas/PLL correction stage; (2) a didactic 3GPP TS 33.501 SUPI-to-SUCI ECIES Profile A (`X25519`) concealer/de-concealer and SBA slice-token validator checking sender-constrained mTLS and `S-NSSAI` audience rules; and (3) a multi-metric GNSS spoofing detector (fusing \\(C/N_0\\) shift, clock-drift residuals, and a didactic TESLA hash-chain authenticator modeling Galileo OSNMA) paired with a CCSDS SDLS authenticated-encryption telecommand framer with monotonic anti-replay counters. Second, prove in `report.md` your link-budget closing margin (\\(\\ge 6\\text{ dB}\\)), the 5G-AKA key derivation hierarchy, and your CubeSat counter anti-lockout state machine. Third, inject three synthetic Break anomalies inside your local simulator: a Null-Scheme SUCI / cross-slice token regression, a gradual `50 ns/s` synthetic GNSS timing pull-off, and delayed CubeSat command replays under `550 ms` GEO NTN RTT spikes. Fourth, harden every layer so spoofing triggers holdover within `< 3 s`, Null-Scheme/cross-slice tokens fail closed, and Release 19 IPsec NDS + SDLS replay windows pass all stress tests. Finally, author a spectrum-safety (Dutch RDI / EU RED), NIS2/Cbw, and EU CRA compliance dossier.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/rf_dsp_linkbudget.py",
+      "src/fiveg_suci_sba.py",
+      "src/gnss_sdls_guard.py",
+      "tests/test_rf_orbital_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: working IQ/link-budget engine, TS 33.501 SUCI/SBA validator, and GNSS OSNMA + CCSDS SDLS framer",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: link-budget margin proof, 5G-AKA key hierarchy trace, and SDLS anti-lockout state analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic Null-Scheme, gradual GNSS pull-off, and NTN RTT/replay fault demos",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: fail-closed ECIES/mTLS slice binding, <3s GNSS holdover alarm, and SDLS/Rel 19 timer hardening",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: RDI/RED spectrum-containment log and NIS2/Cbw + EU CRA connected-radio compliance dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F1",
+  "title": "Comparative Cyber Law",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-f/chu-6f1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A Dutch bank is both a financial entity under DORA (`Reg. (EU) 2022/2554`) and operates in a sector listed under NIS2 and the Dutch `Cyberbeveiligingswet` (Cbw, in force 15 August 2026). Which statement correctly describes the relationship between DORA and NIS2 for that bank?",
+      "options": [
+        "DORA is lex specialis for ICT risk, incident reporting, and testing, displacing general NIS2 duties",
+        "NIS2 always overrides DORA because directives rank above regulations, so the bank reports under NIS2 only",
+        "DORA and NIS2 are identical texts, so the bank files every incident twice with the same content to both",
+        "Neither applies to banks because banks are regulated only by GDPR, so incident duties arise from privacy law"
+      ],
+      "answer": 0,
+      "explanation": "NIS2 itself recognizes sector-specific Union acts that are at least equivalent in effect. DORA is such a lex specialis for financial entities, so the bank follows DORA for ICT risk governance, incident reporting, and TLPT, while a software manufacturer supplying that bank still carries its own CRA obligations."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under Commission Delegated Regulation `(EU) 2025/301` (DORA incident-reporting RTS), what is the correct two-limb clock for the initial notification of a major ICT-related incident?",
+      "options": [
+        "Exactly 4 hours after first becoming aware, with no outer limit, so late classification extends the deadline",
+        "Within 4 hours of classifying as major, and no later than 24 hours after becoming aware",
+        "Within 72 hours of awareness, with classification optional, mirroring the NIS2 notification cascade for entities",
+        "Within one month of awareness, followed by a 4-hour update"
+      ],
+      "answer": 1,
+      "explanation": "The clock has two limbs: 4 hours from classification as major AND an absolute outer limit of 24 hours from awareness. A team that classifies late cannot extend the outer limit."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which dates are correct for the EU AI Act (`Reg. (EU) 2024/1689`) as amended by the Digital Omnibus (`Reg. (EU) 2026/1744`) for the obligations studied in `CHU-6F1`?",
+      "options": [
+        "All high-risk obligations applied from 2 August 2026, together with the Article 50 transparency duties",
+        "Annex I obligations apply from 2 December 2027 and Annex III from 2 August 2028, reversing the schedule",
+        "Annex III applies from 2 December 2027 and Annex I embedded-product duties from 2 August 2028",
+        "No high-risk obligations ever apply to private providers, because the Omnibus limited them to public bodies"
+      ],
+      "answer": 2,
+      "explanation": "Under the Omnibus timetable used in the course, Annex III stand-alone high-risk systems are due 2 December 2027 and Annex I product-embedded systems 2 August 2028. Article 50 transparency duties have applied since 2 August 2026, with the Article 50(2) marking transition ending 2 December 2026."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act (`Reg. (EU) 2024/2847`), what reporting sequence does Article 14 impose on a manufacturer that becomes aware of an actively exploited vulnerability in a product with digital elements (obligation live since 11 September 2026)?",
+      "options": [
+        "A single annual summary to the market surveillance authority",
+        "A 72-hour early warning followed by a 90-day final report, routed through the national data authority",
+        "A 24-hour early warning, a 72-hour notification, and a final report within 14 days of a fix",
+        "Immediate public disclosure with no confidential channel, so that users can protect themselves quickly"
+      ],
+      "answer": 2,
+      "explanation": "CRA Article 14 uses a confidential 24h / 72h / 14-day cascade routed through the ENISA Single Reporting Platform (and national CSIRT channels such as the Dutch MijnNCSC), distinct from the NIS2 24h / 72h / one-month cascade that binds the operating entity."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What is the structural change that turned TIBER-EU from voluntary guidance into a blueprint for DORA threat-led penetration testing (TLPT)?",
+      "options": [
+        "TLPT now forbids any threat intelligence provider from participating, so entities run tests with staff only",
+        "Mandatory multi-year TLPT with independent providers, a control team, and purple teaming",
+        "TLPT replaces all vulnerability scanning permanently, so entities need no further routine security testing",
+        "TLPT is restricted to the entity's own staff to protect confidentiality"
+      ],
+      "answer": 1,
+      "explanation": "DORA turned advanced testing into a supervised obligation. The updated TIBER-EU framework aligns with the DORA technical standards: control team governance, independent providers, scoping on critical or important functions, and mandatory purple teaming."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "The WODC Cahier 2022-8 evaluation of the Dutch statutory hacking powers (Articles 126nba, 126uba, and 126zpa of the Code of Criminal Procedure) is used in `CHU-6F1` primarily to illustrate which comparative-law theme?",
+      "options": [
+        "How hacking powers are bounded by judicial authorization, tool inspection, and oversight",
+        "How the Netherlands abolished criminal procedure for cybercrime and replaced it with administrative sanctions",
+        "How to calculate NIS2 administrative fines for essential entities from worldwide annual turnover",
+        "How CRA conformity assessment bodies are accredited and notified to the Commission through NANDO"
+      ],
+      "answer": 0,
+      "explanation": "The Cahier is a primary Dutch evaluation of the lawful hacking regime (Wet computercriminaliteit III), useful for studying safeguards, authorization, and the tension between investigative access and public-interest vulnerability remediation."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A compliance engineer proposes storing full decrypted employee TLS payloads for five years to support NIS2 and DORA incident response. Which GDPR principles most directly challenge this proposal?",
+      "options": [
+        "Only the accuracy principle, which concerns the correctness of stored records and not retention periods",
+        "GDPR does not apply to employee data, so employers may retain any monitoring content for security reasons",
+        "GDPR prohibits all logging of any kind, so incident response must rely on interviews and manual notes",
+        "Data minimization, storage limitation, and proportionality require scoped, time-limited telemetry"
+      ],
+      "answer": 3,
+      "explanation": "Security monitoring has a legitimate basis, yet blanket retention of decrypted personal content for years is hard to justify. Proportionate design (metadata-first logging, tiered retention, access controls) reconciles incident response with data minimization."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which comparison best captures the difference between the EU product-safety paradigm (CRA and AI Act) and the US federal contracting paradigm (NIST SP 800-171 Rev. 3 and SEC disclosure)?",
+      "options": [
+        "The EU approach is voluntary while the US approach is horizontal and mandatory for all products sold",
+        "Both regimes are identical in scope and enforcement",
+        "The US approach bans all open-source software",
+        "The EU sets ex-ante product rules; the US relies on contract flow-down and disclosure"
+      ],
+      "answer": 3,
+      "explanation": "CRA and AI Act regulate products and providers ex ante via CE-style conformity, while NIST SP 800-171 Rev. 3 binds controlled unclassified information handling through contracts and the SEC regime requires timely material-incident disclosure by registrants."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why might an organization's internal incident-response spreadsheet carry low evidentiary weight before a European or international tribunal, and what does the Berkeley Protocol (`HR/PUB/20/2`) contribute?",
+      "options": [
+        "It may lack hashed originals and custody; the Protocol sets preservation and verification standards",
+        "Spreadsheets are banned as evidence in all courts",
+        "The Protocol covers only physical fingerprints",
+        "The Protocol requires every spreadsheet to be notarized by ENISA, so internal records are never accepted"
+      ],
+      "answer": 0,
+      "explanation": "Courts weigh provenance and reliability. Hashing originals at acquisition, logging the collector and time, documenting verification steps, and recording limitations make digital evidence more probative."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "During a board briefing, an engineer cites an online blog's checklist as the exact list of CRA Annex VII conformity items and a fixed US CIRCIA enforcement date. What is the correct professional response?",
+      "options": [
+        "Present the checklist as settled law since it was published by a well-known consultancy",
+        "Treat them as unverified secondary sources, check primary texts, and flag unsettled points",
+        "Assume the checklist follows the Annex text and cite it in the board paper as authority",
+        "Wait until the final delegated acts are adopted before stating any CRA position"
+      ],
+      "answer": 1,
+      "explanation": "Legal engineering depends on primary sources. Unverified secondary claims must be labeled as such, verified against the official text, and escalated to counsel where the position is not settled."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A manufacturer places an embedded AI appliance on the EU market and the appliance is actively exploited at a Dutch significant bank. Which statement allocates duties correctly?",
+        "options": [
+          "Only the bank has duties, since the manufacturer is exempt from reporting once the product has been sold",
+          "Only the supervisor has duties, so neither the bank nor the manufacturer must report an exploited flaw",
+          "Manufacturer: CRA Article 14 via ENISA SRP; bank: DORA; GDPR Article 33 applies separately",
+          "Both must file only with a US authority, because the appliance includes American components"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What is the legal effect of the NIS2 Article 23(1) clause that notification does not subject the notifying entity to increased liability?",
+        "options": [
+          "It protects only entities that file the final report within the one-month deadline",
+          "It exempts the entity from administrative fines for any related infringement",
+          "It applies only to personal data breaches notified under GDPR Article 33",
+          "It protects honest early warnings with incomplete facts"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which pairing of regime and clock is correct?",
+        "options": [
+          "CRA Article 14: 24 hours, 72 hours, and 14 days after a corrective measure is available",
+          "NIS2 Article 23: 4 hours, 24 hours, and 1 week, each counted from classification of the incident",
+          "GDPR Article 33: 24 hours to the data subject",
+          "DORA: 72 hours for an initial notice, followed by an intermediate report within one month"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In `CHU-6F1`'s Prove phase, why must every machine-readable obligation in the compliance graph link to at least one concrete technical control and to a verified primary-text citation?",
+        "options": [
+          "It makes the YAML file longer, which improves its readability for the Moot Court judges",
+          "Regulators accept only YAML submissions, so every item needs a link to be machine-readable",
+          "Citations are optional but controls are not",
+          "It exposes unevidenced obligations and hallucinated recitals before a regulator does"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A vendor advisor claims in December 2026 that all high-risk AI obligations took effect in August 2026. Which correction is accurate under Regulation `(EU) 2026/1744`?",
+        "options": [
+          "The claim is correct because Annex III applied on 2 August 2026, together with Article 50 duties",
+          "Art. 50 from 2 Aug 2026, Art. 50(2) ended 2 Dec 2026, Annex III 2 Dec 2027, Annex I 2 Aug 2028",
+          "Annex I applies on 2 December 2027 and Annex III on 2 August 2028, so the advisor has the order reversed",
+          "High-risk obligations were repealed entirely, so no application dates remain under the Omnibus"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "By early November 2026, CRA Article 14 reporting was live while few or no conformity assessment bodies were listed for CRA tasks in the EU NANDO registry. What does this reveal about the CRA timeline?",
+        "options": [
+          "The CRA was repealed, so reporting duties and conformity obligations no longer exist for manufacturers",
+          "Notified bodies are irrelevant to every product, so the registry gap has no consequence for the timeline",
+          "Reporting starts only after conformity assessment, so the live Article 14 duty implies completed audits",
+          "Reporting duties start on 11 September 2026, earlier than full CE conformity on 11 December 2027"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under NIS2 Article 20, which duty rests with the management bodies of essential and important entities?",
+        "options": [
+          "They may delegate all liability to the CISO by contract",
+          "Management bodies approve risk measures, oversee them, undergo training, and can be held liable",
+          "They only need to be informed after an incident closes, so oversight duties arise only post incident",
+          "They are exempt if the entity buys cyber insurance, since insurance transfers regulatory responsibility"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which feature of the updated TIBER-EU / DORA TLPT regime directly addresses the weakness of a purely internal red-team exercise?",
+        "options": [
+          "Independent TI and red-team providers, a supervisory control team, and a purple-teaming phase",
+          "Allowing the CISO to select and pay a friendly vendor with no oversight",
+          "Replacing independent providers with an automated scanner",
+          "Skipping the control team to save time, since supervisors need not take part in a threat-led test"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A foreign investigator demands raw encrypted customer logs hosted in the Netherlands. Which analysis best fits the Defend-phase lawful-access gate?",
+        "options": [
+          "Share the logs after the requesting authority signs an informal confidentiality letter",
+          "Hand over decrypted copies since the investigators are from an allied State",
+          "Verify judicial authorization, check GDPR transfer rules, and hash and document the export",
+          "Refuse any disclosure and invoke the blocking statute without checking the legal basis"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why is the CRA obligation to produce a machine-readable SBOM relevant to a comparative-law compliance engine?",
+        "options": [
+          "It is irrelevant because SBOMs are never requested",
+          "It evidences component inventory for vulnerability handling, NIS2 supply chain, and procurement",
+          "It replaces GDPR registers, so a single inventory covers personal-data processing records too",
+          "It exempts the manufacturer from Article 14"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What does the NIST SP 800-171 Rev. 3 family contribute to the transatlantic comparison?",
+        "options": [
+          "It sets CUI requirements for nonfederal systems via contract flow-down, assessed with 171A Rev. 3",
+          "It defines CRA conformity marking, so US suppliers use it to affix the CE mark on products",
+          "It establishes the DORA register of information",
+          "It regulates EU data transfers directly, so it replaces standard contractual clauses for exports"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "An entity files a DORA initial notice and a CRA early warning for the same incident with different root-cause statements. Which control prevents the contradiction?",
+        "options": [
+          "A separate drafting team per regulator with no shared facts",
+          "Waiting until the final report to file anything",
+          "A single verified ledger of confirmed, suspected, and unknown facts feeding every notice",
+          "Filing only with the regulator that asked first"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which statement about the ENISA interoperable risk-management approach used in the lab is accurate?",
+        "options": [
+          "It forces three separate risk registers for NIS2, DORA, and ISO/IEC 27001, one for each regime",
+          "It maps overlapping requirements onto one control-to-evidence graph serving several regimes",
+          "It is a replacement for all legislation, so entities may follow it instead of the statutory texts",
+          "It applies only outside the EU, so European entities cannot use it for their own compliance"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does the course insist that students flag questions such as CRA Annex VII details or a precise CIRCIA enforcement date as unsettled when no primary text is at hand?",
+        "options": [
+          "Uncertainty is never acceptable in legal work, so any unsettled point must be answered with a firm view",
+          "Examiners dislike dates, so students should avoid stating deadlines in their opinions",
+          "Verified positions must be separated from open points; guesses presented as settled law are a failure",
+          "The Moot Court bans all dates, so unsettled timing questions must be left out of the briefs"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A German industrial utility and a Dutch bank are both hit by the same exploited flaw while US counsel urges delaying European transparency. What is the best Litigate-phase position?",
+        "options": [
+          "Meet binding EU and Dutch deadlines on confidential channels and document any deviation",
+          "Delay all statutory notices until the US hold ends",
+          "Publish the full exploit, which lets all affected operators test their systems without delay",
+          "Ignore the German utility, since only the Dutch bank is in scope of the notification duties"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under the two-limb DORA initial-notification rule (Del. Reg. `(EU) 2025/301`), a financial entity becomes aware of an ICT incident at hour 0 and classifies it as major at hour 9 after awareness. What is the latest hour after awareness by which the initial notification must be submitted? Enter the exact integer number of hours."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "NIS2 Article 34(4) sets the maximum administrative fine for infringements by an essential entity at no less than EUR 10,000,000 or 2% of total worldwide annual turnover, whichever is higher. An essential entity has worldwide annual turnover of EUR 800,000,000. What is the maximum fine ceiling in EUR millions? Enter the exact number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Counting whole calendar months, how many months separate the Annex III high-risk application date (2 December 2027) from the Annex I embedded-product application date (2 August 2028) under Regulation `(EU) 2026/1744`? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "NIS2 Article 34(5) sets the maximum fine for an important entity at no less than EUR 7,000,000 or 1.4% of total worldwide annual turnover, whichever is higher. An important entity has worldwide annual turnover of EUR 400,000,000. What is the maximum fine ceiling in EUR millions, rounded to one decimal place?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A manufacturer submits its CRA Article 14 early warning exactly 24 hours after becoming aware of an actively exploited vulnerability. How many hours later (counted from the early warning) is the vulnerability notification due, if the 72-hour limit is measured from awareness? Enter the exact integer number of hours."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Multi-Regime Statutory Clock Router, Lex Specialis Graph & Moot Court Opinion",
+    "brief": "Build, prove, stress-test, harden, and litigate a machine-readable multi-regime compliance and reporting engine for a synthetic transatlantic enterprise (an embedded-AI appliance maker with a Dutch bank customer) inside the Hague-Style Moot Court sandbox, using only public primary texts and synthetic incident data. First (Build), encode a jurisdiction and precedence graph covering DORA, NIS2 with the Dutch Cbw, the CRA, the AI Act with Regulation (EU) 2026/1744, GDPR, and NIST SP 800-171 Rev. 3, an ENISA-style control crosswalk linking each obligation to technical evidence, and a synchronized clock router for the DORA two-limb rule, CRA Article 14, NIS2 Article 23, and GDPR Article 33. Second (Prove), run a Python suite showing every synthetic incident activates exactly the required regulators, respects lex specialis, uses only post-Omnibus AI Act dates, and cites verified primary text. Third (Break), resolve the contradictory-notice trap, the TIBER-EU purple-team challenge, and the cross-border evidence dispute. Fourth (Defend), add a single fact ledger, a lawful-access gate with GDPR transfer checks, and a TIBER-EU and CRA readiness playbook. Fifth (Litigate), write a reasoned legal opinion defended in Moot Court that flags unsettled points honestly.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "graph/obligation_graph.yaml",
+      "src/clock_router.py",
+      "src/lex_specialis_resolver.py",
+      "tests/test_zero_conflict.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: obligation graph, ENISA-style crosswalk, and synchronized multi-clock router",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: completeness, zero-conflict tests, traceability, and primary-source citation audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured resolution of contradictory notices, TLPT challenge, and cross-border evidence dispute",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: single fact ledger, lawful-access gate, and TIBER-EU and CRA readiness playbook",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: reasoned Moot Court opinion with honest treatment of unsettled points",
+        "weight": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "code": "CHU-6S3",
+  "title": "Usable Security & Human Factors Research",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/seminars/chu-6s3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does Cormac Herley's (NSPW 2009) externalities thesis refine the usable-security diagnosis pioneered by Alma Whitten and J. D. Tygar (*Why Johnny Can't Encrypt*, USENIX Security 1999)?",
+      "options": [
+        "Herley argued that PGP 5.0 failed exclusively because 1024-bit RSA key generation exceeded desktop latency budgets rather than because of mental-model friction",
+        "Herley proved that adding longer legal explanations and red bold disclaimers inside browser warnings consistently eliminates habituated click-through behavior",
+        "Herley showed users often reject security advice rationally when systems impose huge aggregate time/cognitive costs for tiny expected benefit",
+        "Herley concluded that end-users ignore security guidance strictly because of low computer literacy that can only be solved through punitive compliance exams"
+      ],
+      "answer": 2,
+      "explanation": "Whitten and Tygar exposed opaque cryptographic mental models; Herley added an economic human-factors lens showing that even when users understand a warning, rejecting high-friction, low-expected-benefit security advice is often rational unless designers cut cognitive cost via secure defaults."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In Lisanne Bainbridge's classic paper *Ironies of Automation* (1983), what central paradox threatens human supervisors overseeing an autonomous AI SOC triage system that handles `95%` of alerts accurately?",
+      "options": [
+        "Routine automation leaves humans monitoring an irregular complex residue while silently eroding manual diagnostic skills needed during rare 5% failures",
+        "High-accuracy triage automation strengthens manual forensic proficiency by freeing analysts to rehearse complex incident escalations during quiet shifts",
+        "Once automated triage exceeds 90% precision, human operators no longer require structured incident playbooks or ground-truth log access during escalations",
+        "Autonomous SOC classifiers cannot serialize normalized audit timestamps in JSON format whenever analyst supervision falls below two shifts per day"
+      ],
+      "answer": 0,
+      "explanation": "Bainbridge proved that automation removes routine practice while leaving operators responsible for rare, high-stakes abnormal situations—inducing vigilance decay, automation bias, and skill atrophy right when human intervention matters most."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Mica Endsley's (1995) three-level theory of Situation Awareness (SA), what exact cognitive capability defines **Level 3 SA (Projection)**, and why are objective SAGAT freeze-probes preferred over post-task self-ratings?",
+      "options": [
+        "Level 3 SA is raw detection of flashing alert icons; post-task self-ratings are avoided only because Likert questionnaires add two minutes of survey time",
+        "Level 3 SA projects near-future threat states; objective freeze-probes avoid overconfidence biases in subjective ratings",
+        "Level 3 SA is memorizing SIEM query syntax and hotkeys; SAGAT freeze-probes directly measure motor typing latency under Fitts's Law",
+        "Level 3 SA is subjective trust in an AI copilot's confidence bar; self-reported ratings always correlate one-to-one with true diagnostic accuracy"
+      ],
+      "answer": 1,
+      "explanation": "Endsley defines Level 1 (Perception), Level 2 (Comprehension), and Level 3 (Projection of future status). Objective probes (SAGAT) measure true situational fidelity, whereas subjective confidence often rises with raw data volume even as accuracy plateaus (Heuer 1999)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Richards Heuer's (*Psychology of Intelligence Analysis*, 1999) 8-step Analysis of Competing Hypotheses (ACH), why is an evidence row that is completely consistent with ALL candidate hypotheses strictly **non-diagnostic**?",
+      "options": [
+        "Because consistent forensic evidence violates Bayes' theorem whenever prior probabilities sum to 1.0 across mutually exclusive hypotheses",
+        "Because Heuer's ACH methodology restricts analysts to recording at most three positive evidence rows per incident triage matrix",
+        "Because any telemetry event consistent with all explanations must be discarded automatically as a deliberate adversary false flag",
+        "Because ACH uses Popperian refutation: only inconsistencies that falsify rival explanations separate competing hypotheses"
+      ],
+      "answer": 3,
+      "explanation": "Heuer designed ACH to defeat confirmation bias by forcing analysts to score inconsistencies across hypotheses. Evidence equally compatible with every hypothesis adds zero discriminative power, whereas inconsistent or expected-but-absent evidence falsifies rival explanations."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What key empirical finding did Yasemin Acar et al. (IEEE S&P 2016) uncover regarding developer information sources and secure coding, and how does it generalize to 2026–2031 AI coding assistants?",
+      "options": [
+        "Developers using Stack Overflow wrote slower but 100% memory-safe and constant-time Android code compared to peers reading official documentation",
+        "Copy-paste Q&A snippets yielded faster functional code yet more security flaws—mirroring LLM over-trust in insecure compiling snippets",
+        "Information-source ergonomics showed zero statistically measurable effect on cryptographic API misuse across controlled developer trials",
+        "Professional developers never copy external code snippets under time constraints once they complete annual secure-coding awareness training"
+      ],
+      "answer": 1,
+      "explanation": "Acar et al. demonstrated that availability bias and functional-over-secure snippets drive widespread API misuse. Modern LLM coding assistants amplify this ergonomic trap unless APIs are engineered to be misuse-resistant and secure by default."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689) Article 5**, why MUST a cybersecurity human-factors researcher reject a proposal to deploy webcam-based facial emotion recognition to score \"analyst stress\" or \"student engagement\" during a usability lab?",
+      "options": [
+        "Art. 5 bans workplace/educational emotion recognition; use validated non-biometric metrics like NASA-TLX and task accuracy",
+        "Standard office webcams operate below 60 frames per second, introducing sampling aliasing errors that invalidate statistical power calculations",
+        "GDPR permits continuous facial affect inference in European classrooms only if raw video tensors are archived unencrypted in CSV logs",
+        "EU AI Act Art. 5 prohibits all empirical human-subjects usability experiments inside European universities until August 2028"
+      ],
+      "answer": 0,
+      "explanation": "EU AI Act Art. 5 bans emotion recognition in workplaces and educational institutions. Rigorous usability research relies instead on validated non-biometric cognitive-load scales (NASA-TLX), SAGAT SA probes, and objective task accuracy/latency telemetry."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which four foundational ethical principles govern ICT and cybersecurity human-subjects research under **The Menlo Report** (Dittrich & Kenneally 2012)?",
+      "options": [
+        "Confidentiality, Integrity, Availability, and Cryptographic Non-Repudiation",
+        "Perception, Comprehension, Projection, and Cognitive Inoculation",
+        "Respect for Persons, Beneficence, Justice, and Respect for Law and Public Interest",
+        "Build, Prove, Break, and Defend under Sovereign Isolation"
+      ],
+      "answer": 2,
+      "explanation": "The Menlo Report adapts the three Belmont Report principles (Respect for Persons, Beneficence, Justice) to networked ICT systems and adds a fourth principle—Respect for Law and Public Interest—requiring transparency, legal compliance, and proportionality."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does `CHU-6S3` connect empirical socio-technical insider-threat patterns from *The CERT Guide to Insider Threats* (Cappelli, Moore & Trzeciak 2012) directly to **SLSA v1.2 Source L4**?",
+      "options": [
+        "Because CERT empirical studies found that insider IT sabotage occurs exclusively via accidental clicks by non-privileged interns",
+        "Because SLSA v1.2 Source L4 replaces peer code review with automated quarterly phishing-banner awareness campaigns",
+        "Because SLSA v1.2 Source L4 prohibits version-control branching and disables remote Git pushes for all software engineers",
+        "Insiders bypass awareness via unilateral privilege, requiring architectural separation via Source L4 two-party review"
+      ],
+      "answer": 3,
+      "explanation": "CERT system-dynamics research shows insider IT sabotage typically follows precipitating grievances combined with unilateral technical privilege. Enforcing SLSA v1.2 Source L3 (continuous technical controls) and Source L4 (mandatory two-party review) raises collusion costs structurally."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "When critically evaluating frontier proposals for unannounced, Pareto-scheduled synthetic vigilance drills (\"Hollow Ghosts\" / SIRA in Wolffenbuttel 2026) against peer-reviewed human factors literature, which pair of operational risks MUST be tested empirically before enterprise SOC deployment?",
+      "options": [
+        "Alert fatigue/workload overload and \"cry-wolf\" trust erosion that can degrade real-incident response or poison SIEM baselines",
+        "Excessive AES-GCM disk encryption overhead and deterministic collapse of TCP sequence-number randomization across core routers",
+        "Automatic violation of the Shannon formulation of Fitts's Law whenever analysts monitor multi-screen ultra-wide dashboards",
+        "Permanent elimination of all false negatives across every alert tier, eliminating the need for Tier 2 incident responders"
+      ],
+      "answer": 0,
+      "explanation": "While synthetic vigilance probes aim to counter quiet-dashboard skill atrophy (Bainbridge's irony), uncalibrated synthetic injections risk triggering false-alarm fatigue, operator burnout, cry-wolf dismissal of real alerts, and telemetry contamination unless workload-capped and empirically validated."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In a `CHU-6S3` human-factors study, why is presenting LLM-generated \"synthetic participants\" as real human experimental responses strictly forbidden under CHU's AI Policy?",
+      "options": [
+        "Because local Prometheus language models cannot emit schema-valid anonymized JSON records for statistical ingestion",
+        "Because simulating twenty participant transcripts exceeds available sovereign GPU VRAM budgets inside HeavenForge",
+        "Substituting LLM outputs for human subjects is research-data fabrication and misses genuine human cognitive bottlenecks and ergonomic error modes",
+        "Because EU AI Act Art. 50 prohibits using Tier 1 coding assistants even for scaffolding non-sensitive React or Python UI prototypes"
+      ],
+      "answer": 2,
+      "explanation": "While Tier 1 AI tools are permitted for prototype UI scaffolding with audit logs, presenting simulated LLM text as human-subjects data is scientific fabrication and completely misses real human perception, working-memory, and habit dynamics."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Lorrie Faith Cranor's (UPSEC 2008) Human-in-the-Loop (HITL) security framework, which failure occurs when a TLS or C2PA warning appears in a small peripheral icon that an operator focused on a primary document never notices?",
+        "options": [
+          "Attitude mismatch caused by deliberate risk acceptance after carefully reading the full security explanation",
+          "Communication delivery / attention-switch failure occurring before comprehension can begin",
+          "Post-incident hindsight bias distorting how external auditors evaluate contemporaneous dashboard logs",
+          "Cryptographic implementation error inside the browser's X.509 certificate signature verifier"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What classic counterintuitive finding did Richards Heuer (1999) document regarding analysts given progressively larger volumes of additional information during an intelligence-judgment task?",
+        "options": [
+          "Both diagnostic accuracy and subjective confidence rose linearly without bound as additional raw reports were supplied",
+          "Subjective confidence collapsed toward zero once working memory exceeded seven independent telemetry chunks",
+          "Analysts spontaneously overcame confirmation bias whenever they were supplied with at least twenty raw intelligence cables",
+          "Accuracy plateaued early on a few diagnostic cues while subjective confidence kept climbing with data volume"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why MUST an ACH matrix explicitly include rows representing **expected-but-absent evidence** (for example, missing `auditd` logs during a suspected privilege escalation)?",
+        "options": [
+          "Missing expected telemetry falsifies benign hypotheses while staying consistent with deliberate log tampering",
+          "Because recording absent evidence automatically proves every candidate hypothesis simultaneously under Popperian logic",
+          "Because absent-evidence rows mechanically collapse the matrix to a single surviving hypothesis without needing diagnosticity weights",
+          "Because human working memory cannot process positive forensic observations unless paired one-for-one with empty placeholder rows"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "According to Sander van der Linden's (*Foolproof*, 2023) empirical behavioral science of misinformation and social engineering, how does **psychological inoculation (prebunking)** differ from reactive post-hoc fact-checking?",
+        "options": [
+          "Prebunking blocks all external social-media and webmail domains strictly at the enterprise perimeter firewall",
+          "Prebunking deploys webcam affect tracking to flag emotionally vulnerable employees before they open phishing emails",
+          "Prebunking proactively exposes users to weakened manipulation tactics and refutations beforehand to build resistance",
+          "Prebunking replaces technical C2PA provenance verification and out-of-band authentication with annual compliance multiple-choice quizzes"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In a usability evaluation of C2PA 2.2/2.3/2.5 cryptographic media provenance badges integrated into a journalist or SOC verification UI, what exact mental-model misconception must designers actively prevent?",
+        "options": [
+          "Users confusing Fitts's Law pointing latency with Weber's Law sensory discrimination thresholds inside media players",
+          "Users mistaking a cryptographic C2PA origin/edit badge for authoritative proof that depicted claims are true",
+          "Users mistakenly believing C2PA manifests rely on symmetric AES-GCM keys rather than public-key X.509 certificate chains",
+          "Users assuming that embedding a C2PA provenance manifest compresses high-resolution video payloads by half"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A student proposes sending unannounced, realistic spear-phishing emails impersonating HR payroll alerts to unsuspecting university staff to measure click rates without prior IRB waiver or informed consent. Under the Menlo Report, which evaluation is most accurate?",
+        "options": [
+          "It violates Respect for Persons and Beneficence via unconsented harm; use consented lab or opt-in prebunking",
+          "The experiment is automatically exempt from IRB review whenever target email accounts reside on university-owned institutional mail servers",
+          "The design satisfies Menlo Beneficence unconditionally provided raw click-rate spreadsheets are purged within twelve months of graduation",
+          "The protocol satisfies Menlo Justice because every unconsented university employee receives the exact same deceptive payroll lure"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In a within-subjects usability experiment comparing Interface A (legacy warning dialog) and Interface B (secure-by-default ACH scaffold) on the same participants, what primary methodological threat does **Latin-square counterbalancing** control?",
+        "options": [
+          "Physical crystal-oscillator CPU clock skew across laboratory client workstations",
+          "Insufficient a priori statistical power caused by recruiting too few participants for a small standardized effect size",
+          "Non-compliance with EU AI Act Art. 50 upfront AI-interaction disclosure rules during formative study sessions",
+          "Order, learning, and fatigue carryover effects when participants experience conditions in a fixed sequence"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During an A/B validation study (`N = 18` M.Sc. students), a redesigned cryptographic CLI reduces developer misuse errors by `12%` with two-sided \\(p = 0.08\\) (preregistered \\(\\alpha = 0.05\\)). What is the scientifically honest conclusion?",
+        "options": [
+          "Declare the CLI redesign definitively proven effective for enterprise engineers because \\(p = 0.08\\) trends closely toward statistical significance",
+          "Exclude the two slowest student outliers post hoc until \\(p < 0.05\\) and report the trimmed sample as confirmatory evidence",
+          "Report the null result with effect size and CI, noting underpowered sample size and the student-to-practitioner external validity gap",
+          "Replace the preregistered hypothesis test with favorable think-aloud satisfaction quotes as primary proof of security improvement"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "According to ISC2 2026 empirical workforce findings integrated into `CHU-6S3`, what human-factors tension is emerging inside security teams adopting generative AI assistants?",
+        "options": [
+          "58% cite AI-driven social engineering as the top emerging risk, 51% see eroded junior learning and higher senior audit load, and 64% bear personal liability for AI errors",
+          "Fewer than 5% of practitioners observe AI-driven social engineering, while commercial AI vendors indemnify security teams against 100% of advice errors",
+          "Junior analysts acquire manual incident-triage mastery twice as fast while senior architects report zero time spent auditing model outputs",
+          "Enterprise SOC teams universally eliminated human-on-the-loop review after autonomous triage agents achieved zero false positives in 2025"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In `CHU-6S3`'s `Defend` phase, when empirical `Break`-phase stress testing shows that 78% of developers still bypass a carefully worded TLS certificate-pinning warning under time pressure, what is the highest-leverage human-factors engineering remedy?",
+        "options": [
+          "Restyle the bypass dialog from yellow text to flashing red capital letters while preserving the one-click insecure override button",
+          "Require developers to sign an annual compliance policy acknowledging personal liability whenever they override certificate checks",
+          "Increase daily security-awareness pop-up frequency across the IDE so developers remember certificate-pinning best practices",
+          "Eliminate the unsafe path via secure-by-default APIs and deterministic gates instead of louder warnings"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In a Hague-Style Moot Court post-incident hearing (`Litigate` phase), how do preserved contemporaneous ACH matrices, alert-flood telemetry, and Cranor HITL audits directly rebut opposing counsel's claim of \"gross individual operator negligence\"?",
+        "options": [
+          "They demonstrate mathematically that certified human SOC operators are cognitively incapable of making operational mistakes",
+          "They rebut hindsight bias (Heuer Ch. 13) by reconstructing the contemporaneous environment, showing how UI and alert-budget flaws induced predictable failure",
+          "They automatically waive statutory notification timelines under EU CRA Art. 14 and NIS2 Directive Art. 23 during post-breach audits",
+          "They transfer 100% of civil and statutory liability onto upstream open-source library volunteers regardless of enterprise configuration"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689)** as amended by **Digital Omnibus Reg. (EU) 2026/1744**, which statutory human-oversight and transparency requirements directly govern an AI-assisted SOC decision-support prototype deployed in Europe?",
+        "options": [
+          "Purely voluntary industry usability codes of conduct carrying no binding European enforcement deadlines prior to 2035",
+          "Mandatory Art. 5 webcam facial emotion tracking to verify that human analysts remain attentive while reviewing AI triage alerts",
+          "Art. 50 (2 Aug 2026), Art. 50(2) (2 Dec 2026), Art. 14 Annex III oversight (2 Dec 2027), and Art. 5 emotion ban",
+          "Blanket exemption from Art. 50 transparency and Art. 14 human-oversight rules whenever an AI tool executes inside a cybersecurity operations center"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is the primary purpose of **preregistering** hypotheses, sample-size power plans, and primary statistical tests before executing a usability A/B evaluation?",
+        "options": [
+          "To establish prior-art patent protection over the graphical user interface layout ahead of peer-reviewed conference publication",
+          "To lock recruited human participants into completing every experimental session without the right to withdraw informed consent",
+          "To guarantee mathematically that the redesigned prototype achieves statistically significant error reduction over the legacy baseline",
+          "To separate confirmatory hypothesis testing from post-hoc exploration, preventing HARKing and p-hacking"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In Perry Carpenter's (*Transformational Security Awareness*, 2019) behavioral-security framework, why is relying solely on raw annual phishing-simulation click rates an inadequate measure of organizational security culture?",
+        "options": [
+          "Click rates measure artificial compliance while ignoring reporting, psychological safety, habits, and workarounds",
+          "Annual phishing-simulation click counts cannot be normalized into percentages across departments of differing headcount",
+          "Neuroscience research proves human employees cannot build durable security habits regardless of interface feedback or organizational norms",
+          "Internal opt-in phishing awareness exercises are strictly prohibited across Europe under EU Cyber Resilience Act Article 14"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What cognitive phenomenon explains why an analyst who has observed 40 consecutive accurate AI-copilot triage classifications subsequently rubber-stamps the 41st recommendation without inspecting the linked raw forensic log?",
+        "options": [
+          "Latin-square counterbalancing carryover across repeated baseline interfaces",
+          "Automation bias (commission error) driven by over-trust and vigilance decay under high-accuracy quiet automation",
+          "Psychological inoculation (prebunking) triggered by repeated exposure to benign alerts",
+          "Constructive refutation of competing null hypotheses under Heuer's ACH Step 5"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under the Shannon formulation of Fitts's Law, \\(MT = a + b \\log_2\\!\\left(\\frac{D}{W} + 1\\right)\\), a C2PA provenance verification button sits at cursor distance \\(D = 310\\text{ px}\\) with target width \\(W = 10\\text{ px}\\), using empirical constants \\(a = 150\\text{ ms}\\) and \\(b = 120\\text{ ms/bit}\\). Compute the exact predicted movement time \\(MT\\) in milliseconds (enter an exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A participant rates a redesigned misuse-resistant PQC CLI using the standard 10-item System Usability Scale (SUS, 1–5 Likert scale: odd items 1, 3, 5, 7, 9 contribute \\(\\text{score} - 1\\); even items 2, 4, 6, 8, 10 contribute \\(5 - \\text{score}\\); total sum multiplied by \\(2.5\\)). Their responses for items 1 through 10 are `[5, 2, 4, 1, 5, 2, 4, 2, 5, 1]`. Compute the exact SUS score on the `0–100` scale."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a qualitative coding reliability audit of \\(N = 100\\) think-aloud usability transcripts, two independent coders classify each transcript as either Mental-Model Failure (`M`) or Rational Externality Rejection (`R`). Both coders agree on `M` for `62` transcripts and agree on `R` for `27` transcripts; Coder 1 selects `M` while Coder 2 selects `R` on `3` transcripts, and Coder 1 selects `R` while Coder 2 selects `M` on `8` transcripts. Compute Cohen's kappa \\(\\kappa = \\frac{p_o - p_e}{1 - p_e}\\), rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In an Analysis of Competing Hypotheses (ACH) triage with two mutually exclusive, exhaustive hypotheses — \\(H_1\\) (Authorized Maintenance Script, prior \\(P(H_1) = 0.75\\)) and \\(H_2\\) (Insider Sabotage, prior \\(P(H_2) = 0.25\\)) — an analyst discovers expected `auditd` logs are absent (evidence \\(E\\)). Given likelihoods \\(P(E \\mid H_1) = 0.04\\) and \\(P(E \\mid H_2) = 0.84\\), compute the exact Bayesian posterior probability \\(P(H_2 \\mid E)\\) as a percentage (`0` to `100`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A researcher preregisters a balanced two-group between-subjects usability trial using the normal-approximation per-group sample-size formula \\(n = 2 \\left(\\frac{z_{1-\\alpha/2} + z_{1-\\beta}}{d}\\right)^2\\) at two-sided \\(\\alpha = 0.05\\) (\\(z_{0.975} \\approx 1.96\\)), target power \\(1 - \\beta = 0.80\\) (\\(z_{0.80} \\approx 0.84\\)), and minimum meaningful effect size Cohen's \\(d = 0.80\\). Rounding the per-group requirement up to the next integer (\\(\\lceil n \\rceil\\)), compute the exact **total** number of participants \\(N = 2\\lceil n \\rceil\\) required across both groups. Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Socio-Technical Decision-Support & Preregistered Human-Factors Crucible",
+    "brief": "Design, preregister, stress-test, redesign, and legally defend a human-centered cybersecurity decision-support or developer-ergonomics system inside isolated synthetic usability booths and HeavenForge's Hague-Style Moot Court. In the Build phase, produce two coupled artifacts: (1) a complete preregistered human-factors experimental protocol specifying research questions, a priori statistical power curves (\\(1 - \\beta \\ge 0.80\\)), Latin-square counterbalancing, NASA-TLX cognitive-load scales, Endsley SAGAT freeze-probes, and a Menlo Report / GDPR ethics and informed-consent dossier strictly excluding prohibited emotion-recognition sensing (EU AI Act Art. 5); and (2) an interactive prototype—such as an ACH-assisted SOC triage dashboard, misuse-resistant PQC API workbench, or C2PA provenance verification flow—logging anonymized accuracy, latency, override, and calibration JSON telemetry. In the Prove phase, map every critical interaction onto Cranor's HITL model, verify statistical power and inter-rater coding reliability (\\(\\kappa \\ge 0.75\\)), bound aggregate cognitive cost below Herley's rational rejection threshold, and verify strict GDPR data minimization. In the Break phase, execute IRB-compliant synthetic cognitive stress trials on a peer prototype using automation-bias hallucination traps, Heuer excess-data overconfidence injections, developer copy-paste traps, and urgency framing. In the Defend phase, eliminate unsafe paths via secure-by-default flows, embed ACH disconfirmation and absent-evidence callouts, enforce SLSA v1.2 Source L4 two-party review on irreversible actions, and re-run controlled A/B validation reporting honest CIs (including any null results). In the Litigate phase, argue an anti-hindsight Moot Court brief proving EU AI Act Art. 5, Art. 14, Art. 50/50(2), and EU CRA secure-by-default compliance.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "protocol/preregistration_menlo_irb.md",
+      "prototype/app.py",
+      "analysis/power_and_ab_stats.py",
+      "audit/cranor_ach_threat_model.md",
+      "moot/anti_hindsight_brief.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: preregistered mixed-methods protocol, Menlo/GDPR/AI Act Art. 5 dossier, and working telemetry-logging prototype",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Cranor HITL completeness map, power analysis, Cohen kappa >= 0.75 rubric check, and Herley cost bound",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: controlled synthetic cognitive stress trials exposing automation bias, overconfidence, or API misuse traps",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: secure-by-default ergonomic redesign, ACH disconfirmation prompts, SLSA Source L4 gates, and honest A/B analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Moot Court anti-hindsight defense and EU AI Act Art. 5/14/50 plus EU CRA compliance dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

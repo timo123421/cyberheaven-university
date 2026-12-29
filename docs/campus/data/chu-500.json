@@ -1,0 +1,376 @@
+{
+  "code": "CHU-500",
+  "title": "Pre-Term Diagnostic Bridge",
+  "program": "msc",
+  "semester": 0,
+  "discipline": "MSC-BRIDGE",
+  "track": null,
+  "ects": 0,
+  "us_ch": 0.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../msc/bridge/chu-500/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Inside an `unsafe` Rust block wrapping a C17 ring buffer, a developer creates both an active shared slice `&[u8]` and a mutable raw pointer `*mut u8` writing into the same memory range. Why can `rustc` compile this code cleanly while LLVM still legally miscompiles it at `-O2`?",
+      "options": [
+        "The `unsafe` keyword suspends Stacked and Tree Borrows aliasing rules inside the block and forces LLVM to treat every raw pointer access as a C-style volatile load or store",
+        "LLVM skips interprocedural alias analysis on all `extern \"C\"` boundaries, preventing `rustc` from emitting `noalias` metadata on slices passed through FFI wrappers",
+        "Shared byte slices `&[u8]` are lowered into immutable `.rodata` segments by `rustc`, causing hardware page faults whenever raw pointers attempt in-place ring-buffer writes",
+        "Entering `unsafe` shifts aliasing proof obligations to the programmer while LLVM retains `noalias` assumptions on `&[u8]`"
+      ],
+      "answer": 3,
+      "explanation": "Marking a block `unsafe` allows raw-pointer dereferencing without compiler proof, but it does not relax Rust's aliasing model (Stacked/Tree Borrows). Mutating memory aliased by an active `&[u8]` triggers Undefined Behavior, permitting LLVM optimizations that assume immutability."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How did Villani et al.'s **Tree Borrows** operational aliasing model (PLDI 2025) improve upon its predecessor **Stacked Borrows** for checking `unsafe` Rust code under `Miri`?",
+      "options": [
+        "It replaced compile-time borrow checking with runtime reference counting so every safe and unsafe crate can defer lifetime validation until dynamic test execution",
+        "It prohibited `extern \"C\"` FFI calls and raw-pointer provenance casts in crates compiled under `Miri`, forcing developers to rewrite C drivers entirely in safe Rust",
+        "It models pointer permissions as a tree state machine, accepting far more valid unsafe patterns while preserving proven compiler optimizations",
+        "It converts every `*mut T` raw pointer into a garbage-collected smart handle whose bounds and provenance metadata are validated by hardware memory tagging at runtime"
+      ],
+      "answer": 2,
+      "explanation": "Tree Borrows tracks pointer provenance and permission states (`Reserved`, `Active`, `Frozen`, `Disabled`) in a tree rather than a rigid stack, reducing false positives on real crates (e.g., two-phase borrows and sibling pointers) by 54% while formally proving optimization soundness in Rocq."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Following the Linux kernel's December 2025 conclusion of its Rust experimental phase, its first mainline Rust vulnerability (`CVE-2025-68260`, a concurrency race in `rust_binder`) highlighted which architectural boundary?",
+      "options": [
+        "Safe Rust blocks data races, but logical atomicity bugs, TOCTOU races, and `unsafe` concurrency invariants still need verification",
+        "Safe Rust offers no compile-time protection against spatial out-of-bounds array indexing, forcing Linux subsystems to keep manual bounds checks in C assembly shims",
+        "Memory safety guarantees complete immunity to lock-ordering deadlists, protocol state corruption, and cross-critical-section logic flaws across kernel subsystems",
+        "Mainline Linux Rust drivers are restricted to single-threaded interrupt contexts without spinlocks, making multi-core synchronization errors impossible by design"
+      ],
+      "answer": 0,
+      "explanation": "Safe Rust eliminates low-level data races and spatial/temporal memory corruption, but higher-level lock-ordering bugs, TOCTOU races across separate critical sections, and soundness invariants inside `unsafe` kernel primitives remain active verification targets."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What exact condition on positive integers \\(a\\) and \\(n\\) guarantees the existence of a unique multiplicative inverse \\(a^{-1} \\bmod n\\)?",
+      "options": [
+        "\\(a \\mid n\\)",
+        "\\(\\gcd(a, n) = 1\\)",
+        "\\(n\\) must be an even composite integer",
+        "\\(a\\) must be strictly prime"
+      ],
+      "answer": 1,
+      "explanation": "By Bézout's identity, there exist integers \\(u, v\\) with \\(au + nv = 1\\) (meaning \\(au \\equiv 1 \\pmod n\\)) if and only if \\(\\gcd(a, n) = 1\\)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In a synthetic SOC stream where true intrusions occur with base rate \\(p = 10^{-4}\\) and a single-frame detector has true-positive rate \\(0.995\\) and false-positive rate \\(0.005\\), why does a single alert still have posterior precision below \\(2\\%\\)?",
+      "options": [
+        "Because Shannon entropy on imbalanced streams forces any binary threshold classifier to collapse toward \\(50\\%\\) precision regardless of its ROC curve",
+        "Because when the true-positive rate exceeds \\(0.99\\), the receiver operating characteristic curve mathematically forces the false-positive rate above the attack prevalence",
+        "Because Bayes' theorem only holds under uniform prior probabilities (\\(p = 0.50\\)) and underestimates precision whenever class prevalences drop below \\(1\\%\\)",
+        "Because benign flows dominate, so \\(0.005 \\times 0.9999\\) false alarms swamp \\(0.995 \\times 10^{-4}\\) true alarms"
+      ],
+      "answer": 3,
+      "explanation": "Under extreme class imbalance (the base-rate fallacy), false positives from the abundant benign class swamp true positives from the rare attack class, motivating sequential multi-frame Bayesian updating or much lower FPR thresholds."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does RFC 5961 harden TCP against blind off-path `RST` injection attacks compared to classic RFC 793 receive-window acceptance?",
+      "options": [
+        "It deprecates active `RST` teardown across IPv4 sockets and forces peers to wait for the full `2*MSL` idle timeout before reclaiming half-open TCB state",
+        "It wraps TCP sequence and acknowledgment numbers inside an authenticated AES-GCM option header negotiated automatically during the initial `SYN` handshake",
+        "It aborts immediately only on an exact `SEG.SEQ == RCV.NXT` match and responds with a rate-limited challenge `ACK` when `SEG.SEQ` falls elsewhere inside the receive window",
+        "It mandates BGP RPKI Route Origin Authorization verification inside the kernel TCP input path before processing any inbound control flag"
+      ],
+      "answer": 2,
+      "explanation": "Classic RFC 793 accepted any `RST` within the entire receive window. RFC 5961 narrows immediate reset acceptance to exact `RCV.NXT` alignment and sends a challenge `ACK` for other in-window sequence numbers so legitimate peers can confirm synchronization."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A recursive DNS resolver returns `SERVFAIL` for a newly rotated subdomain while `dig +cd` returns the expected `A` record. Which diagnostic check directly isolates a broken parent-child DNSSEC delegation versus clock skew?",
+      "options": [
+        "Compare the parent `DS` digest against the child KSK `DNSKEY` and verify `RRSIG` validity timestamps",
+        "Disable EDNS0 UDP fragmentation fallback on TCP port 53 so the resolver strips oversized `RRSIG` records before caching the authoritative `A` response",
+        "Query reverse `PTR` zones for the authoritative nameserver IPs to verify whether PTR-to-A forward confirmation matches the newly rotated zone serial",
+        "Inspect the authoritative server's TLS certificate SAN extension over HTTPS port 443 to confirm that the subdomain matches the parent registrar's WHOIS record"
+      ],
+      "answer": 0,
+      "explanation": "Because `dig +cd` bypasses DNSSEC validation and succeeds, the record exists but validation failed; inspecting the parent `DS` hash against the child KSK `DNSKEY` and verifying `RRSIG` validity windows cleanly distinguishes stale delegation digests from expired signatures."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How does TLS 1.3 (RFC 8446) allow a TLS 1.3 client to detect an active man-in-the-middle downgrade to TLS 1.2 without breaking interoperability with legitimate TLS 1.2 servers?",
+      "options": [
+        "By requiring RFC 8446 clients to reject any `ServerHello` advertising protocol version `0x0303`, eliminating all backward compatibility with legacy TLS 1.2 servers",
+        "By instructing TLS 1.3 servers to omit X.509 certificate chains whenever a peer proposes TLS 1.2 so clients immediately abort unauthenticated downgrade handshakes",
+        "By placing a fixed 8-byte downgrade sentinel in the trailing bytes of `ServerHello.random`, signed inside TLS 1.2 `ServerKeyExchange`",
+        "By encrypting the ClientHello SNI and ALPN extensions with a pre-shared root key that legacy TLS 1.2 middleboxes cannot parse without triggering an alert"
+      ],
+      "answer": 2,
+      "explanation": "TLS 1.3 servers negotiating TLS 1.2 write a standardized 8-byte magic sentinel into the last 8 bytes of `ServerHello.random`. Because TLS 1.2 signs `ServerHello.random`, a MITM cannot strip the sentinel without invalidating the server signature, allowing TLS 1.3 clients to abort."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In **Verus**, why is an `exec` function forbidden from branching at runtime on a `ghost` variable or directly invoking an arbitrary `spec` function?",
+      "options": [
+        "Because Verus forbids runtime conditional branching inside verified `exec` functions and requires all control flow to be expressed through total tail recursion",
+        "Because `spec`/`ghost` terms are mathematically unbounded and erased at compile time, so runtime branches cannot depend on them",
+        "Because Verus compiles `spec` predicates into privileged x86-64 ring-0 verification traps that cannot be invoked safely from unprivileged user-space `exec` threads",
+        "Because `ghost` variables live in an external Z3 heap managed by the SMT solver and would introduce non-deterministic garbage-collection pauses into `no_std` binaries"
+      ],
+      "answer": 1,
+      "explanation": "Verus enforces strict mode separation (`exec`, `proof`, `spec`) so mathematical specifications (which may use unbounded integers or universal quantifiers) erase completely with zero runtime overhead while preserving execution soundness."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "During the `CHU-500` Bridge Crucible, a student's Verus contract for `parse_frame()` passes verification in 0.2 seconds, yet the compiled binary panics on a 4-byte wire packet. Which specification defect most directly explains this failure?",
+      "options": [
+        "A contradictory `requires` precondition (vacuous implication `False -> P`) or an unverified caller boundary violating the function's precondition",
+        "The underlying Z3 SMT solver exceeded its memory budget on the byte-slice quantifier and defaulted to reporting `verified` without checking the postcondition",
+        "Compiling the crate with `--release` strips Verus `ensures` checks before proof verification runs, bypassing array-bounds obligations",
+        "Representing wire lengths with unsigned `u64` integers instead of signed `i64` disables Verus arithmetic overflow checking on slice indexing"
+      ],
+      "answer": 0,
+      "explanation": "Formal proofs verify `requires => ensures`. If `requires` is unsatisfiable (vacuous) or if untrusted network bytes enter without satisfying the stated precondition, verification passes green even while runtime execution panics; non-vacuity witness lemmas catch vacuous specs."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which cohort receives automatic diagnostic waiver for verified pillars of `CHU-500` (Pre-Term Diagnostic Bridge) under CyberHeaven University's Edition v1.1 architecture?",
+        "options": [
+          "CHU B.Sc. ASCE graduates (Gate III+) and admitted 4+1 Honors entrants (`GATE-II >= 85%`)",
+          "Every external applicant holding an accredited computer science or electrical engineering bachelor's degree with a GPA above `3.5/4.0`",
+          "No cohort may receive any pillar waiver; both internal CHU graduates and external entrants must complete all four full-time August weeks",
+          "Only incoming candidates admitted to Track F (Cyber Law) or Track B (Cryptography) who already hold an industry security certification"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Under ISO C17 semantics, why does signed 32-bit integer overflow (`INT_MAX + 1`) create a severe security hazard even when targeting two's-complement x86-64 hardware?",
+        "options": [
+          "ISO C17 mandates wrapping signed integers at `-2^31`, which silently aliases stack pointers to read-only `const` segments during optimization",
+          "Signed overflow is UB in ISO C17, letting compilers assume it never occurs and eliminate downstream bounds checks",
+          "Signed integer arithmetic overflow corrupts IEEE-754 floating-point control flags and disables hardware SIMD bounds guards on x86-64",
+          "Modern x86-64 CPUs unconditionally raise a non-maskable hardware `SIGFPE` trap on signed 32-bit addition wraparound, enabling remote kernel panics"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which Rust standard library primitive is the ONLY valid mechanism through which shared references (`&T`) may soundly permit interior mutation without violating aliasing UB?",
+        "options": [
+          "Wrapping mutated state in `UnsafeCell<T>` (directly or via `RefCell`, `Mutex`, or atomics)",
+          "Annotating the mutating helper with `#[inline(never)]` and `#[repr(C)]` so LLVM disables cross-function `noalias` propagation",
+          "Placing the shared value in a `static` global item with `#[no_mangle]` so the linker treats all accesses as externally synchronized",
+          "Casting `&T` directly to `*const T` and then to `*mut T` inside an `unsafe` block without modifying the underlying container type"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "When proving `forall l, rev (rev l) = l` by structural induction on polymorphic lists in **Rocq 9.3.0**, which intermediate helper lemma is classically required to close the inductive step `rev (rev (h :: t)) = h :: t`?",
+        "options": [
+          "`forall l1 l2, length (l1 ++ l2) = length l1 * length l2`",
+          "`forall l x, rev (l ++ [x]) = x :: rev l`",
+          "`forall l, rev l = l`",
+          "`forall l x, x :: l = l ++ [x]`"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does `CHU-500` execute exclusively under **Tier 0 (Air-Gapped, Zero AI Assistance)** rules inside RF-shielded halls prior to unlocking Tier 1 AI orchestration in Semester 1?",
+        "options": [
+          "Because CyberHeaven University enforces an air-gapped Tier 0 ban on all AI tools across every semester of the two-year M.Sc. FCAD curriculum",
+          "Because EU AI Act Article 5 classifies LLM-assisted programming and proof search as prohibited practices in all European higher-education programs",
+          "Because VeriContest and ISC2 show severe LLM proof gaps, so entrants must prove unaided mastery before auditing AI outputs",
+          "Because the Foundry workstation images used during August orientation omit local compilers and require handwritten proofs prior to Semester 1 provisioning"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, which practice is strictly prohibited in educational examination environments under Article 5?",
+        "options": [
+          "In-person human oral chalkboard interrogations conducted by an accredited faculty examination panel",
+          "Offline deterministic compiler and formal-verification grading harnesses executed on air-gapped hosts",
+          "Isolated Linux network namespaces and synthetic loopback packet-capture ranges in laboratory assessments",
+          "Automated emotion recognition in educational institutions"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In BGP inter-domain routing security, what exact validation does **RPKI Route Origin Validation (ROV)** perform using cryptographically signed Route Origin Authorizations (ROAs)?",
+        "options": [
+          "It wraps BGP-routed IPv4 and IPv6 TCP payloads inside authenticated tunnel headers between peering routers",
+          "It cryptographically validates every intermediate transit hop in the `AS_PATH` attribute against BGPsec signatures",
+          "It cryptographically binds an IP prefix (and max prefix length) to the authorized originating Autonomous System Number (ASN)",
+          "It authenticates recursive DNS resolver responses by replacing zone-level DNSSEC `DS` and `RRSIG` delegation chains"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "For a discrete random variable \\(X\\) taking values in an alphabet of size \\(K = 8\\), what distribution maximizes Shannon entropy \\(H(X)\\), and what is that maximum value?",
+        "options": [
+          "Uniform (\\(p_i = 1/8\\)); maximum entropy is \\(\\log_2(8) = 3\\) bits",
+          "A degenerate point-mass distribution placing probability \\(1\\) on one symbol; maximum entropy is \\(8\\) bits",
+          "A truncated geometric distribution decaying as \\(p_i \\propto 2^{-i}\\); maximum entropy is \\(4\\) bits",
+          "Any bimodal symmetric distribution centered at mean \\(4.5\\); maximum entropy is \\(\\log_2(4) = 2\\) bits"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Under `CHU-500`'s remediation and deferral policy, what happens if an external entrant passes 3 of the 4 diagnostic pillars (`>= 75%` each) by Session 16 but scores `66%` on Pillar IV (Rocq 9.3 & Verus)?",
+        "options": [
+          "High scores above `90%` on Pillars I–III automatically compensate for Pillar IV under CHU's weighted diagnostic average so the entrant clears immediately",
+          "The student bypasses Semester 1 Universal Core courses and enters an independent reading track while completing Pillar IV asynchronously in Semester 2",
+          "The student's admission is revoked permanently with no re-examination option or deferral pathway for subsequent academic years",
+          "One supervised single-pillar re-exam in Semester 1 Week 1 under a binding remediation plan"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In a Chinese Remainder Theorem system \\(x \\equiv r_1 \\pmod{m_1}\\) and \\(x \\equiv r_2 \\pmod{m_2}\\), what breaks if \\(\\gcd(m_1, m_2) = g > 1\\)?",
+        "options": [
+          "A unique solution still exists modulo \\(m_1 m_2\\) for every residue pair \\((r_1, r_2)\\), provided both \\(m_1\\) and \\(m_2\\) are odd positive integers",
+          "Garner's mixed-radix recombination algorithm still computes \\(m_1^{-1} \\bmod m_2\\) cleanly by dividing out \\(g\\) from the intermediate quotient",
+          "No modular congruence system has any integer solution whenever either modulus is composite, even if \\(r_1 \\equiv r_2 \\pmod g\\)",
+          "Solutions exist iff \\(r_1 \\equiv r_2 \\pmod g\\) and are unique modulo \\(\\mathrm{lcm}(m_1, m_2)\\)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which diagnostic tool directly executes Rust MIR to detect Undefined Behavior such as use-after-free, unaligned pointer dereferences, and Tree Borrows aliasing violations across `unsafe` code?",
+        "options": [
+          "`cargo +nightly miri test`",
+          "`objdump -d --demangle` (static x86-64 ELF disassembly inspection)",
+          "`cargo clippy --all-targets -- -D warnings` (lint-level AST checking)",
+          "`valgrind --tool=cachegrind` (hardware cache-miss profiling)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the exact role of a **non-vacuity witness lemma** in Pillar IV formal verification?",
+        "options": [
+          "It suppresses Rocq's kernel positivity check by introducing a trusted axiom for non-terminating recursive parsers",
+          "It removes the Z3 SMT solver resource limit (`rlimit`) so quantifier-heavy Verus proofs can run to completion",
+          "It constructively exhibits concrete inputs satisfying a function's `requires` clauses, proving the preconditions are not mutually contradictory",
+          "It validates that compiled Rust `no_std` bytecode emits zero `panic!` symbols in the final ELF text section"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In QUIC (RFC 9000), how does **connection migration** differ from classic TCP when a client switches IP addresses mid-session (e.g., Wi-Fi to cellular)?",
+        "options": [
+          "QUIC immediately tears down the UDP socket and restarts a full 3-way handshake plus fresh TLS 1.3 key exchange whenever the source IP changes",
+          "QUIC keeps the existing 4-tuple session key active while temporarily disabling AEAD header protection until the peer confirms the new cellular route",
+          "QUIC tracks connections via Connection IDs independent of the 4-tuple and runs path validation before migrating",
+          "QUIC injects an out-of-band BGP route-update notification to keep the old IPv4 address bound to the roaming client's NAT gateway"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which mandatory governance onboarding milestone occurs in Session 8 of `CHU-500` before students gain access to Semester 1 frontier labs?",
+        "options": [
+          "Filing a pre-term public vulnerability disclosure advisory with ENISA before starting Semester 1 coursework",
+          "Signing the CHU Adversarial Covenant and completing initial EU Dual-Use Regulation (EU) 2021/821 lab-scope intake screening",
+          "Registering personal student laptops directly onto the air-gapped Tartarus bare-metal instrumentation subnet",
+          "Submitting an Examination Board-approved `CHU-702` 30-ECTS thesis proposal prior to matriculating into `CHU-501`"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Using the Extended Euclidean Algorithm, compute the unique multiplicative inverse \\(17^{-1} \\bmod 43\\) as an exact integer in \\([0, 42]\\)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An intrusion detector operates on a synthetic stream with true attack prevalence \\(p = 10^{-4}\\), true-positive rate \\(\\mathrm{TPR} = 0.995\\), and false-positive rate \\(\\mathrm{FPR} = 0.005\\). Compute the Bayesian posterior probability \\(P(\\text{Attack} \\mid \\text{Alert})\\) expressed as a **percentage** rounded to 2 decimal places (e.g., enter `12.34` for `12.34%`)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the exact Shannon entropy \\(H(X) = -\\sum_{i=1}^{4} p_i \\log_2 p_i\\) (in bits, rounded to 2 decimal places) for a 4-symbol telemetry frame type distribution with probabilities \\((1/2,\\; 1/4,\\; 1/8,\\; 1/8)\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Assuming standard natural alignment on the 64-bit x86-64 System V ABI with no `#pragma pack`, compute `sizeof(struct Frame)` in exact bytes for: `struct Frame { uint8_t tag; uint32_t seq; uint16_t len; uint64_t mac; };`."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A synthetic TCP sender transmits a 1,460-byte payload segment starting at sequence number \\(S_0 = 2^{32} - 500\\). Computing modulo \\(2^{32}\\), what exact 32-bit unsigned `ACK` number does the receiver send after successfully receiving all 1,460 bytes?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under `CHU-500` clearance rules, what is the minimum passing percentage score required on **each** individual diagnostic pillar (Pillars I–IV) with zero cross-pillar compensation? Enter an exact integer percentage."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Four-Pillar Bridge Crucible: Authenticated Telemetry Frame Relay & Formal Clearance",
+    "brief": "Construct, formally verify, fault-diagnose, and harden the complete `CHU-500` **Four-Pillar Bridge Crucible** inside an isolated local or synthetic Tartarus/Foundry loopback workspace, uniting all four M.Sc. FCAD diagnostic pillars under strict defender-framed, air-gapped rules. First (`Build`), implement an **Authenticated Telemetry Frame Relay** comprising: (1) a C17 ring-buffer ingestion module wrapped by a safe Rust `no_std`-style parser across an audited `extern \"C\"` boundary enforcing canonical endian decoding and bounded slice ownership; (2) a deterministic discrete-probability Bayesian anomaly filter combining sequential posterior updating with Shannon byte-entropy scoring; (3) a local loopback TCP/TLS 1.3 transport relay capturing deterministic packet traces; and (4) formal safety specifications in Rocq 9.3.0 (proving round-trip header bijectivity) and Verus (proving zero out-of-bounds reads and state-machine monotonicity). Second (`Prove`), demonstrate clean `Miri` (Tree Borrows) and `ASan`/`UBSan` execution, derive the base-rate precision bound proving why multi-frame updating is required at \\(p = 10^{-3}\\), verify finite-state rejection of malformed frames, and include a non-vacuity witness lemma with zero proof placeholders. Third (`Break`), reproduce four controlled synthetic faults on isolated loopback fixtures: an FFI mutable-aliasing defect, Bayesian prior/normalization drift, a protocol downgrade / sequence desync visible in `pcap`, and a vacuous Verus precondition hiding a runtime truncation panic. Fourth (`Defend`), patch all four defects cleanly and verify regression tests. Finally (`Litigate`), write a concise Adversarial Covenant containment attestation and root-cause verification memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/ffi_relay.rs",
+      "src/bayes_filter.py",
+      "proofs/frame_spec.v",
+      "tests/test_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean four-pillar FFI relay, Bayesian filter, loopback TLS/TCP harness, and initial Rocq/Verus specs",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Miri/ASan cleanliness, exact Bayesian base-rate derivation, and zero-stub non-vacuous formal proofs",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: deterministic reproduction and diagnosis of all four synthetic cross-pillar faults",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: minimal verified remediations passing full regression and sequence/pinning checks",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Adversarial Covenant containment attestation and rigorous specification-vs-testing analysis",
+        "weight": 10
+      }
+    ]
+  }
+}

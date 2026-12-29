@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F3",
+  "title": "Cyber Insurance & Supply-Chain Shocks",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-f/chu-6f3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why can a standard 5x5 ordinal risk matrix assign a higher color rating to a threat with a lower annualized expected loss, as argued by Hubbard and Cox?",
+      "options": [
+        "Matrix cells average the likelihood and impact scores",
+        "Ordinal bins compress very different magnitudes together so ranks can invert expected losses",
+        "Rank inversion arises only when analysts use more than five rating levels for either axis",
+        "Matrices overstate rare events because probabilities below one percent are rounded up to the lowest bin"
+      ],
+      "answer": 1,
+      "explanation": "Rank-based scoring discards magnitude information, so a frequent small loss and a rare large loss can land in cells whose order disagrees with their expected losses. Loss exceedance curves keep the quantitative information."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In a loss exceedance curve (LEC) framework, what does the vertical axis show at a loss level x?",
+      "options": [
+        "The probability that the annual loss equals x exactly in a given year",
+        "The expected loss conditional on the loss being below x in a given year",
+        "The cumulative probability that the annual loss is at most x in a given year",
+        "The probability that the annual loss is greater than or equal to x"
+      ],
+      "answer": 3,
+      "explanation": "An LEC plots exceedance probability against loss size. Inherent, residual, and risk-tolerance curves can be overlaid to show where controls and transfer must act."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is Expected Shortfall preferred to Value-at-Risk for heavy-tailed, correlated cyber catastrophes?",
+      "options": [
+        "VaR is coherent while ES violates sub-additivity under heavy tails",
+        "ES equals the VaR at the same confidence level for any heavy-tailed distribution",
+        "ES is coherent and averages the tail beyond the quantile",
+        "ES ignores losses beyond the quantile while VaR averages them across the whole tail"
+      ],
+      "answer": 2,
+      "explanation": "Coherence requires sub-additivity, so diversification never appears to increase risk. VaR can violate that property under heavy tails and says nothing about how bad the tail is."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Two insurers write 500 policies each with the same marginal loss distribution. Insurer A insures diverse technology stacks while Insurer B insures 500 firms on the same cloud platform. Which statement is correct?",
+      "options": [
+        "Insurer B has strong tail dependence through the shared vendor",
+        "Insurer A has stronger tail dependence because diverse stacks create more shared exposures",
+        "Both insurers have equal tail risk because identical marginals fix the aggregate loss distribution",
+        "Neither insurer is exposed to tail dependence because policies are written independently"
+      ],
+      "answer": 0,
+      "explanation": "Identical marginals can hide very different joint behavior. Shared-vendor concentration is a tail-dependence problem, so accumulation caps and copula-based aggregation matter."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A government proposes an insurer of last resort for all enterprise cyber losses above EUR 5 million. What is the main moral-hazard concern?",
+      "options": [
+        "Insurers may under-price risk because the backstop removes the need to hold capital",
+        "Firms may over-insure because the backstop makes premiums for primary layers more expensive",
+        "Firms may under-invest unless the backstop requires baseline controls",
+        "Regulators lose the ability to compare insurers because backstop payouts hide loss ratios"
+      ],
+      "answer": 2,
+      "explanation": "Public backstops improve capacity but can dilute incentives. Conditioning eligibility on verified baseline controls and pricing the backstop mitigates the effect."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why did the New Jersey Appellate Division in Merck & Co. v. ACE American Insurance (May 2023) reject the insurer's hostile or warlike action exclusion for NotPetya losses?",
+      "options": [
+        "The court held that cyber operations cannot be acts of war under any wording",
+        "The exclusion was read by its armed-conflict meaning",
+        "The court found the attack was not attributable to a State and so excluded the exclusion",
+        "The court held that NotPetya was a non-malicious software failure and not an attack"
+      ],
+      "answer": 1,
+      "explanation": "The court applied contra proferentem style reading and the traditional understanding of the exclusion. The market responded with explicit state-backed cyber operation exclusions such as the Lloyd's Market Association clauses."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What gap can arise under a state-backed cyber operation exclusion that relies on government attribution, such as the LMA5567A family?",
+      "options": [
+        "Attribution may be late or contested and bystander damage may be excluded",
+        "Attribution is always available within 30 days",
+        "Bystanders are always covered because exclusions apply only to targeted systems",
+        "The exclusion applies only if the insured is itself a government contractor"
+      ],
+      "answer": 0,
+      "explanation": "Policyholders should negotiate attribution standards, timing, and carve-outs for systems not targeted by the state actor."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In the NIST Mayo Clinic case study of cyber supply chain risk management, what governance lesson stands out for organizations with very large supplier populations?",
+      "options": [
+        "Apply the same assurance depth to every supplier",
+        "Concentrate assurance on the few critical suppliers identified by risk tiering",
+        "Concentrate assurance on the suppliers with the largest contract value regardless of function",
+        "Rely on supplier self-attestation for all tiers and audit only after a security incident"
+      ],
+      "answer": 1,
+      "explanation": "A risk-tiered approach concentrates effort on the suppliers whose failure would cause the most harm, in line with NIST SP 800-161 Rev. 1."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why do static annual questionnaires create problems for both insurer and policyholder?",
+      "options": [
+        "They discriminate against small firms because only large firms can complete them",
+        "They reveal underwriting criteria to attackers who then tailor attacks to the policy",
+        "They are legally invalid as evidence of control state under most insurance statutes",
+        "They create adverse selection and rescission risk"
+      ],
+      "answer": 3,
+      "explanation": "Point-in-time self-reporting is easily out of date. Continuous evidence of control state narrows information asymmetry."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which statement about AI Act Annex III point 5(c) is correct for underwriting systems?",
+      "options": [
+        "It covers life and health insurance for natural persons not commercial cyber or property underwriting",
+        "It covers all insurance pricing models for natural persons and for undertakings alike",
+        "It covers only motor and property insurance sold to natural persons in the Union",
+        "It covers cyber insurance for critical entities designated under NIS2"
+      ],
+      "answer": 0,
+      "explanation": "Annex III 5(c) is limited to life and health insurance for natural persons. Commercial cyber underwriting is not covered by that specific entry."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A shared endpoint update fails and causes 72 hours of simultaneous outages across a large share of an insurer's policyholders. Which coverage question is decisive?",
+        "options": [
+          "Whether the policy contains a war exclusion that names the specific software vendor",
+          "Whether non-malicious failure is covered",
+          "Whether the outage lasted longer than the waiting period for ransomware events only",
+          "Whether the insurer can recover the loss from the vendor under subrogation first"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What does a Peaks-Over-Threshold analysis with a Generalized Pareto Distribution model?",
+        "options": [
+          "The distribution of exceedances above a high threshold",
+          "The distribution of the whole loss sample fitted with a single lognormal body",
+          "The frequency of events per year fitted by a Poisson process",
+          "The dependence between losses fitted by a Gaussian copula"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which diagnostic helps choose the threshold for a GPD tail fit?",
+        "options": [
+          "A Q-Q plot against the normal distribution of the full loss sample",
+          "A mean-excess plot and shape parameter stability",
+          "The Akaike criterion computed on the frequency model only",
+          "The sample autocorrelation of annual aggregate losses"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does the Monte Carlo aggregation need a convergence check on its standard error?",
+        "options": [
+          "Monte Carlo output is biased at small trial counts and the bias is removed by averaging",
+          "Convergence is required only for the frequency model and not for severity",
+          "Standard errors measure the model error of the GPD fit and not the simulation error",
+          "Tail estimates are unstable at small trial counts"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Under the Hubbard and Seiersen approach, what does comparing the residual LEC with the risk tolerance curve show?",
+        "options": [
+          "Whether the expected annual loss is below the premium at the mean of the distribution",
+          "Whether the inherent curve lies below the tolerance curve at the average loss",
+          "Whether insurance limits exceed the largest historical loss in the dataset",
+          "Whether residual risk lies within the stated appetite"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A CFO proposes cutting the security budget by 40 percent and buying a larger insurance tower instead. What can insurance never transfer?",
+        "options": [
+          "Only the deductible and the retained layer",
+          "Only business interruption losses caused by non-malicious failures",
+          "Management duties under NIS2 Article 20",
+          "Only fines and penalties which are always insurable under European law"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What is a sensible policyholder redline for a state-backed cyber operation exclusion?",
+        "options": [
+          "Allow the insurer to attribute the operation on the basis of its own intelligence sources",
+          "Require formal government attribution or an agreed standard with a bystander carve-out",
+          "Define state-backed broadly so that any attack using state-linked tools is excluded",
+          "Limit the carve-out to systems owned by the targeted State"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which insurer-side mechanism limits accumulation from a single vendor failure?",
+        "options": [
+          "Concentration limits reinsurance or cat bond layers and monitoring of shared dependencies",
+          "Higher retentions for every policyholder regardless of vendor concentration",
+          "Annual questionnaires that ask policyholders to list their vendors",
+          "Quota share reinsurance that cedes a fixed share without limiting accumulation"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why is it a problem to compute a Value-at-Risk for a portfolio by simply adding the standalone VaR of each policy?",
+        "options": [
+          "VaR is sub-additive so the sum always overstates the portfolio value",
+          "VaR ignores the confidence level so sums of quantiles are meaningless",
+          "Standalone VaR values are only defined for normal distributions",
+          "VaR is not sub-additive so summing ignores dependence"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What does contingent business interruption cover in a supply-chain shock?",
+        "options": [
+          "Income lost from a supplier or customer disruption",
+          "Income lost from a disruption at the insured's own premises only",
+          "Costs of restoring the insured's own systems after a ransomware attack",
+          "Liability to third parties for damage caused by the insured's products"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which source supports a quantitative loss benchmark for the average cost of a breach in the United States used in the course?",
+        "options": [
+          "Verizon Data Breach Investigations Report 2022 reporting USD 4.35 million",
+          "IBM Security Cost of a Data Breach Report 2022",
+          "ENISA Threat Landscape 2022 reporting average losses for European firms",
+          "Lloyd's Systemic Risk Scenario Report on a cloud outage"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "How should an organization use Geer-style key risk indicators connected to supplier telemetry?",
+        "options": [
+          "Share indicators with industry peers as a benchmark of security maturity",
+          "Report indicators only to the insurer at renewal as part of underwriting",
+          "Tie indicators such as SBOM exposure and recovery time to board risk-appetite triggers",
+          "Replace the board risk appetite with indicators set by the security team"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What distinguishes parametric cyber cover from indemnity cover?",
+        "options": [
+          "It pays a pre-agreed amount when a trigger is met",
+          "It pays the verified loss after adjustment so basis risk is eliminated",
+          "It pays only for physical damage events so cyber triggers are excluded",
+          "It pays a pre-agreed amount but only after a court confirms the loss"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which of these is a legitimate use of copulas in the course simulator?",
+        "options": [
+          "Fitting the marginal severity distribution of each policy separately",
+          "Estimating the frequency of attacks across the whole portfolio",
+          "Modeling dependence between policyholders that share a vendor so tail co-movement appears",
+          "Calibrating the premium to the expected loss of a single policy"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why does NIST SP 800-161 Rev. 1 matter to underwriting and board governance?",
+        "options": [
+          "A catalogue of approved suppliers maintained by the US federal government",
+          "A standard for certifying the cybersecurity of cloud service providers",
+          "A structured way to assess and mitigate supply chain risk",
+          "A framework for sizing insurance limits from historical loss data"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Monte Carlo run of 100,000 simulated years produces 1,250 years in which aggregate annual loss exceeds EUR 20 million. What is the estimated exceedance probability, expressed as a percentage rounded to two decimal places?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A control reduces the annual probability of a EUR 15 million breach from 5% to 2% at an annual cost of EUR 150,000. Compute the return on mitigation, defined as (reduction in expected annual loss minus annual cost) divided by annual cost. Enter the exact number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Losses above a threshold u = 10 (EUR millions) follow a Generalized Pareto Distribution with scale beta = 4 and shape xi = 0.25, and P(X > u) = 0.10. For confidence alpha = 0.99 compute VaR = u + (beta / xi) * (((1 - alpha) / P(X > u))^(-xi) - 1) and ES = (VaR + beta - xi * u) / (1 - xi). Report the Expected Shortfall in EUR millions, rounded to two decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An insurance tower has a self-insured retention of EUR 2 million, a primary layer of EUR 10 million excess of the retention, and a first excess layer of EUR 20 million excess of EUR 12 million. A loss of EUR 37 million occurs. How much does the insured retain in total (retention plus any loss above the top of the tower), in EUR millions? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A book has 100 policies. Each policy has loss standard deviation 4 (EUR millions) and every pair has correlation 0.25. Compute the portfolio standard deviation as the square root of n*s^2 + n*(n-1)*rho*s^2, in EUR millions, rounded to two decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Cyber Loss Aggregation Simulator, Insurance Tower & Boardroom Capital Brief",
+    "brief": "Design, validate, break, harden, and defend a quantitative cyber-insurance and supply-chain shock study using only synthetic data, executed in the Prometheus Python sandbox and the Moot Court. First (Build), implement three artifacts: a Monte Carlo aggregation simulator that models frequency and severity with a Generalized Pareto tail and a copula for shared-vendor dependence; a cyber insurance tower specification covering retention, primary and excess layers, dependent business interruption, non-malicious failure cover, and a redlined state-backed operation exclusion; and a board-level key risk indicator pack fed by supplier telemetry. Second (Prove), show goodness of fit, simulation convergence, subadditivity of Expected Shortfall, optimality of the mitigation versus transfer mix, and consistency of the policy endorsements. Third (Break), run two shocks: a non-malicious faulty update hitting a large share of the book, and a contested state-backed wiper with an attribution dispute. Fourth (Defend), add concentration caps, reinsurance, conditional backstop recommendations, and clause redlines. Fifth (Litigate), argue a coverage dispute in arbitration and present capital findings to a simulated supervisory board.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/aggregation_simulator.py",
+      "src/tower_spec.yaml",
+      "src/kri_pack.py",
+      "tests/test_tail_fit_and_convergence.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: aggregation simulator, tower specification, and KRI pack",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: tail fit diagnostics, convergence, coherence, and contract consistency",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured analysis of the two shocks and their coverage consequences",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: concentration caps, risk transfer design, and clause redlines",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: coverage arbitration and board capital briefing",
+        "weight": 15
+      }
+    ]
+  }
+}

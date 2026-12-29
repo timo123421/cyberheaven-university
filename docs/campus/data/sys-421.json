@@ -1,0 +1,382 @@
+{
+  "code": "SYS-421",
+  "title": "Chaos Engineering, SRE & Cyber Resilience Operations",
+  "program": "bsc",
+  "semester": 8,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/sys-421/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What four foundational cyber-resiliency objectives define the inside-out systems engineering shift codified by **NIST SP 800-160 Volume 2, Revision 1 (*Developing Cyber-Resilient Systems*)**?",
+      "options": [
+        "Anticipate, Withstand, Recover From, and Adapt To adverse cyber conditions, stresses, attacks, or compromises",
+        "Encrypt Storage, Compress Backups, De-duplicate Block Volumes, and Archive Quarterly Snapshots",
+        "Patch Annually, Deploy Perimeter Firewalls, Store Logs Locally, and Schedule Weekly Reboots",
+        "Hide Intrusions, Ignore Transient Errors, Outsource Critical Infrastructure Recovery, and Pay Ransom Immediately to Minimize Downtime"
+      ],
+      "answer": 0,
+      "explanation": "NIST SP 800-160 Vol. 2 Rev. 1 shifts architecture beyond brittle perimeter prevention so critical missions continue functioning and recover deterministically even after active adversarial compromise."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why do many enterprise disaster-recovery plans collapse immediately during a total ransomware encryption event when engineers attempt a bare-metal cold start?",
+      "options": [
+        "Because Linux bare-metal servers cannot boot from offline signed ISO installation media and immutable WORM backup vaults automatically expire after five minutes",
+        "Because declarative Terraform and Ansible recovery scripts require live public social-media connectivity to initialize",
+        "Because immutable WORM backup vaults automatically expire and purge snapshots five minutes after creation",
+        "Hidden circular dependencies deadlock recovery (backups need IdP -> KMS -> DNS -> encrypted cluster)"
+      ],
+      "answer": 3,
+      "explanation": "Eliminating recovery deadlocks requires formally topologically sorting an acyclic bootstrap DAG (`Bare Metal -> Offline Root HSM -> Clean DNS/PKI -> Fresh IdP -> Foundry Artifact Mirror -> Verified Vault Restore -> App Cells`) and rehearsing it end-to-end."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does a **metastable failure** keep a distributed service permanently down for hours after a brief 2-minute latency spike has already resolved?",
+      "options": [
+        "Client retries, queue saturation, and cache-miss loops sustain self-inflicted overload until load shedding, retry budgets, and jitter break it",
+        "By permanently degrading server CPU transistors through thermal runaway, deleting the Kubernetes etcd binary from disk, and downgrading TLS 1.3 transport sessions",
+        "By forcing all internal service-to-service connections to downgrade from TLS 1.3 to legacy TLS 1.2 ciphers",
+        "By deleting the Kubernetes `etcd` consensus binary from local root disks immediately after the latency spike"
+      ],
+      "answer": 0,
+      "explanation": "Metastable failures are triggered by a transient shock but sustained indefinitely by internal work amplification (retry storms, timeout cascades). Adaptive concurrency limits, retry budgets, jittered exponential backoff, and graceful load shedding prevent metastable lock-in."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Google Site Reliability Engineering (Murphy, Beyer, Jones, and Petoff, 2016), if a production payments API has exhausted 95% of its 30-day error budget due to an outage, and an actively exploited critical RCE vulnerability drops 48 hours later, how should error-budget governance handle the emergency security patch?",
+      "options": [
+        "Block the actively exploited critical RCE security patch until next month's 30-day availability error budget resets, or delete the SLO monitor so dashboards stay green",
+        "Temporarily delete the SLO burn-rate alert rule so executive resilience dashboards stay green through month-end",
+        "Freeze discretionary features per policy while NEVER blocking urgent security patches—ship via canary/cell waves with safeguards",
+        "Shut down the production payments API completely for 30 days until the next monthly error-budget window resets"
+      ],
+      "answer": 2,
+      "explanation": "Error budgets govern the velocity of discretionary product features, never urgent security fixes; SRE teams use cell-based canaries and load shedding to deploy critical patches safely while containing blast radius."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "During `SYS-421`'s Week 14 Total Ransomware Cold-Start Crucible, why is blindly restoring the most recent `T - 10 min` backup snapshot dangerous compared to staging backups inside a forensic clean room?",
+      "options": [
+        "Because recent backup snapshots are always stored unencrypted in plaintext and immutable WORM storage vaults forbid restoring any snapshot older than 15 minutes",
+        "Attacker dwell time often plants stealth persistence in recent snapshots; clean-room forensic/SLSA checks prevent re-infection",
+        "Because immutable WORM vaults mechanically prevent reading any database snapshot older than fifteen minutes",
+        "Because restoring older archived backup snapshots always completes instantaneously with zero RPO data loss"
+      ],
+      "answer": 1,
+      "explanation": "Blindly restoring the newest snapshot risks immediately re-introducing attacker persistence. Clean-room staging verification catches tampered snapshots and confirms clean state before production cutover."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "According to Casey Rosenthal and Nora Jones (*Chaos Engineering*, O'Reilly, 2020), what strict discipline separates scientific **Chaos Engineering** from reckless server killing?",
+      "options": [
+        "Deleting random production databases without advance notification and disabling observability dashboards before injecting network partitions so engineers face realistic surprise",
+        "Define a measurable steady-state hypothesis, inject realistic faults in a bounded canary blast radius, and enforce instant auto-abort",
+        "Running tabletop fault-injection checklists on paper once every five years without touching staging infrastructure",
+        "Disabling observability dashboards prior to injecting network partitions so engineers cannot anticipate failures"
+      ],
+      "answer": 1,
+      "explanation": "Disciplined Chaos Engineering builds empirical confidence safely through explicit steady-state SLIs, tightly bounded blast radius, and automated abort conditions that halt experiments the moment unexpected impact appears."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In *Handbook of System Safety and Security* (Griffor, Ed., 2017), why do Bialy et al. insist that **\"Simulink models are NOT requirements\"** and advocate formal **tabular expressions** alongside **STPA** safety-security co-design?",
+      "options": [
+        "Because formal STPA control-loop analysis removes any technical need for cryptographic authentication across OT networks",
+        "Because modern safety-critical industrial controllers rely purely on mechanical relays without embedded software",
+        "Models are designs, not requirements; tabular specs check completeness/consistency, and STPA flags unsafe security-induced hazards",
+        "Because graphical simulation environments cannot model physical control dynamics and formal STPA analysis eliminates the need for cryptographic network authentication in CPS"
+      ],
+      "answer": 2,
+      "explanation": "Separating verifiable tabular requirements from design models and analyzing control loops via STPA catches dangerous collisions where an automated security action (e.g., aggressive host quarantine) disrupts physical or operational safety."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In *Handbook of System Safety and Security* (Ch. 4, Sonalker & Griffor), why must defenders of fault-tolerant cyber-physical systems model **Adaptive, Online (`AO`) adversaries** rather than single-packet random faults?",
+      "options": [
+        "Because Adaptive Online adversaries always transmit unencrypted source-IP beacons across isolated OT subnets",
+        "Because modeling independent single-packet hardware faults is prohibited under European critical-infrastructure law",
+        "Because random hardware faults never occur in industrial deployments and Adaptive Online adversaries always broadcast unencrypted source signatures across isolated subnets",
+        "Closed-loop fault tolerance masks isolated errors, while an AO adversary observes feedback and chains multi-step perturbations"
+      ],
+      "answer": 3,
+      "explanation": "Classical reliability engineering assumes independent random faults; adversarial resilience must anticipate intelligent multi-step attacks exploiting correlated weights across connected subsystems (`R = sum(e_i * w_i)`)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How did the **October 2021 Facebook global outage** (cited in OECD DNS Security Paper No. 331) illustrate the tight operational coupling between routing control planes, DNS reachability, and out-of-band management?",
+      "options": [
+        "A routing change withdrew BGP prefixes for authoritative DNS, severing global DNS and isolating in-band recovery tools",
+        "A severe geomagnetic solar flare simultaneously corrupted NVMe firmware across every backbone router worldwide",
+        "An upstream compiler optimization defect disabled TCP port 443 across global enterprise TLS termination proxies",
+        "An open-source compiler bug disabled TCP port 443 across global consumer browsers while a single expired TLS leaf certificate crashed all twelve DNS root server clusters"
+      ],
+      "answer": 0,
+      "explanation": "BGP withdrawal of authoritative DNS plus shared-fate dependence of internal management tools on production routing demonstrates why `SYS-421` enforces decoupled OOB recovery planes and automated rollback guardrails."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does `SYS-421` enforce humane 24/7 crisis shift rotations (such as 8-hour overlapping handovers and Aegis Commons' protected 7-hour rest cycles) during multi-day ransomware rebuilds rather than 16-hour \"hero\" marathons?",
+      "options": [
+        "Because EU DORA explicitly prohibits regulated institutions from conducting incident recovery beyond a single 8-hour day",
+        "Because blameless postmortem guidelines legally prohibit engineering teams from working more than 8 consecutive hours or conducting weekend recovery operations under DORA",
+        "Because Tartarus bare-metal servers automatically power down after eight continuous hours of recovery operations",
+        "Severe sleep deprivation spikes catastrophic operator errors (wiping clean replicas, mis-fencing quorum) and breaks handover awareness"
+      ],
+      "answer": 3,
+      "explanation": "Operational resilience is socio-technical: structured shift handoffs, clear Incident Commander vs. Operations Lead roles, and protected sleep preserve cognitive accuracy across protracted recovery campaigns."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact topological bootstrap order breaks all circular dependencies when rebuilding an enterprise from bare metal after total synthetic ransomware encryption in `SYS-421`?",
+        "options": [
+          "Public Cloud Console -> Unverified Container Registry -> Legacy Active Directory -> Bare-Metal BIOS Re-flash",
+          "VLAN Isolation/Bare-Metal -> Offline Root HSM/PKI -> DNSSEC/NTP -> Clean IdP -> SLSA Mirror -> Forensic Vault Restore -> Degraded Cells",
+          "Production Application Cells -> Public Recursive DNS -> Primary Database -> Offline Root HSM Key Ceremony",
+          "Restore Latest Unverified Backup First -> Boot Untrusted Hypervisors -> Reuse Pre-Incident Domain Admin Passwords -> Expose Public Application Cells -> Rebuild Offline Root HSM"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "During an unannounced Week 15 live triage scenario, dashboards show sudden HTTP `503` spikes, `0%` CPU on database primaries, `100%` exhausted application connection pools, and surging TLS handshake errors immediately following an automated certificate rollout. What is the primary causal chain?",
+        "options": [
+          "The database primary CPU is saturated at 100% execution by unindexed multi-table SQL join queries",
+          "An external transatlantic subsea fiber cut caused local loopback database sockets to hang indefinitely",
+          "A silent database storage-array hardware failure corrupted primary tables, forcing TLS certificates to expire globally and saturating database CPU cores with complex SQL joins",
+          "A bad cert/trust-bundle rollout broke TLS handshakes; synchronous retries saturated app pools while leaving the DB idle"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In **Google SRE** error-budget monitoring (*The Site Reliability Workbook*, Beyer et al., 2018), why are **multi-window, multi-burn-rate alerts** superior to simple static threshold alerts (e.g., `CPU > 80%`)?",
+        "options": [
+          "They page specifically on user-impacting SLO budget burn—balancing fast acute outage alerts with low slow-burn noise",
+          "Because multi-window burn-rate monitors automatically synthesize and deploy Linux kernel security patches",
+          "Because static CPU threshold alerts violate NIST SP 800-82 Rev. 3 while multi-window burn-rate alerts automatically patch underlying kernel memory bugs without logs or traces",
+          "Because SLO burn-rate dashboards completely eliminate any need to retain structured logs or distributed traces"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How do **Chaos Engineering GameDays / Bare-Metal Cold-Start drills** complement—rather than replace—**Threat-Led Penetration Testing (TIBER-EU / DORA TLPT)**?",
+        "options": [
+          "Chaos engineering legally supersedes and replaces all intelligence-led red-team penetration testing (TIBER-EU / DORA TLPT) across regulated European financial institutions",
+          "Chaos engineering fault-injection drills apply solely to individual corporate laptops rather than distributed services",
+          "TIBER-EU red-team exercises audit physical facility badge locks exclusively without testing cyber detection",
+          "TIBER-EU tests defense against intelligence-led adversary TTPs; Chaos & Cold-Start continuously verify fault tolerance and recovery"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `SYS-421`, what is the core purpose of a **blameless engineering postmortem** following a chaos failure or live resilience incident?",
+        "options": [
+          "To replace automated Foundry regression tests and architectural fixes with formal executive apology memos",
+          "To absolve engineering teams of remediation duties, conceal systemic service outages from DORA and NIS2 regulators, and substitute apology emails for regression tests",
+          "To shield systemic operational outages from DORA and NIS2 supervisory notification clocks after recovery completes",
+          "Build psychological safety for honest causal analysis—exposing system, tooling, and runbook flaws beyond 'human error'"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does `SYS-421` intentionally sever external commercial internet-hosted LLM APIs during the Week 14–15 Total Ransomware Cold-Start Crucible despite its default Tier 1 designation?",
+        "options": [
+          "Because Ansible playbooks and Terraform providers refuse to execute while connected to commercial AI endpoints and external LLM use is outlawed throughout Semester 8",
+          "Because commercial cloud LLM endpoints are statutorily outlawed across every Semester 8 B.Sc. engineering unit",
+          "To simulate total external outage and prove bare-metal recovery using offline docs, local IaC kits, and human mastery alone",
+          "To prevent incident responders from consulting local offline Linux manual pages during recovery drills"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What architectural guarantee does the **OpenMETA Semantic Backplane** (Sztipanovits et al., *Handbook of System Safety and Security*, Ch. 2) provide when composing heterogeneous control, software, network, and physical plant models?",
+        "options": [
+          "Preserves cross-domain semantic safety invariants across heterogeneous models during recomposition without syntactic drift",
+          "It translates every physical plant sensor directly into signed JSON web tokens, removing the need for formal verification of embedded safety-critical controllers",
+          "It eliminates any need for formal verification or testing of safety-critical embedded controller firmware",
+          "It physically replaces deterministic IEEE 802.3 Ethernet switches with unmonitored mechanical analog relays"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In **STPA (Systems-Theoretic Process Analysis)**, which four categories classify **Unsafe Control Actions (UCAs)** that an automated security or SRE controller can commit?",
+        "options": [
+          "Spoofing identities, Tampering with logs, Repudiating transactions, Information disclosure, Denial of service, and Elevation of administrative privilege",
+          "Build Phase, Prove Phase, Break Phase, and Defend Phase of CyberHeaven University's Signature Lab",
+          "Action not provided, unsafe action provided, action too early/late/out of order, and action stopped too soon/applied too long",
+          "Confidentiality, Integrity, Availability, and Cryptographic Non-Repudiation under ISO/IEC 27001"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "During automated cloud-native incident containment (Pilkington, Fuchs, and Wake, 2022), why must SOAR/SRE isolation playbooks execute **snapshot-before-containment / isolation** rather than immediately terminating a compromised container or VM instance?",
+        "options": [
+          "Immediate termination destroys volatile RAM, ephemeral overlay filesystems, and forensic root-cause evidence",
+          "Because taking a live disk snapshot automatically scrubs stealth malware persistence from compromised volumes",
+          "Because terminating a compromised container automatically spreads active ransomware payloads into air-gapped offline HSMs and doubles commercial cloud compute billing",
+          "Because commercial cloud hyperscalers impose punitive double billing fees for terminating compromised instances"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What specific safety-boundary rule governs the Week 14 \"ransomware wipe\" inside `SYS-421`'s Tartarus laboratory?",
+        "options": [
+          "Benign non-propagating Tartarus hypervisor volume-lock/swap inside isolated pods with hardware kill-switches and rollback",
+          "The synthetic wipe executes against an external volunteer small enterprise's live production email cluster",
+          "Students compile live self-propagating ransomware binaries downloaded from public repositories and execute controlled detonation tests against volunteer SME mail servers",
+          "Students acquire live active ransomware binaries from external darknet archives to benchmark encryption speed"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When mitigating tail-latency amplification across synchronous microservice fan-outs, which two architectural techniques directly cut composite `p99` tail risk?",
+        "options": [
+          "Disabling TLS session resumption and forcing synchronous single-threaded polling",
+          "Removing all per-hop RPC timeouts, increasing synchronous fan-out depth to 100 sequential hops, and disabling TLS session resumption to force deterministic polling",
+          "Hedged requests with strict per-hop deadlines, shallow/asynchronous dependency decoupling, and graceful load shedding of non-critical branches",
+          "Running all 20 microservices on one unisolated CPU core without quotas"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `SYS-421`'s **Google SRE** capacity discipline, how is operational **toil** defined, and why does SRE cap toil strictly (e.g., `< 30%–50%` of engineering time)?",
+        "options": [
+          "Toil refers specifically to writing permanent formal TLA+ specifications, automated regression tests, and regulatory compliance filings that add durable architectural value",
+          "Manual, repetitive, automatable, tactical work scaling linearly with service size—capping it preserves engineering resilience time",
+          "Toil refers exclusively to drafting European DORA and NIS2 statutory compliance attestations for regulators",
+          "Toil measures the physical kilowatt-hour electrical power dissipated by data-center server racks under peak load"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which two empirical findings from the **WEF Global Cybersecurity Outlook 2026** and **ISC2 2026 Workforce Study** underscore the urgency of `SYS-421` operational resilience skills?",
+        "options": [
+          "Zero European public-sector bodies report cyber-resilience gaps, SecOps demand dropped to last place globally, and 99% of enterprises already pass bare-metal cold starts under 1 hour",
+          "23% of public organizations report inadequate cyber resilience, 31% express low confidence in national IR readiness, and SecOps surged from #12 to #3 (28%) in global skills demand",
+          "Over 99% of European regulated enterprises already pass unannounced bare-metal cold-start drills under one hour",
+          "Global enterprise ransomware incidents declined to near zero across Europe by the end of 2025"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In Week 7's cryptographic chaos drill, what happens if an enterprise rotates its internal root CA / SPIRE trust anchor in a single atomic step without a **dual-trust-bundle overlap window**?",
+        "options": [
+          "The revoked legacy root CA remains accepted indefinitely across mutual-TLS peers without certificate revocation",
+          "Authoritative DNSSEC records automatically proxy unencrypted mutual-TLS sessions while peer certs rotate",
+          "In-flight workloads chained to the old root fail mTLS against rotated peers, causing a self-inflicted fleet blackout",
+          "Every production microservice seamlessly upgrades its trust anchor with zero dropped sessions because DNSSEC automatically proxies unencrypted mTLS handshakes during cutover"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which three formal prerequisites in `registry/courses.yaml` feed into `SYS-421` (`Chaos Engineering, SRE & Cyber Resilience Operations`)?",
+        "options": [
+          "`FRG-351`, `FRG-412`, and `SEC-421`",
+          "`AIS-311`, `SEC-312`, and `GLP-321`",
+          "`MTH-111`, `PRG-111`, and `GLP-111`",
+          "`SYS-221`, `SYS-322`, and `SEC-411`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A user checkout request fans out synchronously to \\(20\\) independent backend microservices, each meeting its latency SLA independently with probability \\(0.99\\) (`99.0%`). Compute the probability (as a percentage rounded to 2 decimal places) that the composite checkout request hits *at least one* tail-latency miss, using \\(1 - 0.99^{20}\\)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A critical European settlement API operates under a \\(99.95\\%\\) monthly availability SLO over a \\(30\\)-day (\\(43{,}200\\)-minute) month. Compute the exact total allowed monthly downtime error budget in minutes."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Applying Little's Law (\\(L = \\lambda W\\)), an Aegis Commons telemetry pipeline sustains an arrival rate of \\(\\lambda = 250\\) events/second with mean processing time \\(W = 0.12\\) seconds. Compute the exact average number of concurrent in-flight events \\(L\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a connected-subsystem CPS risk graph (`Sonalker & Griffor`, \\(R(e_{10}) = \\sum_{i=1}^{4} e_i w_i\\)), four entry interfaces have exposures \\(e = [0.20, 0.50, 0.10, 0.40]\\) and path weights \\(w = [0.30, 0.40, 0.10, 0.20]\\). Compute the exact composite actuator risk \\(R(e_{10})\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A humane \\(24/7\\) SRE cold-start rebuild enforces \\(8\\)-hour shifts across a \\(5\\)-day (\\(120\\)-hour) recovery campaign, requiring \\(3\\) engineers on duty per shift with no engineer working more than \\(1\\) shift per \\(24\\)-hour day. Compute the exact minimum number of distinct engineers needed to staff the rotation without double-shifting."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Acyclic Bare-Metal Cold-Start Recovery & Hypothesis-Driven Chaos Resilience Simulator",
+    "brief": "Design, mathematically verify, stress-test, and document a cyber-resilient distributed service and deterministic cold-start recovery pipeline modeling `SYS-421`'s Tartarus/Aegis Commons Crucible inside an isolated local sandbox. First, build a multi-service simulation (using Python/Docker Compose or local process orchestration) implementing: (1) OpenTelemetry-style SLI and multi-window error-budget tracking, (2) graceful-degradation load shedding, retry budgets, and jittered exponential backoff defeating metastable retry storms, (3) a declarative chaos injector with measurable steady-state hypotheses and automated abort circuit breakers, and (4) a sealed acyclic cold-start bootstrap pipeline (`Tier-0 Offline HSM -> Clean DNS/PKI -> Fresh IdP -> SLSA-Verified Artifact Store -> Forensic Clean-Room Vault -> Degraded Core -> Full Service`). Second, implement a graph-acyclicity verifier proving zero circular dependencies in your bootstrap DAG, an STPA Unsafe Control Action table covering security-vs-availability collisions, and a tail-latency fan-out & Little's Law capacity sheet. Third, inject synthetic Break failures—a benign volume-lock \"total wipe\" event, a stealthily tampered `T - 10 min` backup snapshot, an expired intermediate certificate, and a 3× traffic surge. Fourth, execute timed Defend recovery proving your forensic integrity gate quarantines the tampered `T - 10` snapshot, restores clean `T - 30` state, rotates the expired intermediate via dual-bundle overlap, and sustains core SLIs under load shedding. Finally, author a blameless engineering postmortem and DORA / NIS2-Cbw operational-resilience attestation in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chaos_and_slo_engine.py",
+      "src/cold_start_bootstrap.py",
+      "manifests/bootstrap_dag.yaml",
+      "tests/test_resilience_and_traps.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible SLI/SLO burn-rate monitor, chaos controller with abort guards, and sealed cold-start scripts",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: formal acyclic bootstrap DAG check, STPA unsafe-control-action matrix, and queueing/fan-out math",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic total-wipe, tampered backup trap, expired cert, and retry-storm surge",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: clean-room forensic quarantine of tampered backup, dual-bundle cert rotation, and graceful degradation proof",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: blameless causal postmortem, humane shift-handover protocol, and DORA/NIS2 continuity dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

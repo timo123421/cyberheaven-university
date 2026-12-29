@@ -1,0 +1,383 @@
+{
+  "code": "ELC-4xx-B",
+  "title": "Technical Concentration Elective Slot II",
+  "program": "bsc",
+  "semester": 8,
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-4/elc-4xx-b/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under B.Sc. ASCE registration rules for Semester 8, what programmatic constraint governs a standard-pathway student's choice of course inside ELC-4xx-B from the canonical 12-elective bank (ELC-401 through ELC-412)?",
+      "options": [
+        "The student may select any one of the 12 registered electives only if it is strictly distinct from the elective already completed in ELC-4xx-A.",
+        "The student must select an elective exclusively from the Moot Court legal-policy lab track regardless of prior specialization.",
+        "The student must retake the exact same ELC-401..412 elective code previously completed in ELC-4xx-A at a doubled graduate research workload to certify single-topic concentration mastery.",
+        "The student may freely duplicate ELC-403 or ELC-412 twice if the Project Phoenix II advisor signs a waiver."
+      ],
+      "answer": 0,
+      "explanation": "CHU's student-information registrar programmatically enforces a strict distinctness rule so ELC-4xx-B cannot duplicate the elective already credited in ELC-4xx-A, guaranteeing zero double-counted elective credit."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What is the total Year 4 technical concentration elective credit block completed by a standard B.Sc. ASCE student across ELC-4xx-A (Semester 7) and ELC-4xx-B (Semester 8), and what is its primary 2:1 US credit-hour equivalency?",
+      "options": [
+        "4 ECTS (2.0 US CH), composed of two 2-ECTS exploratory literature mini-seminars",
+        "6 ECTS (3.0 US CH), composed of two distinct 3-ECTS electives",
+        "10 ECTS (5.0 US CH), composed of two 5-ECTS M.Sc. Universal Core modules mandatory for standard students",
+        "12 ECTS (6.0 US CH), composed of four 3-ECTS electives split evenly across Years 3 and 4"
+      ],
+      "answer": 1,
+      "explanation": "Each technical concentration slot carries 3 ECTS (1.5 US CH at 2:1), so completing ELC-4xx-A and ELC-4xx-B fulfills the exact 6 ECTS (3.0 US CH) Year 4 elective concentration requirement."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which formal prerequisite guarantees that every standard B.Sc. student entering ELC-4xx-B has completed the entire 180-ECTS Years 1–3 foundation before specializing in Semester 8?",
+      "options": [
+        "CHU-500 (M.Sc. Entry Diagnostic & Graduate Research Onboarding Assessment)",
+        "GATE-I (Qualifying Gate I: Year 1 Air-Gapped Bare-Metal & Algebra Proof Crucible)",
+        "FRG-351 (Summer Forge II: Frontier Engineering & National-Lab Attachment)",
+        "GATE-III (48-Hour Full-Stack Tartarus Crisis Crucible)"
+      ],
+      "answer": 3,
+      "explanation": "GATE-III (end of Semester 6) is the formal prerequisite for ELC-4xx-B, certifying cumulative mastery across all 180 ECTS of Years 1–3."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does the Edition v1.1 5-Year Integrated Honors Fast-Track (4+1) partition its 300 distinct ECTS across Years 1–5 so that graduates validly earn both the 240-ECTS B.Sc. ASCE and the 120-ECTS M.Sc. FCAD?",
+      "options": [
+        "210 exclusive B.Sc. ECTS across Years 1–3.5 plus 30 dual-qualified bridging ECTS and 60 exclusive M.Sc. ECTS in Year 5 (totaling 300 ECTS)",
+        "150 exclusive B.Sc. ECTS (Y1–Y3) + 90 dual-qualified Y4 ECTS + 60 exclusive M.Sc. ECTS (Y5)",
+        "180 exclusive B.Sc. ECTS (Y1–Y3) + 60 dual-qualified graduate-rigor Y4 ECTS + 60 exclusive M.Sc. ECTS (Y5)",
+        "180 exclusive B.Sc. ECTS (Y1–Y3) + 30 dual-qualified Y4 ECTS + 90 exclusive M.Sc. ECTS (Y5)"
+      ],
+      "answer": 2,
+      "explanation": "Exactly 180 + 60 = 240 ECTS satisfy the B.Sc. and 60 + 60 = 120 ECTS satisfy the M.Sc., summing to 180 + 60 + 60 = 300 distinct ECTS (saving 60 ECTS versus 360)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Inside the 60-ECTS dual-qualified Year 4 Honors Bridge, how are credits allocated across M.Sc. Universal Core, M.Sc. Track Core, and Project Phoenix?",
+      "options": [
+        "30 ECTS Universal M.Sc. Core (six 5-ECTS modules) + 15 ECTS Technical Concentration Electives + 15 ECTS Standard Undergraduate Project Phoenix",
+        "20 ECTS Universal M.Sc. Core (CHU-501..504) + 20 ECTS M.Sc. Track Core I–IV (CHU-6x1..6x4) + 20 ECTS Upgraded Honors Project Phoenix",
+        "20 ECTS Universal M.Sc. Core + 10 ECTS Cross-Track Seminars + 30 ECTS M.Sc. Thesis (CHU-702)",
+        "10 ECTS Universal M.Sc. Core + 30 ECTS M.Sc. Track Core + 20 ECTS Graduate Residency (CHU-701)"
+      ],
+      "answer": 1,
+      "explanation": "The 60-ECTS dual-qualified Year 4 Honors Bridge comprises four 5-ECTS Universal Core modules (20 ECTS), four 5-ECTS Track Core modules (20 ECTS), and the 20-ECTS Upgraded Honors Project Phoenix."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under what condition may a non-4+1 standard B.Sc. student petition the Examination Board to substitute a single 5-ECTS CHU-501..504 graduate module into ELC-4xx-B?",
+      "options": [
+        "Any Semester 8 standard B.Sc. student may freely enroll in CHU-501..504 with zero cumulative grade-average threshold provided they withdraw from FRG-421 and forfeit their GATE-IV sitting.",
+        "Students must first pass CHU-701 Graduate Residency during Summer Forge II before auditing any CHU-5xx module.",
+        "Year 3–4 cumulative average >= 82% allows petitioning to take one 5-ECTS CHU-501..504 module, logging +2 ECTS as Honors Supplement",
+        "Only students who scored below 70% on ELC-4xx-A may take a graduate remediation bridge in Semester 8."
+      ],
+      "answer": 2,
+      "explanation": "High-performing non-4+1 students with a cumulative Year 3–4 average >= 82% may petition the Exam Board to take one 5-ECTS CHU-501..504 unit in ELC-4xx-B, recording the surplus 2 ECTS as an extracurricular Honors Supplement."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which complementary pairing from the canonical 12-elective bank best eliminates cross-layer blind spots between software formal memory-safety proofs and hardware AI-accelerator microarchitectural side channels?",
+      "options": [
+        "ELC-408 (Anonymity Networks & Mixnets) paired with ELC-405 (Smart Contracts & MEV)",
+        "ELC-409 (Subsea Cables, ISP Core Defense & Anycast DDoS Engineering) paired with ELC-411 (Usable Privacy, UX Engineering & Human-Subjects)",
+        "ELC-403 (Advanced Rust Formal Verification) paired with ELC-404 (GPU, TPU & AI-Accelerator Architecture Security)",
+        "ELC-406 (Bio-Cybersecurity) paired with ELC-407 (Maritime & Rail CPS)"
+      ],
+      "answer": 2,
+      "explanation": "Pairing ELC-403 (Verus/Aeneas/Charon formal verification) with ELC-404 (GPU/TPU/AI-accelerator architecture security) exposes cross-layer tensions where formal software correctness holds while microarchitectural contention or side channels still leak secrets."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In ELC-4xx-B's harmonized institutional grading rubric, what weight is assigned to the Individual Elective Oral Defence, and what minimum Tier 0 segment is mandatory inside that 20-minute viva?",
+      "options": [
+        "25% total weight, allowing unrestricted live LLM assistance",
+        "20% total weight, including at least 8 minutes of strictly air-gapped Tier 0 technical probing",
+        "10% total weight, conducted asynchronously via recorded video",
+        "30% total weight conducted asynchronously via recorded slides with unrestricted live LLM prompting and zero air-gapped Tier 0 questioning"
+      ],
+      "answer": 1,
+      "explanation": "The Individual Elective Oral Defence carries 20% of the ELC-4xx-B grade (>= 65% floor) and requires at least 8 minutes of strictly air-gapped Tier 0 questioning to verify authentic personal authorship."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does the Litigate phase of ELC-4xx-B enforce academic integrity across concurrent Semester 8 work in ELC-4xx-A, ELC-4xx-B, and FRG-421?",
+      "options": [
+        "It merges the Git repositories and lab reports of ELC-4xx-B and FRG-421 so one identical engineering deliverable earns 17 combined ECTS while exempting the work from EU Dual-Use Reg. (EU) 2021/821 ICP screening.",
+        "It exempts ELC-4xx-B artifacts from EU Dual-Use Reg. (EU) 2021/821 ICP screening because they are academic electives.",
+        "It replaces individual oral technical defense with an anonymous peer-voted cohort grading rubric across Semester 8.",
+        "Requires non-duplication proof that ELC-4xx-B deliverables are distinct from ELC-4xx-A and FRG-421 while allowing hardening transfer."
+      ],
+      "answer": 3,
+      "explanation": "Students must build a distinct, non-overlapping technical deliverable for ELC-4xx-B and document zero credit double-counting in the Litigate phase, while cleanly demonstrating architectural transfer into FRG-421 hardening."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which credential standards carry ELC-4xx-B's verified competency tags onto a graduating B.Sc. engineer's Dual Shadow Transcript?",
+      "options": [
+        "W3C Verifiable Credentials Data Model v2.0 with BitstringStatusListEntry revocation, 1EdTech Open Badges 3.0 / CLR 2.0, and European Learning Model (ELM) / EDC alignment",
+        "Unsigned Markdown checklists stored in a personal laptop folder",
+        "Legacy X.509 email certificates lacking status-list revocation",
+        "Proprietary vendor-signed PDF transcripts stored in offline folders paired with legacy X.509 email certificates lacking privacy-preserving bitstring status-list revocation or EUDI Wallet schema alignment"
+      ],
+      "answer": 0,
+      "explanation": "CHU issues formal ELM/EDC academic records alongside cryptographically signed 1EdTech Open Badges 3.0 / CLR 2.0 portfolios built on W3C VCDM 2.0 and privacy-preserving BitstringStatusListEntry revocation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Why does CHU's Edition v1.1 curriculum require exactly 60 dual-qualified graduate-rigor ECTS in Year 4 for the 4+1 Integrated Honors Fast-Track rather than 30 overlapping ECTS?",
+        "options": [
+          "CHU's M.Sc. FCAD degree requires 150 ECTS rather than 120 ECTS under Dutch Bologna engineering accreditation rules.",
+          "Only 30 overlapping ECTS yields 330 distinct ECTS; earning 240+120 in 300 distinct ECTS mathematically requires 60 dual-qualified ECTS.",
+          "Limiting overlap to 30 ECTS would breach CHU's constitutional 18% Living Syllabus annual volatility ceiling.",
+          "Dutch NVAO accreditation statutes prohibit any 4+1 honors candidate from enrolling in more than 30 ECTS during Year 5, forcing CHU to shift 60 exclusive M.Sc. credits backward into Year 4."
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Under the 4+1 Integrated Honors Fast-Track, which exclusive Year 5 M.Sc. FCAD components remain after a student completes the 60-ECTS dual-qualified Year 4 bridge and earns the B.Sc. ASCE?",
+        "options": [
+          "Universal M.Sc. Core CHU-501..504 (20 ECTS) + Track Core I–IV CHU-6x1..6x4 (20 ECTS) + Graduate Residency CHU-701 (20 ECTS)",
+          "Track Core CHU-6x5..6x6 (10 ECTS) + Graduate Residency CHU-701 (20 ECTS) + Thesis CHU-702 (30 ECTS)",
+          "Six Cross-Track Seminars CHU-6S1..6S6 (30 ECTS) + M.Sc. Thesis / Landmark Artifact CHU-702 (30 ECTS)",
+          "ELC-4xx-A/B Electives (6 ECTS) + Project Phoenix II FRG-421 (14 ECTS) + Extended Residency CHU-701 (40 ECTS)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which pair of canonical electives from ELC-401..412 specifically combines low-level operating-system kernel/hypervisor security with open-source hardware silicon tape-out verification, and what are their exact codes?",
+        "options": [
+          "ELC-408 and ELC-410",
+          "ELC-401 and ELC-406",
+          "ELC-405 and ELC-411",
+          "ELC-402 and ELC-412"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How does ELC-4xx-B prevent graduate-level academic dilution when 60 ECTS in Year 4 count toward both the B.Sc. ASCE and M.Sc. FCAD in the 4+1 Honors pathway?",
+        "options": [
+          "It permits 4+1 students to submit identical undergraduate reports twice across both transcripts without faculty peer critique.",
+          "All 60 dual-qualified Y4 ECTS (CHU-501..504, CHU-6x1..6x4, Honors Phoenix) are examined at full M.Sc. rubric rigor plus GATE-IV.",
+          "It waives individual oral defenses and Tier 0 technical probes for 4+1 Honors candidates so they can submit identical undergraduate lab reports twice across B.Sc. and M.Sc. transcripts without penalty.",
+          "It restricts 4+1 Honors candidates strictly to Tier 0 written coursework while excluding formal verification toolchains."
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In ELC-4xx-B's harmonized assessment structure (summing to 100%), which breakdown matches the canonical slot specification?",
+        "options": [
+          "45% Elective Studio/Five-Phase Lab; 25% Synthesis or 4+1 Bridge; 20% Individual Oral Defence; 10% Seminars/Critiques",
+          "60% Project Phoenix II Hardening Transfer; 20% Anonymous Peer Grading; 20% Individual Oral Defence",
+          "50% Closed-Book Final Written Exam; 25% Selected Elective Literature Review; 15% Cohort Attendance Record; 10% Peer-Voted Presentation Score",
+          "40% Elective Studio; 30% Oral Defence; 20% Statutory Compliance Memo; 10% Weekly Reading Quizzes"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which exact three HeavenForge primary labs appear across the ELC-406 (Bio-Cybersecurity), ELC-407 (Maritime/Aviation/Rail CPS), and ELC-411 (Usable Privacy & Human-Subjects) elective offerings?",
+        "options": [
+          "Foundry only, because electives do not use domain labs",
+          "RF & Orbital and Silicon exclusively",
+          "OT/ICS, Prometheus, RF & Orbital, and Moot Court",
+          "Silicon, Tartarus, and Aegis Commons"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "During the Break phase of ELC-4xx-B, what specific adversarial failure class must students deliberately investigate beyond single-module bugs?",
+        "options": [
+          "Authorized social-engineering phishing simulations targeting external corporate finance employees over public email",
+          "Cross-layer interactions where ELC-4xx-B flaws break ELC-4xx-A or FRG-421 assumptions inside air-gapped HeavenForge testbeds",
+          "Conducting unannounced stress testing and active vulnerability probing against public European ISP core routers and third-party corporate endpoints outside HeavenForge containment boundaries",
+          "Automated syntax formatting checks verifying Markdown table alignment and bibliography indentation in course monographs"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When evaluating a 2024–2026 peer-reviewed frontier paper in Week 5 or Week 13 of ELC-4xx-B, which methodological defect would disqualify its headline benchmark from direct production reliance without independent re-testing?",
+        "options": [
+          "Using formal machine-checked invariants in Verus or Rocq 9.3.0",
+          "Including ablations against a strong classical baseline",
+          "Releasing clean-room Nix build locks, pinned dependency hashes, and open-source replication scripts alongside machine-checked Verus or Rocq 9.3.0 proof scripts validating core claims",
+          "Dataset contamination, unrealistic threat-model assumptions, or missing non-trivial baseline comparisons that mask real failure rates"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which regulatory timeline pair is accurately anchored inside ELC-4xx-B's Litigate phase and AI Policy?",
+        "options": [
+          "EU Dual-Use Reg. (EU) 2021/821 exempting all university open-source cryptographic hardware tools from ICP review",
+          "EU AI Act Annex III high-risk rules entered full force on January 1, 2025 while EU CRA CE conformity and EU Dual-Use Reg. (EU) 2021/821 ICP screening were repealed for academic institutions in 2026",
+          "Mandatory automated emotion-recognition proctoring under EU AI Act Art. 5 starting in 2027",
+          "AI Act Art. 50 (Aug 2, 2026), Omnibus Annex III (Dec 2, 2027) / Annex I (Aug 2, 2028), and CRA CE conformity (Dec 11, 2027)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the exact status of standalone 1EdTech Open Badges 3.0 under Commission Implementing Regulation (EU) 2026/1731 (July 15, 2026) and eIDAS 2.0 as reflected in CHU's Dual Shadow Transcript design?",
+        "options": [
+          "Reg. 2026/1731 references W3C VCDM for EUDI Wallet education attestations, but standalone Open Badges 3.0 are not automatic QEAAs—hence ELM/EDC + CLR 2.0.",
+          "Standalone Open Badges 3.0 permanently replace Dutch NVAO accreditation and statutory RIO degree registration.",
+          "Implementing Regulation (EU) 2026/1731 prohibits universities from issuing JSON-LD verifiable credentials.",
+          "Standalone 1EdTech Open Badges 3.0 automatically hold legally binding eIDAS 2.0 Qualified Electronic Attestation of Attributes (QEAA) status across every EU Member State, fully replacing Dutch NVAO and ELM/EDC records."
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which formal prerequisites are listed in the canonical elective table for ELC-401 (Quantum Networking, QKD & Post-Quantum Embedded Constraints)?",
+        "options": [
+          "STA-211, SEC-322, and GLP-321",
+          "SYS-111 and SYS-321 only",
+          "PRG-122 and PRG-221 only",
+          "MTH-221, SEC-221, and NET-211"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "How does ELC-4xx-B classify its Living Syllabus Frontier Layer under CHU's 18% Living Syllabus Rule, and what remains NVAO-locked?",
+        "options": [
+          "volatile_pct is 35% (strictly <= 40%), empowering Curriculum-CI to rewrite all six slot Intended Learning Outcomes and modify ECTS credit weights annually without formal NVAO notification.",
+          "volatile_pct is 0%, permanently freezing all reading lists, lab images, and elective pairings until Cohort 5 graduates in 2035.",
+          "volatile_pct is 16% (<= 18%, verified 2026-12-29), refreshing offerings, bridge maps, and credential schemas while locking the six ILOs.",
+          "volatile_pct is 25%, enabling automated Curriculum-CI scripts to modify ECTS credit weights across elective modules annually."
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under ELC-4xx-B's AI Policy, what artifact is mandatory whenever a student uses Tier 1 AI assistance for proof tactic search, fuzzing harnesses, or code scaffolding in a Tier 0/1 or Tier 1 elective?",
+        "options": [
+          "A cryptographically signed prompt/agent audit ledger bound to Git commits, paired with 100% independent human verification and an 8-minute air-gapped Tier 0 viva probe",
+          "An informal verbal estimate delivered at the end of Week 16 approximating total LLM usage hours, paired with automatic exemption from Foundry proof-checker validation whenever an agent succeeds",
+          "An external vendor certificate guaranteeing the LLM did not produce bugs",
+          "Automatic exemption from Foundry proof-checker verification whenever an AI agent reports success"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A Semester 8 student completed ELC-408 (Anonymity Networks, Mixnets & Anti-Censorship Systems) in ELC-4xx-A and wants to harden user key-backup and warning flows in their FRG-421 privacy-preserving messaging artifact. Which strictly distinct ELC-4xx-B pairing is explicitly recommended in the canonical table?",
+        "options": [
+          "FRG-351 (Summer Forge II Frontier Attachment) repeated as an elective substitution during Semester 8",
+          "ELC-406 (Bio-Cybersecurity, Genomic Privacy & Medical Device Engineering) exclusively with zero alternatives",
+          "ELC-411 (Usable Privacy, UX Engineering & Human-Subjects Research) or ELC-409 (Subsea Cables, ISP Core Defense & Anycast DDoS Engineering)",
+          "ELC-408 (Anonymity Networks, Mixnets & Anti-Censorship Systems) repeated a second time in Semester 8 with an expanded usability survey chapter covering user key-backup warnings"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Before publicly releasing an ELC-4xx-B artifact alongside Project Phoenix II (FRG-421) or Year 5 M.Sc. research, which two mandatory institutional release checks apply?",
+        "options": [
+          "Waiver of SLSA v1.2 build provenance, removal of all SPDX/CycloneDX SBOM dependency hashes, and immediate unreviewed binary upload to a public personal mirror ahead of social-media publicity",
+          "Exclusive reliance on commercial non-disclosure agreements that prohibit independent peer artifact reproduction",
+          "EU 2021/821 Dual-Use ICP screening (Nov 20, 2026 Annex I baseline) and Linux Foundation CVD verification for upstream flaws",
+          "Immediate public social-media release announcement paired with an unreviewed binary mirror upload"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "In ELC-4xx-B's 16-week operational schedule, what total student workload in hours corresponds to the 3-ECTS slot (at CHU's 28 hours per ECTS) and what weekly contact structure (L-Lab-S) is assigned?",
+        "options": [
+          "84 hours total; 1-2-0 weekly contact",
+          "140 hours total; 2-2-2 weekly contact (2 lecture, 2 lab, 2 seminar hours)",
+          "56 hours total; 0-1-0 weekly contact (independent lab study only)",
+          "112 hours total; 3-1-0 weekly contact (3 lecture hours, 1 lab hour)"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "What is the minimum cumulative percentage score (enter an integer percentage, e.g., 80 for 80%) required on Qualifying Gate II (end of Year 2) for admission to CHU's 5-Year Integrated Honors Fast-Track (4+1)?"
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A student completes both the 240-ECTS B.Sc. ASCE and the 120-ECTS M.Sc. FCAD via CHU's 5-Year Integrated Honors Fast-Track (4+1) in exactly 300 distinct ECTS. How many distinct ECTS are saved compared with taking the two degrees sequentially without dual-qualified overlap?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Using CHU's primary 2:1 ECTS-to-US-credit-hour conversion ratio, what is the exact US credit-hour (US CH) equivalency of the 300-distinct-ECTS 5-Year Integrated Honors Fast-Track (4+1)?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Inside the 60-ECTS dual-qualified Year 4 Honors Bridge, how many total 5-ECTS graduate courses (combining M.Sc. Universal Core CHU-501..504 and M.Sc. Track Core I–IV CHU-6x1..6x4) are completed alongside the 20-ECTS Upgraded Honors Project Phoenix?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "ELC-4xx-B Cross-Domain Elective Hardening & 4+1 Synthesis Studio",
+    "brief": "Complete the capstone Semester 8 Technical Concentration Elective Slot II studio inside an isolated HeavenForge laboratory workspace, demonstrating strict non-duplication from ELC-4xx-A and FRG-421 alongside concrete cross-layer security hardening. First, select either (a) a strictly distinct secondary specialty from the canonical ELC-401..412 bank paired against a distinct Semester 7 ELC-4xx-A specialty, or (b) an approved CHU-501..504 graduate bridge replication module under the 4+1 Honors (300-ECTS) rules. Build a self-contained, hermetically reproducible technical artifact in Foundry (signed Git commits, declarative lockfiles, and SLSA v1.2 provenance metadata) that addresses a concrete vulnerability or resilience gap in your second domain. Prove its primary security or empirical property with zero unproved placeholders (formal Verus/Lean 4/Rocq 9.3.0 script, calibrated statistical/side-channel test, or STPA-Sec matrix). Execute a strictly contained Break-phase cross-layer experiment in Tartarus or your assigned domain lab showing how an orthogonal failure in Specialty II can invalidate an assumption made in Specialty I or Project Phoenix II, without using live external targets or prohibited offensive payloads. Engineer and verify durable regression-gated mitigations in the Defend phase, and close in the Litigate phase with a formal non-duplication declaration, EU CRA / AI Act Omnibus / EU 2021/821 Dual-Use ICP sign-off, and Dual Shadow Transcript competency tagging (ELM/EDC + Open Badges 3.0 / CLR 2.0 on W3C VCDM 2.0).",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "artifact/repro-manifest.json",
+      "synthesis/cross-layer-bridge-memo.md",
+      "governance/non-duplication-and-icp-attestation.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Selected Elective Core Studio & Hermetic Five-Phase Artifact Depth",
+        "weight": 45
+      },
+      {
+        "criterion": "Cross-Domain Synthesis (ELC-4xx-A + B -> FRG-421) or 4+1 Bridge Rigor",
+        "weight": 25
+      },
+      {
+        "criterion": "Formal/Empirical Proof Soundness & Isolated Cross-Layer Break-Defend Rigor",
+        "weight": 20
+      },
+      {
+        "criterion": "Regulatory, Dual-Use ICP, Non-Duplication & Shadow Transcript Governance",
+        "weight": 10
+      }
+    ]
+  }
+}

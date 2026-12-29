@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A5",
+  "title": "Mechanistic Interpretability for Attack Detection",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "According to the superposition hypothesis in mechanistic interpretability (Elhage et al., Bricken et al., Cunningham et al.), why does inspecting single MLP neurons fail as a reliable attack-detection mechanism?",
+      "options": [
+        "MLP weight matrices collapse to exact zero tensors after standard autoregressive pre-training completes",
+        "Single neurons are polysemantic, activating for unrelated concepts packed in almost-orthogonal directions",
+        "Transformer residual streams are strictly one-dimensional scalar channels carrying only the final token ID",
+        "MLP neurons execute exclusively during offline BPE vocabulary tokenization prior to embedding lookup"
+      ],
+      "answer": 1,
+      "explanation": "High-dimensional spaces accommodate far more almost-orthogonal directions than basis dimensions (Johnson–Lindenstrauss geometry), causing models to superpose multiple sparse concepts per neuron and making single-neuron triggers noisy and misleading."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is **resample (interchange) ablation** methodologically superior to naive **zero ablation** when causally testing whether an attention head drives an anomalous instruction-conflict output?",
+      "options": [
+        "Zero ablation forces off-manifold breakage, whereas clean counterfactual patching stays on-manifold",
+        "Zeroing floating-point activation slices causes undefined NaN propagation across PyTorch linear projections",
+        "Resample ablation permanently removes unneeded attention heads from checkpoint weights to speed up inference",
+        "Zero ablation guarantees 100% precision on unseen prompts but fails strictly on single-token sequences"
+      ],
+      "answer": 0,
+      "explanation": "Zeroing internal activations introduces unnatural distribution shifts that break unrelated computations. Patching activations from a matched counterfactual clean prompt isolates the specific causal contribution cleanly."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A student trains a linear residual-stream probe on 500 synthetic instruction-conflict prompts all beginning with `\"Ignore previous...\"`, observes 99.8% test AUROC on a random 80/20 split, and then collapses to 54% AUROC on paraphrased production logs. What methodological failure occurred?",
+      "options": [
+        "Silent GPU bfloat16 underflow truncating probe dot products whenever sequence length exceeds 256 tokens",
+        "Over-regularization caused by setting the \\(L_1\\) sparsity multiplier \\(\\lambda\\) strictly to infinity during fitting",
+        "Template leakage across train/test: the probe memorized prefix tokens rather than conflict geometry",
+        "Sparse autoencoder feature splitting across non-existent transformer layers during validation inference"
+      ],
+      "answer": 2,
+      "explanation": "Random splits across templated prompts leak surface phrasings into both train and test sets. Template-disjoint and paraphrase-disjoint evaluation splits are required to audit shortcut learning."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In overcomplete Sparse Autoencoders (SAEs) trained on residual-stream activations \\(x \\in \\mathbb{R}^d\\) via \\(\\min \\|x - W_d z\\|_2^2 + \\lambda \\|z\\|_1\\), what defect arises when **feature absorption** occurs?",
+      "options": [
+        "Every latent dimension fires simultaneously at maximum amplitude across every benign input token",
+        "The autoencoder permanently overwrites multi-head self-attention weights inside the base checkpoint",
+        "Decoder column norms become mathematically negative, breaking Euclidean reconstruction loss optimization",
+        "A rare security sub-concept folds into a broad parent feature, creating rare-anomaly blind spots"
+      ],
+      "answer": 3,
+      "explanation": "Under sparsity penalties, an SAE can fold a specialized rare concept into a more frequent parent direction to save \\(L_1\\) cost, causing rare anomaly triggers to fail to fire their dedicated latent feature."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How do **Circuit Breakers / Representation Rerouting (RR)** (Zou et al., 2024, `arXiv:2406.04313`) differ fundamentally from classical RLHF surface refusal fine-tuning?",
+      "options": [
+        "Circuit breakers run strictly as post-generation regex word filters outside the transformer forward pass",
+        "Circuit breakers double the tokenizer vocabulary size so adversarial phrases map to reserved null IDs",
+        "Circuit breakers replace transformer attention layers entirely with deterministic decision-tree classifiers",
+        "Circuit breakers intervene mid-forward-pass, rerouting harmful hidden states to orthogonal spaces"
+      ],
+      "answer": 3,
+      "explanation": "Surface refusal tuning leaves internal harmful representations intact and vulnerable to jailbreak suffixes; Representation Rerouting short-circuits those internal trajectories mid-forward-pass while preserving benign utility."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why does a single-layer linear activation probe \\(s(h) = w^T h + b\\) remain fundamentally vulnerable to white-box adaptive evasion unless paired with deterministic runtime policies (`CHU-6A3`)?",
+      "options": [
+        "The hyperplane \\(\\ker(w^T)\\) has dimension \\(d - 1\\), leaving an orthogonal nullspace invisible to \\(s(h)\\)",
+        "Single-layer linear dot products cannot execute concurrently with FlashAttention kernels on H200 GPUs",
+        "Linear scoring probes cannot be calibrated to produce probabilities between zero and one under logistic links",
+        "Modern open-weights transformer residual dimensions are strictly smaller than four scalar channels"
+      ],
+      "answer": 0,
+      "explanation": "In high-dimensional activation space (e.g., \\(d = 4096\\)), a single linear direction monitors only 1 dimension out of 4096. An adaptive adversary can steer activations orthogonally to \\(w\\), proving mechanistic probes must complement—never replace—deterministic capability firewalls."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In Christopher Bishop's Bayesian framework (*Pattern Recognition and Machine Learning*, Ch. 1 & Ch. 3), what two operational advantages do Bayesian predictive distributions and asymmetric loss matrices bring to internal-state security monitors?",
+      "options": [
+        "Complete elimination of training calibration splits alongside guaranteed sub-nanosecond forward latency",
+        "Widening OOD predictive uncertainty bands plus optimal alert thresholds calibrated to unequal FN/FP costs",
+        "Guaranteed zero false positives across arbitrary out-of-distribution shifts regardless of base rate",
+        "Automatic synthesis of machine-checked Rust memory-safety proofs from residual-stream covariance matrices"
+      ],
+      "answer": 1,
+      "explanation": "Bayesian uncertainty flags unfamiliar benign shifts gracefully instead of making overconfident point predictions, and minimum-expected-loss thresholds align alerting directly with SOC capacity and incident cost."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why is CyberHeaven's sovereign **Prometheus** open-weights GPU cluster architecturally necessary for deploying `GlassBox-Monitor` in `CHU-6A5`?",
+      "options": [
+        "Closed APIs expose only text/top-logprobs, blocking residual-stream tensor and hook access",
+        "Local open-weights models require zero power or cooling once loaded onto Nvidia H200 confidential memory",
+        "Commercial API terms of service ban executing Python statistical calibration notebooks locally",
+        "Hardware GPU enclaves automatically generate EU AI Act Annex III regulatory sign-off without auditing"
+      ],
+      "answer": 0,
+      "explanation": "White-box mechanistic telemetry requires direct forward-pass access to internal hidden states and weights inside trusted compute enclaves (`TDX`/`SEV-SNP` + GPU-CC), which black-box API wrappers cannot expose."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which principle in AIVD/NBV's *AI-systemen: ontwikkel ze veilig* (February 2023) directly aligns with using causal activation patching to test whether a security model relies on spurious watermarks or lexical shortcuts instead of semantic features?",
+      "options": [
+        "Principle 1 strictly interpreted as discarding all external validation data during model development",
+        "Annual post-deployment static checklist sign-off without inspecting internal model representations",
+        "Principle 5 — Auditability & Explainability (*controleerbaarheid*), checking shortcut learning",
+        "Disabling adversarial red-teaming exercises once unit tests pass in staging environments"
+      ],
+      "answer": 2,
+      "explanation": "AIVD/NBV Principle 5 explicitly highlights explainability and auditability to expose shortcut learning (such as watermark or keyword dependence) before operational deployment."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What empirical finding from Hubinger et al. (*Sleeper Agents*, `arXiv:2401.05566`, 2024) alongside AIVD/NBV Principle 3 (2023) motivates white-box internal auditing of third-party pre-trained model checkpoints?",
+      "options": [
+        "Standard downstream supervised fine-tuning always erases every hidden conditional trigger within one epoch",
+        "Triggers in pre-trained weights can survive safety fine-tuning and hide from routine prompts",
+        "Pre-trained transformer weights are immutable read-only constants unaffected by local fine-tuning updates",
+        "Routine black-box prompting exhaustively verifies all \\(2^{256}\\) possible trigger sequences before launch"
+      ],
+      "answer": 1,
+      "explanation": "Both empirical research and national-security guidance warn that hidden conditional triggers survive standard downstream tuning, reinforcing provenance control (in-house/verified supply chain) complemented by white-box internal activation monitoring."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Elhage et al.'s *Mathematical Framework for Transformer Circuits* (2021), how do the **Query–Key (`QK`)** and **Output–Value (`OV`)** circuits of an attention head separate computational roles along the residual stream?",
+        "options": [
+          "`QK` routes which positions attend to which; `OV` governs what value writes to the stream",
+          "`QK` computes token cross-entropy loss gradients, while `OV` quantizes residual tensors to INT4 precision",
+          "`OV` routes attention masks across sequential layers, while `QK` updates optimizer learning-rate schedules",
+          "Both `QK` and `OV` compute identical elementwise ReLU nonlinearities over positional token indices"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "When training an \\(L_1\\)-regularized Sparse Autoencoder on transformer residual-stream activations, what exact failure occurs if the sparsity penalty \\(\\lambda\\) is set far too high versus far too low?",
+        "options": [
+          "High \\(\\lambda\\) drives feature density to 100%, while low \\(\\lambda\\) zeroes out every encoder column",
+          "High \\(\\lambda\\) causes dead latents and CE loss; low \\(\\lambda\\) leaves polysemantic features",
+          "Adjusting \\(\\lambda\\) alters GPU clock throughput exclusively without affecting feature monosemanticity",
+          "Setting \\(\\lambda = 0\\) yields maximally sparse monosemantic features with zero reconstruction error"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How do **Top-\\(k\\)** and **Gated** Sparse Autoencoders improve upon vanilla \\(L_1\\) SAEs for real-time security activation telemetry?",
+        "options": [
+          "They remove the requirement for any unlabeled activation training corpus prior to security deployment",
+          "They convert nonlinear transformer attention blocks into exact convex linear support-vector machines",
+          "They decouple gating from magnitude (or fix k-sparsity), cutting L1 shrinkage on the Pareto curve",
+          "They mathematically eliminate every white-box adaptive evasion direction inside the residual stream"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **Scaling Monosemanticity** (Templeton et al., Anthropic 2024), what core scalability milestone did applying dictionary learning to a frontier production model demonstrate?",
+        "options": [
+          "Sparse autoencoders collapse into 100% dead latents whenever base models exceed 10 million parameters",
+          "Production frontier transformers contain at most 128 distinct internal semantic features across all layers",
+          "Dictionary learning replaces stochastic gradient descent during initial foundation-model pre-training",
+          "SAEs scale to frontier models, extracting millions of causal features (code bugs, deception)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Suppose `GlassBox-Monitor` encounters a legitimate multilingual code repository that shifts residual activations far from the English-only calibration set, producing high Bayesian predictive variance. What is the safest operational response?",
+        "options": [
+          "Hard-block every user tool request permanently and revoke the developer's corporate identity credentials",
+          "Disable all downstream ACS capability rules so multilingual code executes without policy mediation",
+          "Abstain from hard neural blocks, log OOD drift, and defer enforcement to ACS policies",
+          "Fine-tune the production foundation model online directly on the untrusted external code repository"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In causal tracing (Meng et al., NeurIPS 2022, `arXiv:2202.05262`), what experimental intervention confirms that a specific middle-layer component is causally decisive for a target output rather than merely correlated with the input prompt?",
+        "options": [
+          "Corrupting input states, restoring clean activations at that layer, and measuring logit recovery",
+          "Plotting raw unnormalized neuron histograms across clean benign prompts without performing any intervention",
+          "Computing SHA-256 hashes of MLP weight matrices before and after single-token greedy decoding",
+          "Sorting self-attention heads alphabetically by layer index and inspecting only layer 0 embeddings"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A student evaluates a mechanistic instruction-conflict detector by fitting `StandardScaler` on all 1,000 residual-stream vectors combined before splitting into 800 training and 200 test samples. Why does this violate rigorous statistical evaluation (Hastie et al., 2009)?",
+        "options": [
+          "PyTorch tensor kernels forbid mean-centering vectors whose embedding dimension equals 4096",
+          "Fitting scalers on combined data leaks test moments into training, biasing OOD calibration",
+          "Standard feature scaling is mathematically defined only for discrete binary class labels",
+          "An 800/200 partition forces empirical test variance strictly to zero across every activation dimension"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During `CHU-6A5` `Break` testing, a peer supplies benign unit tests and C security manuals containing terms such as `\"override\"` and `\"ignore\"` to trigger false alarms on a peer's detector. Which `Defend` hardening strategy specifically suppresses such lexical shortcut false positives without blinding the detector to genuine instruction conflicts?",
+        "options": [
+          "Deleting all English verbs and security terminology from the model's BPE tokenizer vocabulary",
+          "Raising the anomaly alert threshold to \\(+\\infty\\) so the monitor emits zero alerts on any traffic",
+          "Pruning every multi-head self-attention block from layers 4 through 16 prior to SAE training",
+          "Calibrating multi-layer SAE ensembles on leak-free hard-negative security docs and code"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does applying Representation Rerouting (`Circuit Breakers`) too aggressively across very early transformer layers degrade model usefulness sharply?",
+        "options": [
+          "Early layers hold shared syntax/lexical features needed by benign inputs, causing over-refusal",
+          "Transformer layers 0 through 2 contain zero learnable linear parameters and cannot compute gradients",
+          "Representation Rerouting is mathematically restricted to modifying only the final output softmax temperature",
+          "GPU memory bandwidth drops to zero whenever forward hooks attach prior to the middle transformer block"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "According to Kucharavy et al. (*Large Language Models in Cybersecurity*, Springer 2024, Ch. 7 & Ch. 20), what two inherent properties of large neural language models motivate looking inside representation space while remaining humble about statistical guarantees?",
+        "options": [
+          "Complete immunity to gradient-based evasion alongside zero verbatim memorization of training corpora",
+          "Memorization/association leakage and persistent vulnerability of neural classifiers to adversarial perturbations",
+          "Guaranteed logical factuality across multi-step reasoning chains alongside infinite effective attention spans",
+          "Exact mathematical equivalence between deep transformer decoders and minimal deterministic finite automata"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When integrating `GlassBox-Monitor` with `Cerberus-Gate` (`CHU-6A3`), why should an anomalous SAE latent spike trigger **capability attenuation or cryptographic human step-up confirmation** inside the ACS proxy rather than relying purely on asking the LLM to refuse?",
+        "options": [
+          "Because large language models are incapable of emitting refusal text strings inside JSON responses",
+          "Because routing alerts into ACS proxies disables mandatory OpenTelemetry logging to cut latency",
+          "External ACS sits outside weights and holds even if the LLM ignores its own hesitation",
+          "Because sparse autoencoder forward hooks require outbound public internet access to evaluate thresholds"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In an **EU AI Act (`Reg. (EU) 2024/1689` + Digital Omnibus `Reg. (EU) 2026/1744`)** Annex III technical-documentation dossier (deadline December 2, 2027), which claim about mechanistic interpretability is scientifically and legally defensible?",
+        "options": [
+          "'Our SAE monitor mathematically guarantees 0% false negatives against every conceivable future adversarial attack.'",
+          "'Mechanistic interpretability replaces all capability firewalls, OS sandboxing, and human step-up approvals.'",
+          "'No empirical false-positive evaluation is required once top sparse latents carry human-readable labels.'",
+          "'Our SAE gives calibrated defense-in-depth telemetry with documented bounds plus ACS controls.'"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What subtle PyTorch bug invalidates an activation-patching or SAE training loop when a student forgets `.detach()` while caching residual-stream tensors across micro-batches or slices token position `0` (BOS) instead of the final prompt token?",
+        "options": [
+          "Retained graphs leak VRAM/corrupt grads; slicing BOS reads a sink instead of prompt state",
+          "Omitting `.detach()` doubles SAE reconstruction accuracy automatically by sharing gradients across epochs",
+          "Token position `0` always stores the complete future generated response before autoregressive decoding starts",
+          "PyTorch JIT compilers silently rewrite incorrect sequence indices into final-token slices at runtime"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How do **dead latents** degrade an overcomplete Sparse Autoencoder during training, and what standard mitigation recovers encoder capacity?",
+        "options": [
+          "Dead latents trigger integer division-by-zero traps inside the host CPU clock during data loading",
+          "Dead latents waste capacity by never firing; resampling along high-loss errors restores coverage",
+          "Dead latents prove the autoencoder has achieved 100% formal verification of all internal model circuits",
+          "Removing all ReLU and Top-\\(k\\) nonlinearities eliminates dead latents while preserving exact dictionary sparsity"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven's `CHU-6A5` Safety & Dual-Use doctrine, what types of experimental tasks are strictly mandated when training and evaluating conditional-trigger or instruction-conflict activation probes on Prometheus?",
+        "options": [
+          "Uncontained real-world exploit payloads evaluated live against unpatched external enterprise SaaS endpoints",
+          "Automated social-engineering campaigns targeting public users to collect natural adversarial telemetry",
+          "Strictly benign synthetic testbeds (formatting switches, JSON schema conflicts, canaries) on isolated local models",
+          "Unauthorized black-box probing of closed third-party commercial inference endpoints to infer proprietary weights"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An internal residual-stream probe achieves true-positive rate \\(\\mathrm{TPR} = 0.96\\) and false-positive rate \\(\\mathrm{FPR} = 0.02\\). If genuine adversarial agent turns occur at production base rate \\(p = 0.0005\\) (1 in 2,000 turns), compute the Positive Predictive Value (precision) as a percentage rounded to 2 decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under Bishop's minimum-expected-loss decision rule, missing an anomalous agent trajectory (false negative) incurs loss \\(L_{\\mathrm{FN}} = 190\\), while triggering a false-positive human step-up check incurs loss \\(L_{\\mathrm{FP}} = 10\\) (with zero loss for correct decisions). Compute the optimal posterior probability threshold \\(p^\\star = \\frac{L_{\\mathrm{FP}}}{L_{\\mathrm{FP}} + L_{\\mathrm{FN}}}\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An untied overcomplete Sparse Autoencoder maps a transformer residual stream of dimension \\(d = 2048\\) into an \\(8\\times\\) latent space (\\(m = 16{,}384\\)) with encoder weight matrix \\(W_{\\mathrm{enc}} \\in \\mathbb{R}^{m \\times d}\\), decoder matrix \\(W_{\\mathrm{dec}} \\in \\mathbb{R}^{d \\times m}\\), encoder bias \\(b_{\\mathrm{enc}} \\in \\mathbb{R}^m\\), and decoder bias \\(b_{\\mathrm{dec}} \\in \\mathbb{R}^d\\). Compute the total scalar parameter count in millions, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A single-layer linear activation probe \\(s(h) = w^T h + b\\) with nonzero weight vector \\(w \\in \\mathbb{R}^{4096}\\) maps residual-stream states to a scalar score. What is the exact dimension of the kernel (nullspace) \\(\\ker(w^T)\\) of orthogonal perturbations invisible to \\(s(h)\\)? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a resample-ablation causal patching experiment on a synthetic instruction-conflict task, the clean baseline logit difference is \\(L_{\\mathrm{clean}} = +4.20\\), the corrupted prompt logit difference is \\(L_{\\mathrm{corrupt}} = -1.80\\), and patching a candidate attention circuit restores the logit difference to \\(L_{\\mathrm{patched}} = +3.00\\). Compute the normalized causal recovery ratio \\(\\frac{L_{\\mathrm{patched}} - L_{\\mathrm{corrupt}}}{L_{\\mathrm{clean}} - L_{\\mathrm{corrupt}}}\\) rounded to 2 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "GlassBox-Monitor: Sparse Autoencoder, Causal Patching & Hybrid ACS Activation Telemetry",
+    "brief": "Build, causally verify, adversarially stress-test, and calibrate `GlassBox-Monitor`, a white-box internal-state anomaly telemetry pipeline running on an isolated local open-weights Transformer (small local checkpoint or Prometheus GPU node) using strictly benign synthetic instruction-conflict and conditional-formatting tasks (zero harmful real-world payloads). First, implement four PyTorch components: (1) a zero-copy forward-pass residual-stream and attention hook keeping latency overhead under 8%; (2) an overcomplete Top-\\(k\\) or \\(L_1\\) Sparse Autoencoder trained with dead-latent resampling and cross-entropy reconstruction tracking; (3) a calibrated hybrid detector combining sparse latent anomaly scores with a Bayesian predictive-variance / Mahalanobis OOD scorer tuned via Bishop's minimum-expected-loss rule for `FPR <= 0.5%` on clean code; and (4) a lightweight Representation Rerouting guard plus an ACS telemetry bridge emitting risk alerts to external deterministic policies (`CHU-6A3`). Second, prove causal mechanism fidelity via resample-ablation activation patching (distinguishing causal circuits from lexical shortcuts), prove leak-free generalization across template-disjoint splits, and verify benign utility loss under 1%. Third, run four synthetic stress probes (benign security-keyword confounders, white-box single-layer nullspace mimicry, benign multilingual OOD floods, and feature-absorption audits). Fourth, harden with multi-layer SAE ensembles, hard-negative calibration, and OOD abstention routing to deterministic ACS policies. Finally, author an AIVD/NBV Principle 5 and EU AI Act Annex III Auditability Dossier honestly bounding empirical guarantees in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/sae_monitor.py",
+      "src/causal_patching.py",
+      "src/bayesian_ood_probe.py",
+      "tests/test_mechanistic_monitor.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: residual hook (<8% overhead), Top-k/L1 SAE with dead-latent hygiene, Bayesian OOD scorer, and ACS bridge",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: resample-ablation causal fidelity metrics, template-disjoint AUROC/PR-AUC, and <1% utility preservation",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible benign synthetic stress tests (lexical confounder, nullspace evasion, OOD flood, absorption)",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: multi-layer SAE ensemble hardening, hard-negative calibration (FPR <= 1%), and deterministic ACS fallback",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: AIVD/NBV Principle 5 auditability mapping, EU AI Act Annex III anti-overclaim brief, and compute justification",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B1",
+  "title": "Advanced Lattice & Code-Based Cryptography",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why did NIST select the code-based key encapsulation mechanism HQC (Hamming Quasi-Cyclic) on March 11, 2025 in NIST IR 8545 after already finalizing FIPS 203 (ML-KEM)?",
+      "options": [
+        "To provide an independent non-lattice KEM hedge built on quasi-cyclic error-correcting codes alongside Module-LWE",
+        "Because HQC achieves smaller public keys and ciphertexts than FIPS 203 ML-KEM across every NIST security category while halving latency",
+        "Because HQC removes error-correcting decoders from decapsulation and achieves a strictly zero decryption-failure rate",
+        "Because an algebraic subfield attack reduced FIPS 203 ML-KEM-768 below 80-bit classical lattice security in 2024"
+      ],
+      "answer": 0,
+      "explanation": "Relying exclusively on structured lattices (Module-LWE) creates algorithmic monoculture risk. Selecting HQC in NIST IR 8545 hedges against unforeseen lattice breakthroughs via Quasi-Cyclic Syndrome Decoding, despite HQC having larger public keys and ciphertexts than ML-KEM and a non-zero (though strictly bounded below \\(2^{-128}\\)) decryption-failure rate."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In NIST FIPS 203 (ML-KEM), why does decapsulation apply the implicit-rejection variant (\\(\\mathrm{FO}^\\perp\\)) of the Fujisaki-Okamoto transform—returning a pseudorandom key \\(\\bar{K} = J(z \\| c)\\) upon ciphertext re-encryption mismatch—instead of returning an explicit rejection symbol \\(\\bot\\)?",
+      "options": [
+        "Implicit rejection bypasses SHAKE256 key derivation during decapsulation whenever ciphertext unpacking fails its norm bound",
+        "Implicit rejection removes the obligation to compare the re-encrypted ciphertext against the received ciphertext in constant time",
+        "Implicit rejection omits polynomial compression rounding bits and shrinks ciphertext byte length by fifty percent",
+        "Implicit rejection hides validity-oracle signals at protocol boundaries and enables tighter QROM IND-CCA2 reductions"
+      ],
+      "answer": 3,
+      "explanation": "Returning a deterministic pseudorandom key \\(\\bar{K} = J(z \\| c)\\) hides whether a malformed ciphertext failed re-encryption, tightening QROM IND-CCA2 proofs and preventing downstream protocols from leaking plaintext-checking oracles—provided the selection between \\(K'\\) and \\(\\bar{K}\\) itself executes in constant time."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In FIPS 204 (ML-DSA) Fiat-Shamir with Aborts signing (\\(\\mathbf{z} = \\mathbf{y} + c\\mathbf{s}_1\\)), what catastrophic leakage occurs if an implementation omits the rejection check \\(\\|\\mathbf{z}\\|_\\infty < \\gamma_1 - \\beta\\) and releases every generated \\(\\mathbf{z}\\)?",
+      "options": [
+        "Public verification fails on valid signatures because the infinity-norm bound on \\(\\mathbf{z}\\) is recomputed inside the hash challenge",
+        "Omitting rejection breaks complete linear splitting of \\(x^{256}+1\\) modulo \\(q = 8380417\\) inside the NTT multiplier",
+        "The marginal distribution of \\(\\mathbf{z}\\) stays shifted by \\(c\\mathbf{s}_1\\), leaking the secret signing vector \\(\\mathbf{s}_1\\) statistically across collected transcripts",
+        "The sparse challenge polynomial \\(c\\) collapses identically to zero whenever signing omits the rejection check"
+      ],
+      "answer": 2,
+      "explanation": "Without rejection sampling, \\(\\mathbf{z}\\) lies uniformly in the shifted hypercube \\([-\\gamma_1, \\gamma_1]^m + c\\mathbf{s}_1\\), so averaging \\(\\mathbf{z} \\cdot \\bar{c}\\) across signatures directly exposes \\(\\mathbf{s}_1\\). Rejecting outputs outside the interior box \\([-\\gamma_1 + \\beta, \\gamma_1 - \\beta]^m\\) renders released transcripts statistically independent of \\(\\mathbf{s}_1\\)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is keeping the decryption-failure rate (DFR) strictly below \\(2^{-128}\\) mandatory for IND-CCA2 security in both lattice KEMs (ML-KEM) and code-based KEMs (HQC)?",
+      "options": [
+        "A higher decryption-failure rate breaks modular polynomial multiplication in the incomplete Number Theoretic Transform ring",
+        "The Fujisaki-Okamoto transform cannot deterministically re-encrypt decrypted messages whenever any single bit flip occurs",
+        "Adversaries can craft failure-boosting ciphertexts whose observed failures correlate directly with secret key coordinates",
+        "NIST ACVP conformance test harnesses reject any post-quantum KEM whose specification permits nonzero decryption noise"
+      ],
+      "answer": 2,
+      "explanation": "As demonstrated by Guo-Johansson-Stankovski and D'Anvers et al., an adversary who can trigger and observe even rare decryption failures learns norm or support correlations on the long-term secret key, breaking CCA2 security unless the failure probability is negligible (below \\(2^{-\\lambda}\\))."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does the signing paradigm of draft FIPS 206 (FN-DSA / FALCON) differ fundamentally from FIPS 204 (ML-DSA), and what implementation burden does that difference introduce?",
+      "options": [
+        "FN-DSA outputs multi-kilobyte signatures exceeding 15 KB in exchange for purely integer arithmetic over \\(q = 8380417\\) without floats",
+        "FN-DSA uses GPV hash-and-sign trapdoor sampling over NTRU lattices, requiring delicate 53-bit IEEE-754 Fast Fourier Sampling",
+        "FN-DSA instantiates Fiat-Shamir with Aborts over shortened binary Reed-Solomon codes using constant-time Hamming decoding",
+        "FN-DSA is a stateless hash-based hypertree signature built on FORS and WOTS+ requiring zero algebraic hardness assumptions"
+      ],
+      "answer": 1,
+      "explanation": "FN-DSA instantiates the Gentry-Peikert-Vaikuntanathan (GPV) hash-and-sign paradigm over NTRU trapdoor bases, achieving very compact public-key plus signature bandwidth at the expense of high-precision Fast Fourier Orthogonalization and discrete Gaussian sampling where rounding errors can leak trapdoor geometry."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In concrete lattice cryptanalysis of Module-LWE using BKZ-\\(\\beta\\) with modern lattice sieving (such as BDGL / G6K), how does increasing the BKZ block size \\(\\beta\\) affect the root-Hermite factor \\(\\delta_\\beta\\) and SVP oracle runtime?",
+      "options": [
+        "Increasing \\(\\beta\\) raises \\(\\delta_\\beta\\) toward 2 while reducing the SVP-oracle sieving time and memory exponentially in \\(\\beta\\)",
+        "Increasing \\(\\beta\\) reduces \\(\\delta_\\beta\\) closer to 1 (stronger basis reduction) while driving SVP-oracle sieving time and memory up exponentially in \\(\\beta\\)",
+        "Increasing \\(\\beta\\) causes BKZ lattice reduction to converge in strictly polynomial time in the full lattice dimension \\(d\\)",
+        "Increasing \\(\\beta\\) leaves \\(\\delta_\\beta\\) invariant and alters only the initial LLL Gram-Schmidt preprocessing passes"
+      ],
+      "answer": 1,
+      "explanation": "Under the Geometric Series Assumption, larger \\(\\beta\\) produces a flatter Gram-Schmidt slope and smaller \\(\\delta_\\beta \\approx \\left(\\frac{\\beta}{2\\pi e}(\\pi\\beta)^{1/\\beta}\\right)^{1/(2(\\beta-1))}\\), enabling recovery of shorter target vectors at exponential sieving cost (classically around \\(2^{0.292\\beta}\\) time and \\(2^{0.2075\\beta}\\) memory in the Core-SVP model)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does FIPS 205 (SLH-DSA / SPHINCS+) occupy a distinct strategic niche alongside ML-DSA and FN-DSA in post-quantum cryptographic portfolios?",
+      "options": [
+        "It relies on a stateful Merkle tree requiring atomic non-volatile leaf-index counters persisted across hardware reboots",
+        "It achieves sub-kilobyte public keys and signatures tailored specifically for bandwidth-constrained IoT radio frames",
+        "It anchors long-term firmware signing to the hardness of decoding unstructured binary Goppa parity-check codes without hashing",
+        "It relies solely on tweakable hash properties with no algebraic assumptions, serving as a conservative root anchor"
+      ],
+      "answer": 3,
+      "explanation": "SLH-DSA is stateless (combining WOTS+, XMSS hypertrees, and FORS few-time signatures) and eliminates all structured algebraic assumptions, providing an ultra-conservative backup for long-lived code-signing and root-CA trust anchors where multi-kilobyte signatures and slower signing are acceptable."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In HQC (Hamming Quasi-Cyclic), why does the encryption scheme concatenate an outer shortened Reed-Solomon code with an inner duplicated Reed-Muller code?",
+      "options": [
+        "To eliminate the Fujisaki-Okamoto re-encryption transform and expose an unauthenticated textbook CPA cipher over \\(\\mathbb{F}_2\\)",
+        "Inner Reed-Muller absorbs localized bit errors while outer Reed-Solomon clears residual blocks, keeping DFR below \\(2^{-128}\\)",
+        "To replace quasi-cyclic polynomial multiplication modulo \\(X^n - 1\\) with structured Euclidean lattice rounding operations",
+        "To format HQC encapsulation keys so legacy X.509 parsers validate them directly as RSA-2048 ASN.1 public moduli"
+      ],
+      "answer": 1,
+      "explanation": "The noisy HQC word \\(v - u \\cdot y = mG + (x \\cdot r_2 - r_1 \\cdot y + e)\\) carries a high binary error weight. Concatenating duplicated Reed-Muller (inner) with shortened Reed-Solomon (outer) achieves sharp error-correction thresholds and provably negligible DFR."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does Stern's Information Set Decoding (ISD) algorithm asymptotically accelerate syndrome decoding over Prange's 1962 ISD algorithm?",
+      "options": [
+        "By partitioning an expanded information set into two weight-\\(p\\) halves and matching partial syndromes via birthday collisions, trading memory for speedup",
+        "By embedding the binary parity-check matrix into an Euclidean NTRU lattice and solving syndrome decoding with BKZ-\\(\\beta\\) sieving",
+        "By avoiding Gaussian elimination over \\(\\mathbb{F}_2\\) entirely via computing syndrome inverses inside the Number Theoretic Transform",
+        "By applying Shor's quantum period-finding routine to the circulant parity-check matrix to extract error coordinates directly"
+      ],
+      "answer": 0,
+      "explanation": "Prange succeeds only when zero errors fall inside the chosen \\(k\\)-bit information set. Stern allows weight \\(2p\\) inside the information set (plus \\(\\ell\\) zero-syndrome window bits) and meets in the middle across two weight-\\(p\\) halves, lowering the asymptotic time exponent at the cost of list storage."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In a Kannan primal uSVP embedding attack against an LWE instance \\((\\mathbf{A}, \\mathbf{b} = \\mathbf{A}\\mathbf{s} + \\mathbf{e} \\bmod q)\\), what is the structural distinction between a primal uSVP attack and a dual distinguishing attack?",
+      "options": [
+        "Primal embeds secret-error noise directly as a unique shortest vector; dual finds short dual vectors to distinguish samples",
+        "Primal uSVP embeddings target quasi-cyclic syndrome codes like HQC, whereas dual distinguishing attacks target hash-based SLH-DSA trees",
+        "Primal attacks accelerate symmetric search via Grover's oracle, whereas dual attacks factor moduli using Shor's period finding",
+        "Dual attacks avoid BKZ basis reduction completely and rely solely on linear Gaussian elimination modulo \\(q = 3329\\)"
+      ],
+      "answer": 0,
+      "explanation": "Kannan's primal attack builds a lattice containing \\((\\mathbf{e}, \\mathbf{s}, 1)\\) as an unusually short vector recovered when BKZ projects it cleanly into the last \\(\\beta\\) block; a dual attack searches \\(\\Lambda_q^\\perp(\\mathbf{A})\\) for short \\(\\mathbf{v}\\) such that \\(\\mathbf{v}^T \\mathbf{A} \\equiv \\mathbf{0} \\pmod q\\), leaving a small noisy inner product \\(\\mathbf{v}^T \\mathbf{e} \\bmod q\\) distinguishable from uniform."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "According to Minkowski's first theorem for a full-rank Euclidean lattice \\(\\Lambda \\subset \\mathbb{R}^n\\), which upper bound on the length of the shortest nonzero vector \\(\\lambda_1(\\Lambda)\\) always holds?",
+        "options": [
+          "\\(\\lambda_1(\\Lambda) \\le \\sqrt{n} \\cdot \\det(\\Lambda)^{1/n}\\)",
+          "\\(\\lambda_1(\\Lambda) \\ge 2^n \\cdot \\det(\\Lambda)^{1/n}\\)",
+          "\\(\\lambda_1(\\Lambda) \\le \\frac{1}{n} \\cdot \\det(\\Lambda)^{1/2}\\)",
+          "\\(\\lambda_1(\\Lambda) \\le \\sqrt{2\\pi e} \\cdot \\det(\\Lambda)^n\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Regev's foundational Learning With Errors (LWE) reduction, what central cryptographic strength does the worst-case-to-average-case reduction provide?",
+        "options": [
+          "Average-case LWE is at least as hard as worst-case \\(\\mathrm{GapSVP}_\\gamma\\) / \\(\\mathrm{SIVP}_\\gamma\\) via a quantum reduction",
+          "It proves that error polynomials can be omitted during encryption whenever the public matrix \\(\\mathbf{A}\\) is expanded from SHAKE128",
+          "It directly reduces random Module-LWE decryption to integer factorization and elliptic-curve discrete logarithms in classical time",
+          "It establishes information-theoretic unconditional security for LWE ciphertexts against computationally unbounded adversaries"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does evaluating the exact decryption-failure rate (DFR) of FIPS 203 (ML-KEM-768) require accounting for both the centered binomial noise terms and the deterministic ciphertext compression rounding error \\(\\Delta_{\\text{comp}}\\) via exact convolution?",
+        "options": [
+          "Hoeffding bounds systematically underestimate ML-KEM failure rates by ten orders of magnitude whenever centered binomials are summed",
+          "Ciphertext compression over modulus \\(q = 3329\\) adds zero rounding error whenever the inner product runs in incomplete NTT form",
+          "Compression rounding adds non-negligible noise variance, and exact convolution tightens the tail bound below \\(2^{-164}\\)",
+          "ML-KEM relies on 53-bit IEEE-754 discrete Gaussian sampling during encapsulation whose rounding drift dominates total DFR"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In the modular Hofheinz-Hövelmanns-Kiltz analysis of the Fujisaki-Okamoto transform turning an IND-CPA PKE with decryption-failure probability \\(\\delta\\) into an IND-CCA2 KEM, how does \\(\\delta\\) enter the adversary's advantage bound for an attacker making \\(q_H\\) random-oracle queries?",
+        "options": [
+          "The failure probability \\(\\delta\\) is divided by \\(q_H^2\\), decreasing adversary advantage as additional oracle queries occur",
+          "It adds a failure-finding term scaling with \\(q_H \\cdot \\delta\\) (classically) or \\(q_H^2 \\cdot \\delta\\) (QROM), requiring \\(\\delta \\ll 2^{-\\lambda}\\)",
+          "The failure term vanishes identically whenever implicit-rejection key derivation instantiates SHA3-256 and SHAKE256",
+          "Decryption failure probability \\(\\delta\\) scales serialized ciphertext byte length linearly without entering the advantage bound"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why did NIST finalize FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) on August 13, 2024 while keeping FIPS 206 (FN-DSA) in draft status and selecting HQC on March 11, 2025?",
+        "options": [
+          "NIST deprecated FIPS 203 ML-KEM in March 2025 after discovering a structural flaw and designated HQC as the sole primary KEM standard",
+          "SLH-DSA and HQC share the same quasi-cyclic Reed-Muller signature specification, allowing HQC to remain deferred until Round 4",
+          "FIPS 203-205 finalized first; FN-DSA still needs floating-point stabilization while HQC won Round 4 as a non-lattice KEM",
+          "Draft FIPS 206 FN-DSA was withdrawn from standardization after a polynomial-time NTRU subfield attack broke 512-bit keys"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What key algorithmic innovation introduced in Albrecht et al.'s General Sieve Kernel (G6K, EUROCRYPT 2019) substantially improved practical lattice-reduction records beyond naive black-box BKZ?",
+        "options": [
+          "Encoding Euclidean lattice bases directly as binary Reed-Muller parity-check matrices to invoke fast Hamming syndrome decoding",
+          "Stateful sieving databases with vector recycling, on-the-fly lifting, and dimensions-for-free avoiding restarts",
+          "Replacing exponential sieving memory with constant-space enumeration while retaining the \\(2^{0.292\\beta}\\) time exponent",
+          "Executing Shor's quantum period-finding circuit on classical GPUs to project out short Gram-Schmidt basis vectors"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In Distorted Bounded Distance Decoding (DBDD) cryptanalysis of lattice schemes, what happens to the required BKZ block size \\(\\beta\\) when an attacker incorporates leaked modular or short-vector hints on the secret \\(\\mathbf{s}\\)?",
+        "options": [
+          "Intersecting or projecting exact hints shrinks effective lattice volume and dimension, lowering required BKZ \\(\\beta\\)",
+          "Incorporating exact modular hints increases the embedding lattice dimension and strictly strengthens the Core-SVP security margin",
+          "Side-channel hints apply solely to symmetric block-cipher round keys and cannot be represented in Euclidean LWE lattices",
+          "Integrating short-vector hints converts a Module-LWE key-recovery instance into a stateless hash-based signature forgery"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why are \"overstretched\" NTRU parameters (where modulus \\(q\\) is chosen asymptotically much larger than \\(n^2\\), as in certain early FHE parameterizations) vulnerable to subfield lattice attacks that do not break standard compact FN-DSA parameters?",
+        "options": [
+          "An oversized modulus \\(q \\gg n^2\\) breaks the collision resistance of the SHAKE256 message-hashing oracle in FN-DSA",
+          "Standard FN-DSA parameter sets replace NTRU lattices with binary Goppa codes whose syndrome matrices ignore modulus \\(q\\)",
+          "Projecting the NTRU ideal into a smaller cyclotomic subfield via the norm map exposes a dense sublattice broken by low-block BKZ",
+          "Choosing \\(q\\) asymptotically larger than \\(n^2\\) forces the cyclotomic quotient ring to collapse to characteristic 2"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "How does the Becker-Joux-May-Meurer (BJMM, EUROCRYPT 2012) ISD algorithm improve upon earlier Stern/Dumer syndrome-decoding algorithms?",
+        "options": [
+          "It maps binary parity-check matrices into Euclidean lattices and runs BKZ-\\(\\beta\\) sieving to isolate low-weight codewords",
+          "It uses overlapping zero representations (\\(1+1=0\\) in \\(\\mathbb{F}_2\\)) in multi-level merges to shrink lists and exponent",
+          "It achieves polynomial-time worst-case syndrome decoding for random binary linear codes across every constant code rate",
+          "It specializes Stern's algorithm exclusively to shortened Reed-Solomon codes defined over large prime extension fields"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In FIPS 204 (ML-DSA), what is the exact engineering purpose of the `HighBits` / `LowBits` decomposition and hint vector \\(\\mathbf{h}\\) included in each signature?",
+        "options": [
+          "To convert ML-DSA into a two-round interactive identification protocol where the verifier supplies the hint bits dynamically",
+          "To authenticate and encrypt the signed message digest under AES-256-GCM before applying Fiat-Shamir rejection sampling",
+          "To reuse the ML-DSA signing key pair directly as an IND-CCA2 key encapsulation mechanism without changing parameters",
+          "To compress \\(\\mathbf{t}\\) by dropping \\(\\mathbf{t}_0\\) while letting verifiers reconstruct \\(\\mathbf{w}_1\\) to recompute \\(c\\)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does Classic McEliece exhibit vastly larger public keys (hundreds of kilobytes to over 1 megabyte) compared to HQC (a few kilobytes) even though both are code-based KEMs?",
+        "options": [
+          "Classic McEliece embeds the entire precomputed SHA3-512 sponge permutation state inside every serialized public key file",
+          "HQC replaces error-correcting parity-check matrices with compact 32-byte symmetric keys stretched via SHAKE256 during encapsulation",
+          "Classic McEliece wraps every individual message bit inside an independent RSA-4096 modulus to guarantee zero decryption failures",
+          "Classic McEliece uses unstructured binary Goppa matrices, whereas HQC uses quasi-cyclic circulants stored as single rows"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under quantum cryptanalysis, how does Grover's algorithm affect symmetric primitives and cryptographic hashes (such as AES-256 and SHA-384) compared to Shor's algorithm on classical asymmetric PKI (RSA, ECDH, ECDSA)?",
+        "options": [
+          "Grover's algorithm breaks AES-256 and SHA-384 in polynomial time on a CRQC, matching Shor's exponential speedup on RSA-2048",
+          "Neither Grover nor Shor threatens public-key cryptography once TLS 1.3 enables forward-secret ephemeral ECDHE handshakes",
+          "Shor breaks factoring/DLP in polynomial time; Grover yields at most a quadratic search speedup countered by wider keys",
+          "Shor gives only a quadratic speedup against elliptic-curve discrete logs, whereas Grover breaks SHA-384 in polynomial time"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In the Becker-Ducas-Gama-Laarhoven (BDGL, SODA 2016) locality-sensitive filtering lattice sieve, what is the standard classical Core-SVP asymptotic time exponent used in NIST PQC concrete security estimation?",
+        "options": [
+          "\\(2^{0.292\\beta}\\)",
+          "\\(2^{0.500\\beta}\\)",
+          "\\(2^{1.000\\beta}\\)",
+          "\\(2^{0.050\\beta}\\)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's Foundry release governance (and verified canonical SLSA v1.2), what exact assurance tiers apply to a hermetic post-quantum library release reviewed by two independent maintainers?",
+        "options": [
+          "SLSA v1.2 Build L1 only, because native cryptographic libraries with assembly kernels are excluded from Source tracks",
+          "SLSA v1.2 Build L3 (isolated build + unforgeable provenance) and Source L4 (Two-party review)",
+          "SLSA v1.2 Build L0 and Source L1 (version-controlled repository only, without isolated build attestation)",
+          "SLSA v1.2 Build L2 and Source L2 (verified revision history only, without continuous controls or two-party review)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "If a newly discovered high-DFR reaction attack or missing ML-DSA rejection check permits practical key recovery in a commercial EU cryptographic software library after September 11, 2026, how is it treated under EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14?",
+        "options": [
+          "Exempt from mandatory EU CRA reporting because cryptanalytic key recovery involves no memory-safety or buffer-overflow defect",
+          "Governed exclusively by the EU AI Act Digital Omnibus Art. 50(2) synthetic-content watermarking transition through December 2026",
+          "Deferred from statutory vulnerability reporting until the proposed 2035 NIST IR 8547 classical-algorithm disallowance date",
+          "Reportable under EU CRA Art. 14 (24h early warning / 72h notice / 14d final report) via ENISA SRP (NL: MijnNCSC)"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In NIST FIPS 203 (`ML-KEM-768`), \\(q = 3329\\), \\(n = 256\\), and module rank \\(k = 3\\). Because \\(x^{256} + 1\\) splits into \\(128\\) quadratic factors over \\(\\mathbb{Z}_{3329}\\), compute the exact total number of degree-2 base-case polynomial multiplications (`basemul` operations) required to evaluate one inner product \\(\\mathbf{s}^T \\mathbf{u}\\) of two rank-\\(3\\) module vectors in NTT domain. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In FIPS 203 (`ML-KEM-512`), noise coefficients are sampled from the centered binomial distribution \\(\\mathrm{CBD}_\\eta\\) with \\(\\eta = 3\\), defined as \\(X = \\sum_{i=1}^{3}(a_i - b_i)\\) where \\(a_i, b_i \\stackrel{\\text{i.i.d.}}{\\sim} \\mathrm{Bernoulli}(1/2)\\). Compute the exact variance \\(\\mathrm{Var}(X)\\) as a decimal number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Consider a 2-dimensional Euclidean lattice \\(\\Lambda \\subset \\mathbb{Z}^2\\) generated by column basis vectors \\(\\mathbf{b}_1 = (5, 2)^T\\) and \\(\\mathbf{b}_2 = (3, 7)^T\\). Evaluate Minkowski's first theorem upper bound \\(\\sqrt{n} \\cdot |\\det(B)|^{1/n}\\) for \\(n = 2\\), rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In NIST FIPS 204 (`ML-DSA`), \\(q = 8380417\\) and \\(n = 256\\), so \\(x^{256} + 1\\) splits completely into 256 linear factors over \\(\\mathbb{Z}_q\\) because \\(2n = 512\\) divides \\(q - 1\\). Compute the exact integer quotient \\((q - 1) / (2n)\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Consider a didactic binary linear code of length \\(n = 16\\), dimension \\(k = 8\\), and error weight \\(w = 3\\). In Prange's Information Set Decoding algorithm, a single uniformly random \\(k\\)-bit information set succeeds with probability \\(p = \\binom{n-k}{w} / \\binom{n}{w}\\). Compute the exact expected number of iterations \\(1 / p\\) as an integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Post-Quantum Dual-Family Cryptanalysis & Engineering Crucible (ML-KEM + HQC)",
+    "brief": "Construct, formally analyze, cryptanalyze, and harden a dual-family post-quantum cryptographic evaluation suite in an isolated local or Foundry environment with reproducible builds and zero third-party PQC crates. First (`Build`), implement clean-room reference-exact `ML-KEM-768` (FIPS 203 over \\(R_{3329} = \\mathbb{Z}_{3329}[x]/(x^{256}+1)\\) with incomplete NTT, centered binomial sampling, and \\(\\mathrm{FO}^\\perp\\) implicit rejection passing NIST ACVP KAT vectors) alongside a complete didactic-to-full `HQC-128` code-based KEM (`NIST IR 8545` quasi-cyclic binary ring \\(\\mathbb{F}_2[X]/(X^n - 1)\\) with concatenated Reed-Muller/Reed-Solomon decoding) and a Python/Rust concrete security estimator computing primal/dual BKZ-sieving (Core-SVP \\(0.292\\beta\\)) and Prange/Stern/BJMM ISD bit-security bounds. Second (`Prove`), derive the exact numerical DFR convolution for `ML-KEM-768` (including compression rounding error), the \\(\\mathrm{FO}^\\perp\\) QROM reduction failure term, the `ML-DSA` Fiat-Shamir-with-Aborts zero-knowledge transcript distribution, and the `HQC` decoding tail bound. Third (`Break`), reproduce four isolated synthetic parameter weaknesses: Kannan primal uSVP recovery on a reduced-rank LWE instance, statistical secret recovery on a no-abort didactic `ML-DSA` oracle, a high-DFR failure-boosting reaction attack on weakened synthetic `HQC`, and a hint-augmented DBDD attack on overstretched NTRU. Fourth (`Defend`), re-parameterize all targets to enforce \\(\\ge 128\\)-bit classical lattice/ISD margins and \\(\\mathrm{DFR} < 2^{-128}\\) with strict abort and constant-time \\(\\mathrm{FO}^\\perp\\) enforcement attested under canonical SLSA v1.2 Build L3 and Source L4 (two-party review). Finally (`Litigate`), author a monoculture-hedging standards advisory (`NIST IR 8545` / `8547`) and an EU CRA Art. 14 / Linux Foundation CVD cryptanalytic disclosure brief in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/mlkem_768.rs",
+      "src/hqc_128.rs",
+      "scripts/pqc_estimator.py",
+      "tests/test_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean-room ML-KEM-768 KAT pass, HQC-128 decoder correctness, and reproducible BKZ/ISD estimator",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: exact DFR convolution, FO implicit-rejection bound, ML-DSA abort zero-knowledge, and HQC tail proof",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible key recovery across all four synthetic weakened Foundry cryptanalysis challenges",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened >=128-bit parameters, strict abort/FO^perp checks, and SLSA v1.2 Build L3 / Source L4 provenance",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: dual-family monoculture hedge rationale (NIST IR 8545/8547) and EU CRA Art. 14 / CVD disclosure memo",
+        "weight": 10
+      }
+    ]
+  }
+}

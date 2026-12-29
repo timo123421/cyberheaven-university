@@ -1,0 +1,288 @@
+# CyberHeaven University (CHU v1.1) — Open Campus Program & Year Certificate Rules
+# Derived strictly from registry/courses.yaml (115 canonical Edition v1.1 units).
+# Evaluation order: year certificates first, then full-program certificates, then 4+1 Honors.
+
+schema_version: 1
+
+programs:
+  # =========================================================================
+  # B.Sc. ASCE — Per-Year Milestone Certificates (Y1..Y4)
+  # =========================================================================
+  - code: "BSC-Y1"
+    kind: "year"
+    title: "B.Sc. ASCE — Year 1 Foundation Certificate (60 ECTS Reference)"
+    ects_reference: 60
+    description: "Completed all 12 Year 1 B.Sc. ASCE foundational courses and Qualifying Gate I."
+    required_courses:
+      - "MTH-111"
+      - "MTH-112"
+      - "PRG-111"
+      - "SYS-111"
+      - "SEC-111"
+      - "GLP-111"
+      - "MTH-121"
+      - "STA-121"
+      - "PRG-121"
+      - "PRG-122"
+      - "NET-121"
+      - "GLP-122"
+      - "GATE-I"
+
+  - code: "BSC-Y2"
+    kind: "year"
+    title: "B.Sc. ASCE — Year 2 Core Systems & Cryptography Certificate (60 ECTS Reference)"
+    ects_reference: 60
+    description: "Completed all 12 Year 2 B.Sc. ASCE systems, verification, and cryptography courses and Qualifying Gate II."
+    required_courses:
+      - "MTH-211"
+      - "STA-211"
+      - "PRG-211"
+      - "SYS-211"
+      - "NET-211"
+      - "SEC-211"
+      - "MTH-221"
+      - "PRG-221"
+      - "SYS-221"
+      - "SEC-221"
+      - "AIS-221"
+      - "GLP-221"
+      - "GATE-II"
+
+  - code: "BSC-Y3"
+    kind: "year"
+    title: "B.Sc. ASCE — Year 3 Frontier & Operations Certificate (60 ECTS Reference)"
+    ects_reference: 60
+    description: "Completed all 12 Year 3 B.Sc. ASCE frontier security, hardware, AI, and Summer Forge I units plus Qualifying Gate III."
+    required_courses:
+      - "FRG-251"
+      - "STA-311"
+      - "SYS-311"
+      - "SEC-311"
+      - "SEC-312"
+      - "AIS-311"
+      - "PRG-321"
+      - "SYS-321"
+      - "SYS-322"
+      - "SEC-321"
+      - "SEC-322"
+      - "GLP-321"
+      - "GATE-III"
+
+  - code: "BSC-Y4"
+    kind: "year"
+    title: "B.Sc. ASCE — Year 4 Command & Project Phoenix Certificate (60 ECTS Reference)"
+    ects_reference: 60
+    description: "Completed all 9 fixed Year 4 B.Sc. ASCE units (including Project Phoenix I & II), any 2 technical electives from ELC-401..ELC-412, and Qualifying Gate IV."
+    required_courses:
+      - "FRG-351"
+      - "SEC-411"
+      - "AIS-411"
+      - "GLP-411"
+      - "FRG-412"
+      - "SEC-421"
+      - "SYS-421"
+      - "GLP-421"
+      - "FRG-421"
+      - "GATE-IV"
+    elective_pools:
+      - name: "B.Sc. Technical Electives (fulfills ELC-4xx-A & ELC-4xx-B slots)"
+        min_count: 2
+        courses:
+          - "ELC-401"
+          - "ELC-402"
+          - "ELC-403"
+          - "ELC-404"
+          - "ELC-405"
+          - "ELC-406"
+          - "ELC-407"
+          - "ELC-408"
+          - "ELC-409"
+          - "ELC-410"
+          - "ELC-411"
+          - "ELC-412"
+
+  # =========================================================================
+  # Full B.Sc. ASCE Program Certificate (240 ECTS Reference; EAC optional)
+  # =========================================================================
+  - code: "BSC-ASCE"
+    kind: "program"
+    title: "B.Sc. in Adversarial Systems & Cybersecurity Engineering (ASCE) — Open Curriculum Program Completion"
+    ects_reference: 240
+    description: "Completed all four B.Sc. ASCE years (45 fixed core units, 4 Qualifying Gates, and at least 2 concrete technical electives from ELC-401..ELC-412; ABET EAC Physics optional)."
+    required_programs:
+      - "BSC-Y1"
+      - "BSC-Y2"
+      - "BSC-Y3"
+      - "BSC-Y4"
+
+  # Optional ABET EAC Physics Dual-Track Endorsement (+16 ECTS Reference)
+  - code: "ABET-EAC-PHYSICS"
+    kind: "endorsement"
+    title: "Optional ABET EAC Physics Dual-Track Endorsement (+16 ECTS Reference)"
+    ects_reference: 16
+    description: "Completed all three calculus-based physics and semiconductor/photonics courses (PHY-131, PHY-231, PHY-331)."
+    required_courses:
+      - "PHY-131"
+      - "PHY-231"
+      - "PHY-331"
+
+  # =========================================================================
+  # M.Sc. FCAD Track Program Certificates (Tracks A..F, 120 ECTS Reference)
+  # =========================================================================
+  - code: "MSC-FCAD-A"
+    kind: "program"
+    title: "M.Sc. FCAD (Track A: Autonomous Cyber Reasoning & Agentic AI) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track A (CHU-6A1..6A6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6A1"
+      - "CHU-6A2"
+      - "CHU-6A3"
+      - "CHU-6A4"
+      - "CHU-6A5"
+      - "CHU-6A6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  - code: "MSC-FCAD-B"
+    kind: "program"
+    title: "M.Sc. FCAD (Track B: Post-Quantum Cryptography & PETs) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track B (CHU-6B1..6B6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6B1"
+      - "CHU-6B2"
+      - "CHU-6B3"
+      - "CHU-6B4"
+      - "CHU-6B5"
+      - "CHU-6B6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  - code: "MSC-FCAD-C"
+    kind: "program"
+    title: "M.Sc. FCAD (Track C: Silicon Security, Confidential Compute & CPS) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track C (CHU-6C1..6C6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6C1"
+      - "CHU-6C2"
+      - "CHU-6C3"
+      - "CHU-6C4"
+      - "CHU-6C5"
+      - "CHU-6C6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  - code: "MSC-FCAD-D"
+    kind: "program"
+    title: "M.Sc. FCAD (Track D: Formal Verification, Verified OS & Compilers) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track D (CHU-6D1..6D6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6D1"
+      - "CHU-6D2"
+      - "CHU-6D3"
+      - "CHU-6D4"
+      - "CHU-6D5"
+      - "CHU-6D6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  - code: "MSC-FCAD-E"
+    kind: "program"
+    title: "M.Sc. FCAD (Track E: Vulnerability Research, CTI & Supply-Chain Assurance) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track E (CHU-6E1..6E6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6E1"
+      - "CHU-6E2"
+      - "CHU-6E3"
+      - "CHU-6E4"
+      - "CHU-6E5"
+      - "CHU-6E6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  - code: "MSC-FCAD-F"
+    kind: "program"
+    title: "M.Sc. FCAD (Track F: Cyber Law, Diplomacy, Risk & Epistemic Governance) — Open Curriculum Program Completion"
+    ects_reference: 120
+    description: "Completed M.Sc. FCAD Core (CHU-501..504), Track F (CHU-6F1..6F6), at least 4 Cross-Track Seminars (CHU-6S1..6S6), and Capstone (CHU-701, CHU-702)."
+    required_courses:
+      - "CHU-501"
+      - "CHU-502"
+      - "CHU-503"
+      - "CHU-504"
+      - "CHU-6F1"
+      - "CHU-6F2"
+      - "CHU-6F3"
+      - "CHU-6F4"
+      - "CHU-6F5"
+      - "CHU-6F6"
+      - "CHU-701"
+      - "CHU-702"
+    elective_pools:
+      - name: "M.Sc. Cross-Track Seminars (4 x 5 ECTS)"
+        min_count: 4
+        courses: ["CHU-6S1", "CHU-6S2", "CHU-6S3", "CHU-6S4", "CHU-6S5", "CHU-6S6"]
+
+  # =========================================================================
+  # 5-Year Integrated Honors Fast-Track (4+1, 300 Distinct ECTS Reference)
+  # =========================================================================
+  - code: "HONORS-4PLUS1"
+    kind: "honors"
+    title: "5-Year Integrated Honors Fast-Track (4+1, B.Sc. ASCE + M.Sc. FCAD) — Open Curriculum Completion"
+    ects_reference: 300
+    description: "Completed the full B.Sc. ASCE curriculum plus any M.Sc. FCAD track (A-F) under CyberHeaven University's 5-Year Integrated Honors framework."
+    required_programs:
+      - "BSC-ASCE"
+    any_of_programs:
+      min_count: 1
+      programs:
+        - "MSC-FCAD-A"
+        - "MSC-FCAD-B"
+        - "MSC-FCAD-C"
+        - "MSC-FCAD-D"
+        - "MSC-FCAD-E"
+        - "MSC-FCAD-F"

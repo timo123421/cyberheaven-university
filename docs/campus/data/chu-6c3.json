@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6C3",
+  "title": "Confidential GPU & Rack-Scale Architecture",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-c/chu-6c3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why can NVIDIA Hopper/Blackwell GPU Confidential Computing (GPU-CC) in a Confidential VM deployment not operate as a standalone trust island without a host CPU TEE such as Intel TDX or AMD SEV-SNP?",
+      "options": [
+        "NVIDIA Hopper/Blackwell GPUs lack on-die AES encryption engines and rely on CPU MKTME for HBM encryption",
+        "The CPU TEE shields guest memory, the GPU driver, and the SPDM endpoint from the host hypervisor",
+        "PCIe Gen5 hardware strictly forbids DMA transfers to HBM unless Intel TDX SEAM mode is active on the root complex",
+        "NVIDIA Blackwell Tensor Cores cannot execute FP8 inference kernels without an active AMD SEV-SNP RMP table"
+      ],
+      "answer": 1,
+      "explanation": "In a CVM deployment, the CPU-TEE (TDX or SEV-SNP) shields the guest kernel, confidential GPU driver, and SPDM initiator keys from the untrusted host hypervisor, allowing Protected PCIe to extend that confidential domain seamlessly into GPU HBM."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What critical architectural lesson did the Cloud Security Alliance (November 2026) highlight using remote code execution inside an SGLang inference server running inside an attested Confidential VM?",
+      "options": [
+        "Attestation verifies loaded image measurements, not absence of bugs, so guest RCE sees enclave plaintext",
+        "Hardware remote attestation automatically patches guest Python and C++ memory bugs during CVM boot verification",
+        "Confidential VMs enforce hardware egress firewalls that block all inbound HTTP/JSON traffic to inference stacks",
+        "SGLang bypasses AES-256-GCM encryption on the Protected PCIe bus by rewriting GPU SPDM session keys directly"
+      ],
+      "answer": 0,
+      "explanation": "Attestation verifies identity and integrity of loaded binaries, not freedom from runtime vulnerabilities. An inside-out compromise inside the guest inference stack inherits the enclave's authorized plaintext access unless mitigated by internal sandboxing and egress controls."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which three standard multi-tenancy and cluster-networking GPU features are explicitly **not supported** in documented NVIDIA GPU-CC Confidential VM configurations as of late 2026?",
+      "options": [
+        "Unified Virtual Memory (UVM), CUDA Graphs, and PCIe Gen5 Protected DMA bounce buffers",
+        "Multi-Instance GPU (MIG), Multi-Process Service (MPS), and GPUDirect RDMA",
+        "FP8 Tensor Core execution, HBM3e ECC scrubbing, and NVIDIA SPDM 1.2 device attestation",
+        "NVLink rack-scale AES-GCM encryption, Linux KVM virtio-net, and TLS 1.3 ingress proxies"
+      ],
+      "answer": 1,
+      "explanation": "Documented CC-VM configurations omit MIG, MPS, and GPUDirect RDMA, forcing whole-GPU exclusive tenant assignment and CPU bounce-buffer staging for inter-node networking."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does a **split-world attestation relay attack** succeed if a Key Broker Service (KBS) checks a CPU TDX quote and a GPU SPDM quote with the same freshness nonce, yet fails to bind the GPU evidence digest and ephemeral TLS key inside the CPU quote's `REPORTDATA`?",
+      "options": [
+        "The host relays the nonce to a genuine GPU while running the workload on an unattested CPU host",
+        "Separating CPU and GPU quotes forces the Key Broker Service to downgrade TLS 1.3 ciphers to plaintext",
+        "Without `REPORTDATA` binding, the GPU SPDM certificate expires within 1 millisecond before TDX verification ends",
+        "The untrusted hypervisor can forge AMD SEV-SNP VCEK signatures directly whenever GPU SPDM runs concurrently"
+      ],
+      "answer": 0,
+      "explanation": "Without cryptographic channel binding committing the ephemeral TLS public key and GPU SPDM evidence digest directly into the CPU quote's `REPORTDATA`, verifying two separate quotes fails to prove they belong to the same live confidential session."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What outside-in attack mechanism did **HECKLER** (Schlüter et al., USENIX Security 2024) demonstrate against AMD SEV-SNP and Intel TDX Confidential VMs?",
+      "options": [
+        "Weaponizing hypervisor-controlled non-timer asynchronous interrupts to subvert CVM control flow and register state across the untrusted boundary",
+        "Invalidating modified guest cache lines back to stale DRAM via hypervisor-controlled `INVD` execution",
+        "Poisoning unattested PyTorch safetensors weight checkpoints hosted on external container registries",
+        "Exploiting AES-XTS tweak collisions across adjacent 4 KiB pages to recover 256-bit MKTME memory keys"
+      ],
+      "answer": 0,
+      "explanation": "HECKLER showed that because the untrusted hypervisor still mediates interrupt delivery, maliciously timed non-timer interrupts can subvert guest control flow or authentication checks unless hardware and guest exception handlers validate injected events rigorously."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "As of November–December 2026 (CSA technical note), what is the verified empirical status of compromise inheritance from AMD SEV-SNP outside-in flaws (`Mior CVE-2026-0462` and `Skyfall CVE-2026-40671`) directly into an isolated NVIDIA GPU-CC domain?",
+      "options": [
+        "End-to-end GPU-CC model-weight extraction via `Mior` was publicly demonstrated across production H100 clouds in 2025",
+        "NVIDIA Blackwell GPUs disable Confidential Computing mode on AMD SEV-SNP hosts and support Intel TDX exclusively",
+        "Hardware RMP page-ownership checks make AMD SEV-SNP completely immune to outside-in hypervisor or firmware flaws",
+        "End-to-end GPU-CC compromise inheritance was not publicly demonstrated, though coupled drivers require defense"
+      ],
+      "answer": 3,
+      "explanation": "Accurate threat modeling distinguishes demonstrated CPU-TEE outside-in disclosures (`Mior` and `Skyfall`) from end-to-end GPU-CC compromise inheritance, which had not yet been publicly demonstrated as of late 2026 despite structural coupling through the guest GPU driver."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why did NVIDIA announce **Confidential Bare Metal (CBM)** in beta at GTC Berlin (October 21, 2026) alongside Confidential VMs?",
+      "options": [
+        "Because Intel TDX and AMD SEV-SNP were deprecated in 2026 in favor of software-only container isolation",
+        "To eliminate cryptographic remote attestation and SPDM verification overhead for sovereign AI labs",
+        "To run un-virtualized bare-metal GPUs while cryptographically isolating the provider's control plane",
+        "To restore plaintext PCIe DMA and GPUDirect RDMA across shared multi-tenant cloud hypervisor nodes"
+      ],
+      "answer": 2,
+      "explanation": "Confidential Bare Metal targets dedicated-node AI workloads seeking raw bare-metal performance and full OS ownership while locking out the hosting provider via hardware roots of trust and strict tenant-handover cryptographic scrubbing."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does multi-GPU tensor-parallel LLM inference suffer disproportionately when confidential computing protects only PCIe links without encrypted rack-scale NVLink domains?",
+      "options": [
+        "Tensor parallelism requires Multi-Instance GPU (MIG) hardware slicing to partition HBM across every worker",
+        "Physical NVLink bridges support only integer control signaling and cannot transmit FP8 or BF16 activations",
+        "PCIe Gen5 provides higher aggregate bisection bandwidth than NVLink but lacks hardware AES-256-GCM support",
+        "AllReduce collectives saturate NVLink; without hardware NVLink encryption, traffic either hits slow PCIe bounce buffers or travels in plaintext"
+      ],
+      "answer": 3,
+      "explanation": "High-throughput multi-GPU collectives rely on NVLink bandwidth far exceeding PCIe. Rack-scale Blackwell NVLink encryption domains preserve high-speed encrypted inter-GPU communication without exposing activations on physical interconnects."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Even when AES-256-GCM encrypts every byte crossing Protected PCIe between a TDX guest and a Blackwell B200 GPU, how can an untrusted host still infer private query attributes?",
+      "options": [
+        "By reading decrypted user prompts directly from shared PCIe bounce buffers prior to GPU HBM staging",
+        "Unencrypted metadata—DMA sizes, counts, and launch timing—correlates with token lengths or MoE routing",
+        "By rewriting the immutable SPDM certificate chain stored inside the GPU boot ROM across PCIe config space",
+        "By flipping individual ciphertext bits in AES-256-GCM payloads without triggering authentication-tag failure"
+      ],
+      "answer": 1,
+      "explanation": "Authenticated encryption hides payload content and detects tampering, but does not conceal transfer sizes or timing cadence unless constant-bucket padding and traffic shaping are applied."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why can an NVIDIA blog report up to `98%` near-native GPU-CC throughput while an independent academic benchmark (such as Khan, Asad, and Grunseid, `arXiv:2608.26575`) observes markedly higher overhead on specific `B200 + TDX` workloads?",
+      "options": [
+        "NVIDIA Hopper and Blackwell GPUs use different AES-GCM key lengths, making Blackwell strictly slower on all sizes",
+        "Intel TDX enforces a uniform 50% CPU/GPU clock-frequency throttle across every CUDA kernel regardless of batch size",
+        "Compute-bound large batches hide PCIe copy overhead, whereas sync/I/O-bound workloads expose bottlenecks",
+        "Independent academic benchmarks disabled Protected PCIe encryption and measured unencrypted host-memory paging"
+      ],
+      "answer": 2,
+      "explanation": "Confidential GPU overhead is strongly workload-dependent: compute-heavy regimes hide PCIe bounce-buffer copy latency behind long kernel execution, while communication- or sync-heavy regimes expose host-device encryption and lack of GPUDirect RDMA."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which AMD SEV-SNP hardware data structure enforces one-to-one ownership tracking of physical memory pages to prevent an untrusted hypervisor from remapping, aliasing, or replaying guest private memory?",
+        "options": [
+          "The Nested Page Table (NPT) hosted inside untrusted hypervisor DRAM",
+          "The Reverse Map Table (RMP)",
+          "The IOMMU Device Table Entry (DTE) managed by host PCIe firmware",
+          "The Intel SEAM Page Metadata Table (PAMT)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **CacheWarp** (Zhang et al., USENIX Security 2024), how did an untrusted hypervisor induce software-based fault injection inside AMD SEV-ES / SEV-SNP Confidential VMs?",
+        "options": [
+          "Selectively invalidating dirty guest cache lines back to stale memory via `INVD` manipulation",
+          "Injecting unvalidated non-timer interrupts across the `#VC` boundary to hijack guest exception handlers",
+          "Downgrading AMD PSP firmware Security Version Numbers during launch to disable RMP ownership checks",
+          "Flashing an unsigned GPU VBIOS over PCIe to intercept encrypted bounce buffers during TLS termination"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which new tenant-handover threat surface becomes critical in **Confidential Bare Metal (CBM)** deployments once the cloud hypervisor is removed between sequential sovereign AI tenants?",
+        "options": [
+          "Persistent state in BMC, UEFI, SmartNICs, NVMe, or HBM requiring attestation and verified wipe",
+          "Virtual-switch VLAN hopping and QEMU virtio-net ring overflows across co-resident guest VMs",
+          "Container overlayfs inode exhaustion leaking cross-tenant files across a shared Linux host kernel",
+          "Hypervisor-injected `#VC` and `#VE` paravisor interrupts tampering with bare-metal register state"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Under the IETF RATS Architecture (`RFC 9334`), which three distinct roles govern composite CPU-TEE + GPU-CC attestation prior to model-weight decryption key release?",
+        "options": [
+          "Certificate Authority (issuing TLS keys), Hypervisor Paravisor (mediating interrupts), and Guest Kernel Driver (staging bounce buffers)",
+          "Endorser (manufacturing silicon), Cloud Orchestrator (scheduling bare-metal nodes), and Key Escrow (storing plaintext prompts)",
+          "Enclave Loader (measuring guest images), PCIe Root Complex (routing DMA frames), and Tenant Application (serving HTTP requests)",
+          "Attester (CPU-TEE + GPU), Verifier (validating DCAP/VCEK + SPDM/CoRIM into results), and Relying Party / KBS (enforcing key-release policy)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "How should an enclave-internal architecture defend proprietary LLM model weights against an **inside-out** remote code execution bug in an HTTP/JSON inference API frontend (SGLang class)?",
+        "options": [
+          "Terminate TLS outside the Confidential VM on the untrusted host proxy to inspect JSON payloads for RCE strings",
+          "Enable Multi-Process Service (MPS) and MIG slicing inside the CC-VM to separate HTTP workers from tensor kernels",
+          "Re-run NVIDIA NRAS remote attestation every 24 hours so any compromised frontend process is detected automatically",
+          "Sandbox the API frontend (`seccomp`/Landlock) without weight mappings and enforce strict egress allow-lists"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In a composite Key Broker Service (`kbs-verify`) enforcing TCB security-version-number (SVN) floors, why must the verifier enforce minimum SVNs for **both** CPU microcode/TDX-SEAM (or SEV-SNP PSP firmware) **and** GPU VBIOS/SPDM firmware?",
+        "options": [
+          "Because SPDM 1.2 rejects attestation quotes whenever CPU and GPU SVN integers differ numerically",
+          "Downgrading either firmware reintroduces patched flaws while retaining valid vendor signatures",
+          "Because vendor root certificates expire automatically whenever microcode SVN counters are incremented",
+          "Because older CPU microcode uses incompatible PCIe Gen5 lane pinouts that disable GPU bounce buffers"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What is the accurate December 2026 baseline status of **ARM Confidential Compute Architecture (ARM CCA)** for production confidential GPU clusters in CyberHeaven University's authoritative verification framework?",
+        "options": [
+          "Unverified in the Dec 2026 primary baseline and flagged explicitly for Living Syllabus monitoring",
+          "Identical in silicon microarchitecture and SEAM memory-metadata layout to Intel TDX and AMD SEV-SNP",
+          "Verified as the mandatory production baseline for all NVIDIA B300 rack-scale clusters since late 2024",
+          "Formally prohibited for European sovereign confidential AI deployments under EU AI Act Article 5"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In CHU's Prometheus build-versus-rent compute economics, why is the `215.8-day` break-even comparison between an owned `8x HGX H100` OEM server (`~$285K` secondary price guide) and AWS `p5.48xlarge` (`$55.04/h`) strictly a **pure CapEx** lower bound rather than complete TCO?",
+        "options": [
+          "Because AWS `p5.48xlarge` bills exclusively in euros while OEM secondary guides quote dollar-denominated leases",
+          "Because an AWS `p5.48xlarge` node provisions 64 H100 GPUs rather than 8, skewing hourly utilization parity",
+          "Because owned OEM H100 servers lack Intel TDX/SEV-SNP firmware and cannot execute Confidential Compute workloads",
+          "Because it omits power/cooling OpEx, colocation, SRE labor, depreciation, and cheaper neo-cloud/spot rates (`$1.88–$3.99/GPU-h`), plus resale value"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What compliance misconception must a security architect correct when advising a European board deploying a high-risk AI system inside a Blackwell GPU-CC enclave under the EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)?",
+        "options": [
+          "GPU-CC protects data-in-use from operators but does not satisfy AI Act governance, Art. 50, or Annex III/I duties",
+          "Deploying high-risk inference inside an attested Confidential VM automatically grants an EU AI Act Annex III exemption",
+          "EU AI Act Annex III conformity took full mandatory effect on August 2, 2026 with zero Digital Omnibus deadline changes",
+          "Attested GPU-CC inference enclaves are automatically classified as prohibited emotion-recognition systems under Article 5"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under DORA (`Reg. (EU) 2022/2554`) and `Del. Reg. (EU) 2025/301` Art. 4(1)(a), if a European financial entity suffers a major ICT incident affecting its sovereign confidential AI inference cluster, which initial notification deadline legally governs?",
+        "options": [
+          "Within 24 hours early warning and 72 hours formal notification from awareness, with no 4-hour limb",
+          "Within 72 hours from becoming aware, mirroring GDPR data-breach rules with no classification clock",
+          "Within 4 hours from classification of the incident as major AND no later than 24 hours from becoming aware of the incident",
+          "Within 14 calendar days after a corrective vendor microcode patch becomes commercially available"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In PCIe firewall and MMIO register-surface audits of GPU confidential computing (MLSys 2026 research context), what subtle host-device failure mode must the guest confidential GPU driver prevent on shared DMA command queues?",
+        "options": [
+          "Executing the guest Linux kernel in 64-bit long mode without enabling legacy 32-bit PCIe address compatibility",
+          "Allowing tensor cores to issue asynchronous FP16 matrix loads while the CPU encrypts unrelated bounce pages",
+          "Double-fetch/TOCTOU or malformed descriptor reads on shared bounce buffers corrupting guest state",
+          "Using AES-256-GCM instead of AES-128-ECB on Protected PCIe DMA command rings during multi-batch inference"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "If a guest confidential inference container detects an anomalous burst of unexpected hypervisor-injected `#VC`/`#VE` interrupts indicating sustained outside-in tampering, what fail-closed response best preserves model-weight confidentiality?",
+        "options": [
+          "Checkpoint decrypted model weights to host-mounted NVMe storage so engineers can replay the interrupt trace",
+          "Halt serving, revoke SPDM/TLS sessions, zeroize keys and weights, and alert the Key Broker Service",
+          "Mask `#VC`/`#VE` exception handlers permanently inside the guest kernel and continue serving pending requests",
+          "Fall back gracefully to unencrypted PCIe DMA mode to shed interrupt latency until the burst subsides"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does an external cloud provider advertising \"`8x B200` Intel TDX Confidential VMs\" without independently verifiable GPU SPDM attestation fail zero-trust confidential AI requirements?",
+        "options": [
+          "Because SPDM 1.2 applies exclusively to rack-top Ethernet switches and cannot authenticate PCIe devices",
+          "Because NVIDIA B200 GPUs require AMD SEV-SNP RMP validation and cannot interoperate with Intel TDX hosts",
+          "TDX quotes alone cannot prove genuine GPUs run unmodified CC firmware bound to encrypted PCIe",
+          "Because Intel TDX SEAM forbids booting Linux guest kernels containing out-of-tree NVIDIA GPU drivers"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "When mitigating encrypted-PCIe token-length and MoE-routing traffic analysis from an untrusted host, what inherent engineering trade-off arises?",
+        "options": [
+          "Payload padding invalidates AES-256-GCM authentication tags whenever DMA frames cross 4 KiB page boundaries",
+          "Constant-bucket traffic shaping reduces GPU HBM footprint to zero by compressing activations inside bounce buffers",
+          "Fixed-bucket padding and constant-cadence streaming reduce leakage at bandwidth and latency cost",
+          "Uniform frame padding enables GPUDirect RDMA to operate safely across multi-node Confidential VM clusters"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under canonical **SLSA v1.2**, what supply-chain assurance pair should govern the build and review of an attested confidential inference container image before `kbs-verify` accepts its digest for model-key release?",
+        "options": [
+          "SLSA v1.2 Build L4 (two-party hermetic builder) and Source L2 (verified commit history)",
+          "SLSA v1.2 Build L2 (hosted build logs) and Source L3 (mandatory two-party maintainer sign-off)",
+          "SLSA v1.2 Build L3 (hermetic provenance) paired with unsigned registry `latest` container digests",
+          "SLSA v1.2 Build L3 (isolated builder + provenance) and Source L4 (two-party review)"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An owned `8x HGX H100` OEM server has a secondary-market acquisition cost of `$285,000`, compared to renting an equivalent `AWS p5.48xlarge` instance continuously (`24 h/day`) at `$55.04/hour`. Compute the pure-CapEx break-even duration in days (\\(285000 / (55.04 \\times 24)\\)), rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the exact annual on-demand rental cost in USD of operating one `AWS p5.48xlarge` node continuously for a 365-day year (`24 hours/day`) at `$55.04/hour`, rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A confidential inference pipeline stages `40,000 MB` of tensor activations across Protected PCIe bounce buffers achieving `40,000 MB/s` effective throughput, compared to `50,000 MB/s` unencrypted native DMA. Compute the exact additional transfer latency introduced by encryption/copying in milliseconds (`1000 ms` minus `800 ms`). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "To keep an AES-256-GCM Protected PCIe / NVLink session strictly within a \\(2^{32}\\)-frame key-rotation limit where each encrypted frame carries exactly \\(4\\text{ KiB}\\) (\\(4096\\text{ bytes}\\)) of payload, compute the maximum payload volume in \\(\\text{TiB}\\) (\\(1\\text{ TiB} = 2^{40}\\text{ bytes}\\)) transferred before mandatory SPDM re-keying. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A confidential-AI cluster contains \\(16\\) Blackwell B200 GPUs running in CC-VM mode where MIG and MPS are unsupported, forcing exclusive whole-GPU allocation per tenant. If \\(12\\) tenants are scheduled and each tenant actively consumes \\(0.25\\) GPU of compute capacity, compute the exact percentage of the 16-GPU cluster's nominal compute capacity actively utilized (e.g., enter `25.0` for 25%)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Zero-Trust Confidential Inference Service: Composite Attestation Verifier & Bidirectional Boundary Audit",
+    "brief": "Architect, formally analyze, stress-test, and harden an end-to-end Zero-Trust Confidential Inference Service modeled on Intel TDX / AMD SEV-SNP plus NVIDIA Hopper/Blackwell GPU-CC and Confidential Bare Metal (CBM) inside an isolated Prometheus or local synthetic testbed (using simulated/captured TDX DCAP, SEV-SNP VCEK, and SPDM/CoRIM JSON evidence bundles—zero probes against external production clouds). First, implement a Rust or Python composite attestation verifier and Key Broker Service (`kbs-verify`) enforcing single-nonce cryptographic binding (`H(nonce || tls_exporter_pubkey || gpu_evidence_digest)`), minimum CPU and GPU TCB SVN floors, offline CRL/revocation checks, and SLSA v1.2 Build L3 image-digest validation before releasing an AES-256-GCM model-decryption key; pair it with a privilege-separated synthetic inference runtime isolating the API parser (`seccomp`/sandbox + egress allow-list) from the tensor engine. Second, formally prove absence of split-world relay and firmware-rollback attacks in your attestation protocol, construct a bidirectional Inside-Out vs. Outside-In asset matrix, and derive analytical encrypted-PCIe traffic-padding bounds. Third, run an adversarial synthetic Break test suite attempting quote replay, split-world relay, unattested-GPU substitution, seeded inside-out frontend RCE weight exfiltration, token-length traffic analysis, and abnormal `#VC`/`#VE` interrupt bursts. Fourth, patch every discovered boundary defect with strict channel binding, frontend-weight isolation, fixed-bucket padding, and fail-closed key zeroization. Finally, deliver an EU AI Act (Omnibus Reg. (EU) 2026/1744) + DORA concentration-risk brief with a transparent full-TCO build-vs-rent sensitivity analysis in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/kbs_verify.py",
+      "src/sandboxed_runtime.py",
+      "models/tco_sensitivity.py",
+      "tests/test_bidirectional_boundaries.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: composite CPU+GPU+SLSA attestation verifier, SVN floor enforcement, and privilege-separated inference runtime",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: split-world relay protocol proof, bidirectional trust-boundary matrix, and PCIe traffic-padding bounds",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic tests covering quote relay/rollback, inside-out RCE, traffic analysis, and #VC/#VE bursts",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: channel-bound verifier hardening, frontend/weight isolation, traffic bucketing, and fail-closed zeroization",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU AI Act Omnibus & DORA compliance distinction plus transparent full-TCO build-vs-rent sensitivity analysis",
+        "weight": 10
+      }
+    ]
+  }
+}

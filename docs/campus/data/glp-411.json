@@ -1,0 +1,388 @@
+{
+  "code": "GLP-411",
+  "title": "Crisis Command, Cyber Litigation & Hague-Style Moot Court",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 4,
+  "us_ch": 2.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-4/glp-411/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a)**, what exact two-limb statutory clock governs a financial entity's initial notification of a major ICT-related incident to its competent authority?",
+      "options": [
+        "Within 4 hours from the moment of classification as a major ICT-related incident AND no later than 24 hours from becoming aware of the incident",
+        "Within 30 calendar days via an annual compliance summary",
+        "Within 4 hours from becoming aware, regardless of when classification occurs",
+        "Within 72 hours from initial formal classification as major and no later than 14 calendar days from first becoming aware of the underlying ICT anomaly"
+      ],
+      "answer": 0,
+      "explanation": "DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a) sets a strict two-limb deadline: initial notification is due within 4 hours from classifying the incident as major, and in no case later than 24 hours from becoming aware of the incident."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How does the revised **EU Product Liability Directive (Directive (EU) 2024/2853)** fundamentally alter litigation risk for cybersecurity engineers shipping digital systems in the European Union?",
+      "options": [
+        "It shields software engineers and SaaS vendors from all civil strict-liability claims whenever they publish a standard commercial end-user license disclaimer",
+        "It applies exclusively to physical consumer appliances with no network connectivity",
+        "It replaces strict liability with a requirement to prove intentional criminal malice",
+        "It explicitly brings software, AI systems, digital manufacturing files, and failure to supply security updates into strict liability as 'products'"
+      ],
+      "answer": 3,
+      "explanation": "Replacing the 1985 directive, Directive (EU) 2024/2853 explicitly defines software (embedded, standalone, SaaS, and AI systems) as products and treats unpatched security vulnerabilities or omitted safety updates under manufacturer control as actionable product defects."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How do **Regulation (EU) 2023/1543 (e-Evidence)** and the **Second Additional Protocol to the Budapest Convention** differ when a Dutch prosecutor seeks volatile cloud session logs stored across multiple jurisdictions?",
+      "options": [
+        "Reg. (EU) 2023/1543 enables direct intra-EU Production/Preservation Orders, while Budapest Second Protocol provides treaty channels beyond the EU",
+        "The Budapest Convention Second Protocol legally overrides EU GDPR data-protection safeguards inside EU Member States",
+        "Regulation (EU) 2023/1543 prohibits judicial authorities from requesting volatile subscriber or traffic logs electronically",
+        "Both instruments apply strictly within domestic Dutch jurisdiction, prohibiting cross-border electronic preservation or production requests to cloud providers operating abroad"
+      ],
+      "answer": 0,
+      "explanation": "EU e-Evidence (Reg. (EU) 2023/1543) streamlines direct cross-border judicial production and preservation orders within EU Member States, whereas the Council of Europe's Second Additional Protocol (CETS No. 224) provides international cooperation channels with non-EU treaty parties subject to explicit safeguards."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In the **UN OHCHR & UC Berkeley *Berkeley Protocol on Digital Open Source Investigations* (2020)**, why are strict case compartmentalization and non-intermingling of research equipment and virtual identities mandated?",
+      "options": [
+        "To eliminate the computational overhead of calculating SHA-256 cryptographic hashes over collected social-media exhibits",
+        "Because international criminal tribunals legally prohibit collecting publicly accessible web pages as corroborating evidence",
+        "Prevent cross-case identity linkage endangering witnesses/investigators and preserve clean chain-of-custody admissibility",
+        "To maximize social-media reach for public investigative units while avoiding cryptographic SHA-256 hashing overhead on collected open-source media exhibits"
+      ],
+      "answer": 2,
+      "explanation": "Chapter IV of the Berkeley Protocol mandates distinct organizational, case-level, and task-level operational security—strictly forbidding personal/professional intermingling or reusing research accounts across cases so neither witness safety nor evidentiary integrity is compromised."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "According to the Dutch Ministry of Justice empirical evaluation **WODC Cahier 2022-8** (van Uden & van den Eeden, 2022) on Dutch statutory lawful-hacking powers (`Art. 126nba / 126uba / 126zpa Sv`), what critical courtroom distinction arises between **Keuringsdienst-certified technical tools** and **manual interventions**?",
+      "options": [
+        "Prior Keuringsdienst technical inspection is purely voluntary and has zero impact on whether operational tool mechanics must be disclosed during Dutch criminal trials",
+        "Prior Keuringsdienst certification verifies integrity/logging and shields tool mechanics at trial; manual actions require full court disclosure",
+        "Keuringsdienst technical inspection applies exclusively to commercial endpoint antivirus signatures on government laptops",
+        "Manual technical interventions by Dutch police units are automatically ruled inadmissible in all criminal proceedings"
+      ],
+      "answer": 1,
+      "explanation": "WODC Cahier 2022-8 documents how prior technical inspection by the *Keuringsdienst* balances evidentiary reliability against operational secrecy—while highlighting the real-world gap that many commercial tools fail white-box inspection criteria."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In **Tallinn Manual 2.0**, what does **Rule 4 (Violation of Sovereignty)** establish regarding peacetime cyber operations affecting privately owned critical infrastructure?",
+      "options": [
+        "Any passive open-source intelligence query automatically crosses the armed-attack threshold under Article 51 of the UN Charter",
+        "Peacetime territorial sovereignty applies exclusively to military-owned government networks, and any passive OSINT query triggers Article 51 self-defense rights",
+        "States bear zero peacetime due-diligence obligation over harmful cyber infrastructure physically hosted inside their territory",
+        "Territorial sovereignty covers both public and private cyber infrastructure inside a state, barring non-consensual intrusive operations"
+      ],
+      "answer": 3,
+      "explanation": "Tallinn Manual 2.0 Rule 4 affirms that states exercise sovereignty over both public and private cyber infrastructure on their territory, forming a central analytical pillar for Hague-style peacetime cyber litigation alongside due-diligence obligations."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "During a high-tempo ransomware crisis, a SOC analyst posts a speculative message in a broad engineering chat channel claiming, *\"We definitely broke NIS2 because management ignored patching for a year.\"* What dual legal hazard does `GLP-411`'s privilege-firebreak protocol teach engineers to prevent?",
+      "options": [
+        "Avoiding premature legal conclusions in discoverable tickets while preserving objective factual forensic logs with zero spoliation",
+        "Publishing active firewall mitigation rules and internal incident hypotheses directly through public press releases",
+        "Omitting UTC timestamps from operational incident logs so counsel can reconstruct timelines privately after litigation",
+        "Immediately deleting raw server audit logs and incident chat histories so opposing counsel cannot discover speculative engineering messages during civil litigation"
+      ],
+      "answer": 0,
+      "explanation": "Objective technical facts must always be preserved intact (zero spoliation), whereas legal risk opinions belong strictly inside counsel-directed privileged channels rather than speculative operational chat threads discoverable in litigation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "During a Hague-style cross-examination, opposing counsel introduces a viral leaked executive audio clip carrying a valid **C2PA 2.5** cryptographic provenance manifest. What precise evidentiary limit must the technical expert witness articulate?",
+      "options": [
+        "C2PA provenance manifests automatically encrypt audio payloads using authenticated AES-256-GCM symmetric keys",
+        "A valid C2PA signature automatically waives Berkeley Protocol corroboration and chronolocation checks in court",
+        "C2PA proves cryptographic origin and editing lineage from signing onward, NOT factual truth or absence of pre-capture staging",
+        "A cryptographically valid C2PA manifest legally establishes the objective factual truth of every spoken claim in the audio and waives Berkeley Protocol corroboration"
+      ],
+      "answer": 2,
+      "explanation": "C2PA (v2.2/2.3/2.5 and Conformance Program) authenticates cryptographic provenance and assertion chains, never objective truth—corroboration, chronolocation, and independent forensic verification remain mandatory."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How did **NIST SP 800-61 Revision 3** (published April 2025) structurally evolve compared to the legacy Rev. 2 incident-handling guide?",
+      "options": [
+        "It replaced all European CRA and DORA statutory reporting clocks",
+        "It restructured incident response as a NIST Cybersecurity Framework (CSF) 2.0 Community Profile deeply integrated across enterprise-wide risk management functions",
+        "It abolished incident preparation and post-incident lessons-learned phases in order to replace European CRA and DORA statutory notification timelines with voluntary guidelines",
+        "It restricted incident response exclusively to physical paper forms"
+      ],
+      "answer": 1,
+      "explanation": "Published in April 2025, NIST SP 800-61 Rev. 3 supersedes Rev. 2 by embedding incident response directly across the NIST CSF 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover) as an enterprise risk-management profile."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why is `GLP-411` designated strictly **Tier 0 (Air-Gapped Mastery — Zero AI Assistance)** across Moot Court trials, witness cross-examinations, and Crisis War Room drills?",
+      "options": [
+        "Because European judicial chambers banned digital laptops from all Moot Court and criminal hearing rooms in 2024",
+        "Because `GLP-411` evaluates purely rhetorical oral argument without authenticating technical forensic exhibits",
+        "Because European courts banned all digital laptops from courtrooms in 2024 and GLP-411 relies exclusively on oral legal rhetoric without technical forensic exhibits",
+        "Real judges and war rooms require unassisted human command; hallucinated citations destroy witness credibility and invite sanctions"
+      ],
+      "answer": 3,
+      "explanation": "Tier 0 execution ensures graduates possess authentic courtroom poise, exact statutory command, and scientific honesty under live cross-examination without relying on error-prone real-time LLM prompting."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In **WODC Cahier 2022-8** (van Uden & van den Eeden, 2022), what surprising empirical finding emerged regarding the actual criminal case mix in which Dutch law enforcement deployed the `Art. 126nba / 126uba / 126zpa Sv` lawful-hacking power during its first two years?",
+        "options": [
+          "Every deployment used open-source academic tools exclusively",
+          "100% of authorized deployments targeted state-sponsored APT cyber-espionage rings exclusively using open-source academic research tools without Examining Magistrate review",
+          "Deployment targeted overwhelmingly serious traditional crimes (homicide, narcotics, terrorism, organized crime), with only one intervention involving narrow cybercrime",
+          "The power was never authorized by an Examining Magistrate"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which exact ex-ante institutional authorization sequence governs deployment of Dutch statutory covert investigative hacking (`Art. 126nba Sv`) under *Wet computercriminaliteit III*?",
+        "options": [
+          "Prosecutor & Digit-Politie/OM -> Central Review Committee (CTC) -> Procurators General -> Examining Magistrate warrant + Inspectie JenV oversight",
+          "Ministry of Economic Affairs authorization -> European Central Bank clearance -> Commercial security vendor sign-off",
+          "Unilateral authorization by a local police detective followed by an informal post-hoc notification email to NCSC and an annual Ministry of Economic Affairs summary",
+          "A public parliamentary floor vote in the Tweede Kamer authorizing each individual covert lawful-hacking warrant"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In the *Berkeley Protocol* (UN OHCHR & UC Berkeley, 2020), what is the exact legal function of **linkage evidence** derived from authenticated digital open-source artifacts?",
+        "options": [
+          "Linking two separate unrelated criminal investigations inside one shared browser profile to conserve workstation resources",
+          "Establishing effective control, knowledge, or command responsibility tying senior leaders to violations they did not execute directly",
+          "Measuring the physical optical-fiber throughput capacity between cloud regions and replacing cryptographic hash preservation with uncorroborated witness statements",
+          "Substituting uncorroborated eyewitness rumors for cryptographically hashed digital open-source preservation records"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which six sequential operational stages define the **Open-Source Investigation Cycle** in Chapter VI of the *Berkeley Protocol* (2020)?",
+        "options": [
+          "Online Inquiries -> Preliminary Assessment -> Collection -> Preservation -> Verification -> Investigative Analysis",
+          "Draft Public Press Release -> Notify Cyber Insurer -> Pay Ransom -> Collect Volatile Logs -> Purge Engineering Chat -> Archive Exhibit Binder",
+          "Subpoena -> Indict -> Trial -> Appeal -> Enact Statute -> Audit",
+          "Scan -> Exploit -> Pivot -> Exfiltrate -> Wipe -> Report"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `GLP-411`, which open-source enterprise DFIR timeline architecture (Pilkington, Fuchs, and Wake, 2022) enables multi-host forensic correlation and earliest-point-of-compromise tracking across a fleet for courtroom exhibit binders?",
+        "options": [
+          "Unauthenticated plaintext syslog forwarding over UDP without synchronized UTC timestamps or hash manifests",
+          "Periodic scheduled overwriting of volatile RAM images prior to forensic acquisition to reduce cloud storage costs",
+          "Manual Notepad timestamp screenshots emailed between response analysts alongside unauthenticated UDP syslog forwarding that periodically overwrites volatile RAM images",
+          "Velociraptor fleet triage -> Plaso (`log2timeline`) super-timeline -> Timesketch annotation with structured multi-host Trackers"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Under **WODC Cahier 2022-8**, what exact structural policy tension surrounds **`known-unknown` vulnerabilities** (known to police, unknown to the software vendor) during covert lawful-access operations?",
+        "options": [
+          "Software vendors are statutorily barred from patching vulnerabilities reported privately by national law-enforcement units",
+          "Known-unknown vulnerabilities discovered by Dutch police are automatically patched by the Examining Magistrate within 24 hours before any warrant is executed",
+          "Known-unknown zero-day vulnerabilities occur exclusively in physical mechanical locks rather than networked software",
+          "The duty to report unknown bugs to protect public IT security clashes with the cost and lifespan of lawful-access capabilities"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14** (active September 11, 2026 via ENISA SRP / Dutch MijnNCSC), what exact three-milestone statutory reporting sequence applies to an actively exploited vulnerability in a commercial EU digital product?",
+        "options": [
+          "Single voluntary post-incident summary submitted within 6 months of patching",
+          "4-hour initial alert / 24-hour technical update / 30-day final commercial compliance summary",
+          "24h early warning / 72h vulnerability notification / final report within 14 days of a fix",
+          "7-day preliminary notice / 30-day vendor root-cause assessment / 90-day public disclosure embargo"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During a cross-border ransomware crisis at `T + 14 hours`, a sanctioned threat actor offers a decryption key in exchange for `€2,000,000` in cryptocurrency while hospital systems remain degraded. Which combination of factors MUST guide the Crisis Commander's legal and operational briefing?",
+        "options": [
+          "Paying promptly because commercial cyber insurers guarantee unconditional indemnity even for sanctioned threat actors",
+          "Immediate confidential cryptocurrency ransom settlement from corporate petty cash because cyber insurers guarantee unconditional reimbursement even for sanctioned threat actors",
+          "Publicly attributing the intrusion to a foreign head of state before forensic hashing and verification complete",
+          "EU/OFAC sanctions screening, law-enforcement notice, decryptor unreliability/re-infection risk, statutory clocks, and life-safety triage"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In a civil product-liability dispute under **Directive (EU) 2024/2853**, which concrete Foundry engineering records best substantiate a manufacturer's defense that a software product met reasonable safety expectations at release time?",
+        "options": [
+          "A commercial EULA disclaimer waiving all civil product liability for unpatched critical vulnerabilities after sale",
+          "Versioned threat models, signed SBOM/AgBOM, SLSA Build L3 / Source L4 provenance, CVD records, and timely security updates",
+          "Undated internal developer chat logs expressing informal confidence that the release build passed manual smoke testing",
+          "Commercial marketing brochures promising 'military-grade unhackable encryption' paired with undated developer chat logs and a blanket EULA liability waiver"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under **Tallinn Manual 2.0**, before State B can establish that State A breached its peacetime international **due-diligence** obligation over botnet infrastructure physically hosted inside State A, which legal-evidentiary elements must be demonstrated?",
+        "options": [
+          "Only demonstrating that a single botnet command IP address resolves to State A on a free public geolocation database and that State A signed a trade treaty",
+          "Showing only that State A signed a bilateral commercial trade agreement and hosts public DNS recursive resolvers",
+          "State A's actual/constructive knowledge of harmful territory-origin activity, serious rights harm, and failure to take feasible stops",
+          "Proving that State A's uniformed military officers personally authored every source line of the botnet malware"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "During live Moot Court cross-examination, opposing counsel challenges an expert witness: *\"Your report states 80% technical confidence that Credential X initiated the breach—so you concede you cannot rule out a hypervisor bug, meaning your entire timeline is mere guesswork!\"* Which Tier 0 witness response reflects Exemplary `GLP-411` mastery?",
+        "options": [
+          "Acknowledge exact uncertainty bounds, explain corroborating telemetry and why rivals are far less likely, without overclaiming or folding",
+          "Assert 100% absolute mathematical certainty on the witness stand while refusing to discuss competing hypotheses so the judicial panel sees decisive confidence",
+          "Decline to answer opposing counsel's technical methodology questions on the witness stand by asserting blanket trade secrecy",
+          "Concede immediately that probabilistic digital forensic reconstruction is inherently guesswork and withdraw the exhibit"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What specific cross-border legal gap did **WODC Cahier 2022-8** identify regarding *foreign* law-enforcement agencies conducting covert remote hacking operations into computer systems physically located inside the Netherlands?",
+        "options": [
+          "The EU e-Evidence Regulation (Reg. (EU) 2023/1543) authorizes foreign police to deploy covert remote hacking tools across borders",
+          "Inbound foreign police hacking lacks an explicit Dutch statutory oversight procedure, forcing ad-hoc MLAT workarounds",
+          "All cross-border foreign law-enforcement technical inquiries inside the Netherlands are adjudicated directly by ICANN",
+          "Foreign law-enforcement agencies enjoy automatic warrantless covert hacking access inside Dutch networks under the EU e-Evidence Regulation without judicial oversight"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a hybrid cyber-disinformation crisis (*The Invisible Front* convergence model paired with *Tallinn Manual 2.0*), how do **hack-and-leak operations** combine technical intrusion with cognitive warfare?",
+        "options": [
+          "Encrypting public encyclopedia articles with symmetric AES keys while destroying all exfiltrated corporate documents",
+          "By immediately destroying all stolen internal records before any public release while encrypting public Wikipedia articles with symmetric AES keys to disrupt media reporting",
+          "Replacing authoritative DNSSEC signing keys with weak SHA-1 checksums to slow down automated news aggregators",
+          "Pairing real leaked files with selective edits, crisis-timed narrative drops, geofencing, and amplification to fracture trust"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "An enterprise's autonomous SOC tool automatically suspended employees using webcam facial stress analysis and lacked a working human-override button. Under **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, which violation was already an immediate, absolute statutory prohibition before December 2, 2027?",
+        "options": [
+          "Webcam emotion/stress recognition in the workplace or educational institutions (prohibited outright under Article 5)",
+          "Using Python instead of Rust for log ingestion",
+          "Failing to register the SOC tool with the European Patent Office",
+          "Failure to publish the SOC tool's proprietary Python log-ingestion source code under a permissive MIT license and register it with the European Patent Office"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which exact pair of formal prerequisites in `registry/courses.yaml` feeds into `GLP-411` (`Crisis Command, Cyber Litigation & Hague-Style Moot Court`)?",
+        "options": [
+          "`SEC-411` and `AIS-411`",
+          "`GLP-321` and `SEC-312`",
+          "`SYS-421` and `FRG-412`",
+          "`GLP-111` and `MTH-121`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Under **Berkeley Protocol Annex V** (*New Tool Validation Checklist*), what must an investigative team verify before relying on a newly adopted open-source collection or forensic script inside a courtroom evidentiary exhibit?",
+        "options": [
+          "Only verifying that the open-source collection script has more than 500 GitHub stars and strips original HTTP headers and UTC timestamps to conserve archive space",
+          "Confirming the collection script strips raw HTTP headers and UTC timestamps automatically to shrink evidence archives",
+          "Independent validation of accuracy, reproducibility, metadata preservation, error modes, and OPSEC/privacy leakage",
+          "Verifying the tool executes solely as a commercial social-media browser extension synced to a personal account"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a)**, a European financial entity becomes aware of a suspicious ICT outage at `00:00 UTC` and formally classifies it as a major ICT-related incident at `22:00 UTC` the same day. Given the two-limb rule (within \\(4\\) hours from classification AND no later than \\(24\\) hours from becoming aware), compute the exact number of hours remaining after `22:00 UTC` until the binding statutory initial-notification deadline."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14**, an actively exploited vulnerability is discovered at \\(T = 0\\). Compute the exact statutory interval in hours between the `24-hour` early warning deadline and the `72-hour` vulnerability notification deadline."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In an attribution-burden exercise inside Moot Court, the prior probability of Hypothesis \\(H\\) is \\(P(H) = 0.10\\). An authenticated forensic exhibit satisfies \\(P(E \\mid H) = 0.90\\) and \\(P(E \\mid \\neg H) = 0.05\\). Using Bayes' theorem, compute the posterior probability \\(P(H \\mid E)\\) expressed as a percentage rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "How many black-letter rules codify the international law applicable to cyber operations in *Tallinn Manual 2.0* (Schmitt, Ed., Cambridge University Press, 2017)? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hague-Style Trans-Border Cyber Litigation Dossier & Crisis Command Simulation",
+    "brief": "Construct a complete courtroom-ready litigation binder, forensic authentication pipeline, and Crisis War Room statutory clock choreography modeling `GLP-411`'s Hague-Style Moot Court Crucible using strictly synthetic Tartarus/Aegis Commons incident data. Assume a synthetic European AI-assisted industrial gateway suffered an actively exploited supply-chain and agentic-guardrail failure causing cross-border critical-infrastructure disruption, compounded by disputed notification timestamps and a coordinated geofenced disinformation leak. First, build a deterministic Python evidence-packaging and Berkeley Protocol verification tool that ingests synthetic log, SBOM/AgBOM, and OSINT captures, computes cryptographic SHA-256 chain-of- custody manifests, verifies C2PA provenance metadata boundaries, and generates a multi-host timeline CSV/JSON binder. Second, draft formal Claimant and Respondent statutory pleadings proving exact legal elements under Directive (EU) 2024/2853 (Product Liability for software/AI), EU CRA (Reg. (EU) 2024/2847 Art. 14), DORA Del. Reg. (EU) 2025/301 Art. 4(1)(a) two-limb clocks, NIS2/Dutch Cbw, EU AI Act Digital Omnibus Reg. (EU) 2026/1744, Regulation (EU) 2023/1543 (e-Evidence), and Tallinn Manual 2.0 Rule 4. Third, simulate adversarial Break challenges—injecting a timestamp-skew defect, a tampered OSINT clip with valid C2PA metadata but false factual context, and a discoverable speculative engineering chat message—showing how opposing counsel impeaches weak evidence. Fourth, write Defend cross-examination rebuttals, a privilege-preserving zero-spoliation incident documentation protocol, and a technically binding remediation consent decree. Finally, deliver a post-trial judicial-opinion synthesis and engineering-to-law translation memo extracting three concrete design invariants for Project Phoenix (`FRG-421`).",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/evidence_binder.py",
+      "docket/statutory_clocks.json",
+      "docket/litigation_brief.md",
+      "tests/test_chain_of_custody.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible synthetic evidence binder, SHA-256 chain of custody, Berkeley Protocol & C2PA checks",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: exact statutory mapping across PLD 2024/2853, CRA, DORA two-limb clock, NIS2/Cbw, AI Act & e-Evidence",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: sharp impeachment analysis of timestamp skew, disinformation, and privilege-breaking operational chat",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: privilege-preserving zero-spoliation command playbook, cross-exam rebuttal, and engineering consent decree",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: bench-opinion critique, Tallinn 2.0 / WODC synthesis, and three concrete Phoenix design invariants",
+        "weight": 10
+      }
+    ]
+  }
+}

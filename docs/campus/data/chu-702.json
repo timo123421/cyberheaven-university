@@ -1,0 +1,382 @@
+{
+  "code": "CHU-702",
+  "title": "M.Sc. Thesis / Landmark Artifact & Defense",
+  "program": "msc",
+  "semester": 4,
+  "discipline": "MSC-CAP",
+  "track": null,
+  "ects": 30,
+  "us_ch": 15.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/capstone/chu-702/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "To which two premier European graduate cybersecurity standards is `CHU-702`'s **`30-ECTS` (`840`-hour)** thesis bar explicitly benchmarked?",
+      "options": [
+        "Undergraduate Year 1 foundational programming quizzes and two-week capstone laboratory sprints graded purely by automated unit tests",
+        "ETH Zurich/EPFL M.Sc. (`30 ECTS` Master's Project) and Saarland/CISPA M.Sc. (`30 CP` Thesis + defense & `<= 12 mo` embargo)",
+        "Short-form commercial certification exams consisting solely of two-hour multiple-choice web assessments with no original artifact",
+        "A `5-ECTS` non-executable literature survey seminar paper evaluated without clean-room artifact replication or adversarial oral defense"
+      ],
+      "answer": 1,
+      "explanation": "`CHU-702` matches the ETH/EPFL and Saarland/CISPA `30-ECTS` full-semester rigor bar while adding dual Research/Principal Engineer modality parity, independent adversarial auditing, Tier 1 AI provenance logs, and a Tier 0 RF-shielded Closed Interrogation veto gate."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What distinguishes the culminating graduation bar of the **Research Modality** versus the **Principal Engineer Modality** inside `CHU-702`?",
+      "options": [
+        "Research Modality requires solely a theoretical literature monograph with zero executable prototypes, proofs, or reproducibility containers",
+        "Only Research Modality graduates receive CHU's Dual Shadow Transcript, while Principal Engineer graduates receive a non-cryptographic certificate",
+        "Principal Engineer Modality waives both the 60-minute Public Adversarial Defense and the 30-minute Tier 0 Closed Interrogation",
+        "Research Modality targets a top-venue publication-grade paper (IEEE S&P, USENIX Security, ACM CCS, NDSS, CRYPTO, SOSP/OSDI, POPL) + independent ACM v1.1 / USENIX AEC reproducibility badges; Principal Engineer Modality delivers an independently audited open-source or sovereign landmark system + EU CRA/EUCC conformity dossier + SLSA v1.2 Build L3 & Source L3/L4 provenance + LF CVD compliance"
+      ],
+      "answer": 3,
+      "explanation": "Both modalities demand original frontier impact (`840 h`), independent Week 10–12 adversarial auditing, full regulatory/dual-use governance, and the identical 60m Public Defense + 30m Tier 0 Closed Interrogation protocol."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In `CHU-702`'s Two-Stage Defense Protocol, what automatic consequence occurs if a candidate scores `92%` on their thesis monograph and `88%` on the Public Defense, yet scores `58%` (`< 65%`) on the **30-minute Tier 0 Closed Interrogation**?",
+      "options": [
+        "Automatic fail on `CHU-702` (**Hard Authorship Veto `>= 65%`**) and Integrity Board referral",
+        "The candidate submits a two-page written clarification memo within 48 hours addressing the missed chalkboard derivations to earn a conditional pass",
+        "Because the weighted composite grade across thesis monograph, AEC audit, public defense, and interrogation exceeds `70%`, the candidate passes cleanly",
+        "The Examination Committee still awards *Cum Laude* distinction provided the external examiner approves the written monograph and artifact badges"
+      ],
+      "answer": 0,
+      "explanation": "The RF-shielded Tier 0 Closed Interrogation (blank chalkboard derivation, cold-read code trace, and AI Orchestration Audit Log questioning) is a non-compensable authorship gate defeating uncomprehended LLM ghostwriting."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "During Part I of the `CHU-702` defense (**60-minute Public Adversarial Defense** in Moot Court), what score ceiling applies if a candidate delivers a purely slide-based presentation without a live deterministic artifact demonstration (proof check, Nix reproduction, or staging defense trace)?",
+      "options": [
+        "Live deterministic artifact demonstrations are required solely for Track F regulatory compliance engines and remain optional across Tracks A–E",
+        "Candidates remain eligible for full `100%` defense credit without live demos provided their slide deck embeds high-resolution benchmark screenshots",
+        "Pure slide-only presentations without live artifact verification are capped at `<= 74%`",
+        "Visual slide decks are strictly prohibited during the 60-minute Public Adversarial Defense, which must be delivered solely at a blank chalkboard"
+      ],
+      "answer": 2,
+      "explanation": "CHU requires live executable proof of artifact operation during Minutes 0–25 of the Public Adversarial Defense so examiners and peers witness real reproducibility or defense mechanics."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What exact composition and voting requirement applies to a `CHU-702` Examination Committee when nominating a candidate for ***Cum Laude* (`>= 90%`)** distinction?",
+      "options": [
+        "A single primary thesis supervisor acting alone, whose written recommendation automatically ratifies *Cum Laude* without external review",
+        "Two Semester 1 graduate teaching assistants paired with the host organization's engineering sponsor voting by simple majority",
+        "An automated Prometheus LLM rubric judge voting alongside two peer students from the candidate's specialization track cohort",
+        "3–4 human examiners (Chair, Supervisor, AEC/Break Lead, External Examiner) with External Examiner unanimity"
+      ],
+      "answer": 3,
+      "explanation": "Independent external examination and unanimous *Cum Laude* ratification protect the international credibility of CyberHeaven University's highest graduate distinction."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Upon passing `CHU-702`, why does CHU mint a **Dual Shadow Transcript** combining BOTH an **ELM / European Digital Credentials (EDC)** envelope AND a **1EdTech Open Badges 3.0 / CLR 2.0** record on **W3C VCDM 2.0**?",
+      "options": [
+        "Because 1EdTech Open Badges 3.0 credentials are restricted by schema exclusively to undergraduate EQF Level 6 B.Sc. micro-credentials",
+        "Because Open Badges 3.0 lacks built-in ELM statutory fields (EQF Level 7, ECTS, NVAO QA metadata) and QEAA status under eIDAS 2.0 / Impl. Reg. (EU) 2026/1731, while OB3/CLR 2.0 on W3C VCDM 2.0 provides employer-verifiable artifact/SLSA provenance with privacy-preserving `BitstringStatusListEntry` revocation",
+        "Because W3C Verifiable Credentials Data Model 2.0 was deprecated in 2020 and lacks cryptographic proof suites compatible with Ed25519 keys",
+        "Because European Learning Model credentials require embedding the graduate's private residential address and national tax ID in plaintext"
+      ],
+      "answer": 1,
+      "explanation": "Dual issuance solves European statutory recognition (ELM/EDC) and fine-grained cryptographic technical-artifact verification (Open Badges 3.0 / CLR 2.0 on W3C VCDM 2.0) simultaneously with zero unnecessary public PII."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does W3C **`BitstringStatusListEntry`** enable privacy-preserving credential revocation on CHU's `CHU-702` Shadow Transcript if post-graduation academic misconduct is later proven?",
+      "options": [
+        "Flipping one bit in a shared compressed bitstring, so verifiers check status without revealing which credential",
+        "Issuing a per-credential HTTP GET callback carrying the graduate's passport number and degree ID directly to the CHU registrar server",
+        "Revoking and deleting the university's root Ed25519 issuer keypair permanently, invalidating every previously issued alumnus credential at once",
+        "Appending the graduate's full unredacted Academic Integrity Board hearing transcript to a public ledger indexed by student full name"
+      ],
+      "answer": 0,
+      "explanation": "Because verifiers fetch the entire compressed status list and inspect one bit locally, the issuer cannot track when or where an alumnus presents their credential, preserving verifier privacy while supporting instant revocation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a `CHU-702` Principal Engineer landmark artifact shipped as open-source software and later embedded by a European vendor inside a commercial industrial product in January 2028, how does **EU Cyber Resilience Act (Reg. (EU) 2024/2847)** divide legal obligations?",
+      "options": [
+        "EU CRA prohibits commercial European industrial manufacturers from incorporating non-commercial university open-source libraries into CE-marked products",
+        "EU CRA exempts all industrial automation controllers and embedded firmware from CE conformity whenever they build upon open-source Rust crates",
+        "Commercial manufacturers bear full CE, handling, and Art. 14 liability; OSS Stewards face tailored Art. 24(3) duties",
+        "The individual M.Sc. graduate carries identical statutory CE-marking factory conformity and market-surveillance liability as the commercial vendor"
+      ],
+      "answer": 2,
+      "explanation": "CRA explicitly differentiates commercial manufacturers placing products on the market from open-source stewards (Art. 24(3)) and non-commercial individual contributors—a crucial legal boundary for open-source landmark releases."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "During Week 10–12 of `CHU-702`, who conducts the **Independent Artifact Evaluation (`Break`)** for Research Modality candidates?",
+      "options": [
+        "The candidate's paper co-authors and primary thesis supervisor executing the benchmark interactively on the candidate's own development workstation",
+        "An automated continuous-integration syntax linter checking solely Markdown line wraps, BibTeX formatting, and repository license headers",
+        "Three conflict-free evaluators executing frozen `v1.0-audit` Nix/OCI on clean Foundry/Prometheus with zero author help",
+        "Unverified anonymous volunteer commenters on a public open-source discussion board voting on whether benchmark plots appear plausible"
+      ],
+      "answer": 2,
+      "explanation": "Conflict-free clean-room artifact evaluation prevents \"works on my machine\" blind spots and validates ACM v1.1 / USENIX Security AEC readiness prior to Week 13 statutory deposit."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In `CHU-702`'s **Tier 1 AI Policy**, what is the strict authorship boundary regarding LLMs, autonomous fuzzers, and agentic proof-search assistants used during the 16-week thesis sprint?",
+      "options": [
+        "Engineering instruments only (never co-authors), requiring a hashed AI Audit Log; unverified/fabricated citations are misconduct",
+        "All AI assistants, automated fuzzers, and proof-search agents are strictly banned across the entire 16-week `CHU-702` thesis semester under Tier 0 rules",
+        "Any frontier LLM that contributed more than ten percent of draft code or proof tactics must be listed as a formal co-author on the M.Sc. cover page",
+        "Candidates may submit unverified AI-generated proofs or legal citations provided they include a disclaimer citing the VeriContest benchmark in an appendix"
+      ],
+      "answer": 0,
+      "explanation": "Transparent Tier 1 provenance pairs force-multiplier engineering velocity with complete human accountability verified under Tier 0 Closed Interrogation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "What is the sole formal prerequisite registered for `CHU-702` in `registry/courses.yaml`, and what additional Examination Board gate must be cleared before enrollment?",
+        "options": [
+          "No formal prerequisite exists; external entrants with prior industry experience may enroll straight into `CHU-702` in Semester 1",
+          "Undergraduate Qualifying Gate II (`GATE-II >= 85%`) alone, bypassing Semester 3 graduate residency requirements for honors entrants",
+          "`CHU-500` (Pre-Term Diagnostic Bridge) together with any two Cross-Track Seminars from `CHU-6S1..6S6` without prior residency",
+          "`CHU-701` (`>= 70%` incl. Tier 0 viva, EU 2021/821 clearance) plus Examination Board proposal approval"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "For a **4+1 Integrated Honors Fast-Track** graduate completing `CHU-702` in **Semester 10 (`S10`)**, how do the exact ECTS buckets reconcile both degrees?",
+        "options": [
+          "`180` exclusive B.Sc. (`S1–S6`) + `60` dual-qualified Year 4 Bridge (`S7–S8`) = `240` B.Sc. ECTS; `60` Year 4 Bridge + `60` exclusive M.Sc. Year 5 (`10` Track `6x5..6` + `20` `CHU-701` + `30` `CHU-702`) = `120` M.Sc. ECTS; total = `300` distinct ECTS (`150.0 US CH`)",
+          "`120` exclusive B.Sc. ECTS (`S1–S4`) + `120` exclusive M.Sc. ECTS (`S5–S8`) = `240` distinct ECTS across four accelerated years",
+          "`240` exclusive B.Sc. ECTS (`S1–S8`) + `120` exclusive M.Sc. ECTS (`S9–S12`) with zero dual-qualified overlap = `360` distinct ECTS",
+          "`180` exclusive B.Sc. ECTS + `30` dual-qualified overlap ECTS + `90` exclusive M.Sc. ECTS = `330` distinct ECTS across five years"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In `CHU-702`'s Principal Engineer Modality, suppose an insider compromises one maintainer account AND simultaneously attempts to poison a transitive build dependency inside CI. How do **SLSA v1.2 Source L4**, **Source L3**, and **Build L3** work together?",
+        "options": [
+          "Source L1 basic version-control history alone blocks unilateral malicious commits, force-pushes, and transitive CI build-runner poisoning",
+          "**Source L4** blocks unilateral commits, **Source L3** blocks history/control bypass, **Build L3** + pinned inputs protect CI",
+          "SLSA v1.2 Build L2 automatically translates unverified unsafe C dependencies into memory-safe verified Rust during container packaging",
+          "Logging release checksums to Sigstore Rekor eliminates the need for protected-branch two-party code review and isolated ephemeral build runners"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why is earning **ACM Artifact Review and Badging v1.1 *Artifacts Evaluated — Functional*** strictly weaker than earning ***Reusable*** and ***Results Reproduced*** in a `CHU-702` Research Modality audit?",
+        "options": [
+          "*Reusable* requires removing all evaluation scripts and documentation so future researchers must re-implement the experiment from scratch",
+          "ACM Artifact Review and Badging v1.1 deprecated the *Results Reproduced* badge in favor of author self-attestation checklists",
+          "*Functional* checks executable completeness; *Reusable* demands modular reuse; *Reproduced* confirms quantitative claims",
+          "*Functional* badges are reserved solely for non-compiling mathematical pseudocode appendices that cannot execute inside clean-room containers"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What exact four mandatory probes execute inside the **30-minute Tier 0 Closed Interrogation** chamber (RF-shielded, zero electronic devices or AI-wearables) immediately after the Public Defense?",
+        "options": [
+          "A live cloud-API prompt-engineering benchmark measuring how fast the candidate repairs four seeded bugs using commercial reasoning models",
+          "Four standardized multiple-choice trivia quizzes drawn randomly from B.Sc. Year 1 introductory mathematics and networking lectures",
+          "(i) Live chalkboard theorem/invariant derivation or perturbation; (ii) cold-read line-by-line execution trace of arbitrary code from the candidate's Git tree; (iii) direct interrogation of `>= 2` entries in the Tier 1 AI Orchestration Audit Log; and (iv) an unscripted regulatory/CVD failure hypothetical",
+          "An automated biometric webcam facial-expression and voice-stress analysis verifying authorship confidence while the candidate reads slides"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Before pushing a `CHU-702` thesis repository containing a hardware side-channel harness or defensive vulnerability-triage tool to public GitHub, what **EU Dual-Use Regulation (EU) 2021/821** check MUST clear first?",
+        "options": [
+          "Pre-publication ICP screening (Annex I / basic-research bounds) plus export-counsel sign-off on Wassenaar edge cases",
+          "Removing the open-source `LICENSE` file and contributor guidelines from the repository so the release qualifies as non-commercial personal notes",
+          "Obfuscating the published GitHub repository source files with a symmetric passphrase shared publicly in the README to bypass ITT checks",
+          "No export-control screening is required once the Examination Committee approves the candidate's Public Defense and signs the graduation dossier"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "If a `CHU-702` Week 11 adversarial evaluation uncovers a real, unpatched zero-day flaw in an upstream open-source dependency, how does CHU reconcile **Linux Foundation CVD** remediation windows with statutory degree examination?",
+        "options": [
+          "Expunge the vulnerability discovery completely from the thesis manuscript and grading dossier so neither examiners nor maintainers learn of it",
+          "Publish the full unpatched zero-day Proof-of-Vulnerability exploit publicly during Week 13 deposit so open-access mandates override embargo norms",
+          "Permanently void the student's `CHU-702` thesis eligibility because discovering a real upstream flaw violates the synthetic Tartarus lab boundary",
+          "Time-bounded embargo (`<= 12 mo`) with full unredacted examiner inspection and coordinated LF CVD upstream patching"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does `CHU-702` prohibit relying solely on **1EdTech Open Badges 3.0** for formal European academic degree recognition under **eIDAS 2.0 / Implementing Regulation (EU) 2026/1731 (July 15, 2026)**?",
+        "options": [
+          "Because W3C Verifiable Credentials Data Model 2.0 failed final W3C ratification and remains an unstable experimental draft incompatible with eIDAS 2.0",
+          "OB3 lacks native ELM statutory fields (EQF, ECTS, NVAO QA) and does not confer QEAA legal status alone",
+          "Because 1EdTech Open Badges 3.0 prohibits cryptographic Decentralized Identifiers (`did:web`) and Ed25519 issuer signatures required by eIDAS",
+          "Because Open Badges 3.0 relies on legacy XML-only serialization that cannot interoperate with JSON-LD European Digital Identity Wallets"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `CHU-702`'s Week 10–12 **Principal Engineer `Break` Phase**, what concrete outputs does the 3-person Independent Adversarial Panel deliver after attacking the frozen `v1.0-audit` landmark system inside Tartarus?",
+        "options": [
+          "**OASIS SARIF 2.1.0** findings, synthetic PoVs, provenance-spoofing results, and CRA/EUCC gap logs",
+          "A commercial procurement catalog of third-party security appliances recommended to replace the candidate's open-source architecture",
+          "Direct unreviewed hotfix commits force-pushed straight onto the candidate's protected `main` branch without pull-request approval",
+          "A qualitative pass/fail letter summarizing general architectural impressions without line-level locations or deterministic reproduction harnesses"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What exact date established **W3C Verifiable Credentials Data Model (VCDM) 2.0** as an official W3C Recommendation underpinning CHU's `CHU-702` Shadow Transcript?",
+        "options": [
+          "January 1, 2010 (initial HTML5 specification milestone)",
+          "December 11, 2027 (full EU Cyber Resilience Act CE-marking conformity date)",
+          "May 15, 2025",
+          "August 2, 2028 (EU AI Act Omnibus Annex I product-embedded high-risk date)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which exact set of four HeavenForge Labs is registered in `registry/courses.yaml` as the primary laboratory footprint for `CHU-702`?",
+        "options": [
+          "`RF & Orbital`, `Silicon`, `OT/ICS`, and `Aegis Commons` (hardware and field-telemetry footprint)",
+          "`OT/ICS`, `Silicon`, `Moot Court`, and `Aegis Commons` (industrial control and governance footprint)",
+          "`Aegis Commons`, `RF & Orbital`, `Foundry`, and `Silicon` (operational SOC and RF footprint)",
+          "`Tartarus`, `Prometheus`, `Foundry`, and `Moot Court`"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does `CHU-702`'s Week 12 **Defend** phase require Principal Engineer patches to be merged strictly under **SLSA v1.2 Source L4** prior to Week 13 deposit?",
+        "options": [
+          "To allow the candidate to squash and force-push rewritten Git history after the adversarial audit without leaving intermediate fix commits",
+          "To enforce SCS two-party review on post-audit fixes and preserve unbroken provenance into `v1.0-final`",
+          "To prune historical Sigstore `Rekor` transparency-log entries created during the pre-audit `v1.0-audit` staging build",
+          "To bypass automated continuous-integration regression tests so urgent Week 12 fixes merge before the statutory deposit deadline"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, what dates govern conformity for (a) **Annex III** high-risk AI systems versus (b) **Annex I** product-embedded high-risk AI systems evaluated in a Track A/F `CHU-702` thesis?",
+        "options": [
+          "Annex III: August 2, 2026 (Art. 50 transparency date); Annex I: December 2, 2026 (Art. 50(2) watermarking date)",
+          "Annex III: **December 2, 2027**; Annex I: **August 2, 2028**",
+          "Both Annex III and Annex I high-risk conformity rules took effect together on January 17, 2025 alongside DORA",
+          "Both Annex III and Annex I conformity deadlines were deferred indefinitely past 2040 pending harmonized ISO standards"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In `CHU-702`'s 16-week calendar, when does the mandatory **Week 10 Artifact & Code Freeze (`v1.0-audit`)** occur relative to the Week 13 Statutory Thesis Deposit?",
+        "options": [
+          "Three weeks before Deposit—locking `v1.0-audit` so Weeks 11–12 run independent `Break` and `Defend` before Week 13",
+          "Four weeks after the Week 16 Public Adversarial Defense in Week 20, allowing post-defense architectural rewrites before archival deposit",
+          "At the end of Week 1 prior to implementation so the candidate cannot modify their original `CHU-701` proposal codebase",
+          "Code freezes are strictly optional in `CHU-702` provided the candidate merges final commits before midnight prior to the defense"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When evaluating the 2035 longevity of a `CHU-702` thesis or landmark artifact (Oral Q12), how should a graduating M.Sc. engineer separate durable architectural contributions from scheduled maintenance replacements?",
+        "options": [
+          "Omit explicit threat-model boundaries and cryptographic assumptions from the thesis so future reviewers cannot falsify the architecture",
+          "Hardcode classical 1024-bit RSA verification keys directly into immutable bootloader ROM to avoid future algorithm-agility complexity",
+          "Design the architecture on the assumption that 2026 cryptographic primitives and frontier LLM checkpoints will remain unchanged through 2035",
+          "Distinguish timeless mathematical/capability/refinement invariants (e.g., non-interference, least-privilege attenuation, hermetic provenance) from volatile primitives or toolchains slated for replacement across NIST IR 8547 (post-2030/2035 PQC) and Living Syllabus updates"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under the Dutch WHW and Bologna standard (`1 ECTS = 28` student hours), compute the exact total statutory student workload in **hours** for `CHU-702` (`30 ECTS`, matching the ETH/EPFL & Saarland `30-ECTS` thesis norm). Enter an exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under CyberHeaven University's primary `2:1` US Credit Hour ratio (`us_ch = ects / 2`), compute the exact US Credit Hour equivalent of `CHU-702` (`30 ECTS`). Enter an exact number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "What is the exact minimum passing percentage required on the **30-minute Tier 0 Closed Interrogation** hard authorship veto gate in `CHU-702` (below which the candidate fails automatically regardless of thesis manuscript score)? Enter an exact integer percentage."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A `CHU-702` candidate earns `88%` on Thesis/Artifact (`40%` weight), `82%` on Independent AEC/Adversarial Audit (`20%` weight), `90%` on Public Defense & Litigation Dossier (`20%` weight), and `85%` on Tier 0 Closed Interrogation (`20%` weight). Compute the exact weighted final score (percentage) rounded to 1 decimal place."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A W3C **`BitstringStatusList`** revocation bitstring used for CHU's Dual Shadow Transcript holds `131,072` revocation status entries (`1` bit per credential). Compute the exact **uncompressed size in bytes** (`131072 / 8`). Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "CHU-702 M.Sc. Thesis / Landmark Artifact: Independent Audit, Regulatory Dossier & Dual-Credential Release",
+    "brief": "Complete and package a capstone-grade `CHU-702` **M.Sc. Thesis or Landmark Artifact** release benchmarked to the **ETH Zurich / EPFL and Saarland / CISPA `30-ECTS` (`840`-hour)** graduate standard in either the **Research Modality** (top-venue manuscript + independent ACM v1.1 / USENIX AEC reproducibility archive) or the **Principal Engineer Modality** (open-source or sovereign landmark system + independent adversarial audit + EU CRA/EUCC conformity + SLSA v1.2 Build L3 & Source L3/L4 provenance + LF CVD compliance). First (`Build`), deliver the complete signed Foundry repository implementing your original frontier advance (e.g., verified PQC/PET library, guardrailed CRS subsystem, formally verified OS/Rust module, CHERI/TEE architecture, or compliance-as-code engine) with hermetic dependency locks (`flake.lock` / `Cargo.lock`) and a cryptographically hashed **Tier 1 AI Orchestration Audit Log** including a Rejection & Error Analysis Ledger. Second (`Prove`), attach zero-stub machine-checked proofs and one-command clean-room Nix/OCI reproduction scripts (Research) OR signed SLSA v1.2 Build L3 + Source L3/L4 provenance, SPDX/CycloneDX SBOM + VEX, NIST SP 800-218 SSDF mapping, and statistically rigorous empirical benchmarks (Principal Engineer). Third (`Break`), archive the frozen `v1.0-audit` commit's independent AEC reproducibility test log or adversarial panel **SARIF 2.1.0** + PoV report. Fourth (`Defend`), patch every confirmed defect under two-party review, freeze `v1.0-final`, and re-verify clean-room reproduction or zero PoV regressions. Finally (`Litigate`), compile the complete regulatory and archival dossier—**EU CRA** technical file (Art. 14 / Art. 24(3) / CE), **EUCC** Security Target mapping, **EU Dual-Use Reg. (EU) 2021/821** pre-publication ICP clearance, **EU AI Act Omnibus** statement, **LF CVD** `SECURITY.md`, and **Dual Shadow Transcript** (`ELM/EDC` + `Open Badges 3.0 / W3C VCDM 2.0`) metadata manifest—in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "manuscript/thesis_or_landmark_monograph.md",
+      "artifact/reproducibility_or_slsa_bundle.json",
+      "audit/aec_or_panel_closure.sarif",
+      "governance/cra_eucc_icp_and_ai_audit_log.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1200,
+    "rubric": [
+      {
+        "criterion": "Build: original 30-ECTS frontier contribution, hermetic repository, and complete Tier 1 AI Orchestration Audit Log",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: zero-stub proofs + ACM v1.1 clean-room reproduction OR SLSA Build L3 / Source L4 + SBOM/SSDF + statistical eval",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: transparent independent AEC or Adversarial Panel SARIF 2.1.0 & PoV break record on v1.0-audit",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: complete post-audit remediation under Source L4 review and verified v1.0-final clean-room/PoV closure",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: CRA/EUCC/EU-2021-821/AI-Act/LF-CVD dossier, public live-demo readiness, and Dual Shadow Transcript metadata",
+        "weight": 15
+      }
+    ]
+  }
+}

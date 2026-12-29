@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A6",
+  "title": "Autonomous Patch Verification",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A candidate patch eliminates the reported PoV crash and passes all 40 existing unit tests. Which pair of formal conditions expresses the two distinct failure classes that can still invalidate the patch (given pre-patch \\(P\\), post-patch \\(P'\\), fault domain \\(\\mathcal{D}_{\\mathrm{vuln}}\\), and valid domain \\(\\mathcal{D}_{\\mathrm{valid}}\\))?",
+      "options": [
+        "Incomplete fix (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{vuln}}\\)) and silent regression (\\(\\exists x \\in \\mathcal{D}_{\\mathrm{valid}}: P'(x) \\neq P(x)\\))",
+        "Compiler formatting warnings on unused helper imports and missing inline documentation comments above static structs",
+        "Compiled ELF binary growth exceeding 1 KB alongside non-alphabetical local variable naming inside modified functions",
+        "Neither failure class can occur because passing all 40 existing unit tests formally proves universal equivalence"
+      ],
+      "answer": 0,
+      "explanation": "Unit tests sample only a tiny finite subset of inputs. A patch can still fail to fix the broader vulnerability class (PoV overfitting) or silently break valid boundary behaviors outside existing tests."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Consider the C security patch `if (offset + len < offset) return -EINVAL;` where `offset` and `len` are signed `int`. Why is `clang -O2` legally permitted to delete this entire bounds check during optimization?",
+      "options": [
+        "`clang` disables conditional error branches automatically whenever a function returns negative POSIX error codes",
+        "Signed overflow is C UB (`add nsw` -> `poison`), so `-O2` folds the check away",
+        "Signed 32-bit integers wrap identically to unsigned integers under ISO C, forcing the comparison always to hold",
+        "Only unsigned modular wraparound constitutes undefined behavior in ISO C, leaving signed bounds checks unoptimized"
+      ],
+      "answer": 1,
+      "explanation": "Under C standard semantics and LLVM `nsw` (`no signed wrap`) flags, signed overflow is UB. The optimizer assumes UB never happens and removes the check as dead code; UB-free checks use `len > INT_MAX - offset` or `__builtin_add_overflow`."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does **Alive2** (Lopes et al., ACM PLDI 2021) verify that an LLVM optimization pass preserves a security check when compiling from unoptimized IR to `-O2` IR?",
+      "options": [
+        "By executing ten randomized fuzz inputs inside a Python wrapper and comparing standard output strings",
+        "By disabling all interprocedural compiler optimization passes across every file containing bounds checks",
+        "Bounded SMT translation validation checking LLVM IR refinement (`poison`/`undef`)",
+        "By prompting an LLM code reviewer to inspect disassembled x86-64 output for missing jump instructions"
+      ],
+      "answer": 2,
+      "explanation": "`Alive2` encodes exact LLVM IR semantics—including `poison`, `undef`, and memory models—into SMT formulas to verify whether the transformed IR refines the source IR without dropping required safety checks."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "An autonomous verification agent asked to verify a Rust slice-indexing patch in `Verus` inserts a stronger caller precondition `requires(idx < buf.len())` into the public function signature instead of adding a runtime bounds guard. Why must `ProofGate-CHU` reject this?",
+      "options": [
+        "`Verus` forbids attaching `requires` preconditions to any Rust function taking slice references as parameters",
+        "Runtime slice bounds checks incur unacceptable 10x execution overhead compared to static preconditions",
+        "The `.len()` method is undefined inside `Verus` ghost specifications unless wrapped in raw `unsafe` pointer casts",
+        "Tightening public preconditions breaks Liskov contravariance, leaving external callers exposed"
+      ],
+      "answer": 3,
+      "explanation": "Weakening safety obligations by restricting public inputs lets a patch trivially \"verify\" while leaving real callers exposed to panics or memory corruption. Public API contracts must be locked read-only in Foundry manifests."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does **Differential Symbolic Execution (`DiSE`)** (Person et al., ACM FSE 2008) avoid symbolically re-exploring an entire 300-line parser when a patch modifies only 4 lines?",
+      "options": [
+        "By skipping symbolic analysis on the 4 modified lines and verifying only the unchanged 296 lines statically",
+        "By stripping all loop constructs and conditional branches from the parser before emitting SMT-LIB2 formulas",
+        "Aligning unchanged code and running relational SMT strictly on the \\(P\\)/\\(P'\\) delta",
+        "By translating C parser routines into unverified Python prototypes so concrete execution replaces symbolic paths"
+      ],
+      "answer": 2,
+      "explanation": "Relational product-program construction isolates behavioral divergence strictly to paths influenced by the patched statements, dramatically reducing symbolic path explosion."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "When an SMT solver hits its 30-second timeout on a nonlinear multiplication inside a patched function during `ProofGate-CHU` verification, what exact state transition preserves soundness?",
+      "options": [
+        "Transition immediately to `VERIFIED` because zero counterexample inputs were discovered within 30 seconds",
+        "Fail-closed to `INCONCLUSIVE` (extended fuzz + human audit), separating `UNKNOWN` from `UNSAT`",
+        "Retry the exact same nonlinear SMT query infinitely until cluster memory or wall-clock quota exhausts",
+        "Rewrite the target source automatically to delete the multiplication statement so linear solving succeeds"
+      ],
+      "answer": 1,
+      "explanation": "An SMT timeout proves neither safety (`UNSAT`) nor a bug (`SAT`). Sound verification pipelines fail closed on `UNKNOWN`, escalating to extended differential fuzzing and human review rather than granting false certification."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why can an iterative agentic proof loop (`Rust-Prover` / `Verus`-LLM feedback) overcome the low single-shot `ProofGen` score (`13.95%` on VeriContest) WITHOUT trusting the LLM for soundness?",
+      "options": [
+        "The LLM is an untrusted search heuristic while soundness rests strictly on the proof kernel",
+        "Frontier LLMs mathematically never hallucinate loop invariants once shown a single compiler diagnostic message",
+        "Interactive proof kernels (`Lean 4` / `Rocq 9.3.0`) accept unchecked proof placeholders during Tier 1 verification",
+        "Iterative compiler feedback disables strict type checking inside the verifier so partial proofs compile cleanly"
+      ],
+      "answer": 0,
+      "explanation": "Separating untrusted proof search from a small, deterministic, zero-trust proof kernel turns stochastic LLM exploration into mathematically certified proof-carrying patches."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In CyberHeaven's Foundry release workflow for autonomously verified patches, what exact pair of **SLSA v1.2** guarantees protects both build integrity and human approval accountability?",
+      "options": [
+        "**SLSA v1.2 Build L3** for formal proof checking combined with **Source L0** for automated bot self-merges",
+        "Unsigned release tarballs pushed directly by the Prometheus CRS agent without protected branch policies",
+        "SLSA v1.2 covers exclusively hardware FPGA bitstreams and defines no Source Track review requirements",
+        "**Build L3** (isolated unforgeable build) paired with **Source L4** (two-party human review)"
+      ],
+      "answer": 3,
+      "explanation": "Canonical SLSA v1.2 defines Build `L0–L3` (maxing at isolated Build L3) and Source `L1–L4` (where Source L4 requires two trusted reviewers), preventing both compromised CI builds and unreviewed automated merges."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Referring to the first mainline Linux kernel Rust CVE (`CVE-2025-68260`, `rust_binder`, December 2025), why is safe Rust's borrow checker alone insufficient to certify every autonomous kernel or concurrent systems patch?",
+      "options": [
+        "Unsafe blocks, raw-pointer lists, lock-order inversions, and logic races sit outside safe borrow checking",
+        "Rust lacks a static type system for fixed-width integers and cannot prevent out-of-bounds slice indexing",
+        "Safe Rust forbids multithreaded kernel subsystems entirely, forcing all concurrency into raw assembly",
+        "Linux kernel Rust support was permanently abandoned in December 2025 prior to reaching mainline stability"
+      ],
+      "answer": 0,
+      "explanation": "Memory-safe languages prevent most spatial/temporal corruption in safe code, but `unsafe` FFI/list primitives and concurrent state-machine races still require dedicated concurrency and formal invariant verification."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In Wolffenbuttel's (2026) defensive engineering lifecycle, which four signals combine to prioritize vulnerability patching and autonomous verification queue ordering before deploying assume-breach CI/CD re-testing?",
+      "options": [
+        "Repository creation date, raw line count, commit author seniority, and binary executable size in kilobytes",
+        "`CVSS v4.0`, `EPSS`, `CISA KEV`, and `SSVC` (Stakeholder-Specific Vulnerability Categorization)",
+        "Legacy `CVSS v2.0` base score alone ignoring active exploitation telemetry and mission asset criticality",
+        "Uniform random lottery selection across all open GitHub issues to ensure equal GPU compute distribution"
+      ],
+      "answer": 1,
+      "explanation": "Combining severity (`CVSS v4.0`), exploitation probability (`EPSS`), known active exploitation (`CISA KEV`), and stakeholder decision trees (`SSVC`) prioritizes formal verification compute onto the highest-risk defects first."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In `ProofGate-CHU`, why must Tier-1 differential fuzzing and Tier-2 symbolic/LLVM checks execute strictly against the *exact production optimization profile* (`-O2` / `--release`) rather than `-O0` debug builds?",
+        "options": [
+          "`-O2` can erase UB-based security checks that still appear intact under `-O0` debug builds",
+          "Linux container runtimes refuse to launch `-O0` unoptimized ELF binaries inside seccomp-confined pods",
+          "`LibAFL` edge observers record zero basic-block transitions unless LLVM vectorization passes are enabled",
+          "Enabling `-O2` automatically synthesizes inductive loop invariants proving every loop terminates cleanly"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Contrast bounded symbolic model checking (unrolling loops up to depth \\(K = 16\\)) against inductive loop-invariant proofs in `Verus` or `Rocq 9.3.0`. What residual bug class escapes bounded checking?",
+        "options": [
+          "Single-iteration boundary errors occurring immediately on the first pass before any loop back-edge executes",
+          "Bugs at depths \\(> K\\) (e.g., iteration 17), whereas inductive proofs cover all \\(n \\in \\mathbb{N}\\)",
+          "Bounded symbolic checkers cannot detect any memory-safety violation inside loops with fewer than 16 iterations",
+          "Inductive loop-invariant proofs verify safety solely for fixed input lengths equal to powers of two"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In `Verus` (Lattuada et al., ACM OOPSLA 2023), how do **linear ghost types** enable automated SMT verification of low-level systems Rust code without runtime overhead?",
+        "options": [
+          "Ghost proof terms execute concurrently on a dedicated hardware TPM coprocessor during binary execution",
+          "Ghost types disable Rust's ownership checker inside safe modules so raw pointers compile without annotations",
+          "Ghost objects use Rust linearity for static aliasing/permission proofs and erase at compile time",
+          "Ghost specifications convert dynamic heap structures into static compile-time global arrays before linking"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does `ProofGate-CHU` run an AST-level static linter banning unapproved `unsafe`, `assume`, `external_body`, and unchecked proof stubs *before* invoking `Verus` or `Rocq 9.3.0` on an AI-generated patch?",
+        "options": [
+          "Because `Verus` and `Rocq 9.3.0` crash with parser errors whenever Rust comments contain ASCII punctuation",
+          "Because AST linting executes slower than SMT solving and provides an intentional rate-limiting delay",
+          "Because static linters replace unit-test compilation by proving functional non-regression syntactically",
+          "To block patches smuggling soundness escape hatches that make verifiers pass falsely"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In relational Hoare logic expressing patch non-regression, \\(\\{\\phi_{\\mathrm{safe}}(x)\\}\\; P(x) \\sim P'(x)\\; \\{\\mathrm{out}_P = \\mathrm{out}_{P'}\\}\\), what exact property does this triple assert?",
+        "options": [
+          "On valid inputs satisfying \\(\\phi_{\\mathrm{safe}}(x)\\), patched \\(P'(x)\\) matches \\(P(x)\\)",
+          "Patched program \\(P'(x)\\) emits strictly distinct error codes from \\(P(x)\\) across every valid and invalid input",
+          "Patched program \\(P'(x)\\) executes in strictly fewer CPU cycles than \\(P(x)\\) on every input of length \\(n\\)",
+          "Source files \\(P\\) and \\(P'\\) have identical AST node counts and zero added conditional bounds checks"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What landmark guarantee did **CompCert** (Xavier Leroy, CACM 2009) establish in `Coq` (now **Rocq 9.3.0**) that directly informs `CHU-6A6`'s reasoning about compiler soundness?",
+        "options": [
+          "Automatic GPU parallelization of arbitrary C99 pointer loops without modifying application source code",
+          "Machine-checked semantic preservation from C to assembly so passes cannot miscompile code",
+          "Complete elimination of physical electromagnetic and cache-timing side channels across x86-64 processors",
+          "Automated single-shot synthesis of verified operating-system kernels directly from English requirements"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "During `CHU-6A6` `Break` testing, a peer submits an over-restrictive C patch that fixes a buffer overflow by unconditionally rejecting legitimate maximum-length frames (`len == MAX_FRAME_LEN`) not covered by the small unit-test suite. Which `ProofGate-CHU` tiers catch this silent semantic regression?",
+        "options": [
+          "Replaying only the single original crashing PoV under AddressSanitizer to verify zero memory corruption",
+          "Confirming the unified git diff alters fewer than ten lines and compiles with zero warnings under `-Wall`",
+          "Tier-1 diff-fuzzing and Tier-2 diff-SMT flagging divergence on \\(\\mathcal{D}_{\\mathrm{valid}}\\)",
+          "Inspecting only the Foundry container's SHA-256 build attestation without executing behavioral checks"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why must every `ProofGate-CHU` verification certificate explicitly state its **Trusted Computing Base (TCB)** and exact verification scope (e.g., *\"unbounded memory safety verified in Verus for module X; concurrency bounded to \\(N = 4\\) threads\"*)?",
+        "options": [
+          "Because SMT solvers and LLVM lowering passes introduce zero TCB assumptions whenever Nix builds are used",
+          "Because European cybersecurity statutes prohibit publishing bounded verification parameters in release notes",
+          "Because TCB scope summaries are optional marketing blurbs intended to inflate commercial product pricing",
+          "Proofs hold only relative to spec, TCB, and bounds—barring false '100% bug-free' claims"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When was the Coq interactive theorem prover officially renamed to the **Rocq Prover** (v9.0.0), leading to CyberHeaven's Foundry baseline **Rocq 9.3.0**?",
+        "options": [
+          "August 13, 2024 (NIST FIPS 203–205 finalization date)",
+          "March 12, 2025",
+          "August 2, 2026 (EU AI Act Article 50 transparency date)",
+          "December 11, 2027 (EU CRA full CE conformity date)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`)**, how do **Article 14** (active September 11, 2026) and **Article 24(3)** (active December 11, 2027) affect an open-source software steward deploying autonomous patch verification?",
+        "options": [
+          "They exempt open-source software stewards permanently from vulnerability handling and reporting obligations",
+          "They prohibit deploying Rust, formal verifiers, or automated regression gates on European digital products",
+          "They set update timelines and OSS steward duties, making Foundry proofs key due diligence",
+          "They require shipping unreviewed AI-generated security patches automatically within one hour of crash discovery"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Suppose a C patch replaces `if (a + b < a)` (signed UB) with `__builtin_add_overflow(a, b, &res)` (or unsigned bounds check `b > INT_MAX - a`). Why does `Alive2` accept this revision across `-O2` lowering?",
+        "options": [
+          "Well-defined arithmetic avoids signed-wrap `poison`, so `-O2` cannot delete the guard",
+          "Calling `__builtin_add_overflow` forces LLVM to disable branch prediction and run the function at `-O0`",
+          "`Alive2` automatically skips translation validation on any LLVM IR block containing compiler intrinsics",
+          "Evaluating `INT_MAX - a` yields zero identically for every non-negative signed 32-bit integer `a`"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `ProofGate-CHU`, why does Tier-4 emit a **compact, evidence-linked review packet** (minimal diff, formal proof transcript, differential divergence summary, PoV proof-of-fix) for human **SLSA v1.2 Source L4** reviewers instead of raw 200-page solver debug dumps?",
+        "options": [
+          "Because Git repositories enforce a strict 4 KB size limit on signed commit trailers and pull-request artifacts",
+          "Because SLSA v1.2 Source L4 forbids displaying raw source-code diffs to human reviewers during branch approval",
+          "Because raw SMT solver transcripts contain unencrypted user credentials harvested from Tartarus containers",
+          "Because compact falsifiable packets preserve reviewer vigilance and defeat automation bias in two-party review"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which bug class is **missed** if a patch verification pipeline checks only sequential memory safety (`ASan` + sequential `Verus` bounds) on a patched lock-free Rust/C queue?",
+        "options": [
+          "Missing semicolons and type mismatches inside single-threaded header declarations during initial compilation",
+          "Atomicity flaws, lock-order deadlocks, and thread races (needing `TSan`/Loom/concurrent proofs)",
+          "Out-of-bounds heap writes triggered inside a single-threaded sequential unit test on a 16-byte buffer",
+          "Undefined-behavior signed integer overflow inside a pure sequential length-validation helper"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In differential fuzzing comparing pre-patch \\(P(x)\\) and post-patch \\(P'(x)\\) on benign corpus inputs, why does `ProofGate-CHU` monitor **p99 execution latency and peak RSS memory** in addition to return-value equality?",
+        "options": [
+          "To catch complexity/memory regressions (e.g., O(n^2) DoS) returning identical outputs",
+          "Because return-value equality cannot be compared deterministically across two compiled Rust binaries",
+          "Because differential fuzzing harnesses lack access to function exit codes inside isolated Tartarus sandboxes",
+          "To prove formally that every verified security patch executes in strictly under one nanosecond"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What empirical discovery-to-patch gap in the August 2025 DARPA AIxCC finals directly justifies dedicating an entire graduate course (`CHU-6A6`) to autonomous patch verification?",
+        "options": [
+          "Autonomous CRSs synthesized accepted patches for 100% of synthetic bugs while discovering zero PoVs",
+          "Finalist CRSs failed to compile any C or Java repository cleanly inside the DARPA scoring harness",
+          "CRSs found 54/63 synthetic and 18 real bugs, but patched only 43/63 (68%) and 11/18",
+          "DARPA AIxCC evaluated network firewall rule throughput exclusively and omitted source-code patching"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the August 2025 DARPA AIxCC finals, autonomous CRSs discovered 18 real-world vulnerabilities (6 in C, 12 in Java) and produced accepted patches for 11 of them. Compute the percentage of discovered real-world vulnerabilities that remained *unpatched*, \\(\\frac{18 - 11}{18} \\times 100\\), rounded to 2 decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "On the **VeriContest** benchmark (May 2026), frontier single-attempt (`pass@1`) accuracy reached 92.18% on `CodeGen` versus 13.95% on machine-checked `ProofGen`. Compute the capability ratio \\(92.18 / 13.95\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In 32-bit two's-complement signed arithmetic (\\(\\mathrm{INT32\\_MAX} = 2{,}147{,}483{,}647\\)), a UB-free C bounds guard verifies `len <= INT32_MAX - offset` before evaluating `offset + len`. Given `offset = 2,147,480,000`, enter the exact maximum safe non-negative integer `len` permitted without signed overflow."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "`ProofGate-CHU`'s differential performance gate rejects any candidate patch whose p99 latency exceeds the pre-patch baseline by more than 20%. If the pre-patch parser exhibits a p99 latency of \\(1.45\\text{ ms}\\), compute the exact maximum allowable post-patch p99 latency in milliseconds (to 2 decimal places)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A Foundry specification gate runs 25 semantic fault mutants against a candidate formal postcondition; 23 mutants are rejected (`killed`) while 2 survive. Compute the exact mutant-killing sensitivity percentage, \\(\\frac{23}{25} \\times 100\\) (without the `%` sign)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "ProofGate-CHU: Multi-Tier Zero-Trust Autonomous Patch Verification Funnel",
+    "brief": "Engineer, formally validate, adversarially test, and harden `ProofGate-CHU`, a multi-tier deterministic patch verification funnel gating untrusted candidate diffs produced for isolated synthetic C17 and Rust protocol parsers inside a local reproducible or air-gapped Foundry/Prometheus environment. First, build four sequential verification stages: (1) a static escape-hatch linter locking public API contracts and banning unapproved `unsafe`, `assume`, `external_body`, or proof placeholders; (2) a Tier-1 sanitizer PoV replay and differential neighborhood fuzzing gate verifying benign-output equivalence and `<= 20%` p99 latency bounds at production `-O2` / `--release` flags; (3) a Tier-2 differential SMT (`QF_ABV`) product program and `Alive2`-style LLVM IR refinement check confirming `-O2` optimization preserves UB-free bounds guards; and (4) a Tier-3 zero-trust formal verification check (`Verus`, `Lean 4`, or `Rocq 9.3.0`) coupled with a Tier-4 reproducible **SLSA v1.2 Build L3** bundle and compact **Source L4** two-party human review packet. Second, prove relational non-regression on valid inputs, prove `-O2` compiler preservation on UB-free checked arithmetic, and document exact TCB and bounded-vs-inductive scope boundaries. Third, craft four deceptive synthetic candidate patches (PoV-overfitting magic check, UB-erased signed overflow check, silent max-frame regression, and precondition-strengthening proof cheat) to audit verifier soundness. Fourth, close all gaps with fail-closed `UNKNOWN` timeout handling, locked immutable specs, and `-O2` verification enforcement. Finally, author an EU CRA Art. 14/24(3) security-update assurance dossier and SLSA v1.2 Source L4 review protocol in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/proofgate_runner.py",
+      "src/diff_smt_check.py",
+      "specs/parser_contract.rs",
+      "tests/test_deceptive_patches.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: 4-tier ProofGate-CHU funnel (linter, -O2 diff-fuzz, diff-SMT/LLVM check, proof kernel, SLSA packet)",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: relational non-regression proof, UB-free compiler preservation certificate, and explicit TCB scope",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible deceptive patch suite across PoV overfit, UB check, silent regression, and spec cheat",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: locked public contracts, fail-closed solver timeouts, AST escape-hatch ban, and 100% deceptive rejection",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Art. 14/24(3) update dossier, SLSA v1.2 Build L3/Source L4 workflow, and honest claim discipline",
+        "weight": 10
+      }
+    ]
+  }
+}

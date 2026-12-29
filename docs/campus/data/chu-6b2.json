@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B2",
+  "title": "Constant-Time Hardware/Software Cryptography",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What specific microarchitectural root cause enabled the KyberSlash vulnerabilities (Bernstein et al., IACR TCHES 2025 Best Paper) against reference and production Kyber / ML-KEM implementations?",
+      "options": [
+        "Hardcoded zero random seeds inside the encapsulation PRNG causing deterministic ciphertext collisions across sessions",
+        "Missing Fujisaki-Okamoto ciphertext re-encryption checks allowing plaintext-checking oracle queries against decapsulation",
+        "Branchless source code dividing secret-derived polynomial coefficients by \\(q = 3329\\) compiled to variable-time hardware integer division (`udiv`/`div`) instructions",
+        "Out-of-bounds heap buffer writes during SHAKE128 public-matrix expansion leaking adjacent stack frame pointers"
+      ],
+      "answer": 2,
+      "explanation": "Even without source-level `if` branches, integer division instructions on ARM and x86 CPUs often exhibit data-dependent early-exit cycle counts. Replacing `/ 3329` with verified Barrett multiply-shift arithmetic removes the variable-time divider completely."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How do x86-64 `ADX` (`adcx`, `adox`) and `BMI2` (`mulx`) instructions improve constant-time multi-limb Montgomery multiplication compared to legacy carry-flag loops?",
+      "options": [
+        "They automatically encrypt architectural register contents inside L1 data caches using hardware AES-NI round keys",
+        "They replace prime-modulus integer arithmetic with 53-bit IEEE-754 floating-point vector divisions across AVX lanes",
+        "They pin the active cryptographic thread at ring 0 so the OS scheduler can never preempt or context-switch execution",
+        "Two independent carry chains (`CF`/`OF`) with flag-preserving `mulx` sustain fixed latency and zero secret branches"
+      ],
+      "answer": 3,
+      "explanation": "As detailed in Kusswurm's x86-64 ISA reference, `adcx` uses only `CF`, `adox` uses only `OF`, and `mulx` modifies no arithmetic flags—allowing two interleaved carry accumulation chains with constant execution timing."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In `dudect` (Reparaz, Balasch, and Verbauwhede, DATE 2017) and non-specific fixed-vs.-random TVLA (Goodwill et al., 2011), why does passing a first-order Welch's \\(t\\)-test (\\(|t| < 4.5\\)) NOT constitute a complete proof of side-channel security?",
+      "options": [
+        "A Welch statistic below \\(|t| < 4.5\\) signifies strong statistical dependence whereas \\(|t| > 10\\) confirms constant-time parity",
+        "First-order \\(t\\)-tests check only mean differences, missing higher-order masked variance leaks and intra-trace correlation",
+        "Welch's \\(t\\)-test evaluates binary code footprint in kilobytes rather than timing or power-trace sample distributions",
+        "Non-specific fixed-vs.-random TVLA cannot be collected on bare-metal ARM Cortex-M4 or RISC-V microcontroller targets"
+      ],
+      "answer": 1,
+      "explanation": "First-order fixed-vs.-random TVLA tests whether the first statistical moment (mean) differs between fixed and random inputs. Higher-order masked circuits intentionally equalize means while potentially leaking in second-order variance/co-variance or single-trace horizontal patterns, and finite sample counts can mask tiny leaks."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does Strong Non-Interference (`SNI`, Barthe et al., ACM CCS 2016) solve the composability failure of standard probing Non-Interference (`NI`) in higher-order masked circuits?",
+      "options": [
+        "Any \\(t_1\\) internal and \\(t_2\\) output probes (\\(t_1+t_2\\le t\\)) simulate from at most \\(t_1\\) input shares, decoupling outputs",
+        "SNI replaces Boolean masking gadgets with precomputed 4-kilobyte T-box lookup tables that amortize cache-line accesses across all masked S-box rounds",
+        "SNI provides hardware-level immunity against optical laser fault injection without requiring replica delay-line sensors",
+        "SNI eliminates the requirement to draw fresh uniform random masks inside every non-linear multiplication gadget"
+      ],
+      "answer": 0,
+      "explanation": "In standard `t-NI`, output probes consume input-share budget, so feeding the same masked variable into two inputs of a `t-NI` gadget (such as squaring \\(x \\cdot x\\)) can expose both shares to a single probe. `t-SNI` strictly caps input-share simulation by internal probes \\(t_1\\) alone, enabling sound modular composition."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A first-order masked ML-KEM polynomial gadget is formally proven `1-SNI` in the abstract probing model, yet fails first-order ChipWhisperer TVLA (`|t| > 20`) when compiled for an ARM Cortex-M4. What microarchitectural effect most commonly causes this collapse?",
+      "options": [
+        "Register or bus overwrite where \\(x_1\\) replaces \\(x_0\\) in one latch, leaking \\(\\mathrm{HW}(x_0 \\oplus x_1) = \\mathrm{HW}(x)\\)",
+        "The ARM Cortex-M4 ALU lacks 16-bit integer multiplication instructions capable of reducing coefficients modulo \\(q = 3329\\)",
+        "ChipWhisperer electromagnetic probes inject broadband RF interference that invalidates SHA-3 sponge state integrity",
+        "First-order Boolean masking proofs hold exclusively on 64-bit x86-64 superscalar cores with Intel DOITM enabled"
+      ],
+      "answer": 0,
+      "explanation": "CMOS switching current reflects Hamming distance between consecutive values in a register or SRAM bus. If the compiler schedules share \\(x_1\\) directly over \\(x_0\\), the bit-flip count equals \\(\\mathrm{HW}(x_0 \\oplus x_1) = \\mathrm{HW}(x)\\), recombining the secret physically and breaking first-order security unless shares are isolated and registers cleared between loads."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What makes masking FIPS 203 (ML-KEM) decapsulation fundamentally more complex than masking purely Boolean symmetric ciphers like AES?",
+      "options": [
+        "ML-KEM decapsulation operates strictly on public ciphertext headers and never loads long-term secret polynomials",
+        "ML-KEM mixes prime-modulus arithmetic shares (\\(\\bmod 3329\\)) with non-linear compression, SHAKE hashing, and ciphertext comparison, requiring costly Arithmetic-to-Boolean (`A2B`/`B2A`) conversions",
+        "AES S-boxes cannot be bit-sliced or protected against side-channel power analysis using Ishai-Sahai-Wagner gadgets",
+        "ML-KEM decapsulation invokes 2048-bit RSA modular exponentiation internally to verify ciphertext integrity"
+      ],
+      "answer": 1,
+      "explanation": "As demonstrated by Bos et al. (IACR TCHES 2021), linear polynomial operations over \\(\\mathbb{Z}_{3329}\\) naturally use arithmetic masking, whereas message decoding, SHA3/SHAKE re-encryption, and the \\(\\mathrm{FO}^\\perp\\) ciphertext equality check require Boolean masking and side-channel-hardened `A2B`/`B2A` conversions."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In Intel's Tunable Replica Circuit (TRC) hardware fault-injection countermeasure (Intel white paper, August 2022), why can one compact digital circuit simultaneously detect voltage under-volting glitches, fast-clock glitches, and thermal stress?",
+      "options": [
+        "It embeds three independent analog high-speed oscilloscopes directly inside every superscalar execution pipeline",
+        "It executes triple-modular redundant software AES verification across all architectural registers on every cycle",
+        "All three perturbations extend CMOS propagation delay relative to the clock, tripping setup/hold violations in one replica",
+        "It permanently disables dynamic clock gating and power-state transitions across the entire Platform Controller Hub during all production binning passes"
+      ],
+      "answer": 2,
+      "explanation": "Under-volting, elevated temperature, and compressed clock periods all shrink timing slack. A digital tunable delay line calibrated per die detects the unified propagation-delay impact with minimal silicon area and clean portability across process nodes."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "During High-Volume Manufacturing (HVM) calibration of Intel's TRC (e.g., tightening fused delay code from `84` to `92` verified by Riscure glitch scans), what fundamental operational trade-off governs the guardband threshold?",
+      "options": [
+        "Balancing Rust compile-time array bounds checks against generational garbage-collector stop-the-world pause durations",
+        "Balancing x86-64 AVX2 256-bit vector lane throughput against shared L3 cache set-associativity conflict misses observed under multi-threaded cryptographic workloads",
+        "Balancing classical RSA-4096 public-modulus byte length against TLS 1.3 fragmented ClientHello packet overhead",
+        "Tighter delay margins close undetected glitch windows (false negatives) while risking alarms on benign droop (false positives)"
+      ],
+      "answer": 3,
+      "explanation": "Process variation across millions of chips requires per-die fuse calibration checked both by static worst-case droop stress (reading the TRC margin register for zero false positives) and adversarial attack-lab glitch scans (confirming zero undetected \"red-X\" bands)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What core assurance property does the `Jasmin` cryptographic programming language and verified compiler (Almeida et al., ACM CCS 2017) enforce beyond standard C/Rust compilers?",
+      "options": [
+        "Predictable assembly control with machine-checked correctness, memory safety, and constant-time non-interference",
+        "Physical electromagnetic Faraday shielding of external DDR5 DRAM modules against cold-boot probe extraction",
+        "Automatic generational garbage collection and managed runtime heap pinning for ephemeral post-quantum secret keys",
+        "Zero-overhead quantum error-correcting surface codes executed natively inside classical x86-64 integer pipelines"
+      ],
+      "answer": 0,
+      "explanation": "Standard optimizing compilers (LLVM/GCC) preserve only functional semantics and may introduce secret-dependent branches or division instructions during optimization. `Jasmin` couples a formally verified compiler with automated constant-time and safety verification down to x86/ARM assembly."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why do managed runtimes (such as `.NET` or the JVM, contrasted in Mihailescu & Nita) pose distinct constant-time and secret-hygiene hazards compared to bare-metal Rust `no_std` or assembly kernels?",
+      "options": [
+        "Managed runtimes lack 64-bit unsigned integer addition and bitwise shift primitives required for Barrett reduction on 64-bit x86-64 hosts",
+        "Compacting GCs copy secret buffers unzeroized across heap pages while JIT optimizations and bounds checks add timing jitter",
+        "Managed runtimes execute cryptographic bytecode exclusively inside isolated Intel CSME Platform Controller Hub SRAM",
+        "Managed runtime specifications strictly prohibit instantiating NIST FIPS 202 SHA-3 or AES-256-GCM symmetric kernels"
+      ],
+      "answer": 1,
+      "explanation": "Without explicit pinned native buffers and deterministic zeroization, moving garbage collectors can duplicate secret key arrays across memory pages before scrubbing runs, and adaptive JIT optimization profiles can emit branchy code paths violating constant-time invariants."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the formal sequential cryptographic constant-time model, a program \\(P(\\text{pub}, \\text{sec})\\) is constant-time if and only if for all public inputs \\(\\text{pub}\\) and all pairs of secret inputs \\(\\text{sec}_1, \\text{sec}_2\\), what condition holds on its execution leakage trace \\(\\mathcal{L}\\) (recording program-counter sequence and accessed memory addresses)?",
+        "options": [
+          "\\(\\mathcal{L}(P, \\text{pub}, \\text{sec}_1) \\neq \\mathcal{L}(P, \\text{pub}, \\text{sec}_2)\\) with probability at least \\(1/2\\)",
+          "\\(\\mathcal{L}(P, \\text{pub}, \\text{sec}_1) = \\mathcal{L}(P, \\text{pub}, \\text{sec}_2)\\)",
+          "\\(P(\\text{pub}, \\text{sec}_1) = P(\\text{pub}, \\text{sec}_2)\\) for every public input",
+          "\\(\\mathrm{HW}(\\text{sec}_1) = \\mathrm{HW}(\\text{sec}_2)\\) across every secret limb"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why can a cryptographic routine proven strictly constant-time in the sequential leakage model still leak secret key material on an out-of-order CPU unless speculative defenses are applied?",
+        "options": [
+          "Under speculative execution (`Spectre-v1`), a mispredicted branch can transiently load secret-indexed memory into data caches before architectural rollback, leaving persistent timing side effects",
+          "Out-of-order superscalar processors ignore C17 `const` and `volatile` qualifiers when scheduling scalar loads to L1 cache",
+          "Out-of-order execution engines dynamically rewrite bitwise `xor` instructions into variable-latency floating-point divisions",
+          "Sequential constant-time verification proofs forbid allocating 64-bit architectural registers inside inner loop bodies"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What is the exact security purpose of hardware data-independent timing modes (`Intel DOITM`, `ARM DIT`, `RISC-V Zkt`)?",
+        "options": [
+          "To flush and power down L1 and L2 CPU data caches completely before entering any cryptographic subroutine",
+          "To ensure micro-optimizations (operand-dependent fast paths, data prefetchers) keep listed instruction latencies constant",
+          "To replace software Boolean masking with automatic third-order Ishai-Sahai-Wagner hardware logic across all ALU lanes",
+          "To physically randomize CMOS supply-rail voltages on every processor clock edge to defeat power-trace correlation in shipping server SKUs"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "When conducting a 100,000-sample-point oscilloscope TVLA campaign, why does observing a single isolated sample point barely crossing \\(|t| = 4.6\\) in one acquisition require an independent repeatability acquisition before declaring confirmed leakage?",
+        "options": [
+          "A threshold of \\(|t| = 4.5\\) corresponds to a fifty-percent single-point false-positive rate under standard Gaussian noise per oscilloscope capture window",
+          "Digital storage oscilloscopes cannot resolve differential shunt voltage fluctuations smaller than 4.5 millivolts per trace",
+          "Welch's two-sample \\(t\\)-test loses asymptotic normality whenever acquisition trace counts exceed 1,000 captures",
+          "Testing 100,000 samples inflates multiple-testing false alarms; real leakage recurs at the exact same sample independently"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Ishai, Sahai, and Wagner's (`ISW`, CRYPTO 2003) \\(t\\)-probing model, suppose a developer computes a first-order Boolean masked product \\(z = x \\cdot x\\) by feeding the exact same two-share tuple \\((x_0, x_1)\\) into both inputs of an unrefreshed `1-NI` multiplication gadget. What happens?",
+        "options": [
+          "Combinational CMOS switching glitches cancel out automatically by algebraic symmetry when identical shares enter both ports of the gadget",
+          "One probe on a cross-term observes both shares of \\(x\\), breaking first-order security unless one operand is `SNI`-refreshed",
+          "The resulting masked output shares always sum to zero modulo 2 regardless of the underlying secret input bit \\(x\\)",
+          "Feeding identical shares into a `1-NI` gadget automatically elevates probing resistance to second-order security"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does hardware combinational **glitching** inside FPGA or ASIC logic cells break software-verified `ISW` masking schemes unless glitch-extended probing models (such as Domain-Oriented Masking or registered pipeline boundaries) are enforced?",
+        "options": [
+          "Standard FPGA lookup tables cannot synthesize multi-input XOR parity trees without external DRAM buffering",
+          "Unequal signal propagation delays through combinational gates cause transient switching states that combine multiple input shares before the clock edge stabilizes",
+          "Combinational gate glitches affect public ciphertext buses exclusively and never propagate into masked secret-share wires",
+          "FPGA fabrics evaluate RTL Boolean assignments strictly sequentially one logic gate per clock cycle with zero races"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How does randomized operation **shuffling** (e.g., applying a Fisher-Yates permutation to the order in which the 256 polynomial coefficients are processed during ML-KEM decoding) complement cryptographic masking?",
+        "options": [
+          "Shuffling spreads leakage across random indices, cutting SNR linearly, though masking stays required for probing proofs",
+          "Shuffling eliminates the requirement for constant-time Barrett or Montgomery modular reduction on polynomial coefficients",
+          "Shuffling replaces the Fujisaki-Okamoto ciphertext re-encryption transform inside IND-CCA2 ML-KEM decapsulation",
+          "Shuffling alone guarantees formal \\(t\\)-probing non-interference across arbitrary orders using zero online randomness"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a **safe-error** fault-injection attack against an `ML-DSA` rejection-sampling loop or classical dummy-operation modular exponentiation, what signal does the adversary exploit to recover secret key information?",
+        "options": [
+          "The exact 64-bit virtual memory address of the calling thread's stack pointer logged during an operating-system trap",
+          "The truncated SHAKE256 digest of the public verification key transmitted inside the initial handshake certificate header",
+          "Whether an identical fault alters output or leaves it unchanged (abort vs. emit), exposing secret branches or dummy ops",
+          "The peak electromagnetic carrier frequency radiated by nearby campus wireless access points during signing execution"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why must the Fujisaki-Okamoto ciphertext comparison (`c == c'`) inside masked `ML-KEM` decapsulation itself be masked or randomized (Bos et al., TCHES 2021) rather than unmasking `c'` into plaintext before comparing against `c`?",
+        "options": [
+          "Unmasking `c'` or leaking comparison mismatch turns implicit rejection back into a side-channel plaintext-checking oracle",
+          "Boolean-masked ciphertext byte arrays cannot be absorbed into a Keccak-f[1600] SHA3-256 sponge state without corruption during masked decapsulation",
+          "Unmasking the re-encrypted ciphertext `c'` doubles the serialized TLS 1.3 handshake key-share length on the wire",
+          "The re-encrypted ciphertext `c'` is stored in 53-bit IEEE-754 floating-point format incompatible with integer comparison"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Intel's 2022 TRC white paper, how did engineers confirm that tightening the TRC delay code eliminated undetected voltage-glitch windows without introducing catastrophic field instability during benign workloads?",
+        "options": [
+          "By permanently disabling dynamic turbo frequency scaling and voltage regulation across all shipping production CPUs",
+          "By executing a ten-second `dudect` Welch \\(t\\)-test benchmark inside a paravirtualized cloud Linux virtual machine",
+          "By running worst-case benign voltage-droop stress workloads and inspecting both TRC error flags and the TRC margin register for headroom, paired with Riscure glitch-scan verification",
+          "By physically removing the Intel CSME security engine from the Platform Controller Hub before high-volume binning"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which software-level defense directly complements a hardware TRC glitch detector to prevent a single faulted `ML-DSA` or RSA-CRT signing execution from leaking the private signing key?",
+        "options": [
+          "Verify-after-sign checking against the public key before release, paired with infective error propagation and lockdown",
+          "Disabling compiler `-O2` optimization globally across the build system without auditing the emitted machine disassembly",
+          "Logging ephemeral nonce vectors and intermediate rejection counters to non-volatile storage for post-incident forensics",
+          "Replacing constant-time NTT butterflies with precomputed 16-kilobyte lookup T-boxes pinned inside L1 data caches"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6B2` require explicit volatile scrubbing (`zeroize` / `explicit_bzero`) on stack-allocated key limbs and masked shares, verified directly in final `objdump` assembly?",
+        "options": [
+          "Volatile memory scrubbing vectorizes AVX2 Number Theoretic Transform butterflies and accelerates throughput fourfold",
+          "Running `objdump` disassembly automatically inserts first-order Boolean masking around stack-allocated secret variables",
+          "Optimizing compilers legally delete dead stores before return, leaving unmasked shares or key limbs on the stack",
+          "Modern Rust `no_std` and C17 compilers prohibit allocating fixed-size cryptographic polynomial arrays on the thread stack"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a side-channel evaluation dossier prepared for **EUCC (Common Criteria) Substantial/High** assurance (first adopted EU certification scheme, January 31, 2024) and ISO/IEC 17825, what combination of evidence establishes high-assurance resistance?",
+        "options": [
+          "Replacing all post-quantum lattice and code-based primitives with legacy 1024-bit RSA and unmasked SHA-1 signatures",
+          "A single functional continuous-integration unit test confirming pass status on NIST ACVP Known Answer Test vectors",
+          "A self-attested vendor compliance questionnaire submitted without disassembly audits or oscilloscope trace captures",
+          "Formal CT/probing proofs, disassembly audits, `dudect` logs, TVLA (`|t|<4.5`) suites, and glitch-scan matrices"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "When compiling an `AVX2` vectorized `ML-KEM` NTT kernel for x86-64, why are 16-lane 16-bit SIMD instructions (`vpmullw`, `vpmulhw`) combined with Montgomery reduction superior to scalar lookup tables or modulo `%` operators?",
+        "options": [
+          "The C modulo `% 3329` operator compiles to strictly constant-time division across every shipping x86-64 processor family",
+          "Executing `AVX2` SIMD vector instructions automatically activates Intel TRC hardware fault sensors on every lane",
+          "Vectorized `AVX2` butterflies eliminate all precomputed roots of unity and twiddle factors from the ML-KEM NTT",
+          "Vector multiply-high/low instructions execute 16 butterflies in parallel with fixed latency and zero secret-dependent memory indexing or variable-time hardware division"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847), how does a KyberSlash-class firmware timing flaw discovered in a shipped EU cryptographic gateway contrast with an unmasked ROM hardware limitation regarding compliance clocks?",
+        "options": [
+          "Both firmware timing flaws and ROM masking limitations defer all reporting until full CE conformity starts in 2035",
+          "Neither hardware silicon masking gaps nor firmware side-channel defects fall within the scope of EU CRA obligations",
+          "Art. 14 reporting (24h/72h/14d, active Sep 11, 2026) applies to both; firmware patches deploy fast while ROM defects need controls before Dec 11, 2027 CE",
+          "EU CRA Art. 14 mandatory vulnerability notification obligations apply exclusively to interpreted Python cloud services"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "To eliminate KyberSlash-class hardware integer division for \\(\\lfloor x / 3329 \\rfloor\\) across all 16-bit unsigned integers \\(x \\in [0, 65535]\\) using a constant-time Barrett multiply-shift \\(\\lfloor (x \\cdot M) / 2^{26} \\rfloor\\), compute the unique positive integer multiplier \\(M\\) such that \\(\\lfloor (x \\cdot M) / 2^{26} \\rfloor = \\lfloor x / 3329 \\rfloor\\) holds for every \\(x \\in [0, 65535]\\). Enter the exact integer \\(M\\)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "During a Silicon Lab non-specific fixed-vs.-random TVLA acquisition, \\(N_0 = 10{,}000\\) fixed traces yield sample mean \\(\\bar{X}_0 = 51.20\\) and sample variance \\(s_0^2 = 16.0\\), while \\(N_1 = 10{,}000\\) random traces yield sample mean \\(\\bar{X}_1 = 50.90\\) and sample variance \\(s_1^2 = 9.0\\). Compute Welch's \\(t\\)-statistic \\(t = (\\bar{X}_0 - \\bar{X}_1) / \\sqrt{s_0^2 / N_0 + s_1^2 / N_1}\\). Enter the exact value."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In the Ishai-Sahai-Wagner (`ISW`) \\(d\\)-th order Boolean masking construction with \\(n = d + 1\\) shares, each masked multiplication gadget consumes exactly \\(n(n - 1) / 2\\) fresh random masks. For a third-order masked implementation (\\(d = 3\\), so \\(n = 4\\) shares) comprising 16 independent `ISW` multiplication gadgets, compute the exact total number of fresh random masks required per execution."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A sensitive secret byte \\(x = \\mathrm{0x5A}\\) is protected by first-order Boolean masking into shares \\(x_0 = \\mathrm{0xC3}\\) and \\(x_1 = x \\oplus x_0\\). If an embedded CPU overwrites a register holding \\(x_0\\) directly with \\(x_1\\) (register-transition leakage), compute the exact Hamming distance \\(\\mathrm{HD}(x_0, x_1) = \\mathrm{HW}(x_0 \\oplus x_1)\\) as an integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In an FPGA calibration bench modeled on Intel's Tunable Replica Circuit (TRC) HVM guardband refinement (tightening fused delay code from Pass-1 code `84` to Pass-2 code `92`), suppose each discrete delay tap increases the replica path delay by exactly \\(12.5\\text{ ps}\\). Compute the exact total timing-guardband shift in picoseconds (`ps`) between code `84` and code `92`."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Constant-Time & Masked Silicon Signature Lab (Jasmin/AVX2 + Masked ML-KEM + TRC Monitor)",
+    "brief": "Engineer, formally verify, attack, and harden a dual-platform side-channel-resistant cryptographic stack inside isolated Foundry and Silicon Lab (or deterministic local emulation) environments targeting zero real commercial devices. First (`Build`), implement (a) a server-class constant-time x86-64/Rust `no_std` (and `Jasmin`-verified core) kernel combining `ADX`/`BMI2` multi-limb Montgomery arithmetic with `AVX2` vectorized `ML-KEM-768` NTT, division-free Barrett compression, implicit rejection, and compiler-opaque volatile key zeroization; and (b) a first-order Boolean/arithmetic masked `ML-KEM` decapsulation core (masked `A2B` conversion, masked ciphertext comparison, and Fisher-Yates coefficient shuffling) paired with an FPGA/RTL digital Tunable Replica Circuit (TRC)-style delay-line glitch monitor exposing a readable margin register. Second (`Prove`), produce machine-checked constant-time non-interference verification (`Jasmin`/`ct-verif`), an algebraic `1-SNI` composition proof for your masked gadgets, and an analytical timing-slack guardband model partitioning benign droop from fault windows. Third (`Break`), reproduce four isolated synthetic failure classes: a KyberSlash-style compiler `udiv` leak caught via `dudect`, a register-transition Hamming-distance leak spiking first-order TVLA (`|t| > 4.5`), an over-generous TRC guardband allowing an undetected synthetic glitch, and a safe-error rejection-loop fault. Fourth (`Defend`), ship assembly-audited, register-cleared, shuffled, and HVM-calibrated fixes passing `|t| < 4.5` on both `dudect` and 100k-trace TVLA under canonical SLSA v1.2 Build L3 and Source L4 (two-party review). Finally (`Litigate`), deliver an EUCC/ISO 17825 assurance dossier, an EU CRA Art. 14 firmware timing advisory, and an HVM false-positive vs. glitch-exposure risk memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/ct_mlkem_ntt.rs",
+      "src/masked_gadgets.c",
+      "rtl/trc_delay_monitor.sv",
+      "tests/run_dudect_tvla.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: constant-time ADX/AVX2/Jasmin ML-KEM kernel, masked decapsulation gadgets, and digital TRC monitor",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: mechanized CT non-interference, 1-SNI composition proof, and analytical TRC slack model",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible detection/exploitation of KyberSlash udiv, transition TVLA spike, loose TRC band, and safe-error fault",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: disassembly hygiene, dudect & TVLA |t|<4.5 pass, closed-loop TRC calibration, and SLSA v1.2 Build L3 / Source L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EUCC/ISO 17825 side-channel dossier, EU CRA Art. 14 advisory, and HVM calibration memo",
+        "weight": 10
+      }
+    ]
+  }
+}

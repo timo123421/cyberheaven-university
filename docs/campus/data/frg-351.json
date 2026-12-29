@@ -1,0 +1,388 @@
+{
+  "code": "FRG-351",
+  "title": "Summer Forge II: Frontier Engineering / National-Lab Attachment",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "FRG",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/frg-351/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does allocating `FRG-351` (`6 ECTS`) as a summer attachment formally accounted inside Semester 7 resolve the structural workload risk audited in CyberHeaven University's Edition v1.1 calendar?",
+      "options": [
+        "It reduces the total B.Sc. ASCE degree requirement from 240 ECTS to 228 ECTS by granting a permanent 12-ECTS summer exemption across Years 3 and 4",
+        "It lowers Semester 7 in-term course load to 24 ECTS (42.0 h/wk across 16 teaching weeks) while maintaining the 40.0 h/wk four-year average",
+        "It replaces the formal verification prerequisites required for Project Phoenix I",
+        "It removes the need for an individual oral defense at the end of Year 3"
+      ],
+      "answer": 1,
+      "explanation": "Under the WHW/Bologna norm (28 h/ECTS), spreading 6 ECTS across a 6–8 week summer window (21–28 h/wk) leaves 24 ECTS (672 h / 16 wk = 42.0 h/wk) in-term, preventing the 52.5–56.0 h/wk burnout overload while preserving the exact 240 ECTS / 40.0 h/wk four-year norm."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under canonical SLSA v1.2, what distinct guarantees do **Build L3** and **Source L4** provide for a `FRG-351` attachment artifact rebuilt inside CHU's clean-room Foundry?",
+      "options": [
+        "SLSA v1.2 abolished Source L4 completely and merged all build and source controls into Build L2",
+        "Build L3 and Source L4 mathematically prove the absence of logic bugs and race conditions",
+        "Build L3 guarantees an isolated build platform with unforgeable provenance, whereas Source L4 guarantees two-party review on protected branches",
+        "Build L3 guarantees mandatory two-party code review on every protected branch, whereas Source L4 guarantees ephemeral isolated build runners with unforgeable provenance"
+      ],
+      "answer": 2,
+      "explanation": "Verified directly against the approved SLSA v1.2 specification, Build Track caps at Build L3 (isolated build platform + unforgeable provenance) while Source Track retains Source L3 (continuous technical controls) and Source L4 (two-party review). Neither track alone proves code free of logic or concurrency defects."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "When an external national laboratory or sovereign CSIRT enforces a strict air-gapped or no-cloud-LLM confidentiality policy during `FRG-351`, how does that rule interact with `FRG-351`'s default Tier 1 AI designation?",
+      "options": [
+        "Students must abandon their placement and transfer to an open-source blog assignment",
+        "CHU's Tier 1 policy legally supersedes external host NDAs and requires students to mirror all host attachment code onto public cloud LLM endpoints for prompt logging",
+        "The host organization's stricter confidentiality rule supersedes Tier 1 defaults, requiring approved local inference or pure Tier 0 execution",
+        "Students may use public LLMs provided they omit the prompt log from Git"
+      ],
+      "answer": 2,
+      "explanation": "Host confidentiality and classification policies strictly supersede Tier 1 defaults; students must never export proprietary host code or telemetry to external cloud LLMs and instead use approved on-premise inference or operate purely in Tier 0."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Under ACM Artifact Review and Badging Version 1.1, what separates a *Functional* engineering artifact from a *Reusable* artifact submitted to CHU's Foundry clean-room verification gate?",
+      "options": [
+        "Reusable artifacts go beyond basic execution to provide clean documentation, modular structure, pinned dependencies, and clear reuse interfaces",
+        "Reusable artifacts omit source code and rely on opaque proprietary binary blobs so external evaluators can execute fixed benchmarks without reading internal scripts",
+        "Functional artifacts are never compiled, whereas Reusable artifacts omit automated tests",
+        "Reusable status is automatically granted whenever a repository contains a license file"
+      ],
+      "answer": 0,
+      "explanation": "ACM Artifact Review and Badging v1.1 defines Artifacts Evaluated — Reusable as exceeding Functional completeness by being very carefully documented, well-structured, and packaged to facilitate independent reuse and extension."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "During `FRG-351` pre-departure Gate B, why must a student working on cryptographic hardware acceleration or firmware analysis with non-EU collaborating researchers complete an **EU Dual-Use Regulation (EU) 2021/821** Internal Compliance Programme (ICP) check?",
+      "options": [
+        "Cross-border electronic sharing of controlled technical data can be a licensable Intangible Technology Transfer (ITT) outside Basic Scientific Research exemptions",
+        "Because EU 2021/821 regulates only physical maritime and air-freight shipping containers and explicitly excludes all electronic source code, firmware, or documentation transfers",
+        "Regulation (EU) 2021/821 supersedes the GDPR for all university assessment archives and requires export permits for domestic Dutch student transcripts",
+        "Publishing open-source cryptographic libraries automatically triggers mandatory military munitions licensing regardless of public-domain research scope"
+      ],
+      "answer": 0,
+      "explanation": "Regulation (EU) 2021/821 (with Annex I comprehensively replaced on November 20, 2026) governs both physical exports and electronic Intangible Technology Transfers (ITT). Pre-departure ICP screening verifies whether Basic Scientific Research / Public Domain exclusions apply or export authorization is required."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is the purpose of the pre-signed **Open-Science Addendum** negotiated during `FRG-351` Milestone 2 before a student begins an attachment at a private or government host?",
+      "options": [
+        "To waive the external host supervisor's right to evaluate the Joint Technical Appraisal and transfer all grading authority exclusively to CHU",
+        "To compel every private or government attachment host to publish raw customer telemetry, internal production logs, and proprietary signing keys directly onto public GitHub",
+        "To exempt the student from Linux Foundation Coordinated Vulnerability Disclosure duties if upstream defects appear during the placement",
+        "To separate host proprietary secrets from sanitized, reproducible deliverables and synthetic Tartarus twins eligible for Foundry defense"
+      ],
+      "answer": 3,
+      "explanation": "The Open-Science Addendum protects host confidentiality while guaranteeing that CHU examiners can evaluate a clean-room reproducible artifact (or parallel synthetic twin) and that the student can cleanly transition an open problem into Project Phoenix (`FRG-412`)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "If a student's coverage-guided fuzzer triggers a previously unknown memory-safety crash inside an upstream European open-source library during Attachment Week 6, what is the mandatory first step before contacting external maintainers?",
+      "options": [
+        "Immediately publish the raw crash reproducer, stack trace, and full exploitation notes on a public social-media thread so downstream users can patch without coordinating with maintainers",
+        "Silently ignore the crash because upstream libraries are outside the student's unit tests",
+        "Compile a weaponized remote-code-execution payload to prove maximum CVSS severity",
+        "Obtain host authorization under the Host Attachment Charter, then execute private Linux Foundation / ISO 29147 CVD reporting with a minimal non-harmful PoV and proposed patch"
+      ],
+      "answer": 3,
+      "explanation": "`FRG-351` requires honoring host authorization boundaries first, then following private, respectful Linux Foundation CVD / CERT CVD protocols with a minimal deterministic PoV and defensive fix—never premature public disclosure or weaponization."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does `FRG-351`'s Milestone 16 Joint Individual Technical Oral Defence embed a mandatory 10-minute **Tier 0 air-gapped** code and specification walkthrough despite the summer attachment running under Tier 1 AI rules?",
+      "options": [
+        "To verify genuine personal authorship and independent comprehension of every architectural decision and AI-assisted commit",
+        "To verify whether the student memorized every raw SHA-256 package digest and transitive dependency hash inside the declarative Nix lockfile without consulting notes",
+        "To satisfy EU AI Act Article 5 emotion-recognition calibration requirements",
+        "Because Foundry servers cannot run during Semester 7 Week 3"
+      ],
+      "answer": 0,
+      "explanation": "Pairing Tier 1 force-multiplier development with a Tier 0 air-gapped code perturbation check ensures students personally understand and verify every merged line rather than shipping unverified AI code, aligning with ISC2 2026 practitioner accountability findings."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does `FRG-351` directly connect to Year 4's `21 ECTS` capstone, Project Phoenix (`FRG-412` + `FRG-421`)?",
+      "options": [
+        "`FRG-351` prohibits carrying any technical domain or problem framing from the host attachment into Semester 7 capstone scoping",
+        "`FRG-351` yields a vetted, IP-sanitized Project Phoenix I Scoping Brief for Semester 7 and is a hard prerequisite for `FRG-421`",
+        "`FRG-351` directly substitutes for `FRG-412` Project Phoenix I so students skip Semester 7 formal specification and proceed straight into `FRG-421` hardening",
+        "`FRG-351` waives Qualifying Gate IV for students who complete their summer placement at an accredited European national laboratory"
+      ],
+      "answer": 1,
+      "explanation": "`FRG-351` acts as the technical launching pad for Project Phoenix—converting real-world unsolved threat surfaces (cleanly separated from host proprietary IP) into falsifiable `FRG-412` charters—and is a hard prerequisite for `FRG-421`."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which pair of formal prerequisites in `registry/courses.yaml` must be completed in strictly earlier semesters before a student enrolls in `FRG-351`?",
+      "options": [
+        "`FRG-412` and `SEC-421`",
+        "`GATE-III` and `FRG-251`",
+        "`GATE-I` and `MTH-121`",
+        "`GATE-II` and `SYS-421`"
+      ],
+      "answer": 1,
+      "explanation": "`FRG-351` requires `GATE-III` (Semester 6, certifying full Years 1–3 crisis readiness) and `FRG-251` (Semester 5, Summer Forge I operational residency mastery)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact set of assessment weights governs `FRG-351` (`Summer Forge II`) in CHU Edition v1.1?",
+        "options": [
+          "40% Artifact & Reproducibility, 25% Joint Appraisal, 20% Phoenix Scoping & Dual-Use Dossier, 15% Individual Oral Defence",
+          "50% Frontier Engineering Artifact & Reproducibility Package, 25% Closed-Book Written Exam, 15% Host Attendance Log, and 10% Individual Technical Oral Defence",
+          "35% Frontier Engineering Artifact, 35% Individual Technical Oral Defence, and 30% Weekly Host Compliance Quizzes",
+          "60% External Host Supervisor Endorsement Letter and 40% Reflective Summer Placement Essay with no Foundry build gate"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "During Milestone 12 (Foundry Clean-Room Replication), a student's submitted build succeeds on their personal laptop but fails inside the air-gapped Foundry runner because a script fetches an unpinned floating package tag from the public internet. Which engineering invariant did the submission violate?",
+        "options": [
+          "EU AI Act Article 50(2) synthetic-media watermarking and deepfake provenance disclosure obligations",
+          "Hermetic reproducibility with cryptographically pinned build inputs",
+          "DNSSEC reverse-lookup validation",
+          "Gordon-Loeb marginal security investment"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "According to the verified SLSA v1.2 specification (`slsa.dev`), what is the exact difference between **Source L3** and **Source L4** on the Source Track?",
+        "options": [
+          "Source L4 does not exist in SLSA v1.2",
+          "Source L3 applies to C/C++ repositories, whereas Source L4 applies only to Rust crates",
+          "Source L3 requires basic version-control history on developer workstations, whereas Source L4 requires hosted ephemeral CI builders with automated provenance signing",
+          "Source L3 enforces organizational continuous technical controls on named references, whereas Source L4 additionally requires two-party review on protected branches"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In the ISC2 2026 Cybersecurity Workforce Study cited in CHU's Founding Charter v1.1, what empirical tension motivates structuring `FRG-351` as an artifact-producing frontier attachment with mandatory human verification logs?",
+        "options": [
+          "59% cite skills shortages while 51% report AI erodes junior learning, 51% spend more time verifying AI outputs, and 64% confirm practitioner liability",
+          "Only 5% of European security teams deploy open-source dependencies, making reproducible SBOM and Foundry provenance tooling optional",
+          "Zero European security teams report technical skills shortages, and 95% confirm junior workplace learning improved automatically after adopting unverified AI coding tools",
+          "95% of industrial employers prohibited all AI coding assistants during engineering attachments to eliminate prompt-audit overhead"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Suppose a `FRG-351` student embeds at an open-source security foundation maintaining a network parser used by European commercial gateway vendors. Under **EU CRA (Reg. (EU) 2024/2847)**, when do Article 14 manufacturer vulnerability-reporting obligations and Article 24(3) open-source software steward reporting obligations take effect, respectively?",
+        "options": [
+          "Article 14 on August 15, 2026; Article 24(3) on November 20, 2026",
+          "Article 14 on September 11, 2026; full CE conformity and Article 24(3) OSS steward obligations on December 11, 2027",
+          "Both on January 17, 2025",
+          "Article 14 manufacturer notifications on December 2, 2027; full CE conformity and Article 24(3) OSS steward obligations delayed until August 2, 2028"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does `FRG-351` prohibit submitting raw proprietary host binaries or confidential production logs to CHU's evaluation repository even for internal grading?",
+        "options": [
+          "Because Git's object database cannot store compiled binary artifacts larger than 1 MB or verify cryptographic SHA-256 checksums across private institutional Foundry repositories",
+          "Because CHU examiners are restricted to reviewing summary slide decks and never inspect compiled binaries or Foundry logs",
+          "Because proprietary vendor binaries cannot be hashed with SHA-256 or packaged inside declarative Nix lockfiles",
+          "Exporting confidential host assets breaches NDAs, data protection, and export law; grading must use sanitized Open-Science outputs or synthetic Tartarus twins"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689)** as amended by **Digital Omnibus Reg. (EU) 2026/1744**, which assessment safeguard is immediately prohibited at all times in `FRG-351` placement appraisals and oral defenses?",
+        "options": [
+          "Using automated emotion-recognition systems in educational assessment (prohibited under Article 5)",
+          "Requiring students to sign Git commits with SSH or GPG keys",
+          "Publishing anonymized course pass-rate statistics",
+          "Using automated static-analysis linters and schema validators to verify SPDX or CycloneDX SBOM JSON syntax inside Foundry CI pipelines"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During Attachment Week 6 (`Break` phase), a student discovers an unhandled concurrency race inside a Rust `unsafe` FFI wrapper they authored in Week 3. What exact engineering sequence satisfies `FRG-351`'s `Break -> Defend` standard?",
+        "options": [
+          "Document the concurrency race privately by email to the host supervisor without modifying source code or updating CI tests",
+          "Delete the failing concurrency test case and loosen sanitizer flags so the Foundry CI pipeline turns green prior to the Milestone 11 host handoff freeze",
+          "Minimize a deterministic reproducer, log root cause in SARIF/issue format, patch under Source L4 review, and add a CI regression gate",
+          "Disable compiler optimizations globally via `-O0` as a permanent workaround so thread interleavings become less frequent"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which standard pair of machine-readable Software Bill of Materials (SBOM) specifications is internationally standardized as **ISO/IEC 5962** and **ECMA-424**, respectively, for Foundry handoff packages?",
+        "options": [
+          "Sigstore Fulcio ephemeral OIDC certificates and Cosign transparency bundles (Rekor)",
+          "NIST Cybersecurity Framework 2.0 profiles and ISO/IEC 29147 disclosure advisories",
+          "OASIS SARIF v2.1.0 static-analysis logs and CISA OpenVEX exploitability statements",
+          "SPDX (ISO/IEC 5962) and CycloneDX (ECMA-424)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In `FRG-351`, which concrete threat remains **outside** what SLSA v1.2 Build L3 and Source L4 alone can prevent?",
+        "options": [
+          "A subtle logic bug or compromised upstream transitive dependency that passes two-party review and builds cleanly",
+          "An unauthorized unreviewed commit pushed directly onto a protected release branch by a developer bypassing two-party cryptographic branch-protection checks",
+          "Tampering with the compiled binary in transit after the build server emits provenance",
+          "Running an untracked local build on an unisolated developer laptop without provenance"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "During Milestone 16's Joint Oral Defence, what is the minimum passing floor required on the **Individual Technical Oral Defence** component (`15%` weight) to pass `FRG-351`?",
+        "options": [
+          "60%",
+          "50%",
+          "65%",
+          "70%"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What role does **OASIS SARIF Version 2.1.0** play in `FRG-351` Milestone 9 (`Break` phase) and Foundry handoff bundles?",
+        "options": [
+          "It encrypts private Git commit histories and release tarballs at rest using authenticated AES-256-GCM envelopes before uploading them to Foundry storage",
+          "It replaces short-lived X.509 OIDC certificates inside Sigstore Fulcio and signs container digests directly in Rekor",
+          "A vendor-neutral JSON schema for static-analysis and vulnerability-triage findings across heterogeneous toolchains",
+          "It defines hardware oscilloscope sampling formats and Welch t-test thresholds for side-channel leakage evaluations"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A student negotiates an architectural trade-off with a national-lab host where a legacy protocol forces a 50 ms latency cap, preventing full post-hoc symbolic execution on the hot path. Which engineering response demonstrates Exemplary `FRG-351` mastery?",
+        "options": [
+          "Replace the host's legacy production protocol unilaterally during Week 5 without waiting for change-control authorization",
+          "Document the bounded assumption, move deep verification offline/CI, add runtime boundary monitoring, and quantify residual risk",
+          "Silently omit the legacy 50 ms host latency constraint from the threat model and monograph so the formal specification appears completely unbounded to examiners",
+          "Decline to deliver a working prototype on the grounds that legacy host latency constraints invalidate all formal reasoning"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under **EU Dual-Use Regulation (EU) 2021/821**, when was the comprehensive Annex I controlled-items list replacement cited in CHU's Edition v1.1 Charter enacted, and what export-control caveat applies to post-December 2025 Wassenaar \"intrusion software\" exemptions?",
+        "options": [
+          "Annex I was replaced August 2, 2028, and Wassenaar controls apply exclusively to regulated retail banking applications",
+          "Annex I replaced Nov 20, 2026; post-29th-Plenary Wassenaar 'intrusion software' exemptions require export-counsel verification",
+          "Enacted January 1, 2020; all academic open-source cryptography and security tooling is unconditionally exempt from Wassenaar and EU export-counsel review",
+          "Annex I of Regulation (EU) 2021/821 was repealed in 2024 when the EU Cyber Resilience Act entered into force"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In Sigstore (Newman, Meyers, and Torres-Arias, ACM CCS 2022), which three core architectural mechanisms eliminate long-lived developer signing-key custody burdens in Foundry release workflows?",
+        "options": [
+          "Self-signed TLS certificates rotated once every five years",
+          "Static long-lived PGP developer keyrings, manual offline USB air-gap ceremonies, and manually maintained email web-of-trust key-signing chains",
+          "OIDC identity federation, short-lived ephemeral signing keys/certificates (Fulcio), and tamper-evident append-only transparency logs (Rekor)",
+          "Shared organization-wide RSA-1024 private keys stored in environment variables"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "If a student's `FRG-351` Tier 1 prompt/agent audit log records an AI assistant proposing a patch that passes existing unit tests while silently loosening an integer overflow bound, who bears engineering and academic responsibility if that flawed patch is submitted?",
+        "options": [
+          "The commercial AI model vendor bears sole technical, contractual, and academic liability whenever a suggested patch passes an existing student unit-test suite",
+          "No one is responsible because Tier 1 permits unverified AI suggestions",
+          "The student bears sole technical and academic responsibility for independently verifying every submitted line",
+          "The Foundry CI server bears shared responsibility with the external host"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "`FRG-351` carries \\(6\\) ECTS under the Dutch WHW/Bologna norm of \\(28\\) student hours per ECTS. If a student schedules the attachment over an \\(8\\)-week summer period, compute the exact average weekly workload in hours/week."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Because `FRG-351` accounts for \\(6\\) of Semester 7's \\(30\\) ECTS during the summer window, the remaining in-term Semester 7 load is \\(24\\) ECTS (\\(28\\) hours/ECTS) across \\(16\\) teaching weeks. Compute the exact average in-term weekly workload in hours/week."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "During Milestone 12 clean-room Foundry verification, a declarative build checks \\(250\\) pinned transitive dependencies; \\(242\\) verify cleanly against expected cryptographic digests and \\(8\\) fail due to floating tags. Compute the exact digest-verification pass rate as a percentage (e.g., enter `82.5` for 82.5%)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In `FRG-351`'s grading rubric (`40%` Artifact & Reproducibility Package, `25%` Joint Internal-External Technical Appraisal, `20%` Project Phoenix Scoping & Dual-Use Dossier, `15%` Individual Technical Oral Defence), a student earns scores of \\(88\\), \\(80\\), \\(85\\), and \\(92\\), respectively. Compute the exact weighted composite score out of \\(100\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Foundry Clean-Room Frontier Attachment Artifact & Project Phoenix Scoping Package",
+    "brief": "Simulate the full return-window verification and capstone-transition engineering pipeline of `FRG-351` (Summer Forge II) in an isolated local or synthetic Foundry/Tartarus workspace. Select a well-scoped frontier security engineering problem representative of a 6–8 week national-lab, sovereign CSIRT, or open-source security stewardship attachment—such as a memory-safe protocol parser, a hybrid post-quantum key-exchange benchmark harness, a coverage-guided fuzzing harness with SARIF v2.1.0 output, or an attested workload verification shim. First, construct the reproducible deliverable with pinned dependency locks, automated tests, and a clean-room build script demonstrating deterministic reproduction with zero hidden host-local state, accompanied by a signed SPDX or CycloneDX SBOM and simulated SLSA v1.2 Build L3 and Source L3/L4 provenance manifests. Second, prove core safety or statistical invariants for your artifact (machine-checked specifications, property-based invariants, or reproducible statistical bounds) and document any explicitly bounded trusted assumptions. Third, execute an authorized synthetic adversarial evaluation (fuzzing, malformed input stress, or fault injection) inside your isolated workspace, logging at least two discovered edge cases or regressions in valid SARIF v2.1.0 format. Fourth, patch all uncovered defects with deterministic regression tests and write an operator handoff runbook. Finally, author a concise Attachment Governance & Project Phoenix I (`FRG-412`) Scoping Dossier covering EU Dual-Use Regulation (EU) 2021/821 ICP/ITT screening, Linux Foundation CVD and EU CRA Art. 14/24(3) applicability, Open-Science IP separation, and your signed Tier 1 AI prompt-verification log.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/frontier_artifact.py",
+      "tests/test_reproducibility.py",
+      "provenance/sbom_and_slsa.json",
+      "audit/findings.sarif"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean-room reproducible frontier artifact, pinned locks, SBOM, and SLSA v1.2 Build L3 / Source L4 metadata",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous formal, property-based, or statistical invariant verification and TCB boundary honesty",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: isolated synthetic fuzzing/fault evaluation with valid SARIF v2.1.0 defect triage",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: regression-tested patches, operator runbook, and verified AI prompt-audit discipline",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EU 2021/821 ICP/ITT check, CRA/CVD compliance memo, and falsifiable Project Phoenix I charter",
+        "weight": 15
+      }
+    ]
+  }
+}

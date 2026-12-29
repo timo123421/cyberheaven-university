@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D1",
+  "title": "Machine-Checked OS Verification (seL4)",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In seL4's multi-layer Isabelle/HOL refinement chain (\\(\\mathrm{Binary} \\le \\mathrm{C99} \\le \\mathrm{DSpec} \\le \\mathrm{ASpec}\\)), what does the refinement relation guarantee about observable behaviors as one moves downward from the abstract specification to the compiled machine binary?",
+      "options": [
+        "Nondeterminism expands downward so the compiled binary may exhibit behaviors absent from the abstract model",
+        "Every concrete execution trace is an allowed behavior of the abstract specification (trace inclusion)",
+        "The abstract specification and binary share identical register layouts and line counts",
+        "Functional refinement automatically eliminates hardware cache timing side channels without extra security proofs"
+      ],
+      "answer": 1,
+      "explanation": "Forward simulation establishes trace inclusion: nondeterminism shrinks downward so every reachable concrete trace matches an allowed abstract trace. Functional refinement alone does not automatically rule out unmodeled microarchitectural side channels unless modeled explicitly."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In seL4's nondeterministic state monad \\(\\alpha\\ \\mathrm{smonad} = \\sigma \\Rightarrow (\\alpha \\times \\sigma)\\ \\mathrm{set} \\times \\mathbb{B}\\), what catastrophic hazard remains possible if a kernel developer proves a partial-correctness Hoare triple \\(\\{P\\}\\, f\\, \\{Q\\}\\) while omitting the accompanying `no_fail P f` theorem?",
+      "options": [
+        "The C99 compiler rejects the file at parse time because Hoare triples require proving total loop termination",
+        "All user-space capabilities are automatically revoked on the first hardware timer tick",
+        "The executable Haskell design specification fails to translate cleanly into Isabelle/HOL monadic terms",
+        "Reachable states satisfying \\(P\\) can still hit kernel failure flags encoding C UB or failed guards"
+      ],
+      "answer": 3,
+      "explanation": "In seL4's state monad, the boolean flag records explicit failure (including C undefined behavior, out-of-bounds access, or failed kernel guards). Partial correctness ignores failing traces, so proving `no_fail` is mandatory to guarantee absence of UB and kernel panics."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does seL4 prohibit dynamic kernel heap allocation (`kmalloc`) after boot, instead delegating all kernel object creation to user-space retyping of explicit `Untyped` memory capabilities?",
+      "options": [
+        "To stop kernel OOM DoS, bound WCET, and account explicitly for every byte of physical memory authority",
+        "Because ISO C99 forbids pointer arithmetic across statically allocated kernel capability tables and structs",
+        "Because Isabelle/HOL higher-order logic cannot model linked lists or dynamic memory pools",
+        "To permit unprivileged user-space threads to write directly into kernel page tables without syscalls"
+      ],
+      "answer": 0,
+      "explanation": "Explicit `Untyped` memory retyping removes ambient kernel allocation authority, preventing an untrusted partition from exhausting shared kernel memory while making memory ownership and bounded kernel execution time tractable to verify formally."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does `AutoCorres` reduce proof effort for low-level C99 microkernel primitives without enlarging the Isabelle/HOL Trusted Computing Base (TCB)?",
+      "options": [
+        "It delegates C99 semantics lifting to an external unverified SMT solver replacing Isabelle/HOL's kernel",
+        "It transpiles low-level C99 microkernel code directly into safe Rust prior to hardware MMU compilation",
+        "It is proof-producing inside Isabelle/HOL, generating machine-checked correspondence proofs verified by the Isabelle kernel",
+        "It disables strict-aliasing, pointer-alignment, and signed-overflow guards during C-Parser translation"
+      ],
+      "answer": 2,
+      "explanation": "`AutoCorres` lifts byte-level C-Parser Simpl output into typed split-heap monadic abstractions by emitting formal correspondence proofs checked directly by Isabelle/HOL's kernel, keeping `AutoCorres` itself outside the TCB."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Which statement accurately describes why the seL4 project adopted post-hoc binary translation validation (Sewell et al., PLDI 2013) linking verified C99 to compiled ARM/RISC-V machine code?",
+      "options": [
+        "It takes the optimizing C compiler (GCC) out of the TCB while retaining production codegen performance",
+        "It eliminates hardware silicon, the early boot loader, and the MMU page-table walker from the residual TCB",
+        "It removes the need to verify functional refinement at the C99 or abstract specification kernel layers",
+        "It proves that arbitrary third-party user-space ELF binaries contain zero memory flaws"
+      ],
+      "answer": 0,
+      "explanation": "Binary translation validation checks SMT-backed control-flow and register/memory equivalence between verified C99 Simpl graphs and the compiled ELF binary, taking GCC out of the TCB while keeping hardware ISA semantics, boot code, and assembly stubs as audited TCB items."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why must realistic high-assurance systems built on seL4 enforce *intransitive* noninterference rather than strict *transitive* noninterference?",
+      "options": [
+        "Transitive noninterference cannot be formulated inside Isabelle/HOL higher-order logic",
+        "Intransitive noninterference removes access-control checks between mutually untrusted capability partitions",
+        "Transitive noninterference prohibits any domain from executing synchronous IPC endpoints internally",
+        "Systems need guards (\\(H \\to G \\to L\\)) while forbidding direct bypass flow (\\(H \\to L\\))"
+      ],
+      "answer": 3,
+      "explanation": "Strict transitive noninterference collapses controlled declassification by forcing \\(\\mathrm{High} \\rightsquigarrow \\mathrm{Low}\\) whenever a guard mediates between them. Intransitive noninterference allows explicit guard/downgrader channels while forbidding direct bypass flows."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What specific isolation failure in original (pre-MCS) seL4 capability confinement did seL4 Mixed-Criticality Systems (MCS) scheduling-context capabilities solve?",
+      "options": [
+        "Buffer overflows inside the verified C99 synchronous IPC message-register copy loop",
+        "Temporal DoS and starvation where runnable threads monopolize CPU time across criticality levels",
+        "Missing physical page-table alignment guards inside the Norrish C-Parser translation framework",
+        "Absence of recursive capability revocation across parent-child CNode derivation trees on retype"
+      ],
+      "answer": 1,
+      "explanation": "Original seL4 enforced strong spatial isolation but lacked first-class time authority. seL4 MCS introduces scheduling-context capabilities with bounded budgets, periods, replenishments, and passive server budget donation to enforce temporal isolation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Suppose a student submits the Isabelle/HOL theorem `lemma op_preserves: assumes \"invs s\" shows \"invs (exec_op s)\"`, which passes Foundry CI with zero unproved proof holes. Why can this theorem still be completely vacuous for assuring a booted kernel?",
+      "options": [
+        "Isabelle/HOL cannot verify inductive preservation invariants over kernel state records without custom axioms",
+        "Because `exec_op` must return a nondeterministic set of post-states rather than a single deterministic record",
+        "If `invs` is unsatisfiable or never established at boot (`init_kernel`), the theorem holds vacuously while runtime breaks it",
+        "Because global kernel invariants can only be discharged post-hoc inside the binary translation-validation layer"
+      ],
+      "answer": 2,
+      "explanation": "An inductive preservation step alone proves nothing if no reachable initial state satisfies `invs`. A constructive boot-state establishment theorem proving `invs init_state` is mandatory to rule out specification vacuity."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which component explicitly remains *inside* the unverified residual Trusted Computing Base (TCB) even after seL4's C99 refinement, integrity, noninterference, and binary translation validation proofs all succeed?",
+      "options": [
+        "Boot initialization, assembly trap stubs, DMA/IOMMU setup, and microarchitectural cache/speculation",
+        "Unprivileged user-space application logic isolated inside low-integrity CSpace and VSpace partitions",
+        "The optimizing GCC middle-end SSA compiler passes independently checked by binary translation validation",
+        "The proof-producing `AutoCorres` heap-lifting tactic scripts checked by Isabelle/HOL"
+      ],
+      "answer": 0,
+      "explanation": "Even with complete binary-validated proofs, hardware silicon correctness, unverified assembly trap stubs, boot code, unmediated DMA devices, and unmodeled cache/speculative side channels sit outside the formal model and must be audited in the residual TCB."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In `CHU-6D1`'s Break-phase fault model, a kernel patch correctly unmaps a physical frame from a low-integrity partition's page table in C99 (preserving all C-level memory safety proofs) yet omits the corresponding hardware TLB invalidation instruction. What security failure can still occur on the emulated RISC-V/ARM target?",
+      "options": [
+        "The Isabelle/HOL kernel rejects the `AutoCorres` lifting proof with a syntax type error",
+        "Stale cached translations in the hardware TLB let the low partition keep reading the freed frame",
+        "The untrusted user partition gains direct write capability into the host Isabelle/HOL proof repository",
+        "The C99 compiler automatically emits an `AutoCorres` split-heap memory fence before page-table writes"
+      ],
+      "answer": 1,
+      "explanation": "Updating in-memory page tables does not purge stale entries cached inside the MMU's TLB. If the hardware model omits explicit TLB/ASID flush obligations, C-level safety proofs pass while stale translations leak cross-domain data at runtime."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In seL4's capability derivation tree (CDT), suppose a faulty `revoke` implementation fails to invalidate a child page-table mapping capability before the parent `Untyped` region is retyped into a new kernel `CNode` object. Which formal kernel invariant is directly violated?",
+        "options": [
+          "Only the MCS scheduling-context replenishment invariant on passive server threads",
+          "The post-hoc binary translation validator's register-liveness correspondence check across ELF sections",
+          "Global typed-heap well-formedness (`valid_objs`), enabling type confusion and kernel-object writes",
+          "The deterministic SHA-256 compilation hash linking verified C99 source files to the ELF symbol table"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Consider the forward-simulation commutation obligation between concrete operation \\(C\\) and abstract operation \\(A\\) linked by state relation \\(sr \\subseteq \\Sigma_A \\times \\Sigma_C\\). Which condition correctly expresses forward simulation for every reachable pair \\((s_A, s_C) \\in sr\\) where \\(A\\) does not fail on \\(s_A\\)?",
+        "options": [
+          "For every concrete \\((r, s_C') \\in C(s_C)\\), some abstract \\((r, s_A') \\in A(s_A)\\) has \\((s_A', s_C') \\in sr\\), and \\(C(s_C)\\) does not fail",
+          "For every abstract \\((r, s_A') \\in A(s_A)\\), every concrete state \\(s_C'\\) satisfies \\((s_A', s_C') \\in sr\\) even when \\(C\\) fails",
+          "The concrete transition \\(C(s_C)\\) must emit strictly more distinct return values than \\(A(s_A)\\) for completeness",
+          "The state relation \\(sr\\) must be a bijection mapping every physical RAM byte to a unique abstract theorem"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In `CHU-6D1`, a C99 microkernel helper casts an arbitrary user-supplied `uintptr_t` integer into a `struct cte *` pointer and dereferences it without verifying typed-heap alignment or disjointness. How does the Norrish C-Parser + `AutoCorres` verification pipeline respond?",
+        "options": [
+          "It silently accepts arbitrary pointer casts because ISO C99 permits unconstrained integer dereferencing",
+          "It injects runtime bounds-checking instructions directly into the compiled ARM binary",
+          "It automatically upgrades the raw integer cast into a verified capability derivation inside `ASpec`",
+          "It emits unprovable alignment, validity, and strict-aliasing guards blocking `no_fail` and lifting"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "An OS microkernel is proven 100% functionally correct against its abstract specification `ASpec`. Which scenario proves that functional correctness alone does NOT imply confidentiality (information-flow noninterference)?",
+        "options": [
+          "The optimizing C compiler introduces a dead-code elimination bug violating the C99 abstract memory model",
+          "The abstract spec itself lets high-domain activity mutate shared status or queues readable by low",
+          "The `AutoCorres` refinement proof script contains fewer total source lines than the verified C99 kernel",
+          "The compiled separation microkernel boots on 64-bit RISC-V silicon instead of AArch64"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In seL4's access-control integrity proof (`pas_refined`), what does the theorem guarantee for an untrusted subject domain \\(D_{\\mathrm{low}}\\) that lacks any `Write`, `Call`, or `Control` authority edge to an object \\(O_{\\mathrm{high}}\\) in the security policy graph?",
+        "options": [
+          "No kernel operation sequence by \\(D_{\\mathrm{low}}\\) can mutate \\(O_{\\mathrm{high}}\\) or gain rights to it",
+          "Hardware scheduling physically blocks \\(D_{\\mathrm{low}}\\) from executing any CPU instructions on the same silicon die",
+          "Object \\(O_{\\mathrm{high}}\\) becomes permanently unreadable by every thread, including threads inside \\(D_{\\mathrm{high}}\\)",
+          "Hardware DMA engines automatically encrypt all DRAM pages owned by \\(O_{\\mathrm{high}}\\)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does lifting single-core seL4 functional correctness and noninterference proofs to a Symmetric Multiprocessing (SMP) kernel with fine-grained locking vastly increase formal verification complexity compared to a Big Kernel Lock (BKL) design?",
+        "options": [
+          "Isabelle/HOL cannot compile `.thy` proof sessions in parallel across multi-core host build workstations",
+          "Big Kernel Lock microkernel designs eliminate hardware MMU page-table management and TLB tracking",
+          "Fine-grained SMP demands concurrent rely-guarantee or separation-logic proofs over interleaved state, IPIs, TLB shootdowns, and weak memory",
+          "Fine-grained SMP locking architectures prohibit synchronous zero-copy IPC endpoints in user space"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In seL4 MCS (Mixed-Criticality Systems), how does a *passive server* safely service synchronous IPC calls from clients of different criticality levels without creating unbounded priority inversion or budget theft?",
+        "options": [
+          "The passive server executes permanently at maximum interrupt priority with an unbounded execution budget",
+          "It holds no permanent scheduling context and executes temporarily on the caller's donated budget",
+          "The verified kernel masks all hardware timer interrupts throughout every synchronous passive-server call",
+          "Calling clients write payloads directly into server physical pages without kernel IPC"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which mechanism is used in seL4's confidentiality proof (Murray et al., IEEE S&P 2013) to discharge intransitive noninterference inductively over single kernel steps?",
+        "options": [
+          "Exhaustive dynamic mutation fuzzing across reachable 64-bit general-purpose register states inside QEMU",
+          "Disabling hardware MMU page-table translation temporarily during every context switch",
+          "Removing synchronous IPC endpoints and notifications completely from the abstract kernel specification",
+          "Unwinding conditions (`reads_respects`, `confidentiality_u`), `domain_sep_inv`, and static scheduling"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "An examiner conducts a live perturbation during the `CHU-6D1` Oral Defence by deleting one conjunct from the concrete-to-abstract state relation `sr` inside a student's `.thy` file without altering the C99 code. Isabelle immediately reports an unprovable subgoal. What does this failure most directly signify?",
+        "options": [
+          "The verified C99 microkernel source code definitely contains an exploitable heap buffer overflow defect",
+          "The Isabelle/HOL LCF proof kernel itself has suffered a logical soundness regression",
+          "The weakened relation `sr` is no longer strong enough to act as an inductive forward-simulation invariant",
+          "Post-hoc binary translation validation has failed because GCC introduced a register-allocation mismatch"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "During binary translation validation of a verified seL4 C99 kernel build, which artifact still belongs to the residual TCB even after the SMT graph-equivalence checker reports `PASS`?",
+        "options": [
+          "The formal ISA model, binary lifter, SMT solver/checker, assembly stubs, boot code, and silicon",
+          "The optimizing GCC middle-end SSA passes whose compiled machine output passed graph equivalence checking",
+          "Untrusted low-integrity user-space partitions isolated strictly by kernel CSpace and VSpace boundaries",
+          "The proof-producing `AutoCorres` tactic scripts verified by the Isabelle/HOL kernel"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's constitutional viva governance and `CHU-6D1`'s Tier 0/1 bimodal policy, what is the calibrated examiner oral-defence workload and which EU AI Act provision strictly prohibits automated emotion-recognition proctoring during vivas?",
+        "options": [
+          "80.0 examiner-hours/year; prohibited under EU AI Act Art. 50(2)",
+          "62.7 examiner-hours/year; prohibited under EU CRA Art. 14",
+          "80.0 examiner-hours/year; prohibited under DORA Art. 4(1)(a)",
+          "62.7 examiner-hours/year; prohibited under EU AI Act Art. 5"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A commercial aerospace supplier ships an EU-market gateway built on a formally verified seL4-derived microkernel and discovers on October 5, 2026 an actively exploited stale-TLB vulnerability in an unverified assembly stub. Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14, which statutory reporting timeline applies?",
+        "options": [
+          "No CRA Art. 14 reporting applies because the C99 kernel core holds a formal Isabelle/HOL proof",
+          "24h early warning, 72h notification, and 14-day final report after a corrective measure exists",
+          "Mandatory actively-exploited vulnerability reporting begins only at CE conformity on December 11, 2027",
+          "A single voluntary annual summary report submitted to ENISA at calendar year end"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In `CHU-6D1`'s Foundry provenance pipeline, how does canonical SLSA v1.2 govern hermetic Isabelle/HOL proof builds and human review of changes to TCB assembly stubs?",
+        "options": [
+          "SLSA v1.2 Build L3 enforces hermetic provenance; Source L4 requires two-party source review",
+          "SLSA v1.2 Build L4 mandates two-party build review and replaces Isabelle/HOL proof-kernel verification",
+          "SLSA v1.2 Source L3 mandates two-party human code review while Build L3 was retired in the v1.2 release",
+          "SLSA v1.2 applies exclusively to cloud JavaScript frontends and excludes C99 kernels"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6D1` explicitly frame UNSW's COMP9242 alongside CyberHeaven's curriculum when defining its distinctive graduate specialization?",
+        "options": [
+          "Because COMP9242 verifies monolithic Linux device drivers whereas CHU-6D1 omits seL4 entirely",
+          "Because COMP9242 covers EU CRA litigation solely without writing operating systems code",
+          "CHU-6D1 embeds seL4 inside full Isabelle refinement (`ASpec` to binary), TCB auditing, and EUCC/CRA",
+          "Because COMP9242 bans C99 in user-space root tasks and restricts labs exclusively to Haskell prototypes"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In an EUCC (*High* assurance) certification dossier for a formally verified separation kernel, which claim is scientifically and legally defensible rather than misleading?",
+        "options": [
+          "Machine-checked Isabelle/HOL refinement proves the shipped appliance is mathematically immune to physical and side-channel attacks",
+          "Post-hoc binary translation validation proves that all untrusted user-space applications atop the kernel are memory-safe",
+          "Verified C99 functional correctness legally waives manufacturer disclosure duties for assembly-stub bugs under EU CRA",
+          "Functional correctness, UB freedom, integrity, and noninterference hold conditionally on enumerated ISA, boot, assembly, DMA, and timing assumptions"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In a 64-bit seL4-style object-capability microkernel, each capability slot (`CTE`) occupies `32` bytes, and a `CNode` of radix \\(r = 9\\) contains \\(2^9 = 512\\) capability slots. An untyped memory region of exact size \\(2^{20}\\) bytes (`1 MiB`) is retyped sequentially in descending power-of-two size order (incurring zero alignment padding) to allocate `4` radix-\\(9\\) `CNode` objects and `24` standard `4096`-byte (`4 KiB`) page frames. Compute the exact number of remaining unallocated bytes in the untyped memory region."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Consider a single-core seL4 Mixed-Criticality Systems (MCS) scheduling configuration hosting three independent partitions with scheduling-context tuples \\((B_i, T_i)\\) (budget \\(B_i\\) and period \\(T_i\\) in microseconds): Partition A has \\((1500, 10000)\\), Partition B has \\((2400, 12000)\\), and Partition C has \\((3700, 20000)\\). In addition, the verified microkernel reserves a fixed worst-case timer-interrupt and context-switch overhead of \\(4\\%\\) of total CPU capacity. Compute the maximum remaining CPU utilization percentage (in `%`, from `0` to `100`, rounded to 1 decimal place) available for a fourth low-criticality partition without exceeding `100%` total utilization."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a 64-bit microkernel VSpace using `4 KiB` (`4096`-byte) leaf pages and `8`-byte page-table entries (`512` entries per `4 KiB` table frame), a contiguous `12 MiB` (\\(12 \\times 2^{20}\\) bytes) buffer starting at virtual address `0x0000_0000_4000_0000` (`1 GiB`, which is both `1 GiB`-aligned and `2 MiB`-aligned) is mapped exclusively using `4 KiB` leaf pages across a 3-level hierarchy (Root Level-2 table, Level-1 page directories, and Level-0 page tables). Assuming no tables are shared with other mappings and only the minimal required tables at each level are allocated, compute the total number of `4 KiB` page-table frames (excluding the `4 KiB` data pages themselves) required across all three levels. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a verified two-domain seL4 configuration enforcing static time-partitioned scheduling for intransitive noninterference, Domain High and Domain Low alternate strictly on a fixed major frame of \\(T_M = 20\\text{ ms}\\) (`10 ms` High followed by `10 ms` Low, yielding one High-to-Low switch per major frame). Suppose an unmodeled microarchitectural cache residual outside the functional proof boundary leaks at most \\(b = 6\\) bits on each High-to-Low domain switch. Compute the maximum covert-channel leakage rate in bits per second (`bit/s`). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A formally verified microkernel release comprises `9,400` source lines of verified C99 code inside the kernel core, `600` lines of unverified assembly entry/exit and boot stubs in the residual TCB, and `218,550` lines of Isabelle/HOL specification and refinement proof scripts with zero unproved proof holes. Compute the exact proof-to-verified-C line ratio (total Isabelle/HOL proof lines divided by verified C99 lines), rounded to 2 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Verified Microkernel Extension Crucible (seL4 Isabelle/HOL & Foundry)",
+    "brief": "Design, implement, formally verify, fault-audit, harden, and certify a bounded microkernel capability and scheduling-budget extension inside an isolated HeavenForge Foundry Nix/QEMU sandbox modeled on the seL4 verification stack. During Build, implement a quota-bounded capability-delegation or MCS-style scheduling-budget accounting primitive in the strict verifiable C99 subset (no recursion, bounded loops, zero post-boot dynamic allocation outside untyped retyping) alongside a two-domain user-space protection architecture (High-Integrity Control Partition and Low-Integrity Untrusted Partition) communicating strictly through a typed, capability-gated synchronous IPC endpoint on an emulated RISC-V or ARM target. During Prove, formalize the extension inside Isabelle/HOL's nondeterministic state monad, prove global invariant preservation and `no_fail`, lift the C99 implementation through C-Parser and `AutoCorres` to discharge forward-simulation refinement (`corres`) with zero unproved proof holes and zero custom axioms, prove a `pas_refined`-style domain-integrity theorem, and execute SMT-based binary translation validation on at least one compiled kernel function. During Break, audit a synthetic faulted Foundry kernel build containing three realistic assurance failures: specification vacuity due to an unestablished boot invariant, a missing TLB/ASID flush or assembly-stub boundary mismatch leaking cross-domain state on QEMU, and a non-MCS scheduler timing/budget starvation channel. During Defend, prove concrete boot-state invariant establishment, formalize and enforce explicit hardware TLB invalidation and MCS budget/period separation, and pass clean deterministic Foundry CI replay. During Litigate, produce an EUCC High assurance-boundary statement separating verified properties from residual TCB assumptions (boot, assembly stubs, DMA/IOMMU, silicon, cache timing) paired with an EU CRA Reg. (EU) 2024/2847 Art. 14 24h/72h/14d advisory and SLSA v1.2 Build L3 / Source L4 review policy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "kernel/src/budget_cap.c",
+      "proofs/BudgetCap_ASpec.thy",
+      "proofs/BudgetCap_Refinement.thy",
+      "proofs/BudgetCap_Integrity.thy",
+      "tests/qemu_break_repro.py",
+      "ci/translation_validation_audit.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: verifiable C99 kernel extension, two-domain capability isolation, and hermetic Foundry ELF/CFG build",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Isabelle/HOL ASpec, no_fail, AutoCorres C99 refinement, integrity theorem (0 unproved holes), and binary validation",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: reproducible synthetic QEMU demonstrations and formal root-cause diagnosis across all three TCB/spec defects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: boot-establishment proof, explicit TLB/MCS invariant enforcement, and clean Foundry CI verification replay",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EUCC High TCB assumption dossier, EU CRA Art. 14 disclosure memo, and SLSA v1.2 Build L3 / Source L4 policy",
+        "weight": 10
+      }
+    ]
+  }
+}

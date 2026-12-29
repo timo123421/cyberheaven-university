@@ -1,0 +1,384 @@
+{
+  "code": "ELC-411",
+  "title": "Usable Privacy, UX Engineering & Human-Subjects Research",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-411/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "The classic usable-security paper \"Why Johnny Can't Encrypt\" (Whitten and Tygar, 1999) concluded what about security software that is functionally correct?",
+      "options": [
+        "Users never care about security, so interface design has no influence on how protocols are used in practice by ordinary people",
+        "Correct software still fails if non-experts cannot use it correctly, so usability is a security property",
+        "Encryption should be removed from email, because users cannot be trusted to manage keys at all",
+        "Only experts should send email, so that key management remains in the hands of trained staff"
+      ],
+      "answer": 1,
+      "explanation": "The study of PGP 5.0 showed that most participants could not complete a secure-messaging task, establishing that interface design determines whether protocol guarantees materialise."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A consent banner lets users accept all cookies with one click but requires three clicks to reject them. What is the click-depth asymmetry ratio and which rule does it engage?",
+      "options": [
+        "A ratio of 1, so the design is symmetric and no data protection rule applies to the banner",
+        "A ratio of 0.33, which favours the user and is encouraged by supervisory authorities",
+        "A ratio of 4, counting the extra clicks of both paths together, which is irrelevant to consent law",
+        "A ratio of 3, which conflicts with the requirement that consent be freely given and refusal as easy as acceptance"
+      ],
+      "answer": 3,
+      "explanation": "Rejecting must be as easy as accepting under GDPR Art. 7(3) and the EDPB guidelines on deceptive design. Equal prominence and equal click depth are standard linter checks."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which feature makes a WebAuthn passkey resistant to phishing?",
+      "options": [
+        "The credential is scoped to the relying-party origin, so the authenticator will not sign for a look-alike domain",
+        "It requires the user to read a six-digit code aloud to the site, which cannot be relayed to an attacker in real time",
+        "It relies on SMS codes that are sent to the registered phone number and expire after a few minutes",
+        "It displays a security image chosen by the user, so that a fake site cannot reproduce the picture"
+      ],
+      "answer": 0,
+      "explanation": "Passkeys bind a key pair to the relying-party identifier. A fake site on another origin cannot obtain a valid assertion, which removes the credential-phishing step that passwords allow."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which account-recovery design best balances lockout risk and phishing risk for passkey users?",
+      "options": [
+        "A password reset sent by SMS only, with a code that expires after ten minutes and a limit of three attempts per hour",
+        "Asking for the mother's maiden name and the date of birth, which only the account holder should know",
+        "Recovery through additional registered passkeys, hardware keys or trusted contacts, with delay, notification and rate limits",
+        "No recovery path at all, so that no attacker can use the recovery process to take over an account"
+      ],
+      "answer": 2,
+      "explanation": "Recovery paths are the weakest link of a strong authentication system. Strong alternatives with delay, out-of-band notification and abuse limits keep recovery usable without reverting to phishable factors."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A study runs 5 independent tests on pure noise, each at alpha = 0.05. What is the probability of at least one false positive (family-wise error rate)?",
+      "options": [
+        "5 percent, because each test is separately controlled at alpha and errors do not accumulate",
+        "About 10 percent, the sum of the two largest individual error probabilities",
+        "About 15 percent, because three of the five tests are expected to be significant at random",
+        "About 22.6 percent, the complement of all five null tests being correctly non-significant"
+      ],
+      "answer": 3,
+      "explanation": "1 - 0.95^5 = 0.226. This is why multiple comparisons must be corrected or pre-registered with one primary hypothesis."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "With m = 8 tests and an overall alpha = 0.05, what per-test threshold does the Bonferroni correction use?",
+      "options": [
+        "0.00625, the overall alpha divided by the number of tests",
+        "0.05, because Bonferroni leaves the per-test threshold unchanged and adjusts only the p-values",
+        "0.0125, the overall alpha divided by four, the usual number of primary outcomes",
+        "0.4, the overall alpha multiplied by the number of tests"
+      ],
+      "answer": 0,
+      "explanation": "Bonferroni uses alpha / m = 0.05 / 8 = 0.00625, which controls the family-wise error rate at the cost of statistical power."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Two annotators code interview transcripts with observed agreement 0.85 and chance agreement 0.50. What is Cohen's kappa and how is it interpreted?",
+      "options": [
+        "0.35, the observed agreement minus the chance agreement without normalisation",
+        "0.85, because kappa equals the raw observed agreement when both coders are experienced",
+        "0.50, because kappa equals the chance agreement for two balanced categories",
+        "0.70, the agreement beyond chance divided by the maximum possible agreement beyond chance"
+      ],
+      "answer": 3,
+      "explanation": "kappa = (0.85 - 0.50) / (1 - 0.50) = 0.70. Raw agreement overstates reliability when chance agreement is high."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which documents define core ethical principles for human-subjects research and for research on information and communication technology?",
+      "options": [
+        "The Belmont Report (respect for persons, beneficence, justice) and the Menlo Report applying them to ICT research",
+        "The terms of service of a social network, which define what researchers may collect from its users and for how long",
+        "The Declaration of Helsinki alone, which applies to medical research and excludes social and computing studies",
+        "The Nuremberg Code only, which governs clinical trials and does not mention information systems"
+      ],
+      "answer": 0,
+      "explanation": "Belmont gives the three principles and Menlo adds a fourth, respect for law and public interest, tailored to ICT research. Ethics review boards use them as the baseline."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the EU AI Act, which use is prohibited in educational institutions and workplaces, affecting how a usable-privacy study may monitor student participants?",
+      "options": [
+        "Collecting pseudonymous click logs of consenting participants during the usability session, stored under a retention limit",
+        "Offering an AI-assistant chatbot with a clear disclosure that the participant is talking to a machine",
+        "Inferring emotions of students or employees through AI emotion recognition, except for medical or safety reasons (Article 5)",
+        "Using a webcam only to confirm that the participant is physically present, with explicit consent"
+      ],
+      "answer": 2,
+      "explanation": "The Article 5 ban on emotion-recognition systems in workplace and education settings means the study design must rely on consented self-report and behavioural interaction logs, not inferred emotional state."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What does the Benjamini-Hochberg procedure control, and what is the critical value for rank k = 2 of m = 8 tests at q = 0.10?",
+      "options": [
+        "The family-wise error rate; the critical value is 0.10 for every rank",
+        "The false discovery rate; the critical value is (2/8) x 0.10 = 0.025",
+        "The false discovery rate; the critical value is 0.25, because the rank is divided by the test count only",
+        "The type II error rate; the critical value is 0.0125, half of the per-rank threshold"
+      ],
+      "answer": 1,
+      "explanation": "BH compares the k-th smallest p-value with (k/m) q = (2/8) x 0.10 = 0.025 and controls the expected fraction of false discoveries among rejections."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which technique best gives a dark-pattern linter an objective measure of equal prominence between Accept and Reject buttons?",
+        "options": [
+          "Counting the words on the page, because longer banners give users more time to find the reject button",
+          "Reading the page source for developer comments that mention consent, which reveals the intended design of the banner",
+          "Timing the server response of each button, since slower handlers indicate hidden obstacles for users",
+          "Comparing rendered size, colour contrast ratio, position and click depth of the two controls in the DOM"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why should a consent request in a human-subjects study use plain language and separate the decision to participate from the decision to share data with third parties?",
+        "options": [
+          "To make the form longer, so that participants take the decision more carefully before they sign it",
+          "Informed and specific consent requires understanding and granularity, so bundled consent is invalid",
+          "To avoid recording consent, since a signature on a paper form is enough for later audits",
+          "Because the law forbids short forms, which cannot contain all mandatory information on a single page"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What does a pre-registration of an experiment provide?",
+        "options": [
+          "A guarantee of a significant result, because the hypotheses are fixed before the data are collected and cannot fail",
+          "A way to remove participants whose results contradict the hypotheses, documented in advance",
+          "A time-stamped commitment to hypotheses, sample size and analysis plan, which reduces p-hacking and selective reporting",
+          "A legal licence to collect any data from participants without further consent or ethics review"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "An a-priori power analysis for 80 percent power is used to do what?",
+        "options": [
+          "Determine the sample size needed to detect an assumed effect at the chosen alpha, before data collection",
+          "Change the result afterwards by selecting the subgroup in which the effect reaches significance",
+          "Choose the colour palette of the interface so that it meets contrast thresholds for readability",
+          "Replace the ethics review, since a documented power analysis already shows that the study is scientifically justified"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which GDPR principle requires an app to default to the most privacy-protective settings?",
+        "options": [
+          "Storage limitation, which requires deletion of personal data once the purpose has been fulfilled and the retention period has ended",
+          "Data protection by design and by default, Article 25, with privacy-protective settings as the default",
+          "Accuracy, which requires that inaccurate personal data are erased or rectified without delay",
+          "Transparency only, which requires that controllers explain the processing in clear language"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A confirm-shaming dark pattern in a cookie banner looks like which of the following?",
+        "options": [
+          "A neutral Reject button with the same size and colour as the Accept button",
+          "A balanced explanation of the purposes next to a choice of equal prominence",
+          "A privacy policy link placed under the buttons in a smaller but readable font size",
+          "A decline button labelled with guilt-inducing text such as No, I do not care about my experience"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which Digital Services Act provision restricts online platforms from designing interfaces that deceive or manipulate users?",
+        "options": [
+          "Article 4, mere conduit, which limits the liability of intermediaries for the content they transmit on behalf of users",
+          "Article 25, which prohibits online platform interfaces that materially distort or impair users' free and informed decisions",
+          "Article 14, which requires terms and conditions to be set out in clear and plain language for recipients",
+          "Article 24, which sets transparency reporting obligations for providers of online platforms"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is the advantage of a within-subjects design in a small usability study?",
+        "options": [
+          "It removes ethics requirements, because participants act as their own control group in every session",
+          "It hides the tasks from the participants, so that they cannot adapt their behaviour",
+          "Each participant uses every condition, which removes between-person variance but needs counterbalancing for order effects",
+          "It avoids needing any statistics, because differences are visible directly in the raw timings"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Participants in a class pilot are the researchers' own students. Which safeguard is most important?",
+        "options": [
+          "Offering extra credit only to participants, so that the sample is motivated and complete for later analysis",
+          "Telling the grade-book to staff so that participation can be verified by the course team",
+          "Voluntary participation with an alternative task, no effect on grades, and no identification by the instructor",
+          "Compelling participation, because the study is part of the learning objectives of the course"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which privacy-preserving evaluation technique helps publish usage metrics from a study without exposing individuals?",
+        "options": [
+          "Aggregation with small-cell suppression or differentially private release",
+          "Releasing raw logs with names, as long as participants consented to the publication of the study",
+          "Posting screenshots of the participants' accounts in the supplementary material of the paper",
+          "Releasing IP addresses alongside timestamps so that other researchers can reproduce the analysis"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "An AI assistant chatbot in your app must be disclosed under the EU AI Act. Which article covers transparency obligations for AI interacting with natural persons?",
+        "options": [
+          "Article 50, which applies from 2 August 2026 and covers AI systems that interact directly with natural persons",
+          "Article 5 only, which bans prohibited practices but sets no transparency duty for chatbots",
+          "Annex III only, which lists high-risk uses but contains no disclosure duty for chatbots",
+          "There is no such obligation, because chatbots are minimal-risk systems under the Act"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What does the System Usability Scale (SUS) measure?",
+        "options": [
+          "Network latency of the application as measured by the browser during each task of the session",
+          "Encryption strength of the transport layer between the participants and the study server",
+          "Server load under concurrent sessions, measured by the number of requests per second",
+          "Perceived usability through a ten-item questionnaire, producing a score from 0 to 100"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A reviewer notes that the study reports 15 secondary hypotheses each tested at alpha = 0.05 with no correction. What is the correct recommendation?",
+        "options": [
+          "Apply a multiple-comparison correction such as Bonferroni or Benjamini-Hochberg, or label them exploratory",
+          "Accept all results, because each test was run at the conventional alpha level of 0.05",
+          "Remove the primary hypothesis, since the secondary hypotheses carry more information overall for the readers",
+          "Increase alpha to 0.10 for all tests, so that no real effect is missed by the study"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which design lowers the risk of social-engineering through account recovery?",
+        "options": [
+          "Support staff reset by phone call after the caller states their date of birth and address",
+          "Security questions with public answers, such as the name of the school or the home town",
+          "Email links that never expire, so that users can complete the recovery at their convenience at any later time",
+          "Time-delayed recovery with notification to all registered devices and a cancellation option"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When coding open-ended responses, why is a codebook with definitions and examples needed?",
+        "options": [
+          "To hide the raw data from reviewers, so that coders cannot be influenced by the identities of participants",
+          "To shorten the report, because categories can be listed once instead of per response",
+          "To ensure consistent, auditable categories so independent coders can reach reliable agreement",
+          "To avoid review by the ethics board, since a codebook already documents the analysis plan"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Ten independent null tests are each run at alpha = 0.05. Compute the family-wise error rate (1 - 0.95^10) as a percentage, rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Apply the Bonferroni correction for m = 20 tests at overall alpha = 0.05. Compute the per-test significance threshold alpha / m as a decimal number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Compute Cohen's kappa = (po - pe) / (1 - pe) for observed agreement po = 0.92 and chance agreement pe = 0.60, as a decimal number."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under the Benjamini-Hochberg procedure with m = 10 tests and q = 0.05, compute the critical value (k / m) x q for the test of rank k = 3, as a decimal number."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A cookie banner needs 1 click to Accept All and 5 clicks to Reject All. Compute the click-depth asymmetry ratio (Reject clicks divided by Accept clicks)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Phishing-Resistant Passkey Recovery & Non-Deceptive Privacy UX Studio",
+    "brief": "Engineer an end-to-end usable-security web application and an automated audit suite, and test it only through consented in-class pedagogical peer pilots and synthetic evaluation data, never through unapproved external human-subjects experimentation. Build a prototype that implements WebAuthn passkey onboarding and cross-device login, a hardened recovery workflow using additional authenticators or trusted contacts with delay and notification, granular GDPR Article 25 privacy controls and a transparent AI-assistant disclosure interface. Build a headless dark-pattern linter that checks symmetrical click depth, equal visual prominence, pre-ticked boxes and confirm-shaming copy against the Mathur taxonomy and DSA Article 25. Prepare a complete mock ethics protocol with informed consent, a task script, a power calculation and a qualitative codebook. Prove the power analysis, the multiple-comparison control and the inter-rater reliability computation. Break your design with cognitive walkthroughs, phishing simulations on a synthetic domain and linter failure cases. Defend by remediating each finding and re-testing. Litigate by writing a compliance memo on GDPR, DSA, the EU AI Act Article 5 emotion-recognition ban and Article 50 transparency, and on research-ethics duties.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/ux_vault/",
+      "src/dp_audit/",
+      "protocol/ethics_protocol.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: passkey and recovery prototype, privacy controls, AI disclosure and dark-pattern linter",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: power analysis, multiple-comparison control and inter-rater reliability",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible walkthrough, synthetic phishing and linter failure tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: remediation, re-testing and an ethics-compliant study protocol",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: GDPR, DSA, EU AI Act and research-ethics compliance memo",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "code": "FRG-412",
+  "title": "Project Phoenix I: Threat Proof, Formal Spec & Architecture",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "PHX",
+  "track": null,
+  "ects": 7,
+  "us_ch": 3.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/frg-412/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How do **Shostack's STRIDE / Data Flow Diagram decomposition**, **UcedaVélez & Morana's PASTA**, and **CAPTR reverse pivoting** complement one another during `FRG-412` Weeks 3–4?",
+      "options": [
+        "STRIDE/DFDs enumerate component threats, CAPTR pivots back from Tier-0 assets, and PASTA models multi-step risk attack graphs",
+        "PASTA risk modeling replaces all machine-checked formal proofs in Rocq 9.3.0, Lean 4, and Verus across Foundry CI",
+        "STRIDE data-flow decomposition applies exclusively to physical FPGA silicon layouts rather than network software",
+        "They are mutually incompatible threat-modeling methodologies whose outputs conflict semantically and must never appear inside the same architecture specification document"
+      ],
+      "answer": 0,
+      "explanation": "Combining structural decomposition (DFDs/STRIDE) with Tier-0 reverse pivoting (CAPTR) and risk-centric attack simulation (PASTA) exposes chained transitive threats that component-only checklists often rate too low."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does `FRG-412`'s Week 8 Formal Specification Audit explicitly screen for **vacuous specifications** and **spec-gaming loopholes** in Rocq 9.3.0, Lean 4, Verus, or TLA+ models?",
+      "options": [
+        "Because modern SMT-backed proof assistants cannot verify memory-safety invariants over low-level Rust source code",
+        "An unsatisfiable precondition or trivial always-reject stub passes safety proofs while hiding zero utility or TCB escapes",
+        "Because vacuous specifications consume excessive Foundry CI compilation minutes and prevent Rust code from emitting standard debug symbols during testing",
+        "Because the EU Cyber Resilience Act prohibits citing formal verification proofs in commercial technical files"
+      ],
+      "answer": 1,
+      "explanation": "A safety theorem proved under an impossible precondition (`requires false`) or satisfied by a no-op stub provides false assurance. Pairing safety proofs with witness executions, liveness checks, and spec-to-code conformance tests defeats spec gaming."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In `FRG-412`, how are individual student grades protected from free-riding inside 2–3 engineer Project Phoenix teams?",
+      "options": [
+        "Only the elected team captain attends Preliminary Design Review and signs off on behalf of the entire capstone team",
+        "Each member owns disjoint attributed lemmas, modules, and signed commits, and must pass an individual 10-min Tier 0 PDR viva",
+        "Individual student grades are weighted exclusively by raw lines of code merged into the main repository branch",
+        "All team members automatically receive an identical team score based on total committed lines of code, with only the team captain attending Preliminary Design Review"
+      ],
+      "answer": 1,
+      "explanation": "Disjoint module ownership plus individual Tier 0 air-gapped code/spec perturbation checking at PDR ensures every engineer personally masters and defends their contribution; failing the individual PDR fails the student regardless of team score."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What mandatory compliance gate must every `FRG-412` Project Phoenix team pass in **Week 5** before advancing into full vertical-slice prototype engineering?",
+      "options": [
+        "Public release of unverified prototype source code to external social media alongside commercial cyber-insurance purchase before beginning Week 6 implementation",
+        "Purchasing a commercial cyber-liability insurance policy covering the private student Foundry repository prior to coding",
+        "Upfront EU 2021/821 Dual-Use ICP screening (Nov 20, 2026 Annex I), CRA/AI Act/GDPR scoping, and clean open-source IP clearance",
+        "Completing Qualifying Gate IV and reciting the Sovereign Engineer's Oath before Semester 8 production hardening begins"
+      ],
+      "answer": 2,
+      "explanation": "Upfront Week 5 ICP and regulatory scoping guarantees that prohibited offensive tooling, unvetted dual-use export hazards, or proprietary `FRG-351` host-IP contamination are caught before committing 14 ECTS of Semester 8 hardening effort."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What mechanism prevents a Project Phoenix implementation from silently drifting away from its `FRG-412` formal specification as the codebase expands 4× during Semester 8 (`FRG-421`) production hardening?",
+      "options": [
+        "Relying exclusively on manual developer memory during peer code reviews without automated specification conformance checks",
+        "Freezing the formal specification as an unlinked static PDF appendix once Preliminary Design Review passes and relying solely on manual developer memory during hardening",
+        "Inline Verus proofs, verified extraction, automated spec-to-code conformance checks, differential tests, and CI TCB diff gates",
+        "Archiving and deleting the formal specification immediately after Preliminary Design Review to accelerate Semester 8 commits"
+      ],
+      "answer": 2,
+      "explanation": "Continuous mechanical binding between formal models and executable code inside Foundry CI guarantees that specification invariants remain true across every Semester 8 hardening commit and `SEC-421` audit patch."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847)**, suppose a commercial European startup forks a student's non-commercial open-source Project Phoenix release in 2028 and embeds it inside a sold industrial controller. Who bears full **manufacturer CE conformity and Art. 14 reporting obligations**?",
+      "options": [
+        "Neither party has any CRA obligations because open-source components are exempt even when commercialized",
+        "The Linux Foundation automatically assumes statutory CE conformity responsibility for every public GitHub fork in Europe",
+        "The individual student graduate automatically assumes permanent commercial CE manufacturer liability for every downstream industrial controller built from their public fork",
+        "The commercial integrator placing the product on the EU market bears full CE and Art. 14 duties; non-commercial authors/OSS stewards follow Art. 24(3)"
+      ],
+      "answer": 3,
+      "explanation": "EU CRA distinguishes commercial economic operators placing products with digital elements on the market (full manufacturer CE & Art. 14 obligations) from non-commercial academic/open-source contributors and OSS stewards (Art. 24(3), effective December 11, 2027)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "From commit #1 of a `FRG-412` repository in Foundry, which canonical **SLSA v1.2** repository controls must be enforced on protected branches?",
+      "options": [
+        "SLSA v1.2 Build L2 only with local developer signing, because the SLSA v1.2 Source Track defines no protected-branch controls or two-party review requirements above L1",
+        "Permitting unsigned force-pushes directly onto `main` during Week 12 prototyping to avoid CI rebase latency",
+        "Distributing manually zipped source tarballs to instructors over email every Friday without Git commit signatures",
+        "SLSA v1.2 Source L3 (continuous branch controls) and Source L4 (cryptographic two-party review) with hermetic Build L3 runners"
+      ],
+      "answer": 3,
+      "explanation": "Enforcing SLSA v1.2 Source L3/L4 and hermetic Build L2/L3 pipelines from day one builds clean provenance habits and ensures the `v0.9` prototype hands off smoothly into `SEC-421` and `FRG-421`."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why is **Trusted Computing Base (TCB) minimization** a core architectural evaluation criterion during `FRG-412`'s Week 16 Preliminary Design Review (PDR)?",
+      "options": [
+        "Because minimizing the Trusted Computing Base removes any need to construct STRIDE or PASTA threat models",
+        "Every line in the TCB must be trusted or verified; sandboxing parsing, UI, and I/O shrinks proof effort and attack surface",
+        "Because CHU's Foundry CI runners enforce a hard repository ceiling prohibiting projects with more than ten source files",
+        "Because minimizing the Trusted Computing Base shifts core verification logic into larger untrusted assembly wrappers and eliminates the need for formal threat modeling"
+      ],
+      "answer": 1,
+      "explanation": "Following Kohnfelder's secure architecture principles and Saltzer/Schroeder economy of mechanism, isolating the security-critical kernel into a minimal, formally verified TCB dramatically strengthens assurance and limits blast radius."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What happens to every frozen `FRG-412` `v0.9` prototype at the start of Semester 8 inside CyberHeaven University's Year 4 workflow?",
+      "options": [
+        "It is evaluated automatically by a standalone LLM grading rubric with zero human faculty examiners or peer review",
+        "It is deployed straight onto live European municipal critical infrastructure without further hardening or independent audit",
+        "It advances into `FRG-421` (14-ECTS hardening) AND hands an isolated Tartarus mirror to an independent `SEC-421` peer audit cell",
+        "It is permanently archived after Semester 7 grading and replaced in Semester 8 by an unrelated greenfield assignment graded purely by an autonomous LLM"
+      ],
+      "answer": 2,
+      "explanation": "The `FRG-412 -> SEC-421 / FRG-421 -> GATE-IV` loop guarantees every capstone survives independent adversarial white-box/fuzzing audit before public open release and final defense."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which three formal prerequisites in `registry/courses.yaml` must be passed before enrolling in `FRG-412` (`Project Phoenix I`)?",
+      "options": [
+        "`GATE-III`, `PRG-221`, and `SEC-321`",
+        "`GATE-I`, `MTH-111`, and `GLP-111`",
+        "`GATE-II`, `NET-121`, and `AIS-221`",
+        "`FRG-351`, `SEC-421`, and `SYS-421`"
+      ],
+      "answer": 0,
+      "explanation": "`FRG-412` requires `GATE-III` (cumulative Y1–Y3 mastery), `PRG-221` (formal verification in Rocq 9.3.0 / Lean 4 / Verus), and `SEC-321` (supply-chain provenance & SLSA v1.2)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In `FRG-412`'s formal-methods toolchain baseline (`2026-12-29`), which statement accurately reflects CHU's verified edition policy regarding **Rocq**, **Verus**, **Lean 4**, and supplementary tools like **Kani / TLA+ / Z3 / CVC5 / Bitwuzla**?",
+        "options": [
+          "Verus verifies compiled Java bytecode exclusively and cannot reason about ownership or linear types in Rust",
+          "The Coq proof assistant was permanently retired in 2024 without a successor or community renaming",
+          "Rocq 9.3.0 (renamed Mar 12, 2025), Lean 4, and Verus are active Foundry engines; supplementary Kani/TLA+/SMT 2026 versions stay flagged unverified",
+          "Foundry permits unproved proof placeholders and unchecked external axioms in up to 18% of `FRG-412` specification lemmas to align with the Living Syllabus volatility ceiling"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **Verus** (Lattuada et al., OOPSLA 2023), what programming-language mechanism allows low- level systems Rust code to be formally verified via SMT solvers without paying runtime execution overhead for proof state?",
+        "options": [
+          "Dynamic runtime garbage collection over raw unsafe C pointers combined with disabling Rust's ownership and borrow checker globally during formal SMT verification",
+          "Translating Rust binaries into unverified shell scripts",
+          "Disabling Rust's borrow checker globally during compilation",
+          "A mode system separating executable runtime code from compile-time/verification-only linear ghost types and proof code that erase cleanly at compilation"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In Leslie Lamport's **TLA+** (*Specifying Systems*, 2002), what fundamental distinction separates a **safety property** from a **liveness property** when formally specifying a Project Phoenix protocol?",
+        "options": [
+          "Proving a protocol liveness property in TLA+ automatically establishes C/C++ heap memory safety in the implementation",
+          "Safety invariants cannot be checked automatically by TLC or Apalache and require informal prose review only",
+          "Safety asserts 'nothing bad happens' (finite counterexample); liveness asserts 'something good eventually happens' (fairness, infinite trace)",
+          "Safety properties apply exclusively to silicon hardware pipelines and cannot be model-checked, whereas liveness properties apply exclusively to statutory legal compliance"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does publishing Project Phoenix under an open-source license (Apache-2.0 / MIT) NOT automatically excuse a team from **Week 5 EU Dual-Use Regulation (EU) 2021/821** ICP screening *before* public upload?",
+        "options": [
+          "Applying an Apache-2.0 or MIT license automatically grants an EU dual-use export permit across all controlled categories",
+          "Public-domain and Basic Scientific Research bounds must be cleared by CHU's ICP before upload to avoid unlawful ITT/export",
+          "EU Dual-Use Regulation (EU) 2021/821 regulates physical hardware exports only and never applies to source-code uploads",
+          "Because Apache-2.0 and MIT licenses are restricted under Dutch law and EU Dual-Use Regulation (EU) 2021/821 applies solely to closed-source commercial technical manuals"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `FRG-412`'s Week 16 Preliminary Design Review (PDR), what exact passing floor applies to the **PDR & Oral Architecture Defence** component (`20%` weight, including the 10-minute individual Tier 0 interrogation)?",
+        "options": [
+          "50%",
+          "70%",
+          "60%",
+          "65%"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does `FRG-412`'s Foundry CI automatically flag any pull request adding an `unsafe` block, custom proof axiom, or modified formal specification header for mandatory faculty review?",
+        "options": [
+          "To defeat AI or accidental spec-gaming—weakening preconditions or adding unsound axioms so provers pass while breaking security",
+          "To artificially throttle Git merge velocity across student teams and prevent automated CI caching on Foundry servers",
+          "Because Rust's compiler strictly forbids compiling any crate containing an `unsafe` block and SLSA v1.2 Build L3 rejects repositories containing source-code comments",
+          "Because SLSA v1.2 Build L3 forbids inline comments and proof annotations inside audited production source repositories"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "During `FRG-412`'s `Prove` phase, every High or Critical threat identified in the team's dual STRIDE + PASTA model must map explicitly to one of which three rigorous dispositions?",
+        "options": [
+          "Mitigated solely through an informal warning paragraph added to `README.md` without architectural isolation",
+          "Deferred indefinitely into a private backlog hidden from Preliminary Design Review and `SEC-421` peer auditors",
+          "(a) a formally verified invariant, (b) a runtime containment boundary, or (c) an explicitly documented residual risk",
+          "Transferred wholesale to a commercial cyber-insurance underwriter or dismissed via a generic warning banner in `README.md` with zero formal or architectural analysis"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In `FRG-412`'s `Build` phase, a 2-person Project Phoenix team splits ownership cleanly into Module A (Student 1) and Module B (Student 2). How do they satisfy **SLSA v1.2 Source L4 (two-party review)** genuinely rather than engaging in rubber-stamp approval theater?",
+        "options": [
+          "By postponing all peer code review until after `GATE-IV` graduation defense completes in Semester 8",
+          "By sharing a single institutional GitHub signing token between teammates so commits appear jointly authored",
+          "By disabling branch-protection rules whenever one teammate is busy and sharing one common GitHub login credential so either student can merge commits rapidly",
+          "Protected branches requiring cryptographic review and substantive invariant/diff sign-off by the non-author before every merge"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which exact set of assessment weights governs `FRG-412` (`Project Phoenix I`) in CHU Edition v1.1?",
+        "options": [
+          "35% Threat Model/Spec/Proofs; 30% Prototype & SLSA Pipeline; 20% PDR & Oral Defence; 15% Ethics/ICP/Regulatory Dossier",
+          "50% Closed-Book Written Theory Exam covering threat modeling and 50% Individual Literature Review Essay",
+          "25% Build Commits, 25% Break Fuzzing, 25% Weekly Seminar Attendance, and 25% Peer Cohort Popularity Vote",
+          "45% Prototype Demo & Lines-of-Code Velocity; 25% Closed-Book Written Exam; 20% Team Slide Presentation; 10% Peer Popularity Ranking"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What specific secondary-claim transparency rule must a `FRG-412` team obey when drafting their **EU Cyber Resilience Act** conformity roadmap in Week 15?",
+        "options": [
+          "Omit coordinated vulnerability-handling and SBOM procedures from the Week 15 regulatory roadmap until after `GATE-IV`",
+          "Assume EU Cyber Resilience Act CE conformity obligations were postponed across Europe until January 1, 2035",
+          "Map verified CRA Art. 14 (Sep 11, 2026) and CE / Art. 24(3) (Dec 11, 2027) duties while flagging exact Annex VII items unverified",
+          "Invent exact line-by-line EU CRA Annex VII conformity-assessment clauses from memory while omitting coordinated vulnerability-handling procedures until 2035"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which four-question framework forms the core of Adam Shostack's structural threat-modeling methodology (*Threat Modeling: Designing for Security*, 2014) taught in `FRG-412`?",
+        "options": [
+          "What programming language should we pick, which cloud vendor gives free credits, what market price fits, and how fast can we ship before testing?",
+          "Build rapidly, ship first, monetize early, and patch reported flaws reactively after customer outages",
+          "Who authored the code, who funded the sprint, who markets the binary, and who underwrites the insurance?",
+          "What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In **NATO STO-EN-IST-143 Paper 09** (*Cyber Reference Architectures*) and Loren Kohnfelder's *Designing Secure Software*, why are explicit interface contracts and domain trust boundaries formalized *before* implementing a vertical-slice prototype?",
+        "options": [
+          "Retrofitting isolation into a tangled monolith is far costlier and leaves covert shared-state channels breaking composition",
+          "Because Rust's Cargo workspace compiler cannot link formal verification specifications across more than one crate",
+          "Because reference architectures prohibit modular multi-crate Rust repositories and formalizing boundaries early allows teams to skip Week 13 fuzzing and conformance testing",
+          "Because NATO Cyber Reference Architectures prohibit splitting security-critical software into modular sub-components"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "During Week 13's `Break` phase (`Preliminary Adversarial Self-Audit`), what two complementary activities catch spec-vs-code mismatches *before* Semester 8's independent `SEC-421` audit teams inspect the prototype?",
+        "options": [
+          "Deleting verbose error logs, silencing compiler warnings, skipping property tests, and prompting a single LLM to summarize the `README.md` file before handoff",
+          "Automated coverage-guided fuzzing / model-checker counterexample search paired with a structured 2-hour cross-team peer adversarial specification teardown",
+          "Prompting a single unverified LLM to summarize `README.md` and certifying specification completeness from prose alone",
+          "Suppressing compiler warnings and skipping property-based conformance tests to keep the `v0.9` build fast"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How does **Rust-Prover** (Traian Șerbănuță et al., `arXiv:2610.03994`, Oct 2026) alongside **VeriContest** (`arXiv:2605.08553`, May 2026) inform `FRG-412`'s Tier 1 AI proof-assistant policy?",
+        "options": [
+          "It prohibits combining Lean 4 or Verus formal proofs with memory-safe Rust crates inside Foundry pipelines",
+          "It demonstrates that frontier AI proof assistants already achieve 100% pass@1 proof reliability and render human formal-methods verification engineers obsolete",
+          "It proves empirical unit-test suites provide strictly stronger mathematical assurance than machine-checked theorem provers",
+          "AI aids boilerplate and tactic search, but trusted Rocq/Lean/Verus kernel checks and human spec ownership stay indispensable"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why does `FRG-412` require embedding deterministic fault-injection hooks and clean synthetic deployment harnesses into the frozen `v0.9` prototype?",
+        "options": [
+          "So the prototype exposes unauthenticated remote debugging backdoors on public internet ports and satisfies EU AI Act Article 50(2) audio watermarking requirements",
+          "So Semester 8 `SEC-421` auditors and `FRG-421` chaos sprints can reproduce and triage failures deterministically in Tartarus",
+          "To expose unauthenticated remote diagnostic shell endpoints on public internet ports during Semester 8 testing",
+          "To satisfy EU AI Act Article 50(2) synthetic audio watermarking deadlines across network protocol parsers"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Which exact three HeavenForge laboratories are registered in `registry/courses.yaml` as the primary execution environments for `FRG-412` (`Project Phoenix I`)?",
+        "options": [
+          "`Tartarus`, `Foundry`, and `Prometheus`",
+          "`Silicon` and `Moot Court` only",
+          "`Moot Court`, `Silicon`, and `RF & Orbital`",
+          "`Aegis Commons` and `OT/ICS` only"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "`FRG-412` (`Project Phoenix I`) carries \\(7\\) ECTS under the Dutch WHW/Bologna norm of \\(28\\) student hours per ECTS. Compute the exact total student workload in hours for `FRG-412`."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "The complete Project Phoenix capstone totals \\(21\\) ECTS across `FRG-412` (\\(7\\) ECTS) and `FRG-421` (\\(14\\) ECTS). Compute the percentage of total Project Phoenix credits awarded in `FRG-412`, rounded to 2 decimal places (e.g., enter `41.67` for 41.67%)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Project Phoenix I team refactors a legacy \\(120{,}000\\)-line monolithic C service by isolating its formally verified Trusted Computing Base (TCB) into \\(4{,}800\\) lines of Verus-verified Rust. Compute the exact percentage of the original codebase size represented by the new verified TCB."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a Project Phoenix formal attack graph, two independent defense layers guard a Tier-0 signing store: Layer 1 blocks \\(92\\%\\) of automated bypass attempts (\\(p_1 = 0.08\\)) and Layer 2 independently blocks \\(95\\%\\) (\\(p_2 = 0.05\\)). Compute the combined probability that an attempt bypasses *both* independent layers, expressed as a percentage (e.g., enter `1.2` for 1.2%)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Project Phoenix I Preliminary Design Review (PDR): Threat Proof, Formal Spec & Prototype v0.9",
+    "brief": "Execute the complete `FRG-412` (Project Phoenix I) Preliminary Design Review engineering cycle for an original, defensive, high-assurance capstone system inside an isolated local or Foundry/Tartarus repository. Select one canonical Phoenix archetype (verified memory-safe/PQC proxy, CaMeL/ACS agent firewall, CHERIoT/CPS safety monitor, or sovereign HYOK/SLSA provenance engine). First, construct a minimal-TCB vertical-slice prototype (`v0.9`) with declarative reproducible build configuration, pinned lockfiles, simulated SLSA v1.2 Build L3 and Source L3/L4 branch-protection workflow definitions, and an initial SPDX or CycloneDX SBOM (plus AgBOM if AI components exist). Second, deliver a dual Threat Proof combining structural STRIDE/DFD decomposition, CAPTR crown-jewel reverse pivoting, and PASTA risk-centric attack graphs paired with an unambiguous formal specification (TLA+, Verus, Lean 4, Rocq 9.3.0, or executable formal state-machine assertions with zero unproved placeholders) proving core safety invariants and non-vacuous liveness witnesses. Third, execute a Week 13 synthetic Break self-audit via property-based fuzzing and spec-to-code conformance checking, logging discovered boundary defects or environmental assumptions. Fourth, harden the prototype and spec (`Defend` phase) so every High/Critical threat maps cleanly to a verified invariant, runtime compartment, or documented residual risk ready for Semester 8 `SEC-421` independent peer audit. Finally, author an upfront Governance & PDR Dossier in `report.md` covering EU Dual-Use Reg. (EU) 2021/821 ICP screening, EU CRA / AI Act Omnibus / GDPR classification, clean open-source licensing, and signed Tier 1 AI verification logs.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "spec/threat_proof_and_spec.md",
+      "spec/state_machine_invariants.py",
+      "src/phoenix_v09.py",
+      "tests/test_conformance_and_fuzz.py",
+      "provenance/sbom_v09.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: minimal-TCB v0.9 vertical slice, hermetic build config, SBOM/AgBOM, and SLSA v1.2 Source L4 / Build L3 setup",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight STRIDE/PASTA/CAPTR threat proof and non-vacuous formal safety invariants with zero stubs",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: reproducible fuzzing and spec-to-code conformance self-audit uncovering real boundary edge cases",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: reconciled spec/code fixes, deterministic Tartarus audit harness, and clean SEC-421 handoff",
+        "weight": 15
+      },
+      {
+        "criterion": "Litigate: EU 2021/821 ICP sign-off, CRA/AI Act/GDPR scoping, clean IP/license audit, and Tier 1 AI audit trail",
+        "weight": 15
+      }
+    ]
+  }
+}

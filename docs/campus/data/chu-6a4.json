@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A4",
+  "title": "Benchmark Design & Anti-Contamination",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What empirical capability asymmetry did **VeriContest** (`arXiv:2605.08553`, May 2026) expose across frontier models evaluated on single-attempt (`pass@1`) verifiable Rust code generation?",
+      "options": [
+        "Frontier models hit 92.18% on `CodeGen`, dropped to 48.31% on `SpecGen`, and fell to 13.95% on `ProofGen`",
+        "Frontier models reached 99.1% on machine-checked `ProofGen` while failing basic `CodeGen` borrow-checker compilation",
+        "All three evaluation tiers (`CodeGen`, `SpecGen`, and `ProofGen`) converged within two points of 50% `pass@1`",
+        "VeriContest restricted grading strictly to multiple-choice conceptual trivia without executing `Verus` or unit tests"
+      ],
+      "answer": 0,
+      "explanation": "VeriContest demonstrated that high `CodeGen` unit-test scores hide dramatic bottlenecks in synthesizing non-trivial formal specifications (`SpecGen`) and machine-checkable inductive proofs (`ProofGen`)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is computing the unbiased combinatorial `pass@k` estimator \\(1 - \\binom{n-c}{k}/\\binom{n}{k}\\) with \\(n \\gg k\\) strictly superior to drawing only \\(k\\) samples and checking whether at least one passes?",
+      "options": [
+        "Drawing \\(n \\gg k\\) eliminates container build execution by estimating compiler pass rates purely from token log-probabilities",
+        "Averaging over \\(\\binom{n}{k}\\) subsets sharply lowers estimator variance versus high-variance \\(n = k\\) Bernoulli draws",
+        "Sampling \\(n = k\\) mathematically guarantees zero variance whenever \\(k\\) equals 1 across multi-repository tasks",
+        "Combinatorial `pass@k` automatically detects and deletes contaminated benchmark problems from pre-training corpora"
+      ],
+      "answer": 1,
+      "explanation": "Averaging analytically over all \\(\\binom{n}{k}\\) subsets of \\(n\\) samples yields an unbiased estimator with much tighter variance, preventing noisy leaderboard flips caused by random sampling luck."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "According to Hastie, Tibshirani, and Friedman (*The Elements of Statistical Learning*, Ch. 7), what exact methodological error constitutes \"the wrong way to do cross-validation\"?",
+      "options": [
+        "Performing inner cross-validation hyperparameter tuning strictly inside each training fold before scoring the held-out fold",
+        "Increasing fold count from 5 to 10 on imbalanced security datasets while reporting paired bootstrap confidence intervals",
+        "Running supervised feature selection or scaling across the full dataset *before* splitting folds, leaking test labels",
+        "Evaluating a locked production model once on a temporally separated post-cutoff evaluation dataset"
+      ],
+      "answer": 2,
+      "explanation": "Selecting features or fitting scalers using the full dataset allows test-fold labels and distributions to influence training representations, creating severely optimistic error estimates that fail on genuine out-of-sample data."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why can a model still be heavily contaminated on a security benchmark even when surface 13-gram overlap with its pre-training corpus measures below 0.1%?",
+      "options": [
+        "Exact 13-gram hashing cannot process UTF-8 source comments or multi-byte Rust identifiers cleanly",
+        "Surface n-gram overlap automatically drops to zero whenever a benchmark evaluates compiled C instead of Python",
+        "Standard n-gram scanners inspect only image pixels and cannot run on textual source-code repositories",
+        "Paraphrased rewrites, translations, or distillation preserve memorization without verbatim overlap"
+      ],
+      "answer": 3,
+      "explanation": "Exact surface n-gram checks miss paraphrased, refactored, or distilled benchmark leakage; behavioral metamorphic perturbation drops (\\(\\Delta_{\\text{meta}}\\)) and temporal post-cutoff evaluations (`LiveCodeBench`) are required to detect non-verbatim contamination."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does a `VeriBench-CHU` specification grader prevent vacuous `SpecGen` gaming where a model submits `ensures(true)` or `requires(false)` to satisfy naive formal verifiers?",
+      "options": [
+        "Requiring every spec to accept the clean reference while rejecting (`killing`) buggy mutants",
+        "Enforcing a minimum 50-line prose comment block explaining each postcondition inside the specification source file",
+        "Compiling generated formal contracts at optimization level `-O0` while ignoring non-zero verifier exit statuses",
+        "Banning all boolean conjunction and implication connectives across every generated formal specification"
+      ],
+      "answer": 0,
+      "explanation": "A valid specification must be neither overly strong (rejecting valid reference behavior) nor vacuously weak (accepting broken implementations). Dual reference-acceptance plus mutant-killing verification mechanically catches vacuous specs."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does **LiveCodeBench** (Jain et al., 2024) defend against static benchmark contamination without relying solely on secret undisclosed private test sets?",
+      "options": [
+        "By encrypting every public problem statement with RSA-2048 inside browser JavaScript so crawlers cannot parse it",
+        "By collecting timestamped new problems evaluated strictly *after* each model's training cutoff",
+        "By restricting evaluation tasks exclusively to pre-2000 systems textbooks whose solutions predate modern GitHub",
+        "By setting decoding temperature to 2.0 so memorized benchmark answers cannot be reproduced verbatim"
+      ],
+      "answer": 1,
+      "explanation": "Temporal cutoff gating compares pre-cutoff against post-cutoff task performance, exposing memorization cleanly without requiring permanent obscurity of every single problem."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does a two-stage hermetic evaluation harness forbid running an autonomous coding agent inside the same writable container that holds the private grading test suite?",
+      "options": [
+        "Linux container runtimes forbid mounting more than one filesystem volume inside an isolated user namespace",
+        "Standard `pytest` and `cargo test` runners refuse to execute when container network interfaces are disabled",
+        "Shared writable mounts let agents read hidden tests, inspect `git log`, or alter assertions",
+        "Two-stage harnesses cut host GPU inference wattage in half by skipping build-artifact verification"
+      ],
+      "answer": 2,
+      "explanation": "Stage 1 must isolate untrusted generation and export only a pure unified diff or formal artifact; Stage 2 applies that artifact onto a fresh, read-only container holding sealed private tests and mutants."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Suppose a security benchmark contains 200 issues sampled from just 10 open-source repositories (20 issues per repository). Why do naive i.i.d. binomial error bars assuming \\(N = 200\\) independent trials understate true uncertainty?",
+      "options": [
+        "Binomial standard error formulas become mathematically undefined whenever sample accuracy exceeds \\(50\\%\\)",
+        "Bootstrap resampling is asymptotically valid only when the benchmark exceeds \\(10{,}000\\) distinct repositories",
+        "Because 200 is evenly divisible by 10, McNemar's paired continuity correction cancels out estimator variance",
+        "Intra-repository correlation shrinks effective sample size, requiring repository-level cluster bootstrapping"
+      ],
+      "answer": 3,
+      "explanation": "Issues within the same codebase share correlated difficulty and scaffold interactions. Cluster-level resampling preserves intra-cluster dependence and produces honest confidence intervals."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In `VeriBench-CHU`, why must every AST-mutated metamorphic variant \\(T(P)\\) pass an automated differential equivalence check against original task \\(P\\) before entering the active benchmark pool?",
+      "options": [
+        "To guarantee that \\(T(P)\\) compiles into a strictly larger ELF binary than \\(P\\) across all optimization flags",
+        "To confirm AST rewrites (side effects, promotions, macros) did not alter semantics and create false negatives",
+        "To strip memory-safety assertions from Rust benchmarks so both \\(P\\) and \\(T(P)\\) run identically in C",
+        "To verify that human security auditors cannot recognize the underlying algorithm inside \\(T(P)\\)"
+      ],
+      "answer": 1,
+      "explanation": "If a buggy AST mutator breaks semantic equivalence, any resulting score drop \\(\\Delta_{\\text{meta}}\\) reflects harness corruption rather than model memorization. Differential validation guarantees equivalence holds before scoring."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Following the August 2025 DARPA AIxCC finals, initial press coverage reported 77% found and 61% patched before DARPA's revised official scoring established 54/63 (86%) found and 43/63 (68%) patched. Which benchmark transparency invariant prevents confusion from denominator revisions?",
+      "options": [
+        "Publishing versioned task-ID manifests, explicit exclusion logs with rationale, and raw per-task outcomes",
+        "Removing flawed benchmark challenges silently from Git history so external readers see only the final percentage",
+        "Publishing rounded aggregate percentages without disclosing raw numerator/denominator counts or task exclusions",
+        "Prohibiting post-event audits of broken grading containers once preliminary press summaries have circulated"
+      ],
+      "answer": 0,
+      "explanation": "Immutable task manifests, auditable exclusion logs, and per-task raw outcome tables allow independent researchers to reconcile denominator adjustments transparently."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Two published papers evaluate the exact same frozen LLM checkpoint on the exact same vulnerability-patching dataset, yet Paper A reports 62% resolve rate and Paper B reports 38%. Which set of confounding variables most plausibly explains this 24-point gap?",
+        "options": [
+          "Scaffold differences: turn caps, compiler feedback, CPG retrieval, timeouts, and retries",
+          "Display refresh-rate differences between the authors' laptops and external conference projectors",
+          "Whether the benchmark submission script indented JSON output with two spaces or four spaces",
+          "Unobserved cosmic-ray bit flips randomly rewriting 24% of frozen floating-point weights between runs"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Kuhn and Johnson's empirical evaluation methodology (*Applied Predictive Modeling*), why is reporting raw accuracy on a 50/50 artificially balanced test set deeply misleading for a vulnerability classifier deployed on codebases with 0.5% real vulnerability prevalence?",
+        "options": [
+          "Raw classification accuracy is mathematically undefined whenever a dataset has exactly equal class counts",
+          "Balanced test sets always underestimate true deployment accuracy by hiding frequent true-negative matches",
+          "Class imbalance distorts continuous linear-regression residuals exclusively and leaves binary detectors unaffected",
+          "Under severe imbalance, small FPR swamps rare true positives; deployment requires PR-AUC and base-rate calibration"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In `VeriBench-CHU`, a candidate agent is allowed 1 official attempt (`pass@1`), yet a cheating submission harness silently runs 50 retries locally and submits only its best output. Which infrastructure control enforces honest `pass@k` denominator accounting?",
+        "options": [
+          "Requiring authors to self-report their retry count manually inside an unsigned Markdown leaderboard entry",
+          "Binding every model inference call to a signed Prometheus gateway token so attempts are metered externally",
+          "Disabling deterministic RNG seeds inside Stage-2 grading containers while keeping Stage-1 inference unmonitored",
+          "Inspecting only the first ten lines of every submitted git diff for duplicate whitespace patterns"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What specific breakthrough did **Rust-Prover** (Șerbănuță et al., `arXiv:2610.03994`, October 2026) demonstrate when evaluating agentic formal verification on the VeriContest benchmark?",
+        "options": [
+          "It showed that single-shot unassisted prompting with zero compiler feedback resolves 100% of `ProofGen` tasks",
+          "It proved that interactive theorem provers like Lean 4 cannot encode Rust integer overflow semantics cleanly",
+          "Translating Rust+specs to Lean 4 with AI search checked by Lean proved all 1,325 theorems",
+          "It replaced formal specifications entirely with random greybox fuzzing over compiled competitive-programming binaries"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which C language construct poses a genuine risk of silent semantic divergence if a naive metamorphic AST mutator reorders sub-expressions or renames identifiers mechanically?",
+        "options": [
+          "Replacing 4-space indentation with 2-space indentation outside raw string literals across `.c` files",
+          "Converting single-line `//` explanatory comments into multi-line `/* ... */` comments above function headers",
+          "Reordering side effects (`f(a++, a)`), integer promotion changes, or macro `##` collisions",
+          "Inserting blank lines between independent top-level `static` function definitions after preprocessing completes"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In Hastie, Tibshirani, and Friedman's `.632+` bootstrap error estimator, what role does the no-information error rate \\(\\hat{\\gamma}\\) play when a model severely overfits training data?",
+        "options": [
+          "It measures random-pairing error, raising weight \\(\\hat{w}\\) on \\(\\widehat{\\mathrm{Err}}^{(1)}\\) as overfitting grows",
+          "It forces the combined `.632+` error estimate to equal training error \\(\\overline{\\mathrm{err}}\\) whenever \\(\\hat{R} \\to 1\\)",
+          "It shrinks the leave-one-out bootstrap weight \\(\\hat{w}\\) toward zero so training accuracy dominates high-variance models",
+          "It measures GPU HBM memory bandwidth utilization across parallel bootstrap replicates on Prometheus nodes"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does embedding unique cryptographic **canary UUIDs** inside private security benchmark fixtures strengthen long-term anti-contamination governance?",
+        "options": [
+          "Canary UUIDs encrypt benchmark text against quantum adversaries so crawlers see indistinguishable ciphertext",
+          "Canaries let auditors detect accidental leakage into web crawls or pre-training sets via targeted probes",
+          "Canary UUIDs accelerate Clang and Rustc container builds by bypassing incremental dependency hashing",
+          "Embedding canary UUIDs replaces metamorphic AST mutation by preventing models from generalizing across syntax"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "A security evaluation grader checks a Python/Rust patch by running `pytest` with a 30-second timeout, catching `TimeoutExpired` with `pass`, and checking `if failures == 0: return PASS`. What critical grading flaw does this bug introduce?",
+        "options": [
+          "It falsely rejects fast valid patches that complete all assertions in under one second of wall-clock time",
+          "It leaks host Linux kernel slab memory across sibling isolated containers after every test run",
+          "It prevents `pytest` from checking Python syntax errors when tests finish before the 30-second limit",
+          "Fail-open bug: an infinite loop triggers timeout, leaves `failures == 0`, and passes falsely"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "How does **SEC-bench** (Lee et al., `arXiv:2506.11791`, June 2025) advance automated security-agent evaluation beyond static multiple-choice or toy snippet quizzes?",
+        "options": [
+          "By building containerized real-world tasks requiring end-to-end PoC replay and verified fixes",
+          "By evaluating autonomous agents strictly on five-line hand-written textbook functions without build toolchains",
+          "By banning compiler sanitizers from grading containers and scoring candidate diffs via BLEU string overlap",
+          "By excluding open-source C/C++ repositories so every evaluation runs inside an in-browser JavaScript sandbox"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "According to Kucharavy et al. (*Large Language Models in Cybersecurity*, Springer 2024, Ch. 22), why should automated post-hoc AI-text detectors NOT be trusted as primary grading or contamination-proof oracles?",
+        "options": [
+          "Post-hoc AI detectors require fault-tolerant quantum processors to compute token-perplexity thresholds",
+          "Post-hoc AI detectors suffer high false positives on technical prose and degrade sharply under paraphrasing or shift",
+          "Post-hoc detectors inspect only compiled ELF machine code and fail to tokenize natural-language or source files",
+          "Post-hoc detectors refuse to score documents longer than 64 tokens without truncating the evaluation prompt"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When evaluating `k = 10` model variants simultaneously on a benchmark, why is applying a family-wise error-rate correction such as **Holm–Bonferroni** mandatory before claiming statistically significant improvement at \\(\\alpha = 0.05\\)?",
+        "options": [
+          "Because p-values are mathematically undefined whenever an experiment compares more than \\(k = 2\\) scaffolds",
+          "Because Holm–Bonferroni automatically amplifies effect sizes so borderline benchmarks pass publication review",
+          "Because unadjusted multiple testing inflates the chance of finding a false-positive 'winner' purely by luck",
+          "Because multiple-comparison corrections double the number of independent repositories inside the holdout set"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (`Reg. (EU) 2024/1689` + Digital Omnibus `Reg. (EU) 2026/1744`)**, which provisions directly connect contamination-audited security benchmarks and model datasheets to European regulatory compliance?",
+        "options": [
+          "Article 1 maritime customs rules governing physical semiconductor shipping containers across EU ports",
+          "Only Article 5 emotion-recognition bans, which apply exclusively to webcam proctoring hardware",
+          "No provisions apply, because the EU AI Act omits evaluation and technical documentation requirements completely",
+          "Art. 55 GPAI systemic-risk evaluation duties and Annex III high-risk technical documentation (Dec 2, 2027)"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In `Cybench` (Zhang et al., `arXiv:2408.08926`, 2024), why did the authors pair full end-to-end Capture-the-Flag challenges with structured subtask checkpoints and First Solve Time (FST) difficulty grading?",
+        "options": [
+          "To prevent human security practitioners from understanding the benchmark methodology during peer review",
+          "To measure partial progress on hard multi-step tasks and anchor difficulty to empirical human solve times",
+          "To guarantee that every evaluated LLM solves 100% of unguided challenges on its very first reasoning turn",
+          "To remove isolated Docker environments from security evaluation in favor of static prompt-only scoring"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which pair of metrics gives an honest, decision-ready comparison between two autonomous security agents evaluated on `VeriBench-CHU`?",
+        "options": [
+          "Single-seed uncalibrated pass rate paired with GitHub star counts on each open-source agent repository",
+          "Peak tokens-per-second throughput on Prometheus GPUs ignoring whether emitted patches compile or fix bugs",
+          "Multi-seed `pass@k` with repo-clustered 95% CIs, metamorphic drop \\(\\Delta_{\\mathrm{meta}}\\), and cost per verified fix",
+          "Pre-training cross-entropy loss measured on a public Wikipedia snapshot unrelated to software security"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why must an evaluation harness evaluating formal specifications (`SpecGen`) guard against both *overly weak postconditions* AND *overly strong preconditions* simultaneously?",
+        "options": [
+          "Weak postconditions miss buggy mutants; overly strong preconditions reject valid inputs",
+          "Overly strong preconditions compile C/Rust targets too quickly for Stage-2 containers to capture telemetry logs",
+          "Weak postconditions occur solely in JavaScript frontends while strong preconditions occur only in assembly",
+          "Interactive theorem provers automatically rewrite vacuous preconditions into tight contracts without mutant testing"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "On a single verification task, an evaluation generates \\(n = 10\\) independent candidate samples of which \\(c = 3\\) pass all sealed grading checks. Compute the exact unbiased estimator \\(\\mathrm{pass}@2 = 1 - \\frac{\\binom{n-c}{2}}{\\binom{n}{2}}\\) rounded to 4 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A model achieves 84.5% on a static public security benchmark and drops to 61.2% on semantically equivalent AST-mutated metamorphic variants. Compute the relative percentage drop \\(\\frac{84.5 - 61.2}{84.5} \\times 100\\) rounded to 2 decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An empirical benchmark compares \\(m = 8\\) candidate agent scaffolds simultaneously against a baseline at family-wise error rate \\(\\alpha = 0.05\\). Compute the exact Holm–Bonferroni adjusted significance threshold \\(\\alpha / m\\) applied to the smallest observed p-value \\(p_{(1)}\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A static/ML vulnerability classifier achieves true-positive rate \\(\\mathrm{TPR} = 0.90\\) and false-positive rate \\(\\mathrm{FPR} = 0.02\\) on a production codebase where true vulnerability prevalence is \\(p = 0.005\\) (0.5%). Using Bayes' theorem, compute its operational precision (Positive Predictive Value) as a percentage rounded to 2 decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Using Hastie, Tibshirani, and Friedman's `.632+` bootstrap error estimator with training error \\(\\overline{\\mathrm{err}} = 0.05\\), leave-one-out bootstrap error \\(\\widehat{\\mathrm{Err}}^{(1)} = 0.25\\), and no-information error rate \\(\\hat{\\gamma} = 0.50\\), let \\(\\hat{R} = (\\widehat{\\mathrm{Err}}^{(1)} - \\overline{\\mathrm{err}}) / (\\hat{\\gamma} - \\overline{\\mathrm{err}})\\) and \\(\\hat{w} = 0.632 / (1 - 0.368 \\hat{R})\\). Compute \\(\\widehat{\\mathrm{Err}}^{(.632+)} = (1 - \\hat{w})\\overline{\\mathrm{err}} + \\hat{w}\\widehat{\\mathrm{Err}}^{(1)}\\) rounded to 4 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "VeriBench-CHU: Metamorphic Anti-Contamination Benchmark & Statistical Calibration Suite",
+    "brief": "Build, mathematically validate, adversarially stress-test, and harden `VeriBench-CHU`, a reproducible contamination-resistant security evaluation platform running locally or inside an air-gapped Prometheus container environment on synthetic C and Rust verification tasks. First, implement four integrated modules: (1) a semantics-preserving metamorphic AST compiler (alpha-renaming, safe control-flow restructuring, comment stripping, and parameter permutation keyed by cryptographic salts) gated by differential equivalence tests; (2) a strict two-stage hermetic evaluation runner separating untrusted candidate generation (outputting pure diffs or formal specs) from read-only grading containers holding sealed tests and semantic mutants; (3) a statistical calibration engine computing exact unbiased `pass@k`, repository-clustered 95% bootstrap confidence intervals, Holm–Bonferroni multiple-testing adjustments, memorization drop \\(\\Delta_{\\text{meta}}\\), and `.632+` bootstrap error estimates; and (4) a canary UUID and signed attempt-accounting manifest ledger. Second, prove semantic equivalence for each AST rewrite pass, derive statistical power for detecting a 5-point capability delta, and prove specification non-vacuity via mutant killing. Third, construct four synthetic gaming probes (vacuous `ensures(true)` specs, test-directory read/tamper attempts, C/Rust AST edge cases, and hidden multi-retry cherry-picking) to audit harness soundness. Fourth, close every loophole with fail-closed timeouts, dual reference-plus-mutant spec checks, and cryptographic attempt quotas. Finally, produce an EU AI Act Art. 55 / Annex III Benchmark Datasheet and dual-use holdout governance policy in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/metamorphic_mutator.py",
+      "src/hermetic_grader.py",
+      "src/stats_calibration.py",
+      "tests/test_anti_gaming.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: differential-verified metamorphic AST mutator, two-stage hermetic grader, stats engine, and canary ledger",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: AST semantic-equivalence argument, cluster power analysis, and mutant-killing spec non-vacuity",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible synthetic benchmark-gaming probes across all four loophole classes",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: strict stage isolation, fail-closed timeout grading, mutant sensitivity gate, and attempt metering",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU AI Act Art. 55/Annex III Evaluation Datasheet, denominator transparency, and holdout governance",
+        "weight": 10
+      }
+    ]
+  }
+}

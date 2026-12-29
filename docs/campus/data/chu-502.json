@@ -1,0 +1,382 @@
+{
+  "code": "CHU-502",
+  "title": "Formal Assurance & Specification Science",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-CORE",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/core/chu-502/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What structural assurance gap did **VeriContest** (Zichen Xie et al., May 2026) and **Rust-Prover** (Traian Șerbănuță et al., October 2026) reveal for frontier reasoning models on verified systems programming?",
+      "options": [
+        "Frontier reasoning models consistently scored higher on interactive Rocq and Verus proof generation than on executable systems code generation across benchmarks",
+        "Executable Rust and C code generation accuracy collapsed below `10%` pass@1 once benchmarks introduced memory-alignment and integer-overflow preconditions",
+        "GPT-5.5 hit `92.18%` on CodeGen, but fell to `48.31%` on SpecGen and `13.95%` on ProofGen",
+        "Portfolio SMT solvers automatically synthesized complete loop invariants without LLM assistance, closing the formal-specification bottleneck across both studies"
+      ],
+      "answer": 2,
+      "explanation": "VeriContest exposed a massive reliability cliff between generating plausible executable code and synthesizing accurate formal specifications (`48.31%`) or machine-checked proofs (`13.95%`), proving why independent human specification science is indispensable."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does auto-generating **both** the formal specification and the implementation from the same LLM prompt create a dangerous false-assurance trap?",
+      "options": [
+        "Spec-code collusion emits matching buggy code and weakened/vacuous specs that verify green",
+        "TLA+ and TLC cannot evaluate temporal safety invariants whenever action formulas are synthesized programmatically rather than handwritten by an engineer",
+        "Automated proof-search engines reject specifications generated in the same session as implementation code because of deterministic token-hash collisions",
+        "Rocq 9.3.0 refuses to compile dependent-type modules exceeding 100 lines unless proof obligations are split across separate manual signatures"
+      ],
+      "answer": 0,
+      "explanation": "Verification proves conformance of implementation to specification—never that the specification captures security intent. Independent threat-model-anchored human specs and non-vacuity witnesses prevent tautological green proofs."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why can standard **trace safety properties** (\\(P \\subseteq \\Sigma^\\omega\\)) NOT express constant-time secret-independent execution or non-interference?",
+      "options": [
+        "Because trace safety properties are restricted to synchronous RTL Verilog hardware models and cannot describe software control flow",
+        "Because constant-time secret-independent execution is strictly a temporal liveness property requiring strong fairness assumptions",
+        "Because non-interference is a 2-safety **hyperproperty** (\\(H \\subseteq \\mathcal{P}(\\Sigma^\\omega)\\)) comparing pairs of executions with equal low inputs rather than inspecting any single trace in isolation",
+        "Because checking a single trace safety property against branching timing channels requires unbounded heap memory inside the model checker"
+      ],
+      "answer": 2,
+      "explanation": "As formalized by Clarkson and Schneider (2010), inspecting one execution trace cannot reveal whether an observable output depended on a secret; non-interference relates pairs of traces (\\(\\tau_1 \\approx_L \\tau_2 \\implies \\mathcal{O}(\\tau_1) = \\mathcal{O}(\\tau_2)\\))."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Adam Shostack's *Threat Modeling: Designing for Security* (2014), what is the key scalability advantage of **STRIDE-per-Interaction** over basic **STRIDE-per-Element** on large system architectures?",
+      "options": [
+        "It replaces software data-flow diagrams with automated binary disassembly graphs so architects never need to enumerate system components",
+        "Evaluating `(origin, destination, interaction)` tuples cuts noise and pins threats to trust boundaries",
+        "It translates every interaction tuple into a decidable first-order non-interference proof automatically verified without human architectural review",
+        "It collapses Spoofing, Tampering, and Elevation of Privilege into a single aggregate score so complex microservices require half as many mitigations"
+      ],
+      "answer": 1,
+      "explanation": "Evaluating threats at specific trust-boundary interactions focuses engineering attention on real state transitions and interface assumptions that translate cleanly into formal preconditions and postconditions."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In Leslie Lamport's **TLA+** (*Specifying Systems*), why does a trivial \"do-nothing\" authorization service satisfy every safety invariant, and how are such stuttering counterexamples ruled out when verifying liveness?",
+      "options": [
+        "TLA+ safety invariants implicitly forbid infinite stuttering steps by default unless the specifier manually adds a `Skip` transition to the next-state relation",
+        "Liveness properties in TLA+ cannot be checked by TLC and must instead be validated via bounded randomized unit tests over finite trace prefixes",
+        "Halting never enters a bad state (trivially safe); Weak/Strong Fairness (`WF`/`SF`) rules out infinite stuttering",
+        "TLC automatically rejects any temporal specification that permits reachable stuttering states without a declared deadlock-freedom proof axiom"
+      ],
+      "answer": 2,
+      "explanation": "Safety states \"nothing bad happens,\" which halting satisfies vacuously. Fairness constraints (`WF` for continuously enabled actions, `SF` for repeatedly enabled actions) require the system to eventually take enabled progress steps."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does **Verus** (Lattuada et al., OOPSLA 2023 / SOSP 2024) encode separation-logic ownership reasoning for systems Rust without embedding a full external higher-order separation logic inside Z3?",
+      "options": [
+        "Linear ghost types checked by Rust's borrow checker lower ownership disjointness to first-order SMT",
+        "By requiring manual Rocq tactics to discharge every pointer-aliasing lemma before exporting verified arithmetic side conditions to Z3",
+        "By prohibiting mutable references `&mut T` and interior mutability across verified crates so all Rust state transitions remain purely functional",
+        "By compiling Rust MIR into an intermediate garbage-collected heap representation where concurrent disjointness checks are enforced dynamically at runtime"
+      ],
+      "answer": 0,
+      "explanation": "Verus reuses Rust's own borrow checker on linear ghost tokens (`tracked` proof objects), combining low-overhead SMT automation with sound reasoning over aliasing, interior mutability, and concurrent shared memory."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does **RefinedRust** (Gäher et al., PLDI 2024) differ from **Verus** in its Trusted Computing Base (TCB) and foundational assurance model?",
+      "options": [
+        "RefinedRust bypasses kernel proof checking entirely and combines bounded Kani symbolic execution with property-based fuzzing to validate pointer safety",
+        "RefinedRust verifies only high-level pure functional specifications written in Python and cannot express Rust ownership lifetimes or unsafe raw pointers",
+        "Verus cannot verify iterative loops or recursive data structures in Rust without first translating the source crate into Isabelle/HOL",
+        "RefinedRust checks foundational separation-logic proofs inside the small Coq/Rocq proof kernel via Iris—covering both safe and `unsafe` pointer code—whereas Verus trusts its Rust-to-VIR encoder and SMT solver"
+      ],
+      "answer": 3,
+      "explanation": "Foundational verification (RefinedRust/Iris in Rocq) minimizes the TCB to a small proof kernel and supports raw `unsafe` pointer semantics directly, trading higher proof effort for removing SMT solvers from the TCB."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Klein et al.'s landmark **seL4** functional correctness proof (SOSP 2009), refinement from abstract spec down to C code was proved in Isabelle/HOL—yet what crucial link remained inside the Trusted Computing Base until binary translation validation or verified compilation (such as Xavier Leroy's **CompCert**) closed the gap?",
+      "options": [
+        "The C compiler lowering verified C to machine code (plus assembly boot/trap glue and hardware ISA)",
+        "The external DNS recursive resolver and TLS certificate authority chain authenticating kernel source-code repository mirrors",
+        "The continuous-integration Git commit timestamps and contributor PGP signatures recorded inside the seL4 monorepo history",
+        "The unprivileged user-space POSIX shell and dynamic linker executing inside isolated capability partitions above the microkernel"
+      ],
+      "answer": 0,
+      "explanation": "A miscompiling C compiler can invalidate source-level proofs at the binary level. CompCert (Leroy, CACM 2009) formally proves semantic preservation across compiler passes, while seL4 later added automated binary translation validation to remove GCC from the TCB."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In smart-contract invariant auditing, why is writing a strict equality invariant `tracked_deposits == address(this).balance` unsound on the Ethereum Virtual Machine (EVM)?",
+      "options": [
+        "Because Solidity `constructor` bytecode re-executes before every external `delegatecall`, resetting internal storage mappings back to zero",
+        "Because EVM native account balances are represented as signed 256-bit two's-complement integers that wrap negative upon gas fee deductions",
+        "Because Solidity arithmetic prevents comparing `uint256` storage variables directly against `address(this).balance` inside `require` assertions",
+        "Forced Ether via `selfdestruct`/coinbase bypasses fallback hooks, requiring `tracked_deposits <= address(this).balance`"
+      ],
+      "answer": 3,
+      "explanation": "Forced Ether transfers bypass contract receive/fallback hooks. Relying on exact equality against native contract balance enables attackers to permanently wedge accounting invariants; explicit internal accounting with inequality bounds avoids this trap."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In Daniel Jackson's **Alloy** (*Software Abstractions*, 2012), what engineering principle underpins the **small-scope hypothesis**?",
+      "options": [
+        "Formal relational specifications should remain under ten lines of predicate logic so reviewers can verify every invariant manually without SAT tooling",
+        "Most relational design flaws appear as small-scope counterexamples (3–6 atoms), enabling fast SAT discovery",
+        "Bounded SAT checking up to scope 6 mathematically implies unbounded inductive correctness for all finite and infinite signature cardinalities",
+        "Relational Alloy models cannot encode transitive closure or reachability graphs without restricting every signature to fewer than four atoms"
+      ],
+      "answer": 1,
+      "explanation": "While bounded checking does not replace unbounded inductive proofs, the small-scope hypothesis observes that architectural logic bugs almost always appear on small concrete configurations, making Alloy extraordinarily fast at catching flawed designs early."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which formal-assurance defect allows a peer team in the `CHU-502` `CapGuard` Hostile Spec-Audit Crucible to bypass authorization **despite** all Verus proofs compiling green?",
+        "options": [
+          "Pinning crate and toolchain digests inside a hermetic Nix `flake.lock` file, which disables incremental Verus SMT caching across builds",
+          "Unchecked FFI/deserialization violating `requires`, unsound `external_body` shims, or integer wraparound drift",
+          "Choosing unsigned `u64` counters instead of `u128` inside verified loops, which silently disables Verus overflow assertions on decrement",
+          "Executing `rocq compile` and Z3 proof validation inside an x86-64 Linux container rather than on native macOS developer hardware"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What is the exact architectural relationship across the smart-contract / software automated verification pyramid (`Solhint` -> `Securify` -> `Echidna` -> `Mythril` -> Foundational Proof)?",
+        "options": [
+          "Syntactic linters such as Solhint establish full semantic preservation from high-level Solidity ASTs down to EVM bytecode",
+          "They trade rising analysis depth and assurance strength—from syntactic linting and static Datalog checks through property-based invariant fuzzing and bounded symbolic execution to unbounded machine-checked proofs—against higher specification effort",
+          "Property-based invariant fuzzers such as Echidna mathematically rule out all counterexamples across unbounded transaction sequences",
+          "All five verification layers deliver identical deductive soundness guarantees, differing solely in CI execution wall-clock time"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In `CapGuard`'s delegation model, what exact invariant expresses **attenuation monotonicity** for any reachable state \\(\\sigma\\) and delegation step \\(\\mathrm{delegate}(p, c, m)\\)?",
+        "options": [
+          "\\(|\\mathrm{perms}(c)| = |\\mathrm{perms}(p)| + 1\\), ensuring each delegated child gains exactly one audit-logging capability bit",
+          "\\(\\mathrm{perms}(c) \\cap \\mathrm{perms}(p) = \\emptyset\\), requiring parent and child capability sets to remain strictly disjoint after delegation",
+          "\\(\\mathrm{perms}(p) \\subseteq \\mathrm{perms}(c)\\), ensuring every delegated child inherits at least all of its parent's active permissions",
+          "\\(\\mathrm{perms}(c) \\subseteq \\mathrm{perms}(p)\\), ensuring child permissions never exceed the parent"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does an unverified developer laptop proof run fail to satisfy an **EUCC High** or high-assurance **EU CRA** assurance argument without **SLSA v1.2** provenance?",
+        "options": [
+          "Unreviewed commits can weaken specs (needing Source L3/L4) and untrusted hosts can tamper binaries (needing Build L3)",
+          "Consumer developer laptops lack sufficient floating-point precision and memory bandwidth to execute Z3 SMT queries or Rocq kernel checks reliably",
+          "SLSA v1.2 forbids the use of Rust, Verus, and Nix flakes inside EUCC High evaluation targets unless rewritten into ISO C99",
+          "EUCC High certification under Regulation (EU) 2024/482 accepts only manually transcribed natural-language proofs audited off-line by accredited labs"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What failure occurs in SMT-backed verifiers like Verus when a universal quantifier (`forall |i: int| ...`) has overly permissive or poorly chosen **SMT triggers**?",
+        "options": [
+          "The Rust compiler automatically lowers functions containing unguarded quantifiers into unverified `unsafe` inline assembly blocks",
+          "Verus silently erases any universal quantifier lacking an explicit `#[trigger]` attribute and substitutes `true` into the proof context",
+          "Z3 treats under-constrained quantifier triggers as runtime panics and emits trapping instructions into the generated LLVM bitcode",
+          "Matching loops trigger exponential instantiation/timeouts, or weak triggers cause incomplete proof failures"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **Lean 4** (Moura & Ullrich, CADE 2021), what architectural shift distinguished Lean 4 from Lean 3?",
+        "options": [
+          "Re-implemented in Lean itself as both an interactive CIC prover and a compiled functional language with hygienic macros",
+          "Lean 4 abandoned inductive data types and dependent pattern matching in favor of untyped first-order SMT-LIB scripts compiled straight to Z3",
+          "Lean 4 moved away from standalone systems verification to run exclusively as a sandboxed JavaScript static analyzer inside web browsers",
+          "Lean 4 removed its small trusted dependent type-checking kernel and delegated all theorem soundness directly to external SAT solvers"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which March 12, 2025 milestone formally restructured the Coq ecosystem pinned inside CHU's Foundry (`v9.3.0` as of December 2026)?",
+        "options": [
+          "Coq's OCaml proof kernel was retired and re-hosted inside the CPython 3.12 runtime to unify interactive theorem proving with ML benchmarks",
+          "**The Rocq Prover 9.0.0** completed the rename from Coq, adding the `rocq` dispatcher and separating the stdlib",
+          "Structural induction tactics were removed from the default tactic engine in favor of mandatory external SMT oracle calls",
+          "Dependent product types in the Calculus of Inductive Constructions were replaced by decidable regular-expression type refinements"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a **forward simulation** refinement proof between an abstract state machine \\(A\\) and a concrete implementation \\(C\\) linked by coupling relation \\(R(a, c)\\), what core obligation must hold for every concrete step \\(c \\xrightarrow{e} c'\\)?",
+        "options": [
+          "Every transition permitted by the abstract machine \\(A\\) must be explicitly disabled in the concrete machine \\(C\\)",
+          "The concrete implementation must execute strictly fewer CPU instructions per transition than the abstract specification",
+          "There must exist an abstract state \\(a'\\) such that \\(a \\xrightarrow{e} a'\\) (matching observable trace behavior) and \\(R(a', c')\\) is preserved",
+          "The reachable concrete state space \\(|S_C|\\) must be strictly smaller than the abstract state space \\(|S_A|\\)"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which smart-contract payout pattern defeats synchronous **Denial-of-Service** attacks where a malicious auction bidder's contract intentionally reverts on Ether receipt inside a refund loop?",
+        "options": [
+          "Ignoring failed low-level `.send()` return booleans silently inside the refund loop so reverting bidders forfeit their deposits without aborting",
+          "Seeding payout order with `block.timestamp` and `block.prevrandao` so a reverting bidder cannot predict which loop iteration will fail first",
+          "**Pull-over-push withdrawal**, crediting balances in a mapping so participants withdraw independently",
+          "Raising the refund loop's per-call gas forwarding cap above the Ethereum block gas limit so malicious fallback contracts cannot revert"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What assurance levels are defined by the **European Common Criteria Cybersecurity Certification Scheme (EUCC, Commission Implementing Regulation (EU) 2024/482)**?",
+        "options": [
+          "Evaluation Assurance Levels EAL1 through EAL10, replacing Common Criteria AVA_VAN vulnerability ratings",
+          "Bronze, Silver, Gold, and Platinum tiers mapped directly to voluntary vendor self-attestation checklists",
+          "Basic, Substantial, and High",
+          "Tier 0 Air-Gapped and Tier 1 Orchestrated assurance levels aligned to university viva policies"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does `CHU-502`'s `Defend` phase pair formal proofs with **mutation testing** of the `CapGuard` policy engine?",
+        "options": [
+          "To inject controlled non-deterministic fault paths into production binaries so runtime intrusion detectors stay calibrated",
+          "To expand the SMT proof search space intentionally until CI verification duration exceeds a ten-minute assurance threshold",
+          "To replace Rocq 9.3.0 kernel refinement checks with randomized fuzzing whenever quantifier triggers trigger Z3 timeouts",
+          "To confirm empirically that injecting any policy bug breaks verification rather than passing weak `ensures` clauses"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which statement accurately summarizes the canonical **SLSA v1.2** dual-track structure verified on `slsa.dev` (Erratum (b))?",
+        "options": [
+          "SLSA v1.2 defines a single five-tier Build Track `L1–L5` with no separate Source Track or code-review requirements",
+          "SLSA v1.2 defines **Build Track `L0–L3`** (isolated hermetic builder at L3, with no fourth Build level) and **Source Track `L1–L4`** (**Source L3** = Continuous technical controls; **Source L4** = Two-party review)",
+          "SLSA v1.2 eliminated Level 4 on every track and folded mandatory two-party branch review into Build Track L2",
+          "SLSA v1.2 restricts Build L1 compliance to air-gapped offline media transfers verified by manual hardware checksums"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In an honest **Goal Structuring Notation (GSN)** assurance argument prepared for an EUCC or CRA evaluator, which practice is strictly required?",
+        "options": [
+          "Excluding hardware microarchitectural side-channel and compiler assumptions from the assurance diagram so the argument stays concise for regulators",
+          "Certifying the evaluated target as mathematically immune to all classes of field exploitation once Verus and Rocq proofs exit with status zero",
+          "Encapsulating all `#[verifier::external_body]` FFI shims inside an internal private submodule omitted from the public Goal Structuring Notation tree",
+          "Delimiting what proofs guarantee, enumerating every TCB component (compiler, SMT, ISA, I/O), and stating residual controls"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under `CHU-502`'s Tier 0/1 Hybrid AI Policy, what strict sequencing constraint governs the use of Tier 1 AI assistants during Foundry proof engineering?",
+        "options": [
+          "Students may prompt a single frontier reasoning model to co-generate both the formal specification and the implementation proof in one step without prior freeze",
+          "Tier 1 AI assistants are permitted to emit trusted `axiom` or `external_body` declarations automatically whenever Z3 exceeds its per-lemma timeout",
+          "Humans freeze top-level specs first; AI proof terms must pass the deterministic kernel with zero stubs and signed logs",
+          "Audited Tier 1 proof-search copilots are enabled inside the air-gapped Final Written Exam provided students export their full prompt transcript"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What concrete hazard does **model-to-code semantic drift** introduce when pairing a TLA+ protocol specification with a Rust systems implementation?",
+        "options": [
+          "TLA+ assumes unbounded integers or atomic steps while Rust uses fixed-width `u32` or non-atomic I/O, hiding bugs from TLC",
+          "Compiled Rust binaries execute orders of magnitude faster than TLC state exploration, invalidating Weak Fairness timing assumptions at runtime",
+          "TLA+ PlusCal modules use non-ASCII mathematical glyphs that cannot be versioned or diffed cleanly alongside Rust crates in standard Git workflows",
+          "TLC model checking automatically injects saturating integer-overflow guards into Rust source files, causing silent divergence from uninstrumented specs"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "On **VeriContest** (`arXiv:2605.08553`, May 2026), GPT-5.5 achieved `92.18%` pass@1 on `CodeGen` and `13.95%` pass@1 on `ProofGen`. Compute the exact percentage-point drop (`CodeGen - ProofGen`) rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A bounded Alloy/TLA+ capability model tracks \\(3\\) independent capability slots, where each slot independently holds one of \\(4\\) discrete permission levels (`None`, `Read`, `Write`, `Admin`). How many total distinct slot-state combinations exist in this state space? Enter an exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Checking a 2-safety non-interference hyperproperty exhaustively over a finite abstract transition system with \\(|T| = 15\\) distinct execution traces requires comparing unordered pairs of distinct traces. Compute the exact binomial count \\(\\binom{15}{2}\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In `CapGuard`, a parent capability holds permission bitmask `0x3D` (`0b00111101`) and delegates to a child using requested mask `0x27` (`0b00100111`). Enforcing attenuation monotonicity via bitwise intersection (`parent & req`), enter the resulting child bitmask as an exact **decimal** integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In the canonical approved **SLSA v1.2** specification, what is the highest numbered level defined on the **Source Track** (enforcing two-party code review on protected branches)? Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "CapGuard Verified Capability Policy Engine & Hostile Spec-Audit Crucible",
+    "brief": "Engineer, formally verify, adversarially audit, harden, and document the `CHU-502` **`CapGuard` Capability Authorization & Delegation Engine** inside an isolated local or Foundry verification workspace. First (`Build`), translate a software-centric Data Flow Diagram with explicit trust boundaries and a STRIDE-per-Interaction table (Shostack) into three aligned artifacts: (1) a design-level formal model (Alloy relational spec and/or TLA+ state machine) capturing principal creation, monotone capability attenuation, and epoch-based revocation; (2) a reference semantic model in Rocq 9.3.0 or Lean 4 with zero proof placeholders; and (3) a zero-dependency executable Rust or Python policy core (annotated with Verus specifications or verified contract checks) built reproducibly with pinned dependency hashes. Second (`Prove`), discharge attenuation monotonicity (\\(\\mathrm{perms}(c) \\subseteq \\mathrm{perms}(p)\\)), revocation completeness (safety plus bounded liveness), forward simulation refinement, a 2-safety non-interference lemma for sibling-tenant rejection codes, non-vacuity witness lemmas proving preconditions are jointly satisfiable, and a complete Trusted Computing Base (TCB) manifest. Third (`Break`), execute a hostile specification audit against a deliberately seeded \"green-verified-but-broken\" peer/reference variant, demonstrating concrete bypasses via vacuous preconditions, `u16`/`u32` epoch wraparound drift, or unverified boundary glue. Fourth (`Defend`), pull deserialization and overflow validation inside the verified core, run mutation-testing checks proving any injected policy bug breaks verification, and configure hermetic build/source hygiene targeting SLSA v1.2 Build L3 and Source L3/L4 (Two-party review). Finally (`Litigate`), author an honest GSN assurance argument and EUCC/EU CRA technical-documentation mapping inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "spec/capguard.tla",
+      "proofs/capguard_refinement.v",
+      "src/capguard_core.rs",
+      "tests/test_mutations_and_tcb.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: threat-to-spec DFD/STRIDE mapping, aligned TLA+/Alloy + Rocq/Lean + Rust CapGuard artifacts",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: zero-stub attenuation, revocation, refinement, non-interference, non-vacuity witnesses, and TCB manifest",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: hostile specification audit exposing green-proof bypasses (vacuity, model-code drift, boundary glue)",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened verified parsing, mutation regression tests, and SLSA v1.2 Build L3 / Source L4 provenance",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: transparent GSN TCB argument and accurate EUCC / EU CRA assurance mapping",
+        "weight": 10
+      }
+    ]
+  }
+}

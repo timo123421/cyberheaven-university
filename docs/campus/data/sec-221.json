@@ -1,0 +1,375 @@
+{
+  "code": "SEC-221",
+  "title": "Applied Cryptography, PQC Migration & Protocol Proofs",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-2/sec-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What catastrophic security collapse occurs if an implementation reuses the exact same 96-bit nonce with the same AES-GCM key across two distinct ciphertexts?",
+      "options": [
+        "Only the first 16 bytes of the second ciphertext are exposed while message authentication stays intact",
+        "AES-GCM automatically switches to CBC mode on nonce collision and re-derives a fresh key schedule",
+        "The 256-bit AES block-cipher key is recovered directly in \\(O(1)\\) XOR operations from the repeated nonce",
+        "CTR keystream reuse leaks \\(P_1 \\oplus P_2\\) and exposes the GHASH key \\(H\\) for forgeries"
+      ],
+      "answer": 3,
+      "explanation": "AES-GCM combines CTR encryption with polynomial GHASH authentication; reusing a nonce exposes \\(P_1 \\oplus P_2\\) and yields a low-degree polynomial equation over \\(\\mathrm{GF}(2^{128})\\) whose root reveals the GHASH subkey \\(H\\), breaking both confidentiality and integrity."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does HKDF (RFC 5869) split key derivation into separate `HKDF-Extract` and `HKDF-Expand` phases?",
+      "options": [
+        "To make key derivation intentionally slow against offline password guessing in the manner of Argon2id",
+        "Extract concentrates entropy into a uniform PRK; Expand derives domain-separated subkeys",
+        "Because HMAC cannot process inputs longer than 32 bytes, so long secrets must first be split in two",
+        "To allow reusing the same session key for both client-to-server"
+      ],
+      "answer": 1,
+      "explanation": "Diffie-Hellman or KEM outputs have high min-entropy but are not uniformly distributed bitstrings; `HKDF-Extract` extracts uniform entropy into a fixed-length PRK, while `HKDF-Expand` binds context labels (`info`) to produce independent keys for distinct protocol roles."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In TLS 1.3 (RFC 8446), why does 0-RTT early data (`early_data`) require strict application-level idempotency or anti-replay defenses?",
+      "options": [
+        "0-RTT early data is transmitted completely in plaintext without any AEAD encryption on the wire",
+        "Early data uses a PSK-derived key before server freshness, so a flight can be replayed",
+        "0-RTT bypasses X.509 server authentication entirely, so identity is never bound to the session",
+        "TLS 1.3 forbids using AES-256-GCM with 0-RTT early data"
+      ],
+      "answer": 1,
+      "explanation": "Without a server-side freshness round-trip, a captured 0-RTT ClientHello + early_data flight can be replayed by an on-path attacker, so protocols must restrict 0-RTT to strictly safe, idempotent operations or maintain single-use strike registers."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What distinct security properties are provided by the two nested ratchets in the Signal Double Ratchet algorithm (symmetric KDF chain ratchet + asymmetric DH/PQ ratchet)?",
+      "options": [
+        "The KDF chain provides post-compromise recovery while the DH ratchet provides only message compression",
+        "Both ratchets exclusively protect against network packet loss and out-of-order delivery of messages",
+        "KDF chain gives forward secrecy; the asymmetric ratchet gives post-compromise security",
+        "Neither ratchet protects future messages once a device state has been temporarily compromised"
+      ],
+      "answer": 2,
+      "explanation": "One-way symmetric KDF steps prevent recovering past keys from future state (forward secrecy), whereas fresh asymmetric Diffie-Hellman / post-quantum KEM ratcheting steps lock out a passive attacker who previously captured endpoint state (post-compromise security)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why is hybrid post-quantum key exchange (such as `X25519MLKEM768` in TLS 1.3) preferred during the 2026–2030 PQC transition window over immediately dropping classical ECDH?",
+      "options": [
+        "A combiner stays secure if at least one of X25519 or ML-KEM-768 holds",
+        "Hybrid key exchange halves the total TLS ClientHello handshake size compared with plain X25519",
+        "NIST IR 8547 prohibits using ML-KEM-768 standalone after 2035, so hybrids are mandatory today",
+        "X25519 protects ML-KEM against Grover's quantum search algorithm on the shared secret"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid KEM combiners hedge both quantum risk (defended by ML-KEM-768 against future CRQCs) and classical cryptanalytic/implementation risk in newly standardized algorithms (defended by battle-tested X25519)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What crucial security distinction separates DNSSEC from DNS-over-HTTPS (DoH) / DNS-over-TLS (DoT), as highlighted in OECD Digital Economy Paper No. 331?",
+      "options": [
+        "DNSSEC authenticates record origin and integrity; DoH/DoT encrypts only the resolver hop",
+        "DNSSEC encrypts all query names end to end whereas DoH/DoT signs authoritative DNS zones",
+        "Deploying DoH makes DNSSEC completely redundant against cache poisoning at recursive resolvers",
+        "DNSSEC and DoH cannot operate together over IPv6 because EDNS0 sizes differ between the two"
+      ],
+      "answer": 0,
+      "explanation": "DNSSEC and DoH/DoT solve orthogonal threat models: DNSSEC stops forged records across untrusted caches and resolvers, while DoH/DoT stops local network eavesdropping and injection on the stub-to-resolver transport hop."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In symbolic protocol verification using Tamarin or ProVerif under the Dolev-Yao adversary model, what class of real-world vulnerabilities lies OUTSIDE the symbolic proof unless explicitly modeled?",
+      "options": [
+        "Man-in-the-middle message reordering and replay attacks between the two honest protocol endpoints",
+        "Missing session-binding checks in handshake transcripts that allow cross-session message splicing",
+        "Timing, cache, power, and EM side channels from non-constant-time code",
+        "Protocol-level reflection attacks that reuse intercepted public certificates against the responder"
+      ],
+      "answer": 2,
+      "explanation": "Dolev-Yao models treat cryptographic primitives as idealized black-box terms; a protocol proven secure in Tamarin can still collapse in production if its implementation leaks secret bits via branching, memory-access timing, or faulty error messages."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What problem does Signal's Sparse Post-Quantum Ratchet (SPQR) solve beyond the initial PQXDH handshake?",
+      "options": [
+        "It replaces AES-256 with RSA-2048 for mobile battery savings",
+        "It brings continuous post-quantum post-compromise security into ongoing asynchronous sessions using erasure-coded, bandwidth-efficient ML-KEM ratchet exchanges rather than protecting only initial key establishment",
+        "It removes the need for identity keys during initial session setup",
+        "It disables message authentication on lossy cellular networks"
+      ],
+      "answer": 1,
+      "explanation": "PQXDH adds ML-KEM to initial asynchronous session setup (X3DH), while SPQR extends post-quantum self-healing to ongoing messaging by fragmenting and erasure-coding larger PQC keys/ciphertexts over out-of-order message streams."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is a Cryptographic Bill of Materials (CBOM, e.g., CycloneDX CBOM extension) a prerequisite before executing a NIST IR 8547 enterprise PQC migration?",
+      "options": [
+        "It provides a machine-readable inventory of every algorithm, key length, certificate chain, protocol version, and hard-coded primitive across code, binaries, HSMs, and third-party dependencies so migration priorities can be scheduled deterministically",
+        "It automatically converts RSA-2048 keys into ML-DSA-65 keys without re-issuing certificates",
+        "It eliminates the need to test TLS MTU fragmentation with hybrid ClientHello packets",
+        "It grants an automatic five-year extension past the 2035 NIST disallowance deadline"
+      ],
+      "answer": 0,
+      "explanation": "You cannot migrate hidden or hard-coded cryptography you cannot see; a CBOM maps cryptographic assets to data shelf-life (`X`) and vendor migration windows (`Y`) for verifiable crypto-agility."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What makes AES-GCM-SIV (RFC 8452) substantially more resilient than standard AES-GCM in distributed or virtual-machine-snapshot environments?",
+      "options": [
+        "It is immune to Grover's algorithm even with 64-bit keys",
+        "It doubles the AES block size from 128 bits to 256 bits",
+        "It requires zero authentication tag bytes on the wire",
+        "It is nonce-misuse resistant: deriving the synthetic IV/tag from both the nonce and plaintext ensures that accidental nonce reuse only leaks exact message equality rather than breaking confidentiality of distinct messages or forging tags"
+      ],
+      "answer": 3,
+      "explanation": "AES-GCM-SIV uses a two-pass SIV construction with per-nonce derived keys, preventing catastrophic keystream XOR exposure and universal GHASH forgery when VM rollbacks or stateless replicas reuse a nonce."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In TLS 1.3, why does signing the cumulative handshake transcript hash inside `CertificateVerify` prevent downgrade and cross-protocol reflection attacks?",
+        "options": [
+          "CertificateVerify encrypts the server private key inside the ClientHello for later transcript replay",
+          "Every negotiated parameter is bound into the signature, so tampering breaks verification",
+          "Transcript hashing eliminates the need for certificate chain validation on the client side entirely",
+          "CertificateVerify forces TLS 1.3 to fall back"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why did TLS 1.3 remove static RSA key exchange (`TLS_RSA_WITH_*`) and SHA-1/CBC cipher suites?",
+        "options": [
+          "RSA encryption cannot be implemented in Rust, which blocked memory-safe TLS stacks for years",
+          "CBC mode requires post-quantum lattices to remain secure, which TLS 1.3 could not yet assume",
+          "SHA-1 produces 512-bit digests that exceed TCP packet sizes during certificate transmission",
+          "Static RSA lacks forward secrecy and CBC MAC-then-encrypt enabled padding oracles"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "When deploying hybrid `X25519MLKEM768` in TLS 1.3, why do legacy middleboxes and firewalls sometimes stall or drop connections during the initial ClientHello?",
+        "options": [
+          "The 1184-byte ML-KEM-768 key pushes ClientHello past one MSS and breaks middleboxes",
+          "ML-KEM-768 uses UDP instead of TCP for key exchange",
+          "X25519MLKEM768 removes the SNI extension from TLS, so virtual-host routing fails in proxies",
+          "ML-KEM-768 keys exceed the 64 KiB maximum TLS record size and require fragmenting across records"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which pair of NIST post-quantum standards covers Key Encapsulation versus stateless hash-based Digital Signatures respectively?",
+        "options": [
+          "FIPS 204 (ML-DSA) is the KEM and FIPS 203 (ML-KEM) is the hash-based signature standard",
+          "FIPS 206 (FN-DSA) is the KEM and HQC is the stateless hash-based signature standard",
+          "RFC 8446 is the KEM standard and FIPS 197 is the hash-based signature standard",
+          "FIPS 203 (ML-KEM) is the KEM and FIPS 205 (SLH-DSA) is stateless hash-based signatures"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In NIST IR 8547 (`Transition to Post-Quantum Cryptography Standards`), what are the two headline deprecation and disallowance target years for quantum-vulnerable public-key algorithms (RSA, ECDSA, EdDSA, DH, ECDH)?",
+        "options": [
+          "Deprecated in 2025 and disallowed in 2026 for all RSA, ECDSA, EdDSA, DH, and ECDH deployments",
+          "Deprecated after 2030 and disallowed after 2035, earlier for long-shelf-life assets",
+          "Deprecated in 2045 and disallowed in 2060",
+          "Deprecated only for symmetric AES-128 while RSA-2048 remains permitted indefinitely under FIPS 140"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does constant-time cryptographic implementation forbid secret-dependent memory array indexing (such as unmasked AES S-box table lookups) in addition to secret-dependent branches?",
+        "options": [
+          "Modern CPUs reject table lookups inside kernel space, so S-box tables crash the privileged process",
+          "Table lookups violate the Dolev-Yao adversary model, so symbolic proofs cannot cover them at all",
+          "Secret-dependent cache lines leave latency differences usable by Prime+Probe or Flush+Reload",
+          "Array indexing cannot run inside FIPS 203 ML-KEM implementations because of the NTT memory layout"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In a Tamarin Prover specification, what does proving a `lemma` with `All ... #i. ... ==> Ex ... #j.` (injective agreement) verify about an authenticated key exchange protocol?",
+        "options": [
+          "The protocol runs in under 5 milliseconds on ARMv8 CPUs",
+          "Any finished responder session matches a real initiator run, with no replay doubling it",
+          "The underlying hash function has zero collisions in the computational model for 256-bit outputs",
+          "The implementation compiles without LLVM timing side channels under the stated optimization level"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why is `Encrypt-then-MAC` (or an integrated AEAD mode like AES-GCM / ChaCha20-Poly1305) strictly safer than `MAC-then-Encrypt` (used in legacy SSL/TLS CBC suites)?",
+        "options": [
+          "Encrypt-then-MAC checks integrity before decryption, closing chosen-ciphertext padding oracles",
+          "Encrypt-then-MAC eliminates the need for secret keys by deriving tags from public nonces alone",
+          "MAC-then-Encrypt cannot authenticate messages longer than 64 bytes, so long records stay unprotected",
+          "Encrypt-then-MAC halves ciphertext length because the padding field is replaced by the tag field"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does NIST's March 2025 selection of HQC alongside FIPS 203 (ML-KEM), and FIPS 205 (SLH-DSA) alongside FIPS 204 (ML-DSA) / draft FIPS 206 (FN-DSA), motivate cryptographic agility in protocol engineering?",
+        "options": [
+          "Clients can run all five algorithms simultaneously on every single HTTP header without penalty",
+          "Applications can disable certificate verification during algorithm transitions",
+          "Protocols can eliminate key derivation functions altogether once hybrid KEMs are negotiated",
+          "It lets protocols swap lattice, code, NTRU, and hash families without redesigning formats"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does using raw random 96-bit nonces in AES-GCM under a single key become unsafe after roughly \\(2^{32}\\) encrypted messages (NIST SP 800-38D guidance)?",
+        "options": [
+          "Because AES-256 keys expire after exactly \\(2^{32}\\) CPU clock cycles",
+          "Because random nonces cannot be transmitted over TLS 1.3",
+          "Because the birthday bound on a 96-bit random nonce reaches collision probability \\(\\approx 2^{-32}\\) at \\(2^{32}\\) invocations, exceeding NIST's strict \\(2^{-32}\\) nonce-collision threshold (motivating deterministic counters or XChaCha20-Poly1305 / key rotation)",
+          "Because GHASH authentication tags shrink from 128 bits to 32 bits after \\(2^{32}\\) packets"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In a secure hybrid KEM combiner (e.g., X-Wing or IETF `X25519MLKEM768` TLS draft), why must the combiner hash BOTH shared secrets together with the ciphertexts/public keys (domain separation) rather than simply XORing the two shared secrets?",
+        "options": [
+          "Because XORing two secrets breaks forward secrecy even when both KEMs are secure",
+          "Because binding the ciphertexts and domain labels inside a PRF/KDF preserves IND-CCA2 security even if one component KEM is partially malleable or compromised",
+          "Because hashing reduces the shared secret to 64 bits",
+          "Because XOR is not defined on 32-byte arrays"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What operational security hazard arises when deploying large post-quantum signatures (such as ML-DSA-65 or SLH-DSA) inside DNSSEC UDP responses?",
+        "options": [
+          "Multi-kilobyte signatures exceed the safe 1232-byte IPv6 UDP payload threshold, causing IP fragmentation drops, amplification abuse risks, and forced TCP fallback overhead",
+          "Post-quantum signatures reveal the zone's private KSK inside the RRSIG record",
+          "DNSSEC prohibits TCP fallback whenever UDP packets exceed 512 bytes",
+          "DNSSEC resolvers refuse to validate any signature algorithm standardized after 2020"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Signal's PQXDH initial handshake, why is an ML-KEM-1024 one-time/last-resort prekey encapsulation combined with the classical X25519 DH outputs inside the KDF?",
+        "options": [
+          "To protect the initial asynchronous session key against Harvest-Now-Decrypt-Later quantum adversaries even when the recipient is offline, while retaining classical X25519 security",
+          "To reduce the initial handshake payload size to 32 bytes",
+          "To replace Ed25519 identity signatures with symmetric MACs",
+          "To allow servers to inspect message contents for spam filtering"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does an adversary breaking a single TLS 1.3 server's long-term X.509 signing key (ECDSA or ML-DSA) AFTER a session has finished still fail to decrypt previously recorded TLS 1.3 traffic?",
+        "options": [
+          "Because X.509 signing keys expire after every single TCP packet",
+          "Because recorded ciphertexts are automatically deleted by routers",
+          "Because TLS 1.3 enforces ephemeral key exchange (ECDHE / hybrid ML-KEM) whose per-session secret shares are erased upon handshake completion, guaranteeing forward secrecy against later signing-key compromise",
+          "Because TLS 1.3 uses no authentication certificates at all"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "What is the standard recommended nonce (IV) length in bits for AES-GCM (NIST SP 800-38D and TLS 1.3 AEAD)?"
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "If a legacy protocol generates uniformly random `64`-bit nonces under a single key, the birthday bound predicts a 50% probability of nonce collision after approximately \\(2^m\\) messages. Compute the integer exponent \\(m\\)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "For NIST FIPS 203 `ML-KEM-768` (module rank \\(k = 3\\), polynomial degree \\(n = 256\\), 12-bit encoded coefficients plus 32-byte seed \\(\\rho\\)), compute the exact encapsulation (public) key size in bytes using \\(384k + 32\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "For NIST FIPS 203 `ML-KEM-768` (module rank \\(k = 3\\), ciphertext compression parameters \\(d_u = 10\\) and \\(d_v = 4\\)), compute the exact ciphertext size in bytes using \\(32(d_u k + d_v)\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In what calendar year does NIST IR 8547 (`Transition to Post-Quantum Cryptography Standards`) schedule the full disallowance of quantum-vulnerable public-key algorithms (RSA, ECDSA, ECDH)?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under DNS Flag Day 2020 guidance for avoiding IPv6 UDP fragmentation on standard 1280-byte MTU paths (40-byte IPv6 header + 8-byte UDP header), what is the recommended maximum EDNS0 UDP payload size in bytes?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hybrid PQC Protocol Engineering, Symbolic Tamarin/ProVerif Proof & Enterprise CBOM Migration",
+    "brief": "In this capstone Open Campus assignment, you will design, formally verify, fault-test, harden, and govern a hybrid post-quantum authenticated key-exchange protocol on an isolated local sandbox. First (Build), implement a clean Python/Rust hybrid handshake prototype combining `X25519` and `ML-KEM-768` (via a domain-separated HKDF-SHA-384 combiner binding both shared secrets, public keys, and ciphertexts) paired with AES-256-GCM using strict deterministic sequence-number nonces and a CycloneDX-style Cryptographic Bill of Materials (`cbom_inventory.json`). Second (Prove), model the handshake in Tamarin Prover or ProVerif and verify both session-key secrecy and injective agreement under a Dolev-Yao adversary, explicitly documenting what remains outside the symbolic model (constant-time execution and cache/timing oracles). Third (Break), demonstrate two strictly synthetic local failure cases on an isolated toy harness: (a) AES-GCM nonce reuse recovering XORed synthetic plaintexts and the GHASH authentication subkey \\(H\\), and (b) a broken transcript-unbound handshake vulnerable to a Dolev-Yao downgrade/reflection trace in Tamarin/ProVerif. Fourth (Defend), remediate both defects with strict monotonic nonces (or AES-GCM-SIV), full transcript signing (`CertificateVerify`), hybrid KEM domain separation, and DNSSEC + DoH/DoT layered transport controls respecting the `1232`-byte IPv6 UDP payload limit. Fifth (Litigate), write an enterprise PQC migration roadmap grounded in your CBOM, mapping NIST IR 8547 (`2030` deprecation / `2035` disallowance), FIPS 203/204/205 + HQC diversity, and EU CRA / NIS2 cryptographic state-of-the-art compliance obligations.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "hybrid_kem_demo.py",
+      "protocol_model.spthy",
+      "cbom_inventory.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Correct X25519+ML-KEM-768 HKDF combiner, deterministic AEAD framing, and machine-readable CBOM",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Machine-checked Tamarin/ProVerif secrecy & injective-agreement lemmas plus side-channel gap analysis",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: Reproducible local AES-GCM nonce-reuse recovery and symbolic downgrade counterexample trace",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Complete transcript-binding, monotonic-nonce/SIV, and DNSSEC+DoH/DoT fragmentation mitigations",
+        "weight": 15
+      },
+      {
+        "criterion": "Litigate: Actionable NIST IR 8547 (2030/2035), FIPS 203/204/205/HQC, and EU CRA/NIS2 migration dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "code": "ELC-403",
+  "title": "Advanced Rust Formal Verification (Verus, Aeneas & Charon)",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-403/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In Verus, why can `Ghost<T>` specify mathematical sequence snapshots while verifying a raw pointer `PPtr` strictly requires `Tracked<PointsTo<T>>`?",
+      "options": [
+        "Tracked<T> allocates an extra 64-byte heap header at runtime, which makes it unsuitable for no_std ring buffers that cannot allocate",
+        "Ghost<T> is freely duplicable, which would break separation-logic exclusivity, while Tracked<T> obeys linear ownership at no runtime cost",
+        "Ghost<T> can hold only Boolean values, so sequence snapshots must be modeled with executable Vec fields instead",
+        "Tracked<T> disables the Z3 SMT solver for the function, so the proof is replayed by the interactive Lean 4 kernel"
+      ],
+      "answer": 1,
+      "explanation": "Duplicating a memory-permission token would allow simultaneous conflicting mutable accesses to the same address. Verus `Tracked<T>` inherits Rust's affine borrow checker to enforce exclusive separation-logic ownership and is erased completely before LLVM code generation."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How do Charon and Aeneas eliminate the need for an explicit global byte-array heap model when verifying safe Rust programs in Lean 4 or Rocq 9.3.0?",
+      "options": [
+        "By compiling Rust to x86-64 assembly first and lifting the binary into Lean 4, where a flat byte array models memory, at a considerable proof cost",
+        "By disallowing every mutable reference (&mut T), so programs are restricted to a purely immutable fragment of Rust",
+        "By replacing Lean 4 with dynamic fuzz testing, which checks sampled executions against a global heap model",
+        "By using the Aliasing-XOR-Mutability discipline to translate safe Rust via LLBC into pure functional updates and backward functions"
+      ],
+      "answer": 3,
+      "explanation": "Because safe Rust forbids aliasing mutable references, Aeneas translates `&mut` operations into pure functional input-output transformations—using backward functions when a function returns a mutable borrow—enabling clean algebraic proofs in Lean 4 or Rocq."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Aeneas's functional translation of a Rust function `fn get_mut<'a>(v: &'a mut Vec<u32>, i: usize) -> &'a mut u32`, what exact role does the generated **backward function** perform?",
+      "options": [
+        "It reverses the elements of the vector in memory so the mutable borrow can be released without a copy of the buffer or an additional allocation",
+        "It deallocates the vector with free() once the borrow ends, preventing later aliasing of the returned reference",
+        "It takes the value written through the returned &mut u32 when the borrow ends and rebuilds the parent Vec<u32> functionally",
+        "It translates the Lean 4 definition back into C17 so that the extracted code can be linked against existing libraries"
+      ],
+      "answer": 2,
+      "explanation": "A returned mutable borrow lets the caller mutate a sub-element and later resume using the parent container. Aeneas's backward function encodes this lifetime-end writeback as a pure function producing the updated parent value."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why can adding an unguarded universal quantifier `forall|i: int| f(i) == f(i + 1)` inside a Verus specification cause Z3 to hang or blow up memory?",
+      "options": [
+        "E-matching keeps re-triggering the quantifier (f(i), f(i+1), f(i+2), ...) and instantiates unboundedly many ground terms",
+        "Z3 cannot represent signed mathematical integers (int), so every quantified formula over them is rejected after a timeout and never reaches the proof search",
+        "Verus forbids the keyword forall in spec functions, so the solver loops while attempting to parse the unsupported syntax",
+        "Quantifiers are compiled into infinite runtime while loops that Z3 must unroll during the verification of each function"
+      ],
+      "answer": 0,
+      "explanation": "SMT E-matching instantiates a quantified axiom whenever a term matching its trigger appears. Because the body produces a fresh trigger term `f(i + 1)`, Z3 loops until resource exhaustion unless bounded triggers or explicit lemma invocations are used."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A Verus function passes with `verified: 1, errors: 0`, yet its `requires` clause subtly implies `false` across two helper predicates. Why does Z3 accept an arbitrary false `ensures` claim, and how do engineers catch vacuous specs?",
+      "options": [
+        "Because Z3 ignores ensures clauses on no_std crates, so any function in such a crate verifies regardless of its contract",
+        "Because Verus automatically inserts assume(true) at every return statement, which turns every postcondition into a tautology, so the solver never checks the function body against the contract at all",
+        "Because vacuous preconditions are impossible in first-order logic, so the report must come from a stale proof cache entry",
+        "From an unsatisfiable precondition any postcondition follows (ex falso quodlibet); catch vacuity with satisfiability lemmas, caller witnesses and spec review"
+      ],
+      "answer": 3,
+      "explanation": "An unsatisfiable `requires` clause makes the function vacuously verified while rendering it uncallable in verified code. Writing concrete verified callers and existential satisfiability witnesses exposes vacuity immediately."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What empirical finding from **VeriContest** (Zichen Xie et al., `arXiv:2605.08553`, May 2026) justifies CHU's Tier 0 specification-authorship requirement in `ELC-403`?",
+      "options": [
+        "Frontier LLMs reached 92.18% pass@1 on CodeGen but only 48.31% on SpecGen and 13.95% on ProofGen",
+        "Frontier LLMs scored 100% on ProofGen but only 10% on CodeGen, so proofs are now cheaper to produce than programs",
+        "Formal verification tools cannot run on Rust code, so the benchmark had to be restricted to Dafny and Lean programs",
+        "LLMs eliminated the need for trusted-computing-base audits, because generated proofs are checked by the same model"
+      ],
+      "answer": 0,
+      "explanation": "VeriContest empirically demonstrated a steep capability cliff between generating plausible code (`92.18%`) and generating sound formal specifications (`48.31%`) or complete machine- checked proofs (`13.95%`), underscoring why humans must own security specifications."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "When deciding between **Verus** and **Charon/Aeneas + Lean 4** for two crates—(A) a raw- pointer concurrent lock-free SPSC ring buffer and (B) a safe Rust multi-limb modular arithmetic cryptographic kernel—which pairing is architecturally strongest?",
+      "options": [
+        "Aeneas for (A) because Aeneas specializes in raw unsafe pointer arithmetic; Verus for (B) because Z3 solves arbitrary finite-field algebra instantly and needs no helper lemmas",
+        "Neither tool supports no_std Rust crates, so both crates must be verified with runtime unit tests and Miri only",
+        "Verus for (A) with PPtr, PointsTo and tokenized state machines; Charon/Aeneas with Lean 4 for (B), where interactive algebra libraries beat SMT on nonlinear arithmetic",
+        "Use only runtime unit tests for both crates, since proofs about concurrency and modular arithmetic are infeasible"
+      ],
+      "answer": 2,
+      "explanation": "Verus excels at low-level systems ownership, atomics, and concurrent state machines with SMT automation, whereas Aeneas + Lean 4 shines on safe Rust algebraic and cryptographic proofs requiring interactive inductive reasoning."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which attribute in Verus enlarges the Trusted Computing Base (TCB) by trusting a function's `requires`/`ensures` contract without verifying its implementation body?",
+      "options": [
+        "`#[verifier::trigger]`",
+        "`#[verifier::external_body]`",
+        "`#[verifier::decreases]`",
+        "`#[verifier::spec]`"
+      ],
+      "answer": 1,
+      "explanation": "`#[verifier::external_body]` tells Verus to assume a function's contract holds without checking its body; every instance must be minimized, isolated into an audited TCB module, and reviewed by independent human auditors."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In Verus concurrent verification, what is the primary advantage of `tokenized_state_machine!` over verifying raw atomic interleavings directly inside `exec` code?",
+      "options": [
+        "It factors protocol-level global invariants into discrete non-interleaving ghost transitions proved once, while `exec` code simply ties each hardware atomic op to its ghost token transition",
+        "It removes atomic CPU instructions from the compiled binary",
+        "It forces all concurrent threads to run sequentially on a single core",
+        "It skips checking lock-freedom and race freedom"
+      ],
+      "answer": 0,
+      "explanation": "Tokenized state machines separate abstract concurrent protocol invariants from concrete atomic implementation code, yielding modular, scalable proofs of spinlocks and lock-free queues."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which real-world failure mode remains **outside** the Trusted Computing Base of a completely verified Verus + Aeneas Rust crate?",
+      "options": [
+        "Integer overflow inside a verified `exec` addition",
+        "Out-of-bounds slice indexing inside verified safe code",
+        "Violating a verified `ensures` postcondition on valid inputs",
+        "An LLVM backend miscompilation bug or an unmodeled physical voltage/EM hardware fault"
+      ],
+      "answer": 3,
+      "explanation": "Source/MIR-level functional verification proves properties of the source semantics against the written specification; compiler backend miscompilation, SMT solver bugs, and unmodeled physical side channels/faults sit outside the proof TCB and must be disclosed honestly."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Verus, how do the three code modes `spec`, `proof`, and `exec` interact during compilation to a production binary?",
+        "options": [
+          "All three modes compile into runtime machine instructions, with proof code running as assertions guarded by a build flag",
+          "exec code is erased after verification, while spec code runs inside Z3 at runtime to monitor the executing binary",
+          "spec and proof code is checked statically and erased before codegen; only exec code compiles to runtime instructions",
+          "proof functions may mutate runtime hardware registers directly, which is why they must be marked unsafe before they are erased"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does Verus require a strictly decreasing well-founded measure (`decreases`) on recursive `spec` and `proof` functions?",
+        "options": [
+          "To stop non-terminating recursive lemmas from introducing inconsistency, since infinite descent could prove false",
+          "To make the resulting binaries about 50 percent smaller on ARM64 by pruning every unreachable branch in exec code",
+          "Because Z3 cannot parse functions with more than two arguments unless a decreasing measure orders their parameters lexicographically",
+          "To enforce constant-time execution on x86-64 CPUs by bounding the number of loop iterations in every function"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What exact role does **Charon** play in the Charon/Aeneas Rust verification pipeline?",
+        "options": [
+          "It acts as an SMT solver that replaces Z3 and discharges the verification conditions generated by Verus for loop invariants",
+          "It hooks into rustc to extract MIR, rebuild control flow and emit LLBC, the input that Aeneas translates",
+          "It executes coverage-guided fuzzing over C libraries and feeds the discovered crashes to the Lean 4 kernel",
+          "It synthesizes SkyWater SKY130 GDSII layouts from the extracted intermediate representation of the crate"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which mathematical view type does Verus commonly use in specifications (`v@`) to reason about bounded `u64` arithmetic without silent overflow wraparound confusion?",
+        "options": [
+          "IEEE 754 f64 floating-point approximations, which are rounded after every operation and can be compared with epsilon bounds",
+          "Null-terminated ASCII strings, which let specifications talk about buffers independent of the machine word size",
+          "8-bit modular residues modulo 128, which make overflow behave as in the machine without any explicit bounds",
+          "Unbounded mathematical integers (int, nat), compared explicitly against limits such as u64::MAX"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Suppose a teammate uses an LLM to co-generate both a Verus `ensures` clause and its proof body, and `verus` reports zero errors. What subtle failure mode must a human reviewer audit first?",
+        "options": [
+          "Whether the LLM weakened the ensures clause, made requires vacuous, or slipped in an unsound external_body or assume",
+          "Whether the source file uses LF instead of CRLF line endings, which would change the hash of the verified module",
+          "Whether Z3 finished in under five seconds, since slow queries are the usual sign of a vacuous specification",
+          "Whether the crate name starts with a lowercase letter, which the Verus front end checks before invoking Z3 on the proof"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In RustBelt (Jung et al., POPL 2018), what foundational theorem underpins the soundness of mixing safe Rust with carefully encapsulated `unsafe` libraries?",
+        "options": [
+          "Every unsafe block is automatically rejected by rustc unless it is wrapped in a function annotated as verified by Miri",
+          "All Rust programs terminate unconditionally because the borrow checker rejects loops without a decreasing measure of progress",
+          "Semantic type soundness in Iris separation logic: unsafe abstractions that uphold their interface invariants keep well-typed clients memory- and race-safe",
+          "Borrow checking eliminates cryptographic timing leaks, because branches on secrets are rejected as shared-mutable access and the program is then verified"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why can a functionally verified constant-time MAC tag comparator in Lean 4 (via Aeneas) still leak timing side channels when compiled to a real CPU if not explicitly engineered against timing leakage?",
+        "options": [
+          "Lean 4 cannot prove equality of byte arrays, so the comparator must be checked by unit tests on the target CPU only",
+          "Functional equivalence proves what is returned, not how many cycles it takes or which secret-dependent branches LLVM emits, unless constant-time structure is also checked",
+          "Aeneas inserts random sleep() calls into every loop of the extracted program, which creates timing noise on the CPU",
+          "MAC verification is undecidable in first-order logic, so every verified comparator hides a timing-dependent execution path whose length depends on how many leading bytes of the tag already match the expected value"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a Foundry CI pipeline enforcing verified Rust assurance, how do **SLSA v1.2 Build L3** and **Source L4** strengthen trust in a machine-checked proof repository?",
+        "options": [
+          "SLSA v1.2 Source L1 replaces Lean 4 completely by moving the proof kernel into the hosted build service",
+          "Source L4 disables version control history for privacy, so that reviewers cannot compare specifications between commits and cannot reconstruct how the trusted computing base changed over time",
+          "SLSA v1.2 applies only to JavaScript web applications, so proof repositories fall outside its scope entirely",
+          "Build L3 gives unforgeable provenance from an isolated runner binding commit to verifier result, while Source L4 requires two-party review of specs and TCB boundaries"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is the canonical name and March 2025 milestone of the interactive proof assistant formerly known as Coq, used alongside Lean 4 in CHU's Formal Verification Foundry?",
+        "options": [
+          "Alloy 2025, an interactive relational modeling language that replaced Coq for CHU's Formal Verification track",
+          "Ghidra Prover 9.0, a decompiler plugin that replaced Coq when the Rocq name was reserved for a different tool",
+          "Rocq, the March 2025 renaming of Coq (current Foundry baseline Rocq 9.3.0)",
+          "Kani-Coq 1.0, a bounded model checker for Rust released when Coq was retired in March 2025 and its proof libraries archived"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "When verifying a loop in Verus that iterates index `i` from `0` to `n` accumulating a sum or verifying a slice, what two elements MUST the loop `invariant` maintain for inductive soundness?",
+        "options": [
+          "Only the final return value after loop exit, since the verifier unrolls the loop to a fixed depth automatically",
+          "Index bounds (0 <= i <= n) and the partial result over the prefix 0..i, true on entry, preserved each iteration, strong enough for the postcondition",
+          "A hardcoded constant upper bound of ten iterations, because Verus cannot reason about loops with symbolic bounds",
+          "Disabling overflow checks inside the loop body, because arithmetic in invariants is evaluated modulo 2^64 anyway and wraps harmlessly inside the loop"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which European certification scheme (adopted via Commission Implementing Regulation (EU) 2024/482 on January 31, 2024) maps machine-checked formal security specifications and verification artifacts to high-assurance families such as `ADV_SPM` and `ADV_FSP`?",
+        "options": [
+          "ETSI GS QKD 014, which certifies key-management interfaces of quantum key distribution devices for national security use",
+          "BGP Flowspec under RFC 8955, which standardises the distribution of traffic-filtering rules between routers",
+          "IMO MSC-FAL.1/Circ.3, which provides guidelines on maritime cyber risk management in safety management systems",
+          "EUCC, the European Cybersecurity Certification Scheme on Common Criteria, including its high assurance level"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the purpose of a `broadcast proof fn` in Verus, and what engineering caution accompanies its overuse?",
+        "options": [
+          "It makes a proven lemma available to Z3 through triggers across a module; overuse bloats the SMT context and slows verification",
+          "It broadcasts the verified source code over UDP multicast to all build workers so that proofs can be replayed in parallel on different machines",
+          "It skips proving the lemma body and trusts the annotation, which is acceptable as long as the lemma is documented",
+          "It converts Rust traits into C++ templates so that proofs can be reused by other verification tools unchanged"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a Verus capability-scoped access-control table using linear ghost tokens, how does capability-revocation non-interference prevent a stale token from authorizing a transition?",
+        "options": [
+          "By deleting the compiled binary after every function call, so that no authorisation state survives between operations and the kernel zeroes the token page",
+          "The state machine ties each capability token to a revocation state, so moving it to Revoked makes later authorised transitions unprovable",
+          "By relying solely on runtime print logging that records each token use for later manual review by the auditors",
+          "By marking the token type Copy, so that every holder receives a fresh duplicate that the verifier tracks separately"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "When auditing a formally verified Rust crate during a Break-phase Specification Red-Team, which artifact should an auditor inspect first to locate potential soundness escapes?",
+        "options": [
+          "The Cargo.lock dependency versions only, because soundness escapes can only originate in third-party crates and never in the audited crate",
+          "Only comments inside Cargo.toml, because soundness escapes are always declared in the dependency metadata of the crate",
+          "The total line count of the crate, since larger crates always contain more escapes and must be audited line by line",
+          "Every verifier::external_body, verifier::external, assume call, proof-skipping escape hatch, unsafe FFI boundary and Lean axiom declaration"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which research preprint from October 2026 (`arXiv:2610.03994`, Traian Șerbănuță et al.) investigated pairing Lean-backed Rust verification with VeriContest benchmark tasks?",
+        "options": [
+          "*Flash Boys 2.0*",
+          "*Rendered Insecure*",
+          "*Solving VeriContest with a Lean-Backed Rust Verifier* (Rust-Prover)",
+          "*LaserShark*"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Verus-verified fixed-capacity SPSC ring buffer has capacity \\(N = 64\\) slots indexed modulo 64. If `write_idx = 5` and `read_idx = 61`, compute the exact integer number of occupied elements `(write_idx - read_idx) mod 64`."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a Verus-verified balanced binary Merkle tree containing exactly \\(1024\\) leaves, how many sibling hash digests appear in a single leaf's inclusion proof path to the root? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "On the VeriContest benchmark (`arXiv:2605.08553`, May 2026), frontier LLM single-attempt performance scored \\(92.18\\%\\) on CodeGen versus \\(13.95\\%\\) on ProofGen. Compute the exact performance gap (CodeGen minus ProofGen) in percentage points, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An Aeneas-verified `no_std` Curve25519 field element packs 5 unsigned limbs each carrying exactly 51 canonical value bits (radix \\(2^{51}\\)). Compute the exact total bit width represented across all 5 limbs."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In Rust's explicit modular unsigned 8-bit arithmetic, evaluate the exact integer returned by `250u8.wrapping_add(19u8)`."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Verified High-Assurance Rust Security Core: Verus + Charon/Aeneas Studio",
+    "brief": "Build, mechanically verify, specification-red-team, harden, and govern a dual-verified `no_std` Rust security workspace inside an isolated local or HeavenForge Foundry container with zero incomplete proof placeholders and a strictly minimized Trusted Computing Base (TCB). First, implement two cooperating `no_std` Rust crates: (1) `chu_verus_core`, containing a lock-free single-producer/single-consumer ring buffer and a capability-scoped access-control table verified in Verus using `PPtr`, `Tracked<PointsTo<T>>`, and `tokenized_state_machine!`; and (2) `chu_aeneas_crypto`, containing safe constant-time multi-limb modular reduction and tag-comparison primitives extracted via Charon to LLBC and translated via Aeneas into pure Lean 4 definitions. Second, discharge complete machine-checked proofs establishing panic freedom, memory safety, FIFO linearizability, capability-revocation non-interference, exact modular functional equivalence in Lean 4, and deterministic Z3 verification under 30 seconds with zero trigger warnings. Third, perform a structured Break-phase specification and TCB red-team audit against a seeded or peer workspace, hunting for vacuous preconditions, weak postconditions, `external_body` escapes, and unmodeled timing leaks. Fourth, close every spec gap with executable non-vacuity witnesses, a `<100`-line audited TCB module, branchless refinement, and an automated CI axiom/stub gate. Finally, author an honest EUCC High (`ADV_SPM`/`ADV_FSP`) scope-of-proof disclaimer and SLSA v1.2 Build L3 / Source L4 provenance dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "crates/chu_verus_core/src/lib.rs",
+      "crates/chu_aeneas_crypto/src/lib.rs",
+      "proofs/lean/CryptoProofs.lean",
+      "ci/tcb_audit.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean no_std Rust concurrent core + safe constant-time crypto crate extracted via Charon/Aeneas",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: complete zero-stub Verus systems/concurrency proofs & Lean 4 algebraic proofs (<30s Z3)",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: systematic vacuity, weak-postcondition, TCB/external_body, and timing red-team audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: tightened specs, non-vacuity witnesses, minimal audited TCB (<100 LOC), and CI axiom gate",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: honest TCB scope disclaimer, EUCC High mapping, and SLSA v1.2 Build L3/Source L4 plan",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D3",
+  "title": "Hypervisor & TEE Model Checking",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What fundamental threat-model distinction separates November 2026 AMD SEV-SNP disclosures **Mior (`CVE-2026-0462`)** and **Skyfall (`CVE-2026-40671`)** from a remote code execution vulnerability inside an AI inference server such as **SGLang** running within a Confidential VM?",
+      "options": [
+        "Mior/Skyfall are outside-in platform/firmware isolation failures against untrusted hosts; SGLang RCE is an inside-out guest flaw attestation cannot fix",
+        "Mior and Skyfall occur strictly inside guest Python inference libraries, whereas SGLang RCE exploits AMD PSP boot ROMs",
+        "Hardware remote attestation blocks inside-out SGLang RCE automatically but cannot check platform firmware SVN floors",
+        "Both vulnerability classes are eliminated completely by enabling `sVirt` SELinux MCS labels on the cloud host"
+      ],
+      "answer": 0,
+      "explanation": "Outside-in TEE flaws break hardware isolation from an adversarial host or PCIe device, requiring firmware/microcode remediation and TCB SVN revocation; inside-out flaws exploit buggy software executing inside the attested guest, which remote attestation faithfully measures rather than fixes."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In an enterprise KVM/QEMU hypervisor deployment, how do `sVirt` / `SELinux` Multi-Category Security (`MCS`) labels (`s0:cX,cY`) and `IOMMU` / `VFIO` protect multi-tenant isolation, and why are they strictly insufficient as the sole defense in Confidential Computing?",
+      "options": [
+        "sVirt encrypts guest DRAM pages transparently using per-VM hardware AES-XTS keys hidden from host RAM",
+        "VFIO replaces CPU Extended Page Tables so pass-through guests run without an MMU",
+        "sVirt/MCS and IOMMU/VFIO confine guests/DMA, yet rely on a trusted host kernel outside TEE trust",
+        "sVirt/SELinux MCS applies strictly to ARM CCA Realms and cannot enforce process isolation on x86-64"
+      ],
+      "answer": 2,
+      "explanation": "KVM defense-in-depth (`sVirt`, `SELinux MCS`, `VFIO`) relies on an honest host kernel to confine compromised guests. Confidential Computing inverts the trust assumption, moving the host kernel and hypervisor outside the guest's TCB."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In a virtualized host with PCIe passthrough, suppose the hypervisor cleanly unmaps a Confidential VM's physical frame from every CPU Extended Page Table (`EPT`/`NPT`) and flushes CPU TLBs, yet returns the frame to the host free pool *before* tearing down and invalidating the `IOMMU` DMA-remapping entry. What hazard persists?",
+      "options": [
+        "The guest virtual CPU triggers an immediate triple fault during its next synchronous hypercall trap",
+        "PCIe DMA bypasses CPU EPT/NPT, allowing stale cross-tenant reads/writes via unrevoked IOMMU",
+        "The TLA+ explicit-state TLC checker fails to parse the hypervisor action syntax",
+        "The hardware SEV-SNP Reverse Map Table automatically powers down the PCIe root port on mismatch"
+      ],
+      "answer": 1,
+      "explanation": "PCIe DMA requests are translated by the IOMMU rather than CPU EPT/NPT tables. Safe page reclamation requires atomic ordering across EPT unmap, cross-core TLB shootdown, IOMMU teardown + IOTLB invalidation, and memory scrubbing."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How did **SeKVM** (USENIX Security 2021) and **pKVM** (verified with `CN`, POPL 2023) achieve tractable formal verification of a commodity Linux hypervisor without rewriting the entire Linux driver ecosystem from scratch as in **CertiKOS**?",
+      "options": [
+        "By verifying full memory safety across all 30 million lines of Linux kernel drivers in Isabelle/HOL",
+        "By disabling hardware virtual memory and executing all guest VMs inside one flat shared physical address space",
+        "By replacing formal verification with continuous dynamic fuzzing of QEMU device models",
+        "Microverification isolates a small trusted monitor (`KCore`/EL2) while keeping the Linux host untrusted"
+      ],
+      "answer": 3,
+      "explanation": "Microverification factors out the minimal privilege-critical monitor managing Stage-2/EPT mappings and guest register contexts (`KCore` / EL2), allowing formal proofs of confidentiality and integrity while leaving complex host scheduling and I/O untrusted."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Suppose **Apalache** verifies that a TLA+ safety invariant `DisjointPrivateMemory` holds for all bounded executions up to depth \\(k = 12\\) starting from `Init`, yet reports a counterexample when checking `DisjointPrivateMemory` as an *inductive* invariant (`--inv`). What is the correct diagnostic interpretation?",
+      "options": [
+        "The hypervisor specification is mathematically guaranteed to exhibit an exploitable memory bug at step 13",
+        "It may be an unreachable CTI showing the invariant needs auxiliary linking conjuncts or reachability",
+        "Apalache cannot verify safety invariants on typed TLA+ modules without running explicit TLC first",
+        "Explicit-state TLC would necessarily also report a violation at depth \\(k = 1\\)"
+      ],
+      "answer": 1,
+      "explanation": "Inductive invariant checking starts from an arbitrary state satisfying `Inv` (not necessarily reachable from `Init`). A counterexample to induction (CTI) indicates either a real deep bug or missing auxiliary invariants linking page-table, IOMMU, and RMP metadata."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is a `Kani` verification harness containing overly restrictive `kani::assume(...)` preconditions dangerous in a Rust VMM `virtio` descriptor audit, and which Kani primitive directly detects this vacuity trap?",
+      "options": [
+        "`kani::assume` degrades CBMC bitvector solving exponentially by disabling bounded loop unrolling",
+        "`kani::assume` silently truncates unsigned `usize` fields into signed `i64` values",
+        "Contradictory `kani::assume` makes assertions vacuously pass; `kani::cover!` checks reachability",
+        "`kani::assume` leaks host physical page addresses directly into shared guest `virtio` ring buffers"
+      ],
+      "answer": 2,
+      "explanation": "Because \\(\\mathrm{False} \\Rightarrow P\\) is tautologically valid, contradictory assumptions produce false green builds in bounded model checking. `kani::cover!` verifies that feasible symbolic execution paths reach the guarded code and postconditions."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What two critical security properties fail if a remote-attestation verifier validates a genuine hardware cryptographic signature on an AMD SEV-SNP or Intel TDX quote while ignoring both the `report_data` field and the platform firmware TCB Security Version Number (`SVN`)?",
+      "options": [
+        "Unbound `report_data` permits MitM/relay attacks; unchecked TCB `SVN` floors permit rollbacks to vulnerable firmware (pre-Mior/Skyfall)",
+        "The attestation verifier fails JSON schema validation and aborts before checking the vendor root certificate",
+        "The confidential guest loses PCIe connectivity to attached GPUs and falls back to unencrypted GPUDirect RDMA",
+        "The hardware IOMMU automatically disables Stage-2 DMA address translation across all guest physical pages"
+      ],
+      "answer": 0,
+      "explanation": "Signature verification alone proves only that *some* enclave produced the quote at *some* time on *some* firmware revision. Channel binding via `report_data` prevents relay attacks, and minimum TCB SVN enforcement rejects vulnerable unpatched firmware/microcode."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In **Mior (`CVE-2026-0462` / AMD-SB-3059)**, what exact architectural boundary failure during early platform initialization enabled tampering with SEV-SNP encrypted guest memory and forging attestation reports?",
+      "options": [
+        "Weak SHA-1 launch measurement hashing inside Linux KVM's host `sVirt` SELinux labeling daemon",
+        "A heap buffer overflow inside a user-space Rust `virtio` serial console parser",
+        "An unsigned 64-bit wraparound inside Intel TDX SEAM's Physical Address Metadata Table allocator",
+        "Insufficient boot-time PSP access control over `RMP`, enabling PCIe *Device-as-Memory* overlap"
+      ],
+      "answer": 3,
+      "explanation": "Mior exploited inadequate boot-time access-control protection around PSP initialization of the RMP, allowing a coordinated malicious host, BIOS/UEFI, and PCIe device (*Device-as-Memory*) to subvert RMP metadata integrity and forge attestation."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which statement accurately reflects CyberHeaven's late-2026 verified baseline for Confidential GPU deployments (Nvidia H100/H200/B200/B300 CC) and **ARM CCA**?",
+      "options": [
+        "Documented CC-VM profiles natively support MIG, MPS, and GPUDirect RDMA, and ARM CCA is fully audited",
+        "Host CPU-TEE compromise automatically inherits full plaintext access to GPU-CC HBM across B300 nodes",
+        "CC-VMs omit MIG/MPS/GPUDirect RDMA; GPU inheritance is undemonstrated; ARM CCA stays monitored",
+        "Confidential GPUs eliminate the need to harden guest inference servers such as SGLang"
+      ],
+      "answer": 2,
+      "explanation": "Verified late-2026 CC-VM specifications exclude MIG, MPS, and GPUDirect RDMA; CPU-to-GPU-CC compromise inheritance had not been demonstrated; and ARM CCA deployment assurance was not verified in primary 2026 baseline sources and is framed conservatively for ongoing monitoring."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What hardware-software mechanism did **Skyfall (`CVE-2026-40671` / AMD-SB-3061)** exploit across affected AMD SEV-SNP EPYC processors?",
+      "options": [
+        "Incomplete microarchitectural cleanup on `VMRUN` error paths leaking guest registers transiently",
+        "Cleartext transmission of signed SEV-SNP attestation reports over unencrypted host TCP sockets",
+        "Missing SELinux Multi-Category Security labels on `/dev/kvm` character nodes during guest startup",
+        "Unsound `#[verifier::external_body]` macros left inside the Linux `rust_binder` driver"
+      ],
+      "answer": 0,
+      "explanation": "Skyfall demonstrated that incomplete microarchitectural state cleanup along `VMRUN` error paths allowed an adversarial host to leak sensitive guest register contents via transient execution despite SEV-SNP memory encryption."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a TLA+ specification of an AMD SEV-SNP-style hypervisor, which temporal safety formula correctly asserts that no physical frame owned as `GuestPrivate` by VM \\(A\\) is simultaneously mapped writable in the host EPT, another VM \\(B\\)'s EPT, or any untrusted IOMMU DMA domain?",
+        "options": [
+          "\\(\\Diamond\\, \\exists p, v.\\; \\mathrm{rmpState}[p] = \\text{\"GuestPrivate\"} \\land p \\in \\mathrm{VmEPT}[v]\\)",
+          "\\(\\Box\\, \\forall p, v.\\; (\\mathrm{rmpState}[p] = \\text{\"GuestPrivate\"} \\land \\mathrm{rmpOwner}[p] = v) \\implies (p \\notin \\mathrm{HostEPT} \\land (\\forall u \\neq v.\\, p \\notin \\mathrm{VmEPT}[u]) \\land p \\notin \\mathrm{UntrustedIOMMU})\\)",
+          "\\(\\Box\\, \\forall p.\\; (\\mathrm{rmpState}[p] = \\text{\"Host\"} \\implies p \\in \\mathrm{HostEPT} \\land p \\in \\mathrm{UntrustedIOMMU})\\)",
+          "\\(\\mathrm{Init} \\implies \\Diamond\\, (\\mathrm{rmpLocked} = \\mathrm{FALSE} \\land \\mathrm{HostEPT} = \\emptyset)\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does explicit-state model checking with **TLC** suffer rapid state-space explosion on multi-VM hypervisor specifications compared to symbolic SMT-based checking in **Apalache**?",
+        "options": [
+          "TLC cannot evaluate temporal boolean conjunctions inside TLA+ next-state action formulas reliably",
+          "Apalache skips safety invariant checking completely and verifies only type syntax",
+          "TLC enumerates concrete state valuations explicitly, while Apalache encodes transitions via SMT",
+          "Explicit-state TLC requires physical Intel TDX or AMD SEV-SNP hardware silicon to execute models"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In **Hyperkernel** (SOSP 2017) and **Serval** (SOSP 2019), what key architectural design discipline makes push-button automated SMT verification of OS/hypervisor transitions tractable without interactive theorem proving?",
+        "options": [
+          "Finitizing the kernel/hypercall interface (no unbounded loops/recursion) for decidable SMT queries",
+          "Delegating all page-table disjointness checks to an unverified user-space monitoring daemon at boot",
+          "Proving every hypercall manually inside Rocq using MetaRocq certified erasure and native extraction",
+          "Restricting the hypervisor to single-core execution with external interrupts masked"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In `CHU-6D3`'s Defend phase, which ordered state-machine transition sequence safely reclaims a physical page frame from a Confidential VM back into the untrusted host's free memory pool without exposing stale guest data to CPU or PCIe DMA?",
+        "options": [
+          "`GuestPrivate -> Free -> Scrubbed -> TlbFlushed -> IommuFlushed` (freeing before hardware flush)",
+          "`GuestPrivate -> IommuFlushed -> Free` (reclaiming immediately while skipping EPT unmap and scrub)",
+          "`GuestPrivate -> Scrubbed -> GuestPrivate` without updating RMP or host EPT",
+          "`GuestPrivate -> Reclaiming -> IommuFlushed -> TlbFlushed -> Scrubbed -> Free`"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In AMD SEV-SNP, what is the security role of the guest-executed `PVALIDATE` instruction paired with the hardware Reverse Map Table (`RMP`)?",
+        "options": [
+          "It lets the untrusted host hypervisor map arbitrary shared pages into private guest memory silently",
+          "It disables hardware IOMMU DMA remapping for PCIe passthrough Confidential GPUs",
+          "It sets the RMP `Validated` bit for guest GPA-to-HPA approval, catching silent host remapping",
+          "It replaces cryptographic SHA-384 launch measurement hashing during initial SEV-SNP VM creation"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What is the exact architectural parallel in Intel **TDX** to AMD SEV-SNP's Reverse Map Table (`RMP`) and Platform Security Processor (`PSP`) trusted-monitor boundary?",
+        "options": [
+          "The Physical Address Metadata Table (`PAMT`) and Intel TDX Module running in isolated `SEAM`",
+          "Linux KVM's host `sVirt` SELinux policy database enforced across Ring 3 QEMU hypervisor threads",
+          "User-space `virtio` descriptor rings mapped inside unencrypted shared guest-host bounce buffers",
+          "The PCIe BAR configuration space exposed to untrusted platform BIOS option ROMs"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Compare **CertiKOS** (OSDI 2016) and **Komodo** (SOSP 2017) in the verified virtualization and enclave landscape studied in `CHU-6D3`. Which distinction is accurate?",
+        "options": [
+          "CertiKOS relies strictly on bounded Kani verification while Komodo relies solely on KVM `sVirt`",
+          "Komodo verifies a 10-million-line Linux distribution while CertiKOS verifies only a UEFI bootloader",
+          "Neither CertiKOS nor Komodo formally proves memory isolation across concurrent tenants",
+          "CertiKOS builds a concurrent hypervisor via Rocq `CAL`; Komodo verifies a compact enclave monitor"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In `CHU-6D3`'s Week 6 TLA+ studio, a multi-core EPT unmap specification models Core 0 clearing a page-table entry and immediately freeing the physical frame before Core 1 processes the Inter-Processor Interrupt (`IPI`) TLB shootdown acknowledgment. Which TLA+ property check catches this bug and what additional property requires weak fairness (`WF`)?",
+        "options": [
+          "Liveness checking catches the stale cross-tenant read; safety invariant checking requires strong fairness (`SF`)",
+          "Safety checking catches the stale-TLB read counterexample; proving every initiated shootdown completes needs weak fairness (`WF`) on Core 1",
+          "Neither multi-core stale-TLB safety nor shootdown liveness can be expressed cleanly in temporal TLA+ logic",
+          "Adding weak fairness (`WF`) on Core 0 eliminates the need to issue Inter-Processor Interrupts between cores"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6D3`'s Break-phase Defect 1 require an explicit hardware range-lock guard covering RMP/PAMT metadata *prior to* PCIe device enumeration during boot?",
+        "options": [
+          "Unlocked RMP/PAMT overlapping PCIe DMA lets *Device-as-Memory* forge ownership and attestations",
+          "Because untrusted PCIe devices automatically scrub guest CPU registers on every `VMRUN` instruction",
+          "Because symbolic Apalache verification rejects TLA+ hypervisor models that omit PCIe enumeration",
+          "Because guest `PVALIDATE` instructions trap permanently after PCIe bus enumeration"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In a Kani-verified Rust VMM `virtio` bounce-buffer validator, an untrusted guest supplies shared-memory buffer descriptor `(addr: u64, len: u64)`. Which Rust bounds check correctly prevents the 64-bit unsigned wrap-around defect demonstrated in `CHU-6D3`?",
+        "options": [
+          "`addr.wrapping_add(len) <= HOST_LIMIT && len <= HOST_LIMIT`",
+          "`(addr as u32).wrapping_add(len as u32) <= (HOST_LIMIT as u32)`",
+          "`addr.checked_add(len).is_some_and(|end| end <= HOST_LIMIT)`",
+          "`addr <= HOST_LIMIT || len <= HOST_LIMIT`"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In a microverified hypervisor like **SeKVM**, what security guarantee is deliberately traded away when leaving host scheduling and device I/O inside the untrusted Linux host (`KServ`)?",
+        "options": [
+          "Confidentiality of private guest memory pages encrypted or protected by Stage-2 hardware isolation",
+          "Availability/liveness, since the untrusted host scheduler can still refuse to schedule a VM",
+          "Memory integrity of guest private register contexts preserved across hypervisor world switches",
+          "Enforcement of Stage-2/EPT page-table disjointness inside the verified `KCore` monitor"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CHU-6D3`'s `Litigate` phase, a European sovereign cloud provider operating Confidential VMs under **EU CRA**, **NIS2 / Dutch Cbw**, and **DORA** learns of a newly disclosed vendor SEV-SNP firmware vulnerability (Skyfall/Mior class) with a patched microcode release. What is the operationally sound attestation governance response?",
+        "options": [
+          "Disable remote attestation policy enforcement temporarily across all clusters to avoid workload disruptions",
+          "Ignore platform firmware SVN floors because tenant inference services inside guests are written in Rust",
+          "Defer raising attestation SVN floors until full EU CRA CE conformity takes effect on December 11, 2027",
+          "Coordinate staged firmware updates with raised verifier TCB `SVN` floors while issuing statutory CRA Art. 14 / DORA notifications"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When evaluating a vendor claim that \"deploying our AI inference stack inside an AMD SEV-SNP Confidential VM makes the service immune to remote compromise,\" which evidence from `CHU-6D3` directly refutes that claim?",
+        "options": [
+          "AMD SEV-SNP hardware encrypts guest CPU registers only and leaves all private guest DRAM pages in cleartext",
+          "Confidential VMs cannot execute Linux kernels or containerized Python runtime stacks",
+          "Inside-out guest RCEs (e.g., SGLang) run inside the attested TCB and expose weights/prompts directly",
+          "Host SELinux MCS labeling automatically terminates any AI inference engine inside Confidential VMs"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How does `CHU-6D3` handle exact release version numbers for formal-verification tools such as `TLA+`, `Apalache`, `Kani`, `Z3`, `CVC5`, and `Bitwuzla` inside Foundry verification pipelines?",
+        "options": [
+          "By disabling deterministic Nix lockfiles so Foundry CI always tracks the latest upstream git tip",
+          "Pinning exact tool builds in Foundry Nix lockfiles instead of citing unverified prose versions",
+          "By executing all formal model checks on external commercial cloud APIs without provenance digests",
+          "By replacing automated SMT solvers with manual chalkboard walkthroughs inside Foundry CI"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which date marks the entry into application of the **Dutch Cybersecurity Act (`Cbw` / NIS2 transposition)** relevant to `CHU-6D3`'s European sovereign-cloud incident-reporting governance?",
+        "options": [
+          "August 15, 2026",
+          "December 11, 2027",
+          "August 2, 2028",
+          "March 12, 2025"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An AMD SEV-SNP confidential-computing host manages `64 GiB` (\\(64 \\times 2^{30}\\) bytes) of physical DRAM partitioned into `4 KiB` (\\(2^{12}\\)-byte) physical page frames. Ignoring the small fixed `16 KiB` RMP header, the Reverse Map Table (`RMP`) allocates exactly one `16`-byte (\\(2^4\\)-byte) hardware ownership entry per `4 KiB` physical page frame. Compute the exact memory footprint of the RMP entry array in MiB (mebibytes, where \\(1\\text{ MiB} = 2^{20}\\text{ bytes}\\)). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A TLA+ specification models a hypervisor with `4` physical page frames and `2` Confidential VMs. Each physical frame independently stores an RMP state (`3` possible values: `Host`, `GuestShared`, `GuestPrivate`), an owner tag (`3` possible values: `None`, `VM1`, `VM2`), and a boolean `validated` bit (`2` possible values). In addition, a single global boolean register `rmp_locked` (`2` possible values) tracks boot lock status. Compute the exact size of the raw untyped Cartesian state space (ignoring reachability constraints). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Consider a 5-level guest page table (Intel LA57-style) executing inside a virtual machine backed by a 4-level hardware Extended Page Table (`EPT`) with all TLBs and paging-structure caches completely cold. Each of the `5` guest page-table accesses requires a `4`-step EPT walk followed by `1` guest page-table entry read, and resolving the final leaf guest physical address requires `1` additional `4`-step EPT walk. Compute the total number of host physical memory reads required to complete the full two-dimensional address translation walk, *excluding* the final guest data-word access itself. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a Rust `virtio` VMM bounce-buffer validator audited with Kani, a vulnerable bounds check computes `addr.wrapping_add(len) <= 4096` in 64-bit unsigned modular arithmetic (\\(\\bmod\\, 2^{64}\\)). An untrusted guest supplies `addr = 2^{64} - 1024` and `len = 3072`. Compute the exact unsigned integer value of `addr.wrapping_add(len)` modulo \\(2^{64}\\), demonstrating why the wrapping check falsely evaluates to `true`. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An EU financial institution operating regulated workloads on Confidential VMs becomes aware of a suspected platform-integrity incident at `00:00 UTC` (`t = 0 h`) and, after forensic triage, formally classifies the incident as major `22` hours later (`t = 22 h`). Under **DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a)** (requiring initial notification within `4` hours from classification as major AND no later than `24` hours from becoming aware), how many exact hours remain *after classification* before the binding statutory deadline expires? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Sovereign Micro-Hypervisor & Confidential-VM Verification Crucible (TLA+, Apalache & Kani)",
+    "brief": "Build, symbolically model-check, fault-test, harden, and legally analyze a synthetic Sovereign Confidential Micro-Hypervisor and Rust VMM verification workbench inside isolated HeavenForge Foundry and Prometheus lab sandboxes. During Build, author a typed TLA+ state-machine model of a multi-core host running two Confidential VMs, an untrusted host OS, a SeKVM/TDX-inspired trusted monitor, EPT/NPT tables, an IOMMU DMA-remapping table, and an SEV-SNP-style Reverse Map Table (RMP) tracking ownership, `Validated` flags, and boot lock bits; alongside a `no_std` Rust crate implementing a `virtio` bounce-buffer descriptor validator and a remote-attestation policy verifier enforcing launch digests, nonce/channel binding, debug-disabled flags, and minimum firmware TCB SVN floors, plus a KVM/QEMU sVirt/SELinux MCS and VFIO confinement blueprint. During Prove, check pairwise disjoint private memory and DMA non-aliasing (`[] DisjointPrivateMemory`) plus ordered TLB/IOMMU page-reclamation invariants using TLC and Apalache inductive checking, and verify arithmetic overflow-freedom, panic-freedom, and key-release soundness in Kani (with `kani::cover!` non-vacuity checks). During Break, hunt and reproduce three injected flaws on the isolated Foundry target: a boot-time RMP/PCIe *Device-as-Memory* race (Mior `CVE-2026-0462` analog), a missing IOMMU cache-invalidation step during page reclamation, and a `u64` bounce-buffer wrap-around paired with unbound attestation `report_data` (SGLang/guest-boundary analog). During Defend, enforce immutable pre-PCIe RMP boot range-locks, atomic five-phase page reclamation in TLA+, `checked_add` bounds logic, and cryptographic `report_data` channel binding verified cleanly in Foundry CI. During Litigate, deliver a dual-boundary DORA (`Del. Reg. (EU) 2025/301` Art. 4(1)(a)), NIS2/Cbw, and EU CRA Art. 14 dossier separating outside-in vendor platform risk (Mior/Skyfall) from inside-out guest RCE liability (SGLang), noting CC-VM GPU constraints (no MIG/MPS/GPUDirect RDMA) and conservative monitoring framing for ARM CCA.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "specs/MicroHypervisorTEE.tla",
+      "specs/MicroHypervisorTEE.cfg",
+      "crates/vmm_attest/src/lib.rs",
+      "crates/vmm_attest/src/kani_harnesses.rs",
+      "blueprints/kvm_svirt_vfio.md",
+      "traces/break_counterexamples.log"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: typed TLA+ EPT/IOMMU/RMP hypervisor model, Rust VMM/attestation crate, and KVM sVirt/VFIO blueprint",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: TLC/Apalache inductive invariants and Kani panic/bounds/SVN harnesses with kani::cover! non-vacuity checks",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: minimal reproducible Apalache and Kani counterexamples across all three injected TEE/hypervisor defects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: boot RMP range-lock, atomic page-reclamation state machine, checked_add + channel binding, clean Foundry CI",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: dual-boundary outside-in vs. inside-out DORA/NIS2/CRA dossier and attestation TCB SVN revocation plan",
+        "weight": 10
+      }
+    ]
+  }
+}

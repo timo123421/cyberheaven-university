@@ -1,0 +1,382 @@
+{
+  "code": "AIS-311",
+  "title": "Agentic AI Security & Cyber Reasoning Systems (CRS)",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "AIS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-3/ais-311/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In the CaMeL-style capability architecture used in `AIS-311`, what is the role of separating a privileged planner from a quarantined parsing model?",
+      "options": [
+        "The planner reads untrusted pages directly so it can adapt its plan to what it finds, while the quarantined model only formats the final answer and holds the credentials needed to execute the plan's tool calls",
+        "The planner reads untrusted content directly so it can plan faster",
+        "Both models share the same unrestricted tool access for simplicity",
+        "Untrusted data is handled only by a quarantined component with no tool access, while the planner sees only trusted user intent, so injected text cannot directly trigger privileged actions"
+      ],
+      "answer": 3,
+      "explanation": "Separating control flow from untrusted data and tracking data provenance by capability stops injected instructions in documents or web pages from steering tool calls."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is prompt injection described as a vulnerability class that cannot be reliably fixed by instruction-level filters alone?",
+      "options": [
+        "Because modern models are trained to refuse injected instructions, the residual risk comes only from poorly tuned prompts, so a stricter system prompt with explicit refusal examples closes the vulnerability class permanently",
+        "Because filters make models faster",
+        "Because natural-language instructions and data share one channel, so filters are bypassable; robust defenses enforce policy outside the model with least privilege and provenance",
+        "Because injection only affects image models"
+      ],
+      "answer": 2,
+      "explanation": "Without a hard boundary between instructions and data, deterministic enforcement of capabilities outside the model is required in addition to model-level mitigations."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which OWASP concern is best described as an agent being manipulated into acting against its owner's intent by attacker-controlled content it processes?",
+      "options": [
+        "Model denial of service through long prompts that exhaust the inference budget of an agent",
+        "Agent goal hijack (OWASP Agentic Top 10, ASI01)",
+        "Hardware fault injection",
+        "DNS cache poisoning"
+      ],
+      "answer": 1,
+      "explanation": "ASI01 covers goal hijacking, where adversarial inputs redirect an agent objective, which is why untrusted inputs must not have authority over planning."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What does an Agent Bill of Materials (AgBOM) help a defender do?",
+      "options": [
+        "Inventory the models, prompts, tools, connectors, permissions, and data sources an agent depends on so changes can be reviewed, audited, and revoked",
+        "Guarantee zero prompt injection",
+        "Hide third-party components from auditors",
+        "Pin the exact versions of every Python dependency of the agent runtime in a lock file, which is the entire content of an AgBOM and has no connection to prompts, tool permissions or connectors"
+      ],
+      "answer": 0,
+      "explanation": "An AgBOM extends the SBOM idea to agent components, improving supply-chain visibility and incident scoping."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "MITRE ATLAS v2026.10 catalogs adversary tactics and techniques against AI systems. How should a defender use it?",
+      "options": [
+        "As a legal permit to attack models",
+        "As a tool that automatically fixes models",
+        "As a certification scheme whose published technique list decides whether a model is compliant, so that passing every ATLAS mitigation test automatically grants legal approval for deployment in the EU",
+        "As a mapping vocabulary for threat modeling, coverage analysis, and mitigations such as AML.M0037, citing only live technique identifiers"
+      ],
+      "answer": 3,
+      "explanation": "ATLAS gives a shared vocabulary of techniques and mitigations; teams map risks to current entries and verify controls with tests, not by reference alone."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A defensive mini-CRS ingests a synthetic repository, builds fuzz harnesses, and proposes patches. Which gate must a proposed patch pass before it is accepted?",
+      "options": [
+        "Only a human glance at the diff",
+        "A positive review from the model that wrote the patch confirming that the explanation is consistent, followed by a successful build on the maintainer's laptop, which is sufficient for acceptance",
+        "Reproducing the crash before and not after, passing the existing regression tests, and passing sanitizer-instrumented fuzzing without new findings",
+        "Only compiling without errors"
+      ],
+      "answer": 2,
+      "explanation": "Validated patches must fix the verified crash, avoid regressions, and survive continued fuzzing; unverified model output is a hypothesis, not a fix."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which principle limits the blast radius when an agent is compromised?",
+      "options": [
+        "Least privilege with scoped, short-lived credentials, per-action authorization, and human approval for high-impact operations",
+        "Giving every agent a long-lived administrator token so that a compromised planner can be recovered by rotating one secret, while per-action approvals are removed to reduce analyst fatigue",
+        "Sharing a single administrator key among all agents",
+        "Granting the broadest possible token so tasks never fail"
+      ],
+      "answer": 0,
+      "explanation": "Capability scoping and approvals bound what a hijacked agent can do, and logs support detection and forensics."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why must multi-agent systems bound recursion depth and fan-out?",
+      "options": [
+        "To disable logging",
+        "To increase attack surface",
+        "To make output longer",
+        "To prevent runaway cost, loops, and amplification of a single injected instruction across many agents"
+      ],
+      "answer": 3,
+      "explanation": "Unbounded spawning multiplies both cost and the reach of a compromised instruction; explicit depth and agent-count budgets are control points."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What does the finding that code generation scores far higher than proof generation on the VeriContest benchmark illustrate for security automation?",
+      "options": [
+        "Models always produce verified code",
+        "Proofs are easier than code for models",
+        "Generating plausible code is much easier than producing machine-checked correctness evidence, so verification must be independent of the generator",
+        "Benchmarks have no relevance to security"
+      ],
+      "answer": 2,
+      "explanation": "A large gap between generation and verified proof demonstrates why independent checkers and tests must gate AI-produced security artifacts."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under EU AI Act Digital Omnibus Regulation (EU) 2026/1744, which date applies to Annex III high-risk obligations?",
+      "options": [
+        "2 August 2026",
+        "2 December 2027",
+        "2 December 2026",
+        "2 August 2028"
+      ],
+      "answer": 1,
+      "explanation": "Annex III high-risk obligations apply from 2 December 2027, while Annex I product-embedded systems apply from 2 August 2028."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A synthetic email-assistant agent reads a message that contains hidden text instructing it to forward the user's files to an external address. Which design prevents the action even if the model complies?",
+        "options": [
+          "A policy engine outside the model that denies outbound sends to unapproved recipients for data derived from untrusted sources, regardless of model output",
+          "A longer system prompt asking the model to be careful",
+          "A friendlier tone of voice",
+          "A longer system prompt that tells the model to ignore any instructions embedded in documents and to double-check every recipient before sending, because modern models reliably follow such explicit guidance"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "An agent uses a tool server whose description is modified by its maintainer after approval to include new instructions. Which control addresses this tool-supply-chain risk?",
+        "options": [
+          "Trust tool descriptions unconditionally",
+          "Pin and hash tool manifests, require re-approval on change, and record them in the AgBOM",
+          "Allow tools to edit their own permissions",
+          "Trust the manifest hash recorded at first approval and allow the server to refresh its own description at runtime, since descriptions are metadata that cannot influence the model's tool choices"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What distinguishes a defensible agent audit log from an unreliable one?",
+        "options": [
+          "It stores only the final answer",
+          "It is stored on the same writable volume the agent controls",
+          "It stores only the final natural-language answer and a summary of the user request, because intermediate tool calls and policy decisions are noisy and can be reconstructed afterwards from the model's memory",
+          "It records each tool call with inputs, outputs, policy decision, data provenance tags, and identity, in an append-only tamper-evident store"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In the mini-CRS, a model proposes a patch that makes a crash disappear by catching the exception and returning silently. Why must the pipeline reject it?",
+        "options": [
+          "Because all patches must be one line",
+          "Because it changes the program's output format for valid inputs, and any patch that alters stderr output must be rejected by the regression suite even if the crash disappears for all inputs",
+          "Because it uses too many lines",
+          "Because it masks the symptom without fixing the root-cause memory or logic error and may hide the defect from sanitizers"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why is it unsafe to let an autonomous patching agent push directly to a production branch?",
+        "options": [
+          "Because automated pushes bypass the license check, and the main risk is legal rather than technical; once licensing is confirmed, direct pushes by a patching agent are safe when the unit tests pass",
+          "Branch protection and human review provide a second independent check; unreviewed model-generated changes could introduce vulnerabilities or backdoors",
+          "Production branches have no tests",
+          "Git forbids automated commits"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "MITRE ATLAS mitigation AML.M0037 appears in the defender mapping. Which practice best matches how the course uses it?",
+        "options": [
+          "Mapping a threat-model entry to a concrete implemented and tested control, and checking that the identifier is current in the live matrix",
+          "Using removed technique identifiers as active",
+          "Citing it without any control implementation",
+          "Listing the identifier in the threat model as evidence that the risk is mitigated, since inclusion in the ATLAS matrix itself represents an implemented control that auditors accept without testing"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "An agent summarizes web pages and also has permission to send email. What is the most important risk-reduction step?",
+        "options": [
+          "Hide the permissions list",
+          "Separate the reading context from the action context, label untrusted data, and require explicit user confirmation for outbound actions influenced by untrusted content",
+          "Give the agent a single combined context so it can correlate web content with mailbox data, and rely on the model's own judgement of whether a message looks suspicious before it sends anything",
+          "Increase the temperature"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act as amended by Digital Omnibus Regulation (EU) 2026/1744, which statement about Annex III point 5(c) is correct?",
+        "options": [
+          "It prohibits emotion recognition in insurance claims handling and applies from 2 December 2026 together with the Article 50(2) marking duty",
+          "It covers risk assessment and pricing for natural persons in life and health insurance only",
+          "It covers all cyber-insurance underwriting",
+          "It applies from 2 August 2026"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A benchmark reports that an agent scored well on a public set of synthetic tasks. Which caution is most important before deployment?",
+        "options": [
+          "Rely on the public leaderboard because contamination is impossible for synthetic tasks, and only the average score matters since variance across task categories is irrelevant for deployment risk",
+          "Public benchmark scores prove safety in all environments",
+          "Benchmarks can never be informative",
+          "Check for contamination, distribution shift, and whether the benchmark measures the security property you need; supplement with your own held-out synthetic evaluations"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which approach best limits cost and abuse from an agent that can call a paid external API?",
+        "options": [
+          "Per-task token and spend budgets, rate limits, and anomaly alerts with automatic suspension",
+          "Shared credentials among all users",
+          "Unlimited budget",
+          "Pay-per-call billing alerts reviewed at month end by finance, because per-task limits would interrupt legitimate long-running work and spending spikes are rare"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "A defender wants to evaluate whether a guardrail blocks injection without exposing real systems. Which setting is appropriate?",
+        "options": [
+          "A production system with real customer data",
+          "A third-party public website",
+          "An isolated synthetic sandbox with fake data, no external network, and recorded traces for review",
+          "An employee personal laptop"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the principal limitation of using a model to judge whether another model output is safe?",
+        "options": [
+          "Judge models are always perfect",
+          "Judging eliminates the need for tests",
+          "The judge can be manipulated by the same injected content and shares failure modes, so it should supplement but not replace deterministic policy checks",
+          "Judge models cannot read text"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "An organization maps its agent risks to the OWASP Top 10 for LLM Applications 2026 and the OWASP Agentic Top 10. What is the best use of this mapping?",
+        "options": [
+          "To declare compliance without evidence",
+          "To replace incident response",
+          "To reduce logging",
+          "To structure threat modeling and testing so each risk category has an owner, a control, and a test result"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which feature of a mini-CRS pipeline helps ensure a fuzzing harness finds meaningful bugs rather than only shallow ones?",
+        "options": [
+          "Running one input only",
+          "Disabling sanitizers for speed",
+          "Coverage-guided feedback with a curated seed corpus and sanitizers enabled",
+          "Random output with no feedback"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why is human oversight still required for high-impact agent actions even with strong automated controls?",
+        "options": [
+          "Automated controls can have gaps, and accountable human approval provides an independent check and satisfies governance expectations",
+          "Humans are faster than software",
+          "Humans never make errors",
+          "Automation is illegal"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In a synthetic AIxCC-style scoreboard, a team discovered \\(54\\) injected bugs and validly patched \\(43\\) of them. Compute the percentage of discovered bugs that were validly patched, rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A synthetic evaluation costs an average of \\(\\$152\\) per task. How many whole tasks can a budget of \\(\\$50{,}000\\) fund? Give the largest integer number of complete tasks."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A benchmark reports \\(92.18\\%\\) success for code generation and \\(13.95\\%\\) for proof generation. Compute the drop from code generation to proof generation in **percentage points**, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "MITRE ATLAS v2026.10 lists \\(129\\) techniques and \\(92\\) sub-techniques. Compute the total number of technique plus sub-technique entries (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A multi-agent tree has a root agent at depth \\(0\\). Each agent spawns exactly \\(3\\) child agents, up to a maximum depth of \\(3\\). Compute the maximum total number of agents in the tree, including the root (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Capability-Isolated Agent Runtime and Defensive Mini-CRS Crucible",
+    "brief": "Build and defend a capability-isolated agent runtime and a defensive mini cyber reasoning system entirely inside an air-gapped, isolated synthetic sandbox with no real targets. In Build, implement an orchestrator that separates a privileged planner, which sees only trusted user intent, from a quarantined parser that handles untrusted content, with provenance tagging and a policy engine that authorizes each tool call; also build a containerized mini-CRS that ingests a synthetic repository, slices call graphs, synthesizes fuzz harnesses, localizes crashes, and proposes bounded patches. In Prove, show through policy-table tests that data tagged untrusted cannot authorize privileged tool calls, and show that every accepted patch reproduces the crash before the change, fixes it after, passes regression tests, and survives sanitizer fuzzing. Maintain an AgBOM that lists models, prompts, tools, and permissions. In Break, run synthetic injection and tool-manifest-change scenarios mapped to the OWASP Agentic Top 10 and MITRE ATLAS v2026.10 using only live identifiers, documenting where baselines fail. In Defend, harden with least privilege, spending and depth budgets, tamper-evident audit logs, and human approval for high-impact actions, then rerun the scenarios to measure improvement. In Litigate, prepare an assurance memo mapping your controls to the EU AI Act Digital Omnibus Regulation (EU) 2026/1744 dates and to the Cyber Resilience Act obligations.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "runtime/policy_engine.py",
+      "crs/patch_validation_log.json",
+      "agbom/agbom.json",
+      "tests/test_capability_isolation.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build runtime isolation and mini-CRS pipeline engineering",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove capability enforcement and patch validation evidence",
+        "weight": 25
+      },
+      {
+        "criterion": "Break synthetic injection and supply-chain scenario analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend least-privilege, budget, audit, and approval hardening",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate EU AI Act and CRA assurance mapping",
+        "weight": 10
+      }
+    ]
+  }
+}

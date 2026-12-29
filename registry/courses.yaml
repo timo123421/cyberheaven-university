@@ -1,0 +1,1878 @@
+# CyberHeaven University (CHU) — Authoritative Master Registry (Edition v1.1)
+# Total registered pages: 115
+#   47 B.Sc. ASCE units (240 ECTS, 30/sem)
+#    4 Qualifying Gates (GATE-I..IV, 0 ECTS)
+#   12 B.Sc. Technical Electives (ELC-401..412, 3 ECTS each)
+#    3 Optional ABET EAC Physics Dual-Track (PHY-131/231/331, +16 ECTS outside 240)
+#   49 M.Sc. FCAD units (1 Bridge + 4 Core + 36 Track A-F + 6 Seminars + 2 Capstone)
+
+metadata:
+  edition: "1.1"
+  last_verified: "2026-12-29"
+  total_pages: 115
+  us_ch_ratio: 2.0
+  bsc:
+    total_ects: 240
+    total_units: 47
+    ects_per_semester: 30
+    discipline_buckets:
+      MTH: 25
+      STA: 14
+      PRG: 32
+      NET: 10
+      SYS: 37
+      SEC: 46
+      AIS: 15
+      GLP: 22
+      FRG: 12
+      ELC: 6
+      PHX: 21
+  msc:
+    single_path_ects: 120
+    core_ects: 20
+    track_ects: 30
+    seminars_required_ects: 20
+    residency_ects: 20
+    thesis_ects: 30
+    tracks: ["A", "B", "C", "D", "E", "F"]
+  honors_4plus1:
+    exclusive_bsc_ects: 180
+    dual_year4_ects: 60
+    exclusive_msc_ects: 60
+    total_distinct_ects: 300
+    gate_ii_min_pct: 85
+  eac_physics_track:
+    additional_ects: 16
+    total_bsc_with_eac_ects: 256
+    dedicated_math_science_ects: 55
+    embedded_physics_ects: 5
+    combined_math_science_ects: 60
+
+courses:
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 1, SEMESTER 1 (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "MTH-111"
+    title: "Discrete Structures, Proof & Symbolic Logic"
+    program: "bsc"
+    semester: 1
+    discipline: "MTH"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: []
+    path: "docs/bsc/year-1/mth-111.md"
+    image: "docs/assets/images/courses/mth-111.webp"
+    owner: "bsc-1"
+
+  - code: "MTH-112"
+    title: "Linear Algebra for Crypto, ML & Signals"
+    program: "bsc"
+    semester: 1
+    discipline: "MTH"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Prometheus"]
+    prerequisites: []
+    path: "docs/bsc/year-1/mth-112.md"
+    image: "docs/assets/images/courses/mth-112.webp"
+    owner: "bsc-1"
+
+  - code: "PRG-111"
+    title: "Algorithmic Thinking & Memory-Centric Data Structures"
+    program: "bsc"
+    semester: 1
+    discipline: "PRG"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: []
+    path: "docs/bsc/year-1/prg-111.md"
+    image: "docs/assets/images/courses/prg-111.webp"
+    owner: "bsc-1"
+
+  - code: "SYS-111"
+    title: "From Transistors to Processes: Computer Systems & OS Foundations"
+    program: "bsc"
+    semester: 1
+    discipline: "SYS"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0"
+    labs: ["Silicon", "Tartarus"]
+    prerequisites: []
+    path: "docs/bsc/year-1/sys-111.md"
+    image: "docs/assets/images/courses/sys-111.webp"
+    owner: "bsc-1"
+
+  - code: "SEC-111"
+    title: "Adversarial Foundations & Threat Modeling"
+    program: "bsc"
+    semester: 1
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0"
+    labs: ["Tartarus"]
+    prerequisites: []
+    path: "docs/bsc/year-1/sec-111.md"
+    image: "docs/assets/images/courses/sec-111.webp"
+    owner: "bsc-1"
+
+  - code: "GLP-111"
+    title: "Cyber Law, Ethics, Epistemology & Technical Writing"
+    program: "bsc"
+    semester: 1
+    discipline: "GLP"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Moot Court"]
+    prerequisites: []
+    path: "docs/bsc/year-1/glp-111.md"
+    image: "docs/assets/images/courses/glp-111.webp"
+    owner: "bsc-1"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 1, SEMESTER 2 (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "MTH-121"
+    title: "Number Theory, Abstract Algebra & Applied Crypto Math"
+    program: "bsc"
+    semester: 2
+    discipline: "MTH"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["MTH-111", "MTH-112"]
+    path: "docs/bsc/year-1/mth-121.md"
+    image: "docs/assets/images/courses/mth-121.webp"
+    owner: "platform"
+
+  - code: "STA-121"
+    title: "Probability, Information Entropy & Adversarial Decision Theory"
+    program: "bsc"
+    semester: 2
+    discipline: "STA"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Prometheus"]
+    prerequisites: ["MTH-111", "MTH-112"]
+    path: "docs/bsc/year-1/sta-121.md"
+    image: "docs/assets/images/courses/sta-121.webp"
+    owner: "bsc-1"
+
+  - code: "PRG-121"
+    title: "C, Assembly, Linkers & Compiler Internals"
+    program: "bsc"
+    semester: 2
+    discipline: "PRG"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-111", "SYS-111"]
+    path: "docs/bsc/year-1/prg-121.md"
+    image: "docs/assets/images/courses/prg-121.webp"
+    owner: "bsc-1"
+
+  - code: "PRG-122"
+    title: "Memory-Safe Systems Programming in Rust"
+    program: "bsc"
+    semester: 2
+    discipline: "PRG"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-111"]
+    path: "docs/bsc/year-1/prg-122.md"
+    image: "docs/assets/images/courses/prg-122.webp"
+    owner: "bsc-1"
+
+  - code: "NET-121"
+    title: "Packet-to-Backbone Networking & Modern Protocols"
+    program: "bsc"
+    semester: 2
+    discipline: "NET"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus"]
+    prerequisites: ["PRG-111", "SYS-111", "SEC-111"]
+    path: "docs/bsc/year-1/net-121.md"
+    image: "docs/assets/images/courses/net-121.webp"
+    owner: "bsc-1"
+
+  - code: "GLP-122"
+    title: "Economics of Security, Risk Quantification & Incentives"
+    program: "bsc"
+    semester: 2
+    discipline: "GLP"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Moot Court"]
+    prerequisites: ["GLP-111"]
+    path: "docs/bsc/year-1/glp-122.md"
+    image: "docs/assets/images/courses/glp-122.webp"
+    owner: "bsc-1"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 2, SEMESTER 3 (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "MTH-211"
+    title: "Computability, Complexity Theory & Information Theory"
+    program: "bsc"
+    semester: 3
+    discipline: "MTH"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: ["MTH-111", "MTH-121"]
+    path: "docs/bsc/year-2/mth-211.md"
+    image: "docs/assets/images/courses/mth-211.webp"
+    owner: "bsc-2"
+
+  - code: "STA-211"
+    title: "Statistical Inference, Anomaly Detection & Causal Analysis"
+    program: "bsc"
+    semester: 3
+    discipline: "STA"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Prometheus"]
+    prerequisites: ["STA-121", "MTH-112"]
+    path: "docs/bsc/year-2/sta-211.md"
+    image: "docs/assets/images/courses/sta-211.webp"
+    owner: "bsc-2"
+
+  - code: "PRG-211"
+    title: "Secure Software Architecture, Testing & Reproducible Builds"
+    program: "bsc"
+    semester: 3
+    discipline: "PRG"
+    ects: 4
+    us_ch: 2.0
+    contact: "2-2-0"
+    ai_tier: "Tier 1"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-111", "PRG-122"]
+    path: "docs/bsc/year-2/prg-211.md"
+    image: "docs/assets/images/courses/prg-211.webp"
+    owner: "bsc-2"
+
+  - code: "SYS-211"
+    title: "Operating System Kernels, Isolation & Microkernels"
+    program: "bsc"
+    semester: 3
+    discipline: "SYS"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0"
+    labs: ["Tartarus", "Silicon"]
+    prerequisites: ["SYS-111", "PRG-121", "PRG-122"]
+    path: "docs/bsc/year-2/sys-211.md"
+    image: "docs/assets/images/courses/sys-211.webp"
+    owner: "bsc-2"
+
+  - code: "NET-211"
+    title: "Wireless, RF, 5G/6G Core & Non-Terrestrial Networks"
+    program: "bsc"
+    semester: 3
+    discipline: "NET"
+    ects: 4
+    us_ch: 2.0
+    contact: "2-2-0"
+    ai_tier: "Tier 0"
+    labs: ["RF & Orbital"]
+    prerequisites: ["MTH-112", "NET-121"]
+    path: "docs/bsc/year-2/net-211.md"
+    image: "docs/assets/images/courses/net-211.webp"
+    owner: "bsc-2"
+
+  - code: "SEC-211"
+    title: "Offensive Engineering: Binary, Web & Protocol Exploitation"
+    program: "bsc"
+    semester: 3
+    discipline: "SEC"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus"]
+    prerequisites: ["SEC-111", "PRG-121", "NET-121"]
+    path: "docs/bsc/year-2/sec-211.md"
+    image: "docs/assets/images/courses/sec-211.webp"
+    owner: "bsc-2"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 2, SEMESTER 4 (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "MTH-221"
+    title: "Lattice Cryptography, Coding Theory & Quantum Threat Math"
+    program: "bsc"
+    semester: 4
+    discipline: "MTH"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0"
+    labs: ["Foundry"]
+    prerequisites: ["MTH-112", "MTH-121", "MTH-211"]
+    path: "docs/bsc/year-2/mth-221.md"
+    image: "docs/assets/images/courses/mth-221.webp"
+    owner: "bsc-2"
+
+  - code: "PRG-221"
+    title: "Formal Verification: Theorem Provers & Verified Rust"
+    program: "bsc"
+    semester: 4
+    discipline: "PRG"
+    ects: 6
+    us_ch: 3.0
+    contact: "2-4-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["MTH-111", "PRG-122", "PRG-211"]
+    path: "docs/bsc/year-2/prg-221.md"
+    image: "docs/assets/images/courses/prg-221.webp"
+    owner: "bsc-2"
+
+  - code: "SYS-221"
+    title: "Distributed Systems, Cloud Control Planes & Zero-Trust"
+    program: "bsc"
+    semester: 4
+    discipline: "SYS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus"]
+    prerequisites: ["NET-121", "SYS-211"]
+    path: "docs/bsc/year-2/sys-221.md"
+    image: "docs/assets/images/courses/sys-221.webp"
+    owner: "bsc-2"
+
+  - code: "SEC-221"
+    title: "Applied Cryptography, PQC Migration & Protocol Proofs"
+    program: "bsc"
+    semester: 4
+    discipline: "SEC"
+    ects: 6
+    us_ch: 3.0
+    contact: "3-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["MTH-121", "STA-121", "PRG-122", "SEC-211"]
+    path: "docs/bsc/year-2/sec-221.md"
+    image: "docs/assets/images/courses/sec-221.webp"
+    owner: "bsc-2"
+
+  - code: "AIS-221"
+    title: "Machine Learning Foundations & Adversarial AI"
+    program: "bsc"
+    semester: 4
+    discipline: "AIS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus"]
+    prerequisites: ["MTH-112", "STA-211", "PRG-111"]
+    path: "docs/bsc/year-2/ais-221.md"
+    image: "docs/assets/images/courses/ais-221.webp"
+    owner: "bsc-2"
+
+  - code: "GLP-221"
+    title: "EU & Global Cyber Regulation: CRA, NIS2/Cbw, DORA & AI Act"
+    program: "bsc"
+    semester: 4
+    discipline: "GLP"
+    ects: 3
+    us_ch: 1.5
+    contact: "2-0-1"
+    ai_tier: "Tier 0"
+    labs: ["Moot Court"]
+    prerequisites: ["GLP-111", "GLP-122"]
+    path: "docs/bsc/year-2/glp-221.md"
+    image: "docs/assets/images/courses/glp-221.webp"
+    owner: "bsc-2"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 3, SEMESTER 5 (6 units, 30 ECTS: 6 Summer Forge I + 24)
+  # =========================================================================
+  - code: "FRG-251"
+    title: "Summer Forge I: Operational Residency / Open-Source Hardening"
+    program: "bsc"
+    semester: 5
+    discipline: "FRG"
+    ects: 6
+    us_ch: 3.0
+    contact: "0-24-0"
+    ai_tier: "Tier 1"
+    labs: ["Aegis Commons"]
+    prerequisites: ["GATE-II", "PRG-211", "SEC-221"]
+    path: "docs/bsc/year-3/frg-251.md"
+    image: "docs/assets/images/courses/frg-251.webp"
+    owner: "bsc-3"
+
+  - code: "STA-311"
+    title: "Stochastic Processes, Extreme Value & Tail-Risk Modeling"
+    program: "bsc"
+    semester: 5
+    discipline: "STA"
+    ects: 4
+    us_ch: 2.0
+    contact: "2-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Prometheus"]
+    prerequisites: ["STA-211", "AIS-221"]
+    path: "docs/bsc/year-3/sta-311.md"
+    image: "docs/assets/images/courses/sta-311.webp"
+    owner: "bsc-3"
+
+  - code: "SYS-311"
+    title: "Trusted Hardware, Confidential Computing & Attestation"
+    program: "bsc"
+    semester: 5
+    discipline: "SYS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Prometheus", "Silicon"]
+    prerequisites: ["SYS-211", "SYS-221", "SEC-221"]
+    path: "docs/bsc/year-3/sys-311.md"
+    image: "docs/assets/images/courses/sys-311.webp"
+    owner: "bsc-3"
+
+  - code: "SEC-311"
+    title: "Live Red/Blue/Purple Operations & Detection Engineering"
+    program: "bsc"
+    semester: 5
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-4-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Aegis Commons"]
+    prerequisites: ["SEC-211", "SYS-221"]
+    path: "docs/bsc/year-3/sec-311.md"
+    image: "docs/assets/images/courses/sec-311.webp"
+    owner: "bsc-3"
+
+  - code: "SEC-312"
+    title: "Digital Forensics, Incident Response & Threat Intelligence"
+    program: "bsc"
+    semester: 5
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-4-0"
+    ai_tier: "Tier 1"
+    labs: ["Aegis Commons", "Tartarus"]
+    prerequisites: ["SYS-211", "NET-121", "SEC-211"]
+    path: "docs/bsc/year-3/sec-312.md"
+    image: "docs/assets/images/courses/sec-312.webp"
+    owner: "bsc-3"
+
+  - code: "AIS-311"
+    title: "Agentic AI Security & Cyber Reasoning Systems (CRS)"
+    program: "bsc"
+    semester: 5
+    discipline: "AIS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus"]
+    prerequisites: ["AIS-221", "SEC-211", "PRG-211"]
+    path: "docs/bsc/year-3/ais-311.md"
+    image: "docs/assets/images/courses/ais-311.webp"
+    owner: "bsc-3"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 3, SEMESTER 6 (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "PRG-321"
+    title: "Verified Compilers, Sandboxing & WebAssembly Runtimes"
+    program: "bsc"
+    semester: 6
+    discipline: "PRG"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-121", "PRG-221", "SYS-211"]
+    path: "docs/bsc/year-3/prg-321.md"
+    image: "docs/assets/images/courses/prg-321.webp"
+    owner: "bsc-3"
+
+  - code: "SYS-321"
+    title: "Silicon Security, Side-Channels & CHERI Compartments"
+    program: "bsc"
+    semester: 6
+    discipline: "SYS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0"
+    labs: ["Silicon"]
+    prerequisites: ["SYS-111", "SYS-311", "SEC-221"]
+    path: "docs/bsc/year-3/sys-321.md"
+    image: "docs/assets/images/courses/sys-321.webp"
+    owner: "bsc-3"
+
+  - code: "SYS-322"
+    title: "Cyber-Physical Systems: OT/ICS, Mobility & Space Security"
+    program: "bsc"
+    semester: 6
+    discipline: "SYS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["OT/ICS", "RF & Orbital"]
+    prerequisites: ["NET-211", "SYS-211", "SYS-311"]
+    path: "docs/bsc/year-3/sys-322.md"
+    image: "docs/assets/images/courses/sys-322.webp"
+    owner: "bsc-3"
+
+  - code: "SEC-321"
+    title: "Software Supply Chain Security, Provenance & SLSA v1.2"
+    program: "bsc"
+    semester: 6
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-211", "SEC-221", "SEC-311"]
+    path: "docs/bsc/year-3/sec-321.md"
+    image: "docs/assets/images/courses/sec-321.webp"
+    owner: "bsc-3"
+
+  - code: "SEC-322"
+    title: "Privacy-Enhancing Technologies & High-Assurance Evaluation"
+    program: "bsc"
+    semester: 6
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Prometheus"]
+    prerequisites: ["MTH-221", "SEC-221", "GLP-221"]
+    path: "docs/bsc/year-3/sec-322.md"
+    image: "docs/assets/images/courses/sec-322.webp"
+    owner: "bsc-3"
+
+  - code: "GLP-321"
+    title: "Geopolitics, Dual-Use Controls & Epistemic Security"
+    program: "bsc"
+    semester: 6
+    discipline: "GLP"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["GLP-221", "SEC-312"]
+    path: "docs/bsc/year-3/glp-321.md"
+    image: "docs/assets/images/courses/glp-321.webp"
+    owner: "bsc-3"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 4, SEMESTER 7 (6 units, 30 ECTS: 6 Summer Forge II + 24)
+  # =========================================================================
+  - code: "FRG-351"
+    title: "Summer Forge II: Frontier Engineering / National-Lab Attachment"
+    program: "bsc"
+    semester: 7
+    discipline: "FRG"
+    ects: 6
+    us_ch: 3.0
+    contact: "0-24-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Foundry"]
+    prerequisites: ["GATE-III", "FRG-251"]
+    path: "docs/bsc/year-4/frg-351.md"
+    image: "docs/assets/images/courses/frg-351.webp"
+    owner: "bsc-4"
+
+  - code: "SEC-411"
+    title: "Sovereign & Enterprise Security Architecture"
+    program: "bsc"
+    semester: 7
+    discipline: "SEC"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Aegis Commons"]
+    prerequisites: ["SYS-221", "SEC-221", "SEC-321"]
+    path: "docs/bsc/year-4/sec-411.md"
+    image: "docs/assets/images/courses/sec-411.webp"
+    owner: "bsc-4"
+
+  - code: "AIS-411"
+    title: "Autonomous Defense, Guardrails & Multi-Agent Governance"
+    program: "bsc"
+    semester: 7
+    discipline: "AIS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Aegis Commons"]
+    prerequisites: ["AIS-311", "PRG-221", "SYS-311"]
+    path: "docs/bsc/year-4/ais-411.md"
+    image: "docs/assets/images/courses/ais-411.webp"
+    owner: "bsc-4"
+
+  - code: "GLP-411"
+    title: "Crisis Command, Cyber Litigation & Hague-Style Moot Court"
+    program: "bsc"
+    semester: 7
+    discipline: "GLP"
+    ects: 4
+    us_ch: 2.0
+    contact: "1-2-1"
+    ai_tier: "Tier 0"
+    labs: ["Moot Court"]
+    prerequisites: ["GLP-321", "SEC-312"]
+    path: "docs/bsc/year-4/glp-411.md"
+    image: "docs/assets/images/courses/glp-411.webp"
+    owner: "bsc-4"
+
+  - code: "ELC-4xx-A"
+    title: "Technical Concentration Elective Slot I"
+    program: "bsc"
+    semester: 7
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["GATE-III"]
+    path: "docs/bsc/year-4/elc-4xx-a.md"
+    image: "docs/assets/images/courses/elc-4xx-a.webp"
+    owner: "bsc-4"
+
+  - code: "FRG-412"
+    title: "Project Phoenix I: Threat Proof, Formal Spec & Architecture"
+    program: "bsc"
+    semester: 7
+    discipline: "PHX"
+    ects: 7
+    us_ch: 3.5
+    contact: "0-6-1"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Foundry", "Prometheus"]
+    prerequisites: ["GATE-III", "PRG-221", "SEC-321"]
+    path: "docs/bsc/year-4/frg-412.md"
+    image: "docs/assets/images/courses/frg-412.webp"
+    owner: "bsc-4"
+
+  # =========================================================================
+  # B.Sc. ASCE — YEAR 4, SEMESTER 8 (5 units, 30 ECTS)
+  # =========================================================================
+  - code: "SEC-421"
+    title: "Independent Adversarial Audit & Coordinated Disclosure"
+    program: "bsc"
+    semester: 8
+    discipline: "SEC"
+    ects: 4
+    us_ch: 2.0
+    contact: "1-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Foundry"]
+    prerequisites: ["SEC-311", "SEC-321", "GLP-411"]
+    path: "docs/bsc/year-4/sec-421.md"
+    image: "docs/assets/images/courses/sec-421.webp"
+    owner: "bsc-4"
+
+  - code: "SYS-421"
+    title: "Chaos Engineering, SRE & Cyber Resilience Operations"
+    program: "bsc"
+    semester: 8
+    discipline: "SYS"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Aegis Commons"]
+    prerequisites: ["SYS-221", "SYS-322", "SEC-411"]
+    path: "docs/bsc/year-4/sys-421.md"
+    image: "docs/assets/images/courses/sys-421.webp"
+    owner: "bsc-4"
+
+  - code: "GLP-421"
+    title: "Boardroom Governance, Cyber Liability & Capstone Ethics"
+    program: "bsc"
+    semester: 8
+    discipline: "GLP"
+    ects: 4
+    us_ch: 2.0
+    contact: "2-1-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["GLP-321", "GLP-411"]
+    path: "docs/bsc/year-4/glp-421.md"
+    image: "docs/assets/images/courses/glp-421.webp"
+    owner: "bsc-4"
+
+  - code: "ELC-4xx-B"
+    title: "Technical Concentration Elective Slot II"
+    program: "bsc"
+    semester: 8
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["GATE-III"]
+    path: "docs/bsc/year-4/elc-4xx-b.md"
+    image: "docs/assets/images/courses/elc-4xx-b.webp"
+    owner: "bsc-4"
+
+  - code: "FRG-421"
+    title: "Project Phoenix II: Production Hardening, Open Release & Defense"
+    program: "bsc"
+    semester: 8
+    discipline: "PHX"
+    ects: 14
+    us_ch: 7.0
+    contact: "0-12-2"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Foundry", "Prometheus", "Moot Court"]
+    prerequisites: ["FRG-412", "FRG-351"]
+    path: "docs/bsc/year-4/frg-421.md"
+    image: "docs/assets/images/courses/frg-421.webp"
+    owner: "bsc-4"
+
+  # =========================================================================
+  # B.Sc. QUALIFYING GATES (4 gates, 0 ECTS)
+  # =========================================================================
+  - code: "GATE-I"
+    title: "Qualifying Gate I: Bare-Metal, Algorithms & Proof Crucible"
+    program: "gate"
+    semester: 2
+    discipline: "GATE"
+    ects: 0
+    us_ch: 0.0
+    contact: "0-0-0"
+    ai_tier: "Tier 0"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["MTH-111", "MTH-112", "PRG-111", "SYS-111", "SEC-111", "GLP-111"]
+    corequisites: ["MTH-121", "STA-121", "PRG-121", "PRG-122", "NET-121", "GLP-122"]
+    path: "docs/bsc/gates/gate-1.md"
+    image: "docs/assets/images/institution/gate-1.webp"
+    owner: "bsc-1"
+
+  - code: "GATE-II"
+    title: "Qualifying Gate II: Integrated Build-Prove-Break-Litigate & 4+1 Honors Gate"
+    program: "gate"
+    semester: 4
+    discipline: "GATE"
+    ects: 0
+    us_ch: 0.0
+    contact: "0-0-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Tartarus", "Moot Court"]
+    prerequisites: ["GATE-I", "MTH-211", "STA-211", "PRG-211", "SYS-211", "NET-211", "SEC-211"]
+    corequisites: ["MTH-221", "PRG-221", "SYS-221", "SEC-221", "AIS-221", "GLP-221"]
+    path: "docs/bsc/gates/gate-2.md"
+    image: "docs/assets/images/institution/gate-2.webp"
+    owner: "bsc-2"
+
+  - code: "GATE-III"
+    title: "Qualifying Gate III: 48-Hour Full-Stack Tartarus Crisis Crucible"
+    program: "gate"
+    semester: 6
+    discipline: "GATE"
+    ects: 0
+    us_ch: 0.0
+    contact: "0-0-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Aegis Commons", "Moot Court"]
+    prerequisites: ["GATE-II", "FRG-251", "STA-311", "SYS-311", "SEC-311", "SEC-312", "AIS-311"]
+    corequisites: ["PRG-321", "SYS-321", "SYS-322", "SEC-321", "SEC-322", "GLP-321"]
+    path: "docs/bsc/gates/gate-3.md"
+    image: "docs/assets/images/institution/gate-3.webp"
+    owner: "bsc-3"
+
+  - code: "GATE-IV"
+    title: "Qualifying Gate IV: Project Phoenix Public Adversarial Defense & Sovereign Oath"
+    program: "gate"
+    semester: 8
+    discipline: "GATE"
+    ects: 0
+    us_ch: 0.0
+    contact: "0-0-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Foundry", "Moot Court"]
+    prerequisites: ["GATE-III", "FRG-412"]
+    corequisites: ["FRG-421", "SEC-421", "SYS-421", "GLP-421"]
+    path: "docs/bsc/gates/gate-4.md"
+    image: "docs/assets/images/institution/gate-4.webp"
+    owner: "bsc-4"
+
+  # =========================================================================
+  # B.Sc. TECHNICAL CONCENTRATION ELECTIVES (12 courses, 3 ECTS each)
+  # =========================================================================
+  - code: "ELC-401"
+    title: "Quantum Networking, QKD & Post-Quantum Embedded Constraints"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Silicon", "RF & Orbital"]
+    prerequisites: ["MTH-221", "SEC-221", "NET-211"]
+    path: "docs/bsc/electives/elc-401.md"
+    image: "docs/assets/images/courses/elc-401.webp"
+    owner: "electives"
+
+  - code: "ELC-402"
+    title: "Kernel & Hypervisor Vulnerability Research & Mitigation"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Foundry"]
+    prerequisites: ["SYS-211", "SEC-211", "PRG-321"]
+    path: "docs/bsc/electives/elc-402.md"
+    image: "docs/assets/images/courses/elc-402.webp"
+    owner: "electives"
+
+  - code: "ELC-403"
+    title: "Advanced Rust Formal Verification (Verus, Aeneas & Charon)"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["PRG-122", "PRG-221"]
+    path: "docs/bsc/electives/elc-403.md"
+    image: "docs/assets/images/courses/elc-403.webp"
+    owner: "electives"
+
+  - code: "ELC-404"
+    title: "GPU, TPU & AI-Accelerator Architecture Security"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Silicon"]
+    prerequisites: ["SYS-311", "SYS-321", "AIS-221"]
+    path: "docs/bsc/electives/elc-404.md"
+    image: "docs/assets/images/courses/elc-404.webp"
+    owner: "electives"
+
+  - code: "ELC-405"
+    title: "Smart-Contract, DeFi, MEV & Cryptoeconomic Security"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 1"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: ["SYS-221", "PRG-221", "SEC-221"]
+    path: "docs/bsc/electives/elc-405.md"
+    image: "docs/assets/images/courses/elc-405.webp"
+    owner: "electives"
+
+  - code: "ELC-406"
+    title: "Bio-Cybersecurity, Genomic Privacy & Medical Device Engineering"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["OT/ICS", "Prometheus"]
+    prerequisites: ["SYS-322", "SEC-322", "GLP-221"]
+    path: "docs/bsc/electives/elc-406.md"
+    image: "docs/assets/images/courses/elc-406.webp"
+    owner: "electives"
+
+  - code: "ELC-407"
+    title: "Maritime, Aviation & Rail Cyber-Physical Defense"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["OT/ICS", "RF & Orbital"]
+    prerequisites: ["NET-211", "SYS-322"]
+    path: "docs/bsc/electives/elc-407.md"
+    image: "docs/assets/images/courses/elc-407.webp"
+    owner: "electives"
+
+  - code: "ELC-408"
+    title: "Anonymity Networks, Mixnets & Anti-Censorship Systems"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Foundry"]
+    prerequisites: ["NET-121", "SEC-221", "SEC-322"]
+    path: "docs/bsc/electives/elc-408.md"
+    image: "docs/assets/images/courses/elc-408.webp"
+    owner: "electives"
+
+  - code: "ELC-409"
+    title: "Subsea Cables, ISP Core Defense & Anycast DDoS Engineering"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Aegis Commons"]
+    prerequisites: ["NET-121", "SYS-221", "SEC-311"]
+    path: "docs/bsc/electives/elc-409.md"
+    image: "docs/assets/images/courses/elc-409.webp"
+    owner: "electives"
+
+  - code: "ELC-410"
+    title: "Malware Research, Threat Actor Reversing & Emulation"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Aegis Commons"]
+    prerequisites: ["PRG-121", "SEC-211", "SEC-312"]
+    path: "docs/bsc/electives/elc-410.md"
+    image: "docs/assets/images/courses/elc-410.webp"
+    owner: "electives"
+
+  - code: "ELC-411"
+    title: "Usable Privacy, UX Engineering & Human-Subjects Research"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "1-1-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["STA-211", "SEC-322", "GLP-321"]
+    path: "docs/bsc/electives/elc-411.md"
+    image: "docs/assets/images/courses/elc-411.webp"
+    owner: "electives"
+
+  - code: "ELC-412"
+    title: "Open-Source Silicon Tape-Out Studio"
+    program: "elective"
+    semester: [7, 8]
+    discipline: "ELC"
+    ects: 3
+    us_ch: 1.5
+    contact: "0-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Silicon"]
+    prerequisites: ["SYS-111", "SYS-321"]
+    path: "docs/bsc/electives/elc-412.md"
+    image: "docs/assets/images/courses/elc-412.webp"
+    owner: "electives"
+
+  # =========================================================================
+  # OPTIONAL ABET EAC PHYSICS DUAL-TRACK (3 courses, +16 ECTS outside 240)
+  # =========================================================================
+  - code: "PHY-131"
+    title: "Calculus-Based Mechanics & Waves"
+    program: "eac"
+    semester: 1
+    discipline: "PHY"
+    ects: 6
+    us_ch: 3.0
+    contact: "3-2-1"
+    ai_tier: "Tier 0"
+    labs: ["Silicon"]
+    prerequisites: []
+    path: "docs/bsc/eac/phy-131.md"
+    image: "docs/assets/images/courses/phy-131.webp"
+    owner: "electives"
+
+  - code: "PHY-231"
+    title: "Electromagnetism & Circuits"
+    program: "eac"
+    semester: 3
+    discipline: "PHY"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-2-0"
+    ai_tier: "Tier 0"
+    labs: ["Silicon", "RF & Orbital"]
+    prerequisites: ["PHY-131", "MTH-112"]
+    path: "docs/bsc/eac/phy-231.md"
+    image: "docs/assets/images/courses/phy-231.webp"
+    owner: "electives"
+
+  - code: "PHY-331"
+    title: "Semiconductor & Photonics Lab"
+    program: "eac"
+    semester: 5
+    discipline: "PHY"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0"
+    labs: ["Silicon"]
+    prerequisites: ["PHY-231", "SYS-111"]
+    path: "docs/bsc/eac/phy-331.md"
+    image: "docs/assets/images/courses/phy-331.webp"
+    owner: "electives"
+
+  # =========================================================================
+  # M.Sc. FCAD — DIAGNOSTIC BRIDGE (0 ECTS, Pre-Term Sem 0)
+  # =========================================================================
+  - code: "CHU-500"
+    title: "Pre-Term Diagnostic Bridge"
+    program: "msc"
+    semester: 0
+    discipline: "MSC-BRIDGE"
+    ects: 0
+    us_ch: 0.0
+    contact: "0-20-0"
+    ai_tier: "Tier 0"
+    labs: ["Foundry", "Tartarus"]
+    prerequisites: []
+    path: "docs/msc/bridge/chu-500.md"
+    image: "docs/assets/images/courses/chu-500.webp"
+    owner: "msc-core"
+
+  # =========================================================================
+  # M.Sc. FCAD — UNIVERSAL CORE (4 units, 20 ECTS, Semester 1)
+  # =========================================================================
+  - code: "CHU-501"
+    title: "Frontier Threat Calculus & Geopolitics"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-CORE"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court", "Prometheus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/core/chu-501.md"
+    image: "docs/assets/images/courses/chu-501.webp"
+    owner: "msc-core"
+
+  - code: "CHU-502"
+    title: "Formal Assurance & Specification Science"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-CORE"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/core/chu-502.md"
+    image: "docs/assets/images/courses/chu-502.webp"
+    owner: "msc-core"
+
+  - code: "CHU-503"
+    title: "Autonomous Cyber Systems & Evaluation"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-CORE"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Tartarus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/core/chu-503.md"
+    image: "docs/assets/images/courses/chu-503.webp"
+    owner: "msc-core"
+
+  - code: "CHU-504"
+    title: "Research Methods, Ethics & Dual-Use Governance"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-CORE"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court", "Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/core/chu-504.md"
+    image: "docs/assets/images/courses/chu-504.webp"
+    owner: "msc-core"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK A: Autonomous AI Security & CRS (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6A1"
+    title: "Advanced Fuzzing & Symbolic Execution"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Tartarus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-a/chu-6a1.md"
+    image: "docs/assets/images/courses/chu-6a1.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6A2"
+    title: "Multi-Agent CRS Architecture"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Tartarus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-a/chu-6a2.md"
+    image: "docs/assets/images/courses/chu-6a2.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6A3"
+    title: "Runtime Policy & ACS/AgBOM Enforcement"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Aegis Commons"]
+    prerequisites: ["CHU-503", "CHU-6A2"]
+    path: "docs/msc/tracks/track-a/chu-6a3.md"
+    image: "docs/assets/images/courses/chu-6a3.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6A4"
+    title: "Benchmark Design & Anti-Contamination"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus"]
+    prerequisites: ["CHU-503", "CHU-504"]
+    path: "docs/msc/tracks/track-a/chu-6a4.md"
+    image: "docs/assets/images/courses/chu-6a4.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6A5"
+    title: "Mechanistic Interpretability for Attack Detection"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus"]
+    prerequisites: ["CHU-503", "CHU-6A2"]
+    path: "docs/msc/tracks/track-a/chu-6a5.md"
+    image: "docs/assets/images/courses/chu-6a5.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6A6"
+    title: "Autonomous Patch Verification"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-A"
+    track: "A"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Foundry"]
+    prerequisites: ["CHU-502", "CHU-6A1", "CHU-6A2"]
+    path: "docs/msc/tracks/track-a/chu-6a6.md"
+    image: "docs/assets/images/courses/chu-6a6.webp"
+    owner: "tracks-1"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK B: PQC & Privacy-Enhancing Tech (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6B1"
+    title: "Advanced Lattice & Code-Based Cryptography"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-1-1"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-b/chu-6b1.md"
+    image: "docs/assets/images/courses/chu-6b1.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6B2"
+    title: "Constant-Time Hardware/Software Cryptography"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Silicon"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-b/chu-6b2.md"
+    image: "docs/assets/images/courses/chu-6b2.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6B3"
+    title: "Threshold & MPC Protocols"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-502", "CHU-6B1"]
+    path: "docs/msc/tracks/track-b/chu-6b3.md"
+    image: "docs/assets/images/courses/chu-6b3.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6B4"
+    title: "Zero-Knowledge Proofs & Verifiable Compute"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "3-2-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Prometheus"]
+    prerequisites: ["CHU-502", "CHU-6B1"]
+    path: "docs/msc/tracks/track-b/chu-6b4.md"
+    image: "docs/assets/images/courses/chu-6b4.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6B5"
+    title: "Differential Privacy for LLMs"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus"]
+    prerequisites: ["CHU-503", "CHU-6B1"]
+    path: "docs/msc/tracks/track-b/chu-6b5.md"
+    image: "docs/assets/images/courses/chu-6b5.webp"
+    owner: "tracks-1"
+
+  - code: "CHU-6B6"
+    title: "Cryptographic Standardization & Migration Studies"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-B"
+    track: "B"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Moot Court"]
+    prerequisites: ["CHU-501", "CHU-6B1", "CHU-6B2"]
+    path: "docs/msc/tracks/track-b/chu-6b6.md"
+    image: "docs/assets/images/courses/chu-6b6.webp"
+    owner: "tracks-1"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK C: Silicon, CPS & Space Security (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6C1"
+    title: "Microarchitectural & Optical Fault Injection"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0"
+    labs: ["Silicon"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-c/chu-6c1.md"
+    image: "docs/assets/images/courses/chu-6c1.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6C2"
+    title: "CHERI/CHERIoT Pure-Capability OS Porting"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Silicon", "Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-c/chu-6c2.md"
+    image: "docs/assets/images/courses/chu-6c2.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6C3"
+    title: "Confidential GPU & Rack-Scale Architecture"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Silicon"]
+    prerequisites: ["CHU-503", "CHU-6C1"]
+    path: "docs/msc/tracks/track-c/chu-6c3.md"
+    image: "docs/assets/images/courses/chu-6c3.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6C4"
+    title: "Industrial Control & Energy Grid Security (IEC 62443)"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["OT/ICS"]
+    prerequisites: ["CHU-501", "CHU-6C2"]
+    path: "docs/msc/tracks/track-c/chu-6c4.md"
+    image: "docs/assets/images/courses/chu-6c4.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6C5"
+    title: "Automotive & Avionics Safety-Security Co-Design"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["OT/ICS", "Silicon"]
+    prerequisites: ["CHU-502", "CHU-6C2"]
+    path: "docs/msc/tracks/track-c/chu-6c5.md"
+    image: "docs/assets/images/courses/chu-6c5.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6C6"
+    title: "6G Non-Terrestrial & Orbital Networks"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-C"
+    track: "C"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["RF & Orbital"]
+    prerequisites: ["CHU-501", "CHU-6C1"]
+    path: "docs/msc/tracks/track-c/chu-6c6.md"
+    image: "docs/assets/images/courses/chu-6c6.webp"
+    owner: "tracks-2"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK D: Formal Verification, OS & Compilers (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6D1"
+    title: "Machine-Checked OS Verification (seL4)"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-d/chu-6d1.md"
+    image: "docs/assets/images/courses/chu-6d1.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6D2"
+    title: "RefinedRust 2, Verus & Lean 4 Backends"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-d/chu-6d2.md"
+    image: "docs/assets/images/courses/chu-6d2.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6D3"
+    title: "Hypervisor & TEE Model Checking"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry", "Prometheus"]
+    prerequisites: ["CHU-502", "CHU-6D1"]
+    path: "docs/msc/tracks/track-d/chu-6d3.md"
+    image: "docs/assets/images/courses/chu-6d3.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6D4"
+    title: "Verified Compilers & LLVM Soundness"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-502", "CHU-6D2"]
+    path: "docs/msc/tracks/track-d/chu-6d4.md"
+    image: "docs/assets/images/courses/chu-6d4.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6D5"
+    title: "Agentic Proof Generation"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Foundry", "Prometheus"]
+    prerequisites: ["CHU-502", "CHU-503", "CHU-6D2"]
+    path: "docs/msc/tracks/track-d/chu-6d5.md"
+    image: "docs/assets/images/courses/chu-6d5.webp"
+    owner: "tracks-2"
+
+  - code: "CHU-6D6"
+    title: "Rocq 9.3 Metaprogramming"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-D"
+    track: "D"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-502", "CHU-6D1"]
+    path: "docs/msc/tracks/track-d/chu-6d6.md"
+    image: "docs/assets/images/courses/chu-6d6.webp"
+    owner: "tracks-2"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK E: Offensive Research, CTI & Supply Chain (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6E1"
+    title: "Kernel, Browser & Baseband Vulnerability Research"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-e/chu-6e1.md"
+    image: "docs/assets/images/courses/chu-6e1.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6E2"
+    title: "Zero-Day Triage & Automated PoV Validation"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Prometheus"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-e/chu-6e2.md"
+    image: "docs/assets/images/courses/chu-6e2.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6E3"
+    title: "Firmware Reverse Engineering"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Silicon"]
+    prerequisites: ["CHU-504", "CHU-6E1"]
+    path: "docs/msc/tracks/track-e/chu-6e3.md"
+    image: "docs/assets/images/courses/chu-6e3.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6E4"
+    title: "State-Actor CTI & Campaign Attribution"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Aegis Commons", "Moot Court"]
+    prerequisites: ["CHU-501", "CHU-504"]
+    path: "docs/msc/tracks/track-e/chu-6e4.md"
+    image: "docs/assets/images/courses/chu-6e4.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6E5"
+    title: "SLSA v1.2 Ecosystem Hardening"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-3-0"
+    ai_tier: "Tier 1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-502", "CHU-6E2"]
+    path: "docs/msc/tracks/track-e/chu-6e5.md"
+    image: "docs/assets/images/courses/chu-6e5.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6E6"
+    title: "Dual-Use & Responsible Disclosure Architecture"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-E"
+    track: "E"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["CHU-504", "CHU-6E1", "CHU-6E2"]
+    path: "docs/msc/tracks/track-e/chu-6e6.md"
+    image: "docs/assets/images/courses/chu-6e6.webp"
+    owner: "tracks-3"
+
+  # =========================================================================
+  # M.Sc. FCAD — TRACK F: Cyber Resilience, Law, Governance & Crisis (6 units, 30 ECTS)
+  # =========================================================================
+  - code: "CHU-6F1"
+    title: "Comparative Cyber Law"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-f/chu-6f1.md"
+    image: "docs/assets/images/courses/chu-6f1.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6F2"
+    title: "International Cyber Diplomacy & Sanctions"
+    program: "msc"
+    semester: 1
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["CHU-500"]
+    path: "docs/msc/tracks/track-f/chu-6f2.md"
+    image: "docs/assets/images/courses/chu-6f2.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6F3"
+    title: "Cyber Insurance & Supply-Chain Shocks"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Moot Court"]
+    prerequisites: ["CHU-501", "CHU-6F1"]
+    path: "docs/msc/tracks/track-f/chu-6f3.md"
+    image: "docs/assets/images/courses/chu-6f3.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6F4"
+    title: "Epistemic Warfare & C2PA Provenance"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Moot Court"]
+    prerequisites: ["CHU-501", "CHU-503"]
+    path: "docs/msc/tracks/track-f/chu-6f4.md"
+    image: "docs/assets/images/courses/chu-6f4.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6F5"
+    title: "Crisis Communication & Director Liability"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 0"
+    labs: ["Moot Court", "Aegis Commons"]
+    prerequisites: ["CHU-504", "CHU-6F1", "CHU-6F2"]
+    path: "docs/msc/tracks/track-f/chu-6f5.md"
+    image: "docs/assets/images/courses/chu-6f5.webp"
+    owner: "tracks-3"
+
+  - code: "CHU-6F6"
+    title: "AI Compliance Audit of High-Risk Systems"
+    program: "msc"
+    semester: 2
+    discipline: "MSC-F"
+    track: "F"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-2-1"
+    ai_tier: "Tier 1"
+    labs: ["Moot Court", "Prometheus"]
+    prerequisites: ["CHU-503", "CHU-504", "CHU-6F1"]
+    path: "docs/msc/tracks/track-f/chu-6f6.md"
+    image: "docs/assets/images/courses/chu-6f6.webp"
+    owner: "tracks-3"
+
+  # =========================================================================
+  # M.Sc. FCAD — CROSS-TRACK SEMINARS (6 units, 5 ECTS each, S2/S3)
+  # =========================================================================
+  - code: "CHU-6S1"
+    title: "Paper Replication & Artifact Evaluation"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 1"
+    labs: ["Foundry", "Prometheus"]
+    prerequisites: ["CHU-504"]
+    path: "docs/msc/seminars/chu-6s1.md"
+    image: "docs/assets/images/courses/chu-6s1.webp"
+    owner: "msc-core"
+
+  - code: "CHU-6S2"
+    title: "Security Economics & Mechanism Design"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "2-1-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["CHU-501"]
+    path: "docs/msc/seminars/chu-6s2.md"
+    image: "docs/assets/images/courses/chu-6s2.webp"
+    owner: "msc-core"
+
+  - code: "CHU-6S3"
+    title: "Usable Security & Human Factors Research"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Moot Court"]
+    prerequisites: ["CHU-504"]
+    path: "docs/msc/seminars/chu-6s3.md"
+    image: "docs/assets/images/courses/chu-6s3.webp"
+    owner: "msc-core"
+
+  - code: "CHU-6S4"
+    title: "AI Governance & Frontier Evals"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 1"
+    labs: ["Prometheus", "Moot Court"]
+    prerequisites: ["CHU-503", "CHU-504"]
+    path: "docs/msc/seminars/chu-6s4.md"
+    image: "docs/assets/images/courses/chu-6s4.webp"
+    owner: "msc-core"
+
+  - code: "CHU-6S5"
+    title: "Systems Security Reading Group"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Tartarus", "Foundry"]
+    prerequisites: ["CHU-502"]
+    path: "docs/msc/seminars/chu-6s5.md"
+    image: "docs/assets/images/courses/chu-6s5.webp"
+    owner: "msc-core"
+
+  - code: "CHU-6S6"
+    title: "Cryptographic Standardization Practicum"
+    program: "msc"
+    semester: [2, 3]
+    discipline: "MSC-SEM"
+    ects: 5
+    us_ch: 2.5
+    contact: "1-2-2"
+    ai_tier: "Tier 0/1"
+    labs: ["Foundry"]
+    prerequisites: ["CHU-502"]
+    path: "docs/msc/seminars/chu-6s6.md"
+    image: "docs/assets/images/courses/chu-6s6.webp"
+    owner: "msc-core"
+
+  # =========================================================================
+  # M.Sc. FCAD — CAPSTONE (Residency 20 ECTS + Thesis 30 ECTS)
+  # =========================================================================
+  - code: "CHU-701"
+    title: "Graduate Residency / Lab Rotation"
+    program: "msc"
+    semester: 3
+    discipline: "MSC-CAP"
+    ects: 20
+    us_ch: 10.0
+    contact: "0-35-1"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Prometheus", "Foundry", "Aegis Commons"]
+    prerequisites: ["CHU-501", "CHU-502", "CHU-503", "CHU-504"]
+    path: "docs/msc/capstone/chu-701.md"
+    image: "docs/assets/images/courses/chu-701.webp"
+    owner: "msc-core"
+
+  - code: "CHU-702"
+    title: "M.Sc. Thesis / Landmark Artifact & Defense"
+    program: "msc"
+    semester: 4
+    discipline: "MSC-CAP"
+    ects: 30
+    us_ch: 15.0
+    contact: "0-38-2"
+    ai_tier: "Tier 1"
+    labs: ["Tartarus", "Prometheus", "Foundry", "Moot Court"]
+    prerequisites: ["CHU-701"]
+    path: "docs/msc/capstone/chu-702.md"
+    image: "docs/assets/images/courses/chu-702.webp"
+    owner: "msc-core"

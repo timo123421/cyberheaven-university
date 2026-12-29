@@ -1,0 +1,384 @@
+{
+  "code": "ELC-404",
+  "title": "GPU, TPU & AI-Accelerator Architecture Security",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/electives/elc-404/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "The LeftoverLocals disclosure (CVE-2023-4969, January 2024) showed that on several GPU families a kernel could read data left behind by a previous kernel. Which accelerator memory region was not cleared between kernel launches, and why does that matter for LLM inference?",
+      "options": [
+        "Global HBM weights were cleared between launches, but the instruction cache was not, so only a victim's code could leak to the listener kernel running on the same compute unit",
+        "The PCIe BAR window stayed mapped, so only the host driver could read VRAM, which does not expose another tenant's activations",
+        "On-chip local (workgroup) memory was not zeroed between kernels, so a co-resident process could recover another tenant's inference activations",
+        "The L2 cache tag array was left uninitialised, so only cache-line addresses leaked and no data values could be reconstructed at all"
+      ],
+      "answer": 2,
+      "explanation": "LeftoverLocals exploited uninitialised local memory: a listener kernel simply dumped the local memory contents that a victim kernel (for example an LLM matrix multiply) had left behind, recovering model output tokens without any privileged access."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "GPUHammer (USENIX Security 2025) demonstrated Rowhammer bit flips on a GDDR6 workstation GPU. Which practical defender action reduced the exposure, and what was its main cost?",
+      "options": [
+        "Enabling system-level ECC on the GPU memory, trading some capacity and throughput for correction or detection of induced single-bit flips",
+        "Disabling CUDA streams on the host, trading all parallelism so that the hammering access pattern can no longer be issued concurrently",
+        "Replacing FP16 with FP8 everywhere, trading retraining effort for weights that no longer contain flippable exponent bits in memory",
+        "Pinning all tenants to the same streaming multiprocessor, trading higher latency for the elimination of row activations across tenants entirely"
+      ],
+      "answer": 0,
+      "explanation": "Enabling ECC lets the memory controller correct or detect the single-bit flips that the hammering pattern induces, trading a slice of capacity and bandwidth for integrity of model weights. It is a mitigation, not a proof of immunity, because multi-bit flips can still occur."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In NVIDIA Hopper confidential-computing (CC) mode, why must data crossing the PCIe link between a confidential VM and the GPU pass through encrypted bounce buffers?",
+      "options": [
+        "Because PCIe lanes cannot carry more than 64 bytes per transfer, so large tensors must be split and re-encrypted by the CPU kernel before every launch",
+        "Because the GPU has no DMA engine and needs the CPU to copy every byte through the confidential VM's private memory pages",
+        "Because bounce buffers make the GPU run at a lower clock to save power, which hides timing differences from the hypervisor in CC mode",
+        "The hypervisor and PCIe fabric are untrusted, so payloads are AES-GCM encrypted in shared memory and decrypted only inside the CPU TEE and GPU"
+      ],
+      "answer": 3,
+      "explanation": "The confidential VM cannot let the untrusted host read plaintext DMA buffers, so data is encrypted into shared bounce buffers and decrypted only on the trusted endpoints; this is the main source of the measurable CC-mode transfer overhead."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which statement correctly distinguishes hardware partitioning (such as NVIDIA MIG) from software time-slicing of a single GPU between tenants?",
+      "options": [
+        "Time-slicing gives each tenant dedicated SMs, caches and memory controllers, while MIG shares all of them between instances",
+        "MIG gives each instance its own SMs, L2 slices and memory channels, so isolation is stronger than time-slicing, which shares caches and bandwidth",
+        "Both provide identical isolation and differ only in licence price, because the hardware scheduler treats them the same at run time",
+        "MIG disables ECC so that instances cannot interfere with each other through correctable-error reporting, while time-slicing keeps ECC enabled"
+      ],
+      "answer": 1,
+      "explanation": "MIG carves the GPU into hardware instances with their own compute slices and memory path, reducing contention side channels and noisy-neighbour effects. Time-sliced sharing leaves caches and bandwidth as shared, observable resources."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A relying party wants to release a model-decryption key only to a genuine confidential GPU workload. Which attestation evidence set is the minimum sensible policy?",
+      "options": [
+        "A CPU TEE quote and a GPU attestation report bound to a fresh nonce, firmware measurements matching signed references, CC mode on and debug off",
+        "The GPU serial number printed on the board, checked against the cloud provider's asset inventory before the key is released",
+        "A TLS certificate issued by any public certificate authority to the host name of the machine that runs the inference server",
+        "The cloud provider's written assurance that the host is hardened and patched, together with a recent audit attestation letter signed by the provider's compliance team"
+      ],
+      "answer": 0,
+      "explanation": "Key release must depend on cryptographic evidence of the whole chain: the CPU TEE, the GPU identity and firmware measurements compared with signed reference manifests, the CC and debug state, and a fresh nonce to prevent replay of an old quote."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why can data-dependent branching inside a SIMT warp create a side channel in a multi-tenant GPU, and what is the secure-coding countermeasure?",
+      "options": [
+        "Divergent paths cause no timing difference because all 32 lanes always finish together regardless of the predicate values",
+        "Divergence only affects compile time and never run time, so secret-dependent branches in kernels are safe on shared GPUs",
+        "Divergent lanes are serialised, so run time and power depend on secret-derived predicates; use predicated, branch-free kernels",
+        "Divergence encrypts register contents automatically, so no countermeasure is needed when kernels branch on secrets in a multi-tenant device"
+      ],
+      "answer": 2,
+      "explanation": "The hardware executes each divergent path in turn with the other lanes masked off, so total execution time and activity depend on how many lanes take each side. Selecting with predicates or arithmetic masks removes the secret-dependent control flow."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A weight-stationary systolic array (as in the original TPU matrix unit) executes a fixed schedule of multiply-accumulate steps. What is the security consequence of this regularity?",
+      "options": [
+        "It makes the array immune to power analysis because all weights are public, so no data-dependent switching activity remains",
+        "It forces every model to be stored in plaintext in on-chip SRAM, because the dataflow cannot tolerate a decryption stage between memory and the multiplier grid",
+        "It prevents the use of attestation because the dataflow is fixed and cannot include a measured boot step",
+        "Control flow and latency are largely input-independent, helping timing-channel resistance, but zero-skipping or clock gating reintroduces leakage"
+      ],
+      "answer": 3,
+      "explanation": "A fixed dataflow gives constant latency per tile, which is attractive for constant-time behaviour. Optimisations that skip zero operands or gate clocks reintroduce data-dependent timing and power, so they must be reviewed as potential channels."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Hyperscale operators have reported silent data corruption (SDC) from defective compute cores that produce wrong results without raising any error. Which control best detects it in accelerator fleets?",
+      "options": [
+        "Trusting the vendor's burn-in test once at purchase",
+        "Periodic known-answer self-tests and redundant execution or checksum comparison of critical tensors, with quarantine of failing devices",
+        "Raising the GPU clock to outrun the defect",
+        "Disabling logging so the faults are not recorded"
+      ],
+      "answer": 1,
+      "explanation": "SDC does not trap, so detection needs active checks: deterministic known-answer tests, cross-device or repeated computation, algorithm-based checksums, and a quarantine workflow that removes suspect devices before they corrupt training or inference."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is on-die HBM or DRAM ECC alone not a complete answer to fault-injection attacks such as Rowhammer on accelerator memory?",
+      "options": [
+        "ECC corrects only some flip patterns; a carefully shaped multi-bit flip can pass undetected or be miscorrected, so layered defences (refresh policy, isolation, integrity checks of weights) are still required",
+        "ECC is illegal to enable in data centres",
+        "ECC makes memory slower than disk, so it is never deployed",
+        "ECC encrypts the data, which stops hammering"
+      ],
+      "answer": 0,
+      "explanation": "Single-error-correcting codes do not guarantee protection against flips that exceed their correction capability, and they do not authenticate content. Defence in depth adds integrity digests of weight shards and scheduled re-verification."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the EU AI Act, what is the training-compute threshold above which a general-purpose AI model is presumed to have high-impact capabilities and systemic risk?",
+      "options": [
+        "10^15 floating-point operations",
+        "10^20 floating-point operations",
+        "10^25 floating-point operations",
+        "10^30 floating-point operations"
+      ],
+      "answer": 2,
+      "explanation": "Article 51 presumes systemic risk for a general-purpose model trained with more than 10^25 floating-point operations, which triggers additional evaluation, incident-reporting and cybersecurity duties for the provider."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which threat model is the primary design target of GPU confidential computing for a tenant who rents an accelerator from a public cloud?",
+        "options": [
+          "A remote attacker exploiting a web application defect inside the tenant's own container to read files and environment variables in that container",
+          "A malicious or compromised host operator, hypervisor or co-tenant trying to read model weights or prompts while they are in use",
+          "A user mistyping a password on the tenant dashboard, which exposes the session token to the load balancer of the provider",
+          "A power outage in the data centre that interrupts a training run and forces the scheduler to reload weights from storage"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why is it unsafe to release a model-decryption key after verifying only that a GPU quote has a valid vendor signature, without checking a verifier-chosen nonce?",
+        "options": [
+          "Vendor signatures are never valid on GPUs, so the quote has to be re-signed by the cloud provider's key management service",
+          "A valid signature proves nothing about the vendor, because any party can generate a key pair that mimics the vendor root certificate",
+          "A genuine quote captured earlier can be replayed, so freshness and binding to the session key are required",
+          "Nonces make quotes shorter, which weakens the signature scheme and lets an attacker forge measurements with fewer attempts than expected"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A kernel running in one container on a shared GPU is able to dump leftover contents of another container's workgroup-local memory. Which mitigation belongs to the driver or runtime layer?",
+        "options": [
+          "Compressing all model weights with gzip so that the leftover memory contains fewer sensitive bytes after each kernel launch finishes",
+          "Lowering the display refresh rate of the host so that fewer frames are rendered while the inference kernels execute on the device",
+          "Enabling Secure Boot on the tenant laptop so that only signed container images can be submitted to the shared accelerator pool",
+          "Zeroing local memory and registers at context-switch or kernel-launch boundaries between mutually untrusting tenants"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which research direction showed that hardware performance counters and graphics APIs on commodity GPUs can be abused as cross-process side channels (Naghibijouybari et al., CCS 2018)?",
+        "options": [
+          "Contention on shared GPU caches and memory can be measured by a co-resident spy to infer a victim's rendering or compute activity",
+          "Quantum key distribution over PCIe lanes, which lets a co-tenant measure the photon polarization of another tenant's DMA transfers directly",
+          "Reverse engineering of DRAM refresh intervals using an electron microscope pointed at the exposed package of the memory module",
+          "Brute-force recovery of AES keys stored in the GPU boot ROM by repeatedly power cycling the board under different temperatures"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In a multi-tenant inference service, which design best limits the damage of a successful model-extraction query campaign carried out through the public API?",
+        "options": [
+          "Return full logit vectors with ten decimal places to every anonymous caller so that clients can calibrate their own confidence",
+          "Disable authentication so that individual queries cannot be linked to an account and no per-user profile of extraction exists",
+          "Authenticated per-tenant quotas, output rounding, query-pattern anomaly detection and watermarked outputs",
+          "Publish the weights under a permissive licence so there is nothing left to steal and no value in running extraction campaigns"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which firmware-supply-chain control most directly addresses a malicious GPU VBIOS or microcontroller image installed on a rented host?",
+        "options": [
+          "Measured, signed firmware with attestation against signed reference manifests, rejecting unknown or revoked versions",
+          "Printing the expected firmware version number on the invoice so that the tenant can compare it with what the host reports",
+          "Restarting the host every week so that any malicious image held in volatile memory is flushed and replaced by a clean copy",
+          "Using a longer PCIe cable between the accelerator and the baseboard so that electromagnetic interference with the firmware chip is reduced"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "The original Google TPU paper (Jouppi et al., ISCA 2017) used a systolic matrix unit with 8-bit multipliers. From a security-engineering viewpoint, what does quantisation to INT8 change about model theft and fault attacks?",
+        "options": [
+          "It encrypts the weights, so a stolen memory image no longer reveals the model even when the decryption key is kept on the same device and attestation is not used",
+          "It removes the need for any integrity protection, because 8-bit integer arithmetic cannot represent a corrupted weight value at all",
+          "It makes timing attacks impossible, since integer multipliers always complete in a single cycle for every operand pair",
+          "Fewer bits mean a single flip can shift a quantised value a lot, and distillation is unaffected, so integrity checks and query controls remain needed"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which technique lets an auditor check that the weights loaded into an enclave match the approved model without transferring the whole model to the auditor?",
+        "options": [
+          "Comparing file names of the shards on disk with the names listed in the model card published by the provider of the weights",
+          "A Merkle tree over weight shards, with its root in the attested configuration, verified as shards are decrypted",
+          "Counting the number of parameters in each shard and comparing the total with the figure printed in the vendor's data sheet",
+          "Reading the GPU fan speed and power draw during loading, because a modified model changes the thermal profile of the device"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "An accelerator exposes a DMA engine to a guest VM. Which platform feature prevents the device from reading host or neighbouring-guest memory outside its assigned mappings?",
+        "options": [
+          "The monitor's brightness setting, which the hypervisor controls through the display driver of the guest virtual machine",
+          "An IOMMU configured with per-device translation tables and restricted address-translation services",
+          "A larger swap file on the host so that DMA transfers from the device are staged in pages that the guest cannot reach",
+          "Disabling IPv6 on the management network, which prevents the accelerator from forwarding DMA requests to neighbouring guests"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which statement about ML accelerator power and electromagnetic side channels is the most accurate?",
+        "options": [
+          "They exist only for CPUs and never for accelerators, because accelerator power draw is dominated by memory rather than compute",
+          "They can reveal architecture or input-dependent activity, so use noise injection, constant-activity scheduling and shielding, checked with leakage tests",
+          "They are fully removed by installing antivirus software on the host operating system that drives the accelerator device",
+          "They apply only to analogue radios, since digital accelerators switch too quickly for any current measurement to resolve them from the supply rail or from the package surface"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the main security reason to run attestation of the CPU TEE and the GPU together rather than the GPU alone?",
+        "options": [
+          "The CPU TEE ends the encrypted channel and holds the keys, so GPU evidence needs a genuine, session-bound endpoint",
+          "Two attestations double the effective model accuracy, because redundant evidence lets the verifier average out measurement noise in each report",
+          "The GPU cannot be attested at all, so the policy has to rely on the CPU quote and on the cloud provider's description of the board",
+          "It is required to enable the confidential-computing mode of the driver, which refuses to start unless two independent quotes are presented"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which of the following is a defensible response when a fleet scrubber detects repeated uncorrectable memory errors on one accelerator?",
+        "options": [
+          "Ignore it because the job finished successfully and the output checksums matched the expected values on the other nodes",
+          "Delete the logs to avoid triggering the fleet alarm that would stop other jobs on the same rack",
+          "Increase the supply voltage manually so that the marginal memory cells stop producing uncorrectable errors",
+          "Drain and quarantine the device, re-run affected work from a verified checkpoint and open a vendor RMA"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "For EU AI Act obligations on cybersecurity of general-purpose AI models with systemic risk, which operational record best supports the duty to report serious incidents?",
+        "options": [
+          "A tamper-evident incident log with timestamps, affected model versions, detection evidence and corrective measures",
+          "A single screenshot of the monitoring dashboard kept on an analyst's laptop together with a chat transcript",
+          "A verbal summary delivered at the next team meeting, noted by the manager in an informal calendar entry after the review",
+          "A blank incident form pre-signed by the provider's compliance officer and filed before any incident occurs"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why do structured-sparsity accelerators that skip zero operands deserve a specific side-channel review?",
+        "options": [
+          "Skipping zeros always makes execution slower, because the control logic needs extra cycles to test each operand before it is multiplied",
+          "Skipping zeros doubles the key length of the model encryption, since sparse tensors need padded storage",
+          "The number of skipped operations depends on data values, so latency and power can expose sparsity patterns",
+          "Zeros cannot be represented in FP16, so skipped operands must be handled by a separate software path"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A team must choose between running confidential inference on a CC-capable GPU and encrypting only the weights at rest. What is the key difference in protection?",
+        "options": [
+          "At-rest encryption protects data in use against a hostile host",
+          "There is no difference because both use AES",
+          "CC-mode protects weights and activations while loaded and executing, whereas at-rest encryption alone leaves plaintext exposed in memory once the model is decrypted for use",
+          "Confidential computing only protects against power failures"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A cloud instance with eight H100 GPUs (AWS p5.48xlarge) costs USD 55.04 per hour on demand. An equivalent owned eight-GPU HGX H100 server costs USD 285,000 in pure capital expenditure (ignore power, hosting, staff and resale value). Compute the break-even number of days of continuous 24-hour use, computed as 285000 / (55.04 x 24), rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using the same on-demand price of USD 55.04 per hour, compute the exact annual cost in US dollars of running the instance 24 hours a day for 365 days (8,760 hours), rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A kernel launches 1,000 threads on a GPU whose SIMT warp has exactly 32 lanes. Compute the minimum number of warps needed, computed as the ceiling of 1000 / 32. Enter a whole number of warps."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A language model has 7 x 10^9 parameters stored in FP16 (2 bytes per parameter). Compute the weight storage in decimal gigabytes (1 GB = 10^9 bytes). Enter the value in GB."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A TPU-style systolic matrix unit is a 128 x 128 grid with one multiply-accumulate (MAC) cell per grid position. Compute the total number of MAC cells. Enter a whole number."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Attested Confidential AI Inference & Multi-Tenant Isolation Bench",
+    "brief": "Engineer a sovereign confidential model-serving stack inside the isolated Tartarus and HeavenForge environment that protects proprietary weights and tenant prompts against both a compromised host and a co-resident tenant. Build a dual-root attestation and key-release service that verifies a CPU trusted-execution quote together with GPU firmware measurements, confidential-computing mode, debug state and a fresh nonce before releasing wrapped keys, and a hardened inference runtime that decrypts Merkle-verified weight shards directly into protected memory and zeroizes buffers between sessions. Prove the freshness and binding properties of the attestation protocol, derive the quantisation and bandwidth budgets that govern the design, and show that your isolation policy bounds what a co-tenant can observe. Break your own design with synthetic, lab-contained tests: a replayed stale quote, a modified shard that must fail its Merkle check, a leftover-memory listener kernel, a timing probe of a data-dependent branch, and a fault-injection run that flips weight bits. Defend with mitigation for every finding: constant-control-flow kernels, mandatory buffer zeroing, integrity re-verification, ECC and quarantine policy, and rate-limited outputs against extraction. Litigate by writing a compliance brief that maps your controls to the EU AI Act systemic-risk cybersecurity duties and to export-control screening of accelerator hardware.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/gpu_attest/",
+      "src/inference_runtime/",
+      "tests/test_isolation_and_faults.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: dual-root attestation and key release, Merkle-verified confidential inference runtime",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: freshness and binding argument plus quantisation and bandwidth budget derivations",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible stale-quote, tampered-shard, leftover-memory, timing and fault tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: constant-control-flow kernels, zeroization, ECC and quarantine, extraction rate limits",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU AI Act systemic-risk duties and export-control screening memo",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6C1",
+  "title": "Microarchitectural & Optical Fault Injection",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../msc/tracks/track-c/chu-6c1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In CMOS digital circuits governed by the static timing inequality \\(T_{\\text{clk}} \\ge t_{\\text{cq}} + t_{\\text{comb}} + t_{\\text{setup}} - t_{\\text{skew}}\\), how does a brief supply-voltage (\\(V_{DD}\\)) droop induce a deterministic logic fault?",
+      "options": [
+        "Combinational delay \\(t_{\\text{comb}}\\) rises, making critical paths miss flip-flop setup time",
+        "Flip-flop clock-to-Q delay \\(t_{\\text{cq}}\\) collapses to zero, forcing short paths to violate hold time first",
+        "Supply droop reverses clock skew \\(t_{\\text{skew}}\\) inside the PLL tree while leaving gate delays fixed",
+        "Drooping \\(V_{DD}\\) lowers transistor threshold voltage, accelerating \\(t_{\\text{comb}}\\) on critical paths"
+      ],
+      "answer": 0,
+      "explanation": "Because CMOS switching delay scales inversely with effective overdrive voltage (\\(t_{\\text{comb}} \\propto C_L V_{DD}/(V_{DD}-V_{th})^2\\)), a brief \\(V_{DD}\\) droop slows combinational propagation so critical paths arrive after the setup deadline and latch stale or corrupted bits."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why can a 1064 nm near-infrared (NIR) laser perform backside optical fault injection through a flip-chip silicon substrate without removing upper metal interconnect layers, whereas a 532 nm green laser cannot?",
+      "options": [
+        "Visible 532 nm photons lack enough energy to generate electron-hole pairs in silicon at room temperature without doping",
+        "Upper copper interconnect layers transmit 1064 nm light from the frontside while reflecting 532 nm pulses completely",
+        "Bulk silicon is opaque to wavelengths above 800 nm and becomes optically transparent only in the green visible spectrum",
+        "1064 nm photons sit near silicon's 1.12 eV bandgap cutoff, penetrating the backside substrate to active junctions"
+      ],
+      "answer": 3,
+      "explanation": "Room-temperature silicon has an indirect bandgap of about \\(1.12\\text{ eV}\\) (cutoff near \\(1107\\text{ nm}\\)). Visible \\(532\\text{ nm}\\) light is absorbed within a few microns of the surface, whereas \\(1064\\text{ nm}\\) NIR penetrates hundreds of microns through the backside bulk substrate to reach active depletion regions."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In van Woudenberg and O'Flynn's five-tier hardware attack taxonomy, which category classifies chemical decapsulation exposing bond wires and CMOS dies for backside laser fault injection or focused ion beam (FIB) circuit edits?",
+      "options": [
+        "Chip-invasive attacks",
+        "Software attacks on hardware",
+        "Noninvasive physical attacks",
+        "PCB-level attacks"
+      ],
+      "answer": 0,
+      "explanation": "Chip-invasive (and semi-invasive) attacks physically modify or open the IC package to access the bare silicon die directly, distinguishing them from noninvasive side-channel or external voltage/EM glitching."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does writing a naive redundant C check such as `if (auth == 1 && auth == 1)` fail to provide reliable double-glitch fault resistance when compiled at `-O2`?",
+      "options": [
+        "Duplicated integer comparisons violate strict aliasing in C11, forcing GCC to trap before emitting branches",
+        "Compiler CSE collapses duplicate non-volatile reads into one branch instruction at `-O2`",
+        "The CPU branch predictor skips any second comparison targeting the same register within two clock cycles",
+        "LLVM automatically transforms redundant `&&` checks into constant-time conditional-move instructions"
+      ],
+      "answer": 1,
+      "explanation": "Under the C abstract machine without hardware fault semantics, reading `auth` twice without volatile semantics or opaque compiler barriers is provably redundant, so LLVM/GCC optimizes both checks into one single branch vulnerable to a single instruction skip."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What key engineering advantage motivates Intel's production-scale digital Tunable Replica Circuit (TRC) inside CSME/PCH over deploying separate analog voltage, clock, and temperature fault detectors?",
+      "options": [
+        "Digital TRCs eliminate per-die HVM calibration completely because CMOS process variation cancels out at scale",
+        "They detect voltage, clock, and thermal timing faults jointly in compact, node-portable digital logic",
+        "Digital TRCs operate purely in CSME firmware with zero silicon area overhead and detect speculative leaks too",
+        "Digital TRCs isolate analog power rails physically so supply droops can never propagate into clocked logic"
+      ],
+      "answer": 1,
+      "explanation": "Voltage droop, fast-clock glitches, and thermal shifts all manifest as CMOS timing-margin violations. A digital TRC detects all three modalities simultaneously in compact, process-portable digital logic calibrated per die via HVM fuse delay codes."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "During High-Volume Manufacturing (HVM) calibration of a digital Tunable Replica Circuit (TRC), what failure mode occurs if the per-die delay guardband is set too generously (too loose)?",
+      "options": [
+        "Benign heavy-load voltage droops trigger excessive false-positive field resets across nominal operation",
+        "The per-die HVM fuse delay code overflows and locks the TRC margin register permanently at zero slack",
+        "Exploitable glitch windows slip past undetected (false-negative \"red X\" bands)",
+        "The replica delay chain oscillates uncontrollably, doubling the effective core clock frequency"
+      ],
+      "answer": 2,
+      "explanation": "An overly tight guardband causes field false positives under normal workload droop, whereas an overly loose guardband creates false negatives where an adversary's voltage or clock glitch corrupts functional logic before tripping the TRC canary."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does a Hertzbleed-class microarchitectural attack extract secret bits from a cryptographic implementation that has zero secret-dependent branches and zero secret-dependent memory addresses?",
+      "options": [
+        "By exploiting cache-line eviction timing from speculative branch mispredictions on shared L1I caches",
+        "By measuring DDR memory-controller row-buffer conflicts caused by secret-dependent array indexing loops",
+        "By exploiting power-capped DVFS, which turns data-dependent switching power into measurable remote execution-time shifts",
+        "By monitoring unprivileged performance counters that directly log Hamming weights of AES round subkeys"
+      ],
+      "answer": 2,
+      "explanation": "Hertzbleed proved that Hamming-weight and Hamming-distance switching power differences across secret operands trigger power-budget frequency throttling on modern CPUs, turning a power side channel into a remote wall-clock timing side channel even for constant-time code."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In the LaserShark optical air-gap threat model (Kühnapfel et al., ACSAC 2021), how can an adversary establish bidirectional covert communication into an air-gapped facility across meters of line-of-sight without modifying target hardware?",
+      "options": [
+        "By modulating SDRAM refresh capacitor noise into acoustic emissions captured across glass windowpanes",
+        "By injecting optical clock-glitch pulses into fiber transceivers to exfiltrate memory over idle Ethernet",
+        "By exploiting stray infrared blackbody radiation emitted from CPU heatsinks under modulated power draw",
+        "By using commodity status LEDs both as optical transmitters and reverse-biased receivers"
+      ],
+      "answer": 3,
+      "explanation": "Standard indicator LEDs behave as photodiodes when reverse-biased, enabling both optical data reception from an external laser and optical transmission back out unless enclosures are opaque and outward-facing diagnostic LEDs are physically eliminated or baffled."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is skipping a rejection-sampling check via fault injection during FIPS 204 (ML-DSA) lattice signature generation catastrophic for long-term signing-key confidentiality?",
+      "options": [
+        "Skipping the abort branch disables SHAKE-256 message hashing, allowing trivial existential forgeries on any payload",
+        "Skipping rejection sampling corrupts the NTT modular reduction, causing the public verification key to zero out",
+        "Bypassing rejection leaks statistical boundary bias of \\(\\mathbf{z}\\) on secret \\(\\mathbf{s}_1\\)",
+        "Bypassing the check forces ML-DSA to reuse the exact same deterministic commitment vector across unrelated messages"
+      ],
+      "answer": 2,
+      "explanation": "ML-DSA relies on abort/rejection sampling so emitted signatures \\(\\mathbf{z}\\) are statistically independent of the secret polynomial \\(\\mathbf{s}_1\\). Faulting the rejection branch leaks boundary-biased samples that allow linear-algebraic or lattice key recovery."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What well-known blind spot in the Joint Interpretation Library (JIL) Common Criteria hardware attack-potential point scheme is highlighted in silicon assurance evaluations?",
+      "options": [
+        "JIL scores only logical software bugs and assigns zero attack-potential points to chip-invasive equipment",
+        "JIL omits evaluation elapsed time completely, rating only attacker technical expertise and target access",
+        "JIL restricts hardware evaluations strictly to non-invasive timing attacks and forbids laser fault testing",
+        "JIL models attack scalability poorly—a costly one-time discovery often replays cheaply across millions of fielded units"
+      ],
+      "answer": 3,
+      "explanation": "Standard JIL scoring can understate ecosystem risk when an attack requires expensive initial R&D (high identification points) yet collapses to an inexpensive, automated replay tool applicable at scale across millions of deployed devices."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a RISC-V FPGA root-of-trust protected by a Tunable Replica Circuit (TRC) canary, what static timing analysis (STA) inequality must hold between the canary path setup margin \\(\\Delta t_{\\text{canary}}\\) and the functional critical-path setup margin \\(\\Delta t_{\\text{crit}}\\) for the detector to trip before silent state corruption?",
+        "options": [
+          "\\(\\Delta t_{\\text{canary}} < \\Delta t_{\\text{crit}}\\), so timing compression trips the canary first",
+          "\\(\\Delta t_{\\text{crit}}\\) must remain slightly negative at nominal clock frequency to trigger hold checks",
+          "\\(\\Delta t_{\\text{canary}} = 0\\) identically across all PVT corners so nominal operation trips regularly",
+          "\\(\\Delta t_{\\text{canary}} > 2 \\cdot \\Delta t_{\\text{crit}}\\), ensuring functional logic fails before alerting"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A secure-boot verifier runs redundant firmware signature checks and a lockstep RTL comparator whose output drives a single 1-bit `alert_o` wire. Which architectural flaw allows a synchronized dual-spot laser or combined VCC+EM fault to defeat this defense?",
+        "options": [
+          "Redundant signature checks cannot execute safely from Boot ROM because ROM arrays resist laser absorption",
+          "A single-bit alert wire is a single point of failure suppressible alongside the faulted branch",
+          "Using sparse Hamming-distance lifecycle constants increases flip-flop switching current and aids glitching",
+          "Dual-core lockstep comparators miss single-cycle instruction skips completely"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "During TVLA co-verification of a newly added dual-rail redundant EMFI countermeasure, the Welch \\(t\\)-statistic jumps from \\(|t| = 2.1\\) to \\(|t| = 14.8\\). What is the soundest engineering diagnosis?",
+        "options": [
+          "A higher \\(|t|\\) value confirms stronger dual-rail fault resistance because redundant gates switch cleanly",
+          "The fault countermeasure introduced a power/EM side-channel leak, requiring FI/SCA co-verification",
+          "Exceeding the Nyquist oscilloscope rate inflates Welch's \\(t\\)-statistic artificially above \\(|t| = 10\\)",
+          "Dual-rail logic violates TVLA independence, invalidating the \\(4.5\\) leak threshold"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In van Woudenberg and O'Flynn's JTAG/SWD debug-interface disablement ladder, which control provides the strongest physical resistance against non-invasive debug reactivation (at the cost of forfeiting field RMA access)?",
+        "options": [
+          "Disabling JTAG via a signed bootloader environment flag stored in writable external SPI flash",
+          "Permanent OTP eFuse blowing or physical disconnection of debug TAP logic",
+          "Cryptographic challenge-response JTAG unlock verified by an on-chip symmetric key routine",
+          "Removing JTAG pull-up resistors and hiding test-point silk-screen labels on the production PCB"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which physical mechanism causes an electromagnetic fault injection (EMFI) near-field loop probe pulsed above an IC package to flip internal logic states without touching VCC pins?",
+        "options": [
+          "Acoustic standing waves from the coil detuning the external quartz reference oscillator pin",
+          "Faraday electromagnetic induction driving localized transient eddy currents and ground/supply bounce in die grids",
+          "Capacitive discharge through package pins that permanently melts flip-chip solder bump joints",
+          "Direct ionizing radiation creating deep electron-hole tracks across the bulk silicon wafer"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In the Downfall vulnerability (Moghimi, USENIX Security 2023), which microarchitectural structure leaked stale cross-context register data during transient execution?",
+        "options": [
+          "The L1 data line-fill buffer shared across hyperthreads during masked scalar store forwarding",
+          "The PCIe IOMMU translation cache shared across DMA-capable peripherals",
+          "The shared vector gather data buffer leaked across speculative SIMD `GATHER`",
+          "The hardware page-table walk cache retaining stale physical frame mappings across nested faults"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6C1` mandate automated post-build `objdump` disassembly assertions in Foundry CI whenever compiling double-glitch-resistant C/Rust secure-boot firmware?",
+        "options": [
+          "Because `objdump` extracts static timing slack paths directly from compiled RISC-V ELF object sections",
+          "To replace physical oscilloscope fault tests with static instruction counts",
+          "Because Rust `no_std` strips inline volatile loads unless `objdump` patches the final binary relocations",
+          "To verify compiler passes did not merge, hoist, or eliminate redundant fault checks"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In an embedded SoC boot chain spanning five sequential layers, which order correctly traces the hardware-rooted trust chain from lowest immutable silicon upward?",
+        "options": [
+          "Immutable Boot ROM -> Bootloader -> TEE & TAs -> Peripheral Firmware -> Main OS & Apps",
+          "Peripheral Firmware -> Main OS Kernel & Apps -> Immutable Boot ROM -> Bootloader -> TEE & Trusted Apps",
+          "Mutable Bootloader -> Immutable Boot ROM -> Main OS Kernel & Apps -> TEE & TAs -> Peripheral Firmware",
+          "Main OS & Apps -> Bootloader -> Immutable Boot ROM -> TEE -> Peripheral Firmware"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "During an oscilloscope-synchronized voltage fault sweep, a student observes `12 ns` of trigger-to-glitch timing jitter relative to the target's `50 MHz` (`20 ns` period) clock. What is the primary root cause and fix?",
+        "options": [
+          "Clock-domain trigger jitter; synchronize the glitch trigger directly to the target clock",
+          "Excessive on-board decoupling capacitance damping the crowbar pulse; remove all bulk bypass capacitors",
+          "Oscilloscope probe 10x attenuation distorting edge polarity; switch to 1x passive probing on VCC pins",
+          "Target SRAM refresh contention delaying instructions; increase FPGA core voltage by 200 mV first"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How does a Safe-Error attack (such as a C-safe-error against dummy-operation exponentiation) differ fundamentally from classic Differential Fault Analysis (DFA)?",
+        "options": [
+          "Safe-Error requires collecting pairs of valid and corrupted ciphertexts to solve differential S-box tables",
+          "Safe-Error applies strictly to symmetric AES round keys and cannot target public-key modular exponentiation",
+          "Safe-Error requires invasive backside die decapsulation, whereas classical DFA works purely non-invasively",
+          "Safe-Error infers secrets purely from whether an injected fault changes output (error vs. dummy step), needing no faulted value"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What physical and operational control set is strictly mandatory in CyberHeaven University's Silicon Lab for optical fault-injection coursework under `CHU-6C1`?",
+        "options": [
+          "Open-beam Class-4 table alignment using laser safety goggles on donated commercial banking smartcards",
+          "Software-enforced optical shrouds without hardware cutoffs on consumer boards",
+          "Remote campus-network control of pulsed NIR setups targeting third-party commercial automotive controllers",
+          "Class-1 interlocked enclosures, LSO sign-off, and exclusively CHU-owned open educational targets"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847), if an unpatchable Boot-ROM fault injection erratum is actively exploited in a shipped EU hardware security product after September 11, 2026, what obligation applies under Article 14?",
+        "options": [
+          "Single 72-hour notification to ENISA only if the silicon erratum is remotely patchable via an over-the-air firmware update",
+          "4-hour notification from classification and 24-hour cap from awareness under CRA Art. 14, with no 14-day final report",
+          "24h early warning, 72h notification, and 14-day final report after mitigation via ENISA SRP / CSIRT, plus user risk-mitigation guidance",
+          "Silent next-stepping mask revision with mandatory reporting deferred until the December 11, 2027 CE conformity deadline"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under EU Dual-Use Regulation (EU) 2021/821 (with Annex I replaced November 20, 2026), which activity in a university hardware fault-injection laboratory requires formal Internal Compliance Programme (ICP) screening for Intangible Technology Transfers (ITT)?",
+        "options": [
+          "Electronically transferring controlled non-public FI tooling or firmware to restricted non-EU actors",
+          "Publishing basic scientific silicon fault research in open peer-reviewed international academic proceedings",
+          "Distributing standard open-source CMOS static-timing lecture notes and public Verilog educational baselines",
+          "Administering Tier 0 air-gapped written hardware exams inside campus classrooms"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In Riscure/Keysight's *Fault Mitigation Patterns* taxonomy (Witteman), what are the three complementary defensive strategy categories organizing software-based fault countermeasures?",
+        "options": [
+          "Isolate, Randomize, and Replicate",
+          "Detect, Encrypt, and Zeroize",
+          "Resist, Recover, and Respond",
+          "Mask, Shuffle, and Authenticate"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under EUCC (Commission Implementing Regulation (EU) 2024/482), which assurance tier and vulnerability-analysis level corresponds to resisting high-attack-potential physical fault manipulation?",
+        "options": [
+          "EUCC Substantial (`AVA_VAN.3`)",
+          "EUCC Basic (`AVA_VAN.1` / `2`)",
+          "EUCC High (`AVA_VAN.5`)",
+          "EUCC High (`AVA_VAN.3` baseline)"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A synthesized RISC-V FPGA pipeline operates with clock period \\(T_{\\text{clk}} = 10.0\\text{ ns}\\), flip-flop clock-to-Q delay \\(t_{\\text{cq}} = 1.2\\text{ ns}\\), critical combinational path delay \\(t_{\\text{comb}} = 6.8\\text{ ns}\\), setup time \\(t_{\\text{setup}} = 0.7\\text{ ns}\\), and helpful clock skew \\(t_{\\text{skew}} = 0.2\\text{ ns}\\). Using \\(S = T_{\\text{clk}} - (t_{\\text{cq}} + t_{\\text{comb}} + t_{\\text{setup}} - t_{\\text{skew}})\\), compute the exact setup timing slack \\(S\\) in nanoseconds (to 1 decimal place)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using room-temperature silicon's indirect bandgap \\(E_g = 1.12\\text{ eV}\\) and photon energy-wavelength constant \\(hc = 1239.84\\text{ eV}\\cdot\\text{nm}\\), compute the single-photon optical absorption cutoff wavelength \\(\\lambda_{\\max} = hc / E_g\\) in nanometers, rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A fault-hardened secure-boot FSM encodes `VERIFYING` as 32-bit hexadecimal constant `0xA55A3CC3` and `AUTHORIZED` as `0x5AA5C33C`. Compute the exact Hamming distance (number of differing bit positions) between these two 32-bit state encodings as an integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a synthetic Bellcore CRT fault-injection exercise inside the Silicon Lab, an unprotected RSA-CRT engine uses modulus \\(N = 14351\\), public exponent \\(e = 5\\), and message \\(m = 29\\). A single transient fault corrupts one CRT branch and outputs the faulted signature \\(\\tilde{s} = 4452\\). Compute \\(\\gcd(\\tilde{s}^e - m, N)\\) to recover the intact prime factor of \\(N\\). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Suppose a single isolated voltage glitch bypasses an individual verification check with probability \\(p = 0.05\\). A hardened firmware verifier chains three independent checks in orthogonal timing windows so an attacker must simultaneously bypass all three checks (combined probability \\(p^3\\)). Compute the combined bypass probability expressed in parts per million (\\(\\text{ppm} = p^3 \\times 10^6\\)) as an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Dual-Domain Fault-Hardening Studio: RTL TRC Canary, Hardened Boot Verifier & Optical/EM Assurance",
+    "brief": "Design, formally analyze, fault-simulate, and harden an open-source RISC-V / FPGA Hardware Root-of-Trust Secure-Boot and Signature Verifier strictly inside an isolated local simulation or air-gapped Silicon Lab environment (using Verilator/Icarus Verilog/Python fault simulation and bare-metal C or Rust `no_std` compiled and inspected with `objdump`—zero commercial hardware targets and zero unlicensed physical laser operation). First, implement a synthesizable SystemVerilog (or cycle-accurate behavioral RTL) root-of-trust combining: (1) a sparse Hamming-distance lifecycle FSM (`LOCKED`, `VERIFYING`, `AUTHORIZED`, `ALERT_ZEROIZE`); (2) a digital Tunable Replica Circuit (TRC) timing-violation canary with tunable per-device delay code and margin-register readout modeled on production HVM architectures; (3) a dual-rail complementary alert latch driving deterministic key zeroization; and (4) double-glitch-resistant C/Rust firmware with control-flow integrity (`cfi_token`) accumulation and explicit compiler barriers. Second, prove analytically that no single or double non-adjacent instruction skip (`k <= 2`) transitions `VERIFYING` to `AUTHORIZED` without triggering an alert, prove the canary STA slack inequality \\(\\Delta t_{\\text{canary}} < \\Delta t_{\\text{crit}}\\), and verify that fault redundancy introduces no TVLA timing/power leakage regression. Third, construct an automated deterministic fault-injection simulation harness sweeping instruction-skip, single-bit register-flip, and dual-fault coordinates across an unhardened baseline versus your hardened build, plus an optical air-gap covert-channel containment audit (LaserShark threat boundary). Fourth, patch every discovered bypass or compiler-elided check, add automated `objdump` CI assertions, and confirm zero silent bypasses across 10,000+ simulated injection trials. Finally, deliver an EUCC High (`AVA_VAN.5` + JIL scalability critique), EU CRA Art. 14 silicon-errata plan, and EU Dual-Use Reg. (EU) 2021/821 ITT screening memo inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "rtl/rot_trc_fsm.sv",
+      "firmware/hardened_boot.c",
+      "sim/fault_sweep.py",
+      "ci/check_disassembly.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: clean RTL sparse FSM, digital TRC canary with margin register, dual-rail alert latch, and hardened firmware",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous k<=2 CFG non-bypass proof, STA slack margin derivation, and TVLA co-verification bounds",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible 10,000-trial fault sweep comparing unprotected baseline vs. hardened design + LaserShark containment audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: zero-bypass patching, dual-rail alert fixes, and automated objdump compiler-elision CI assertions",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EUCC High AVA_VAN.5 / JIL scalability critique, EU CRA Art. 14 errata protocol, and EU 2021/821 ICP memo",
+        "weight": 10
+      }
+    ]
+  }
+}

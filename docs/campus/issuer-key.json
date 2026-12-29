@@ -1,0 +1,14 @@
+{
+  "issuerDid": "did:web:timo123421.github.io:cyberheaven-university",
+  "verificationMethod": "did:web:timo123421.github.io:cyberheaven-university#key-1",
+  "publicKeyMultibase": "u7QFpvxAv3-9RALgoDyv8HuMtDn6uGdn-pGNoO6z-GwuIgA",
+  "jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "ab8QL9_vUQC4KA8r_B7jLQ5-rhnZ_qRjaDus_hsLiIA",
+    "kid": "did:web:timo123421.github.io:cyberheaven-university#key-1",
+    "use": "sig"
+  },
+  "statusListUrl": "https://raw.githubusercontent.com/timo123421/cyberheaven-university/main/certificates/status.json",
+  "created": "2026-12-29T00:00:00Z"
+}

@@ -1,0 +1,376 @@
+{
+  "code": "NET-121",
+  "title": "Packet-to-Backbone Networking & Modern Protocols",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "NET",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-1/net-121/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Because **QUIC (RFC 9000)** runs over connectionless UDP rather than TCP's 3-way handshake, what exact server-side rate-limiting rule in `RFC 9000 §8.1` prevents UDP source-IP spoofing amplification attacks prior to validating a client's return address?",
+      "options": [
+        "The server must drop every UDP datagram smaller than 4,096 bytes during the handshake, because shorter packets are assumed to be spoofed probes from a reflection attacker, which is why the handshake must be padded to a full datagram",
+        "QUIC requires a BGP RPKI route-origin signature inside every UDP packet so that the receiver can verify the source prefix before any handshake state is allocated",
+        "QUIC disables packet encryption until 10 round trips have completed, so that the server can measure the path capacity of an unvalidated peer without amplification",
+        "Prior to validating the client's address (e.g., via a cryptographic `Retry` token or handshake completion), the server MUST send at most \\(3\\times\\) the number of bytes received from that unvalidated peer"
+      ],
+      "answer": 3,
+      "explanation": "Enforcing the strict `3×` anti-amplification budget (paired with client Initial packets padded to at least 1,200 bytes and optional `Retry` address-validation tokens) neutralizes QUIC servers as volumetric DDoS reflectors."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Suppose `AS 65001` publishes a valid **RPKI ROA** authorizing `AS 65001` to originate `203.0.113.0/24` with `maxLength /24`. Why does pure **RPKI Route Origin Validation (ROV, RFC 8210)** stop naive origin hijacks and `/25` sub-prefix hijacks, yet still FAIL to stop a forged-origin path-spoofing attack?",
+      "options": [
+        "Because ROV checks only the rightmost origin ASN and prefix/maxLength; a rogue `AS 65099` can announce `203.0.113.0/24` with forged path `65099 65001`, passing ROV unless path validation (BGPsec RFC 8205 / ASPA) is deployed",
+        "Because BGP-4 ignores prefix lengths shorter than `/30`, so a valid ROA with `maxLength /24` is skipped and the validator falls back to accepting any origin for the prefix, a limitation the RTR protocol was introduced to remove between caches and routers",
+        "Because RPKI operates only over IPv6 prefixes, so IPv4 announcements such as `203.0.113.0/24` can never be classified as valid, invalid, or unknown by a router",
+        "Because RPKI ROAs expire every 10 seconds, so a rogue origin can always announce the prefix during the short interval after expiry before the repository refreshes"
+      ],
+      "answer": 0,
+      "explanation": "Origin validation cryptographically verifies *who may originate* a prefix, not whether every transit AS hop along the `AS-PATH` was legitimately traversed—motivating ASPA and BGPsec."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What core architectural benefit does Cloudflare's **sans-IO** design in **`quiche`** (decoupled from UDP sockets and wrapped by **`tokio-quiche`** async actors) deliver for security verification?",
+      "options": [
+        "It forces all connections to share a single global mutable buffer, which maximizes cache reuse and removes per-connection allocation from the hot path",
+        "It removes TLS 1.3 encryption from QUIC handshakes so that the state machine can process plaintext payloads without invoking any cryptographic library code, an option the library rejects",
+        "Treating the protocol purely as a byte-in/byte-out state machine enables deterministic, socket-free unit and fuzz testing plus isolated per-connection actor state",
+        "It replaces UDP with raw Ethernet frames so that the proxy can bypass the kernel socket layer and process packets directly from the network card ring"
+      ],
+      "answer": 2,
+      "explanation": "Decoupling protocol parsing/state logic from OS socket and timer I/O allows fast, 100%-reproducible adversarial fuzzing and clean embedding across async runtimes or FFI."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is enabling **TLS 1.3 `0-RTT` early data** on a non-idempotent API endpoint such as `POST /wire-transfer` a critical protocol-level security flaw even when AES-GCM encryption is unbroken?",
+      "options": [
+        "Because `0-RTT` breaks DNSSEC validation of the resolver response, so the client cannot verify that the early-data endpoint belongs to the intended organization",
+        "Because TLS 1.3 forbids `POST` requests inside early data, so any client that attempts a wire transfer would receive an immediate fatal alert from the server",
+        "Because `0-RTT` transmits the request in cleartext before the handshake completes, so a passive observer can read the account numbers and amounts in the early flight, which is why browsers refuse to send early data entirely over HTTP/2 connections",
+        "Because `0-RTT` early data is encrypted under a resumed PSK before fresh server randomness enters the handshake, enabling an active on-path adversary to capture and replay the transfer request across edge nodes"
+      ],
+      "answer": 3,
+      "explanation": "TLS 1.3 `0-RTT` sacrifices single-use replay protection for latency; RFC 8446 strictly limits `0-RTT` to idempotent, side-effect-free requests unless strong application-level anti-replay tokens exist."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does losing a single 1,200-byte packet in an **HTTP/2** connection over TCP stall ALL 10 multiplexed application streams simultaneously, whereas losing one packet in **HTTP/3** over **QUIC** stalls only the single affected stream?",
+      "options": [
+        "QUIC disables congestion control completely during the handshake, so packet loss never delays any stream until the first acknowledgement arrives from the receiver",
+        "TCP enforces a single global ordered byte stream in the kernel receive buffer (transport head-of-line blocking), whereas QUIC tracks independent per-stream byte offsets inside encrypted UDP datagrams",
+        "HTTP/3 never drops packets on congested links because it reserves bandwidth per stream, so a single lost datagram cannot occur in a properly provisioned network",
+        "HTTP/2 runs exclusively over UDP, so every lost datagram stalls the entire connection until the retransmission timer expires on the sender side"
+      ],
+      "answer": 1,
+      "explanation": "Multiplexing independent streams inside QUIC eliminates TCP's transport-layer head-of-line blocking while preserving per-stream ordering and reliability (with QPACK header compression per RFC 9204)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does **RFC 5961 (§3.2)** mitigate blind off-path in-window TCP `RST` attacks against long-lived BGP sessions?",
+      "options": [
+        "By shortening TCP sequence numbers to 8 bits, so a blind attacker can brute-force the exact window quickly and the router can safely reject all resets",
+        "By requiring a brand-new 3-way handshake every 5 seconds for each BGP session, so a forged reset can only interrupt a connection for a very short interval, an interval that BGP hold timers were designed to tolerate indefinitely",
+        "By accepting an immediate reset ONLY when `SEG.SEQ == RCV.NXT` (exact next expected sequence number), and otherwise dropping the `RST` while replying with a rate-limited **Challenge ACK** to the legitimate peer",
+        "By disabling TCP `RST` packets permanently on all routers, so sessions can be terminated only through the BGP NOTIFICATION message exchange between peers"
+      ],
+      "answer": 2,
+      "explanation": "Requiring exact sequence match (`RCV.NXT`) shrinks an off-path attacker's blind guess window from the full receive window down to 1 in \\(2^{32}\\), triggering a verifiable Challenge ACK if any in-window spoofed reset arrives."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In **OECD Digital Economy Paper No. 331** (*Security of the Domain Name System*, 2022), what critical analytical boundary separates **DNS Security** from **DNS Abuse**?",
+      "options": [
+        "**DNS Security** protects the DNS protocol and registration infrastructure itself (DNSSEC, resolver hardening), whereas **DNS Abuse** means misusing a functioning DNS for phishing, botnet C2, or content abuse",
+        "DNSSEC encrypts all DNS query payloads to stop eavesdropping by on-path observers, whereas DNS Abuse covers only unsigned zones and expired signatures",
+        "DNS Security covers IPv4 resolution infrastructure while DNS Abuse covers IPv6 resolution infrastructure, so the two are distinguished only by address family",
+        "DNS Security and DNS Abuse are legally identical synonyms in the OECD taxonomy, differing only in whether the speaker is a registrar or a registry"
+      ],
+      "answer": 0,
+      "explanation": "OECD No. 331 separates infrastructure integrity (DNS Security—including registrar hijacking campaigns like DNSpionage/Sea Turtle and ~6M open resolvers) from misuse of healthy DNS, warning against conflating protocol availability with content governance."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What exact cryptographic guarantee does **DNSSEC** provide, and what does it **NOT** provide?",
+      "options": [
+        "DNSSEC provides end-to-end query encryption (confidentiality) but offers zero integrity protection for the signed resource record sets it publishes",
+        "DNSSEC prevents BGP prefix hijacking automatically by binding each prefix to a signed zone, and also encrypts the queries between stub and resolver",
+        "DNSSEC provides cryptographic origin authenticity and integrity (`DS -> DNSKEY -> RRSIG`), but provides ZERO query confidentiality (unlike DoT/DoH)",
+        "DNSSEC replaces TLS certificates on HTTPS web servers by publishing the server public key in the zone, so browsers no longer need a certificate authority"
+      ],
+      "answer": 2,
+      "explanation": "DNSSEC signs DNS resource record sets in plaintext so validating resolvers reject forged responses (`SERVFAIL`); encrypting DNS lookups on the wire requires orthogonal transports such as DNS-over-TLS (DoT) or DNS-over-HTTPS (DoH)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In an HTTP/1.1 `CL.TE` request-smuggling desynchronization, the front-end reverse proxy uses `Content-Length` while the back-end server honors `Transfer-Encoding: chunked`. What exact defensive rule in **RFC 9112** eliminates this ambiguity?",
+      "options": [
+        "Strip both headers from the request and guess the body length from the TCP segment boundaries so that both servers parse the same number of bytes",
+        "Reject any incoming HTTP/1.1 request containing BOTH `Content-Length` and `Transfer-Encoding` with `400 Bad Request` (and avoid ambiguous HTTP/1.1 connection reuse by upgrading backend hops to HTTP/2 or HTTP/3)",
+        "Double the TCP receive window size on the front-end proxy so that the body is always delivered in a single segment before the back end parses it",
+        "Always honor `Content-Length` and silently ignore `Transfer-Encoding` on the front end, leaving the back end to decide how to treat chunked framing, which is the exact behavior that makes the CL.TE desynchronization exploitable in practice"
+      ],
+      "answer": 1,
+      "explanation": "Request smuggling exploits parser disagreement over message boundaries across proxy hops; strict canonical rejection of conflicting framing headers plus binary-framed upstream protocols closes the desynchronization vector completely."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Drawing on Michal Zalewski's *Silence on the Wire* (2005), even when 100% of enterprise traffic uses TLS 1.3 and DoH, which set of passive features visible on a network span port still leaks host stacks, applications, or covert C2 beaconing?",
+      "options": [
+        "The server's private Ed25519 signing key, which can be derived from the length of the TLS handshake records and the timing of the first certificate flight",
+        "Nothing—TLS 1.3 hides packet sizes, timings, and IP headers completely, so passive observers learn only that some encrypted flow exists between two hosts",
+        "Plaintext HTTP passwords and unencrypted SQL queries, which remain visible to any passive tap because TLS 1.3 encrypts only the server certificate message",
+        "TCP initial window/options OS fingerprints, TLS `ClientHello` cipher/extension fingerprints (JA4 class), plaintext SNI (absent ECH), packet-size distributions, and inter-packet timing periodicity"
+      ],
+      "answer": 3,
+      "explanation": "Transport encryption protects payload bytes, not header structure, handshake negotiations, byte lengths, or temporal traffic patterns—making passive metadata telemetry central to both NSM defense and anonymity threat modeling."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a DNSSEC chain of trust from a parent zone down to a signed child zone, which exact record published in the **parent zone** cryptographically pins the child zone's Key Signing Key (`KSK`)?",
+        "options": [
+          "A `PTR` reverse-lookup record mapping the child nameserver address back to its host name",
+          "A `DS` (Delegation Signer) record containing a cryptographic hash of the child's `DNSKEY` KSK",
+          "An `MX` record that lists the mail exchangers authorized to receive messages for the child zone",
+          "A `CNAME` record pointing the delegated child zone name to the root zone apex hostname"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does DNSSEC introduce **`NSEC3`** hashed next-domain records as an alternative to plaintext **`NSEC`** records for authenticated denial of existence?",
+        "options": [
+          "Because plaintext `NSEC` chains link alphabetically adjacent zone names, permitting trivial zone walking/enumeration of all hostnames, whereas `NSEC3` links salted hashes of owner names",
+          "Because `NSEC` cannot prove that a domain name does not exist, so resolvers must query every authoritative server to confirm any negative answer",
+          "Because `NSEC` is incompatible with UDP transport and requires TCP fallback for every response, which exposes validators to amplification",
+          "Because `NSEC3` encrypts all `A` and `AAAA` IP addresses in the zone so that resolvers can no longer learn the hosting infrastructure of any name, an operation that no DNSSEC record type performs on address data"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How do **Linux SYN cookies** neutralize classic TCP SYN-flood state-table exhaustion without requiring extra RAM per half-open connection?",
+        "options": [
+          "By dropping all incoming `SYN` packets whenever load exceeds 10%, which prevents any new connections until the offered load falls below that threshold, an approach that also blocks legitimate clients during an attack",
+          "By switching TCP connections automatically to ICMP echo exchanges, so that no half-open socket state ever needs to be stored on the server",
+          "By encoding MSS and a cryptographically keyed hash of the 4-tuple and timestamp inside the `SYN-ACK` Initial Sequence Number (ISN), allocating kernel socket state ONLY after a valid matching `ACK` returns",
+          "By increasing the TCP handshake to 5 round trips, which gives the server enough time to expire half-open entries before the table can fill up"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **BGP-4 (RFC 4271)** best-path selection when two distinct routes advertise overlapping destination IP space (`203.0.113.0/24` vs. a rogue more-specific `203.0.113.0/25`), why does a sub-prefix hijack divert internet traffic globally even if the rogue peer's `AS-PATH` is much longer?",
+        "options": [
+          "Because IP forwarding always obeys **Longest Prefix Match (LPM)** *before* BGP path attributes apply, so `/25` always wins over `/24` unless filtered by RPKI ROV or prefix-length policies",
+          "Because `LocalPref` overrides Longest Prefix Match inside the forwarding information base, so a more-specific `/25` route loses whenever its LocalPref is lower, which only applies to eBGP sessions",
+          "Because BGP always selects the route with the longest `AS-PATH`, which means the rogue announcement with the longer path becomes the best path for all routers",
+          "Because `/24` routes are ignored by IPv4 routers during forwarding, so only routes of `/25` or more specific length are installed into the hardware tables"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In **QUIC (RFC 9000)**, what header abstraction enables seamless **Connection Migration** (e.g., a mobile client switching from Wi-Fi to 5G without tearing down TLS)?",
+        "options": [
+          "Disabling source-IP routing checks on every middlebox, so the same connection state is accepted from any address without validation or path probing",
+          "Hardcoding the client's MAC address inside HTTP headers, which lets the server follow the device across networks without re-establishing the TLS session",
+          "Sending raw ARP broadcasts across the internet to announce the new address, which lets every router update its mapping for the existing connection",
+          "Identifying logical QUIC connections via rotatable **Connection IDs (CIDs)** independent of the underlying IP/UDP 4-tuple (validated via `PATH_CHALLENGE` / `PATH_RESPONSE`)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why did the **HTTP/2 Rapid Reset** denial-of-service class overwhelm edge servers despite strict `MAX_CONCURRENT_STREAMS` ceilings?",
+        "options": [
+          "Because `RST_STREAM` sends a TCP `SYN` flood to the server, which exhausts the listen queue even though the stream concurrency limit is respected",
+          "Because HTTP/2 lacks TLS encryption by default, so the server cannot authenticate the clients that open and cancel streams at high rates",
+          "Clients could open a stream (`HEADERS`) and instantly cancel it (`RST_STREAM`), freeing the concurrency slot while still forcing backend workers to process request-creation bursts unless reset rates are capped",
+          "Because HPACK cannot compress headers shorter than 64 bytes, so each cancelled request consumes extra memory that is never released until the connection ends, a quirk unrelated to stream cancellation in the HTTP/2 framing layer"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In Richard Bejtlich's **Network Security Monitoring (NSM)** architecture deployed in `NET-121`'s Tartarus lab, what complementary evidence layers do **Full PCAP**, **Zeek**, and **Suricata** provide on a passive span port?",
+        "options": [
+          "All three tools actively block packets inline like a firewall, so NSM sensors must sit on the forwarding path and drop attack traffic in real time",
+          "Full PCAP stores only TLS private keys captured from the endpoints, while Zeek and Suricata decrypt every flow for signature matching",
+          "Zeek replaces BGP routers while Suricata replaces DNSSEC validators, so the monitoring stack substitutes for core routing and naming infrastructure, which is a role that neither tool plays in the Tartarus monitoring pods",
+          "Full PCAP preserves ground-truth wire bytes for forensic proof, Zeek emits rich structured protocol/connection metadata logs (`conn`, `dns`, `ssl`, `http`), and Suricata performs signature/protocol anomaly alerting"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "According to the **NSA Network Infrastructure Security Guide (2022)**, what is the foundational control-plane isolation defense preventing data-plane attackers from compromising core router administration?",
+        "options": [
+          "Disabling BGP route logging on border routers so attackers cannot learn which prefixes and peers are configured on the control plane",
+          "Running user web browsers directly on border routers to let administrators verify routing policy without a separate management workstation",
+          "Exposing Telnet and SNMPv1 on all transit interfaces so that operators can reach the control plane from any network segment during outages",
+          "Enforcing dedicated Out-of-Band (OOB) management networks, Control Plane Policing (CoPP), authenticated BGP peering (TCP-AO/MD5), and GTSM TTL checks"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In **Knapp and Langill** (*Industrial Network Security*, 2nd ed., 2015), what critical network-engineering difference separates industrial OT control networks from enterprise IT networks?",
+        "options": [
+          "OT networks never use Ethernet or IP, relying exclusively on serial fieldbus links that are immune to the attacks affecting enterprise networks",
+          "OT networks enforce deterministic strict **latency and jitter** ceilings over tiered segmented topologies (prioritizing physical safety and availability), whereas enterprise IT prioritizes peak throughput and confidentiality",
+          "OT networks require gigabit video streaming over HTTP/3 between every controller and historian, which makes throughput the dominant design constraint, which is a requirement of safety instrumented systems according to the standard IEC 61508",
+          "Enterprise IT networks prohibit VLANs entirely, whereas OT networks depend on VLAN trunking to share one flat segment across all controllers"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which exact Layer-2 attack occurs on an unhardened Ethernet switch when a rogue host emits unsolicited forged ARP replies mapping the default gateway's IP address to the rogue host's MAC address, and which switch control directly mitigates it?",
+        "options": [
+          "DNS cache poisoning; mitigated by DNSSEC validation and source-port randomization on recursive resolvers",
+          "ARP cache poisoning (spoofing); mitigated by **Dynamic ARP Inspection (DAI)** paired with DHCP snooping or static ARP bindings",
+          "TCP SYN flood; mitigated by SYN cookies and aggressive reduction of the half-open connection timeout",
+          "BGP route leaking; mitigated by RPKI ROV combined with strict customer prefix filters at the edge"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In **HTTP/3 (RFC 9114)**, why did the IETF replace HTTP/2's **HPACK** header compressor with **QPACK (RFC 9204)**?",
+        "options": [
+          "Because HPACK requires SHA-1 to authenticate its static table, which QUIC forbids because TLS 1.3 removes SHA-1 from every cipher suite and signature scheme, a restriction IETF working group notes list as the primary motivation for the change",
+          "Because QPACK removes all HTTP headers completely and transmits metadata only inside QUIC transport parameters during the handshake",
+          "HPACK needs strict in-order dynamic table updates, which would re-introduce head-of-line blocking across out-of-order QUIC streams, whereas QPACK moves table updates to dedicated unidirectional control streams",
+          "Because HPACK cannot compress UTF-8 characters, which became common in header values after internationalized domain names were adopted by browsers"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "How did the **Kaminsky DNS cache-poisoning mechanics** (2008) bypass naive TTL caching on recursive resolvers, and what primary transport-layer entropy fix neutralized it before widespread DNSSEC?",
+        "options": [
+          "By querying random nonexistent subdomains to force fresh outbound queries and racing forged glue replies against a predictable 16-bit TXID; mitigated by **UDP source-port randomization** and ultimately DNSSEC",
+          "By sending ICMP echo requests to port 80 on the resolver, then measuring reply latency to infer which cache entries are about to expire",
+          "By exploiting a TLS 1.3 0-RTT handshake to replay a signed answer that the resolver accepts as fresh without validating any DNSSEC signature",
+          "By modifying BGP `LocalPref` on the root servers so that recursive resolvers prefer the attacker for every authoritative query they send"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In `NET-121`'s Bimodal **Tier 0/1** AI policy, which specific activity is strictly **Tier 0 (Zero AI)** and which activity MAY use audited **Tier 1** AI assistance with signed Git provenance and `AI-AUDIT.md`?",
+        "options": [
+          "All `NET-121` assignments allow unlogged AI code generation, provided the final Git commit message states that the student reviewed the produced output",
+          "Both Tier 0 and Tier 1 forbid local compilers, so every build must be executed on the instructor-provided grading server under supervision",
+          "Written exams are Tier 1 and may use assistants while Zeek scripts are Tier 0, because exams assess understanding but scripts assess authorship",
+          "Core sans-IO Rust proxy logic, manual BGP/RPKI/DNSSEC configs, written exams, and live-PCAP defences are **Tier 0**; synthetic replay harnesses and exploratory Zeek/Suricata scripting may use audited **Tier 1** with human verification"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In `NET-121`'s Litigate dossier for a simulated Tartarus backbone BGP hijack affecting an essential Dutch operator, within how many hours of becoming aware of a significant incident must an **early warning** be filed under the **Dutch Cyberbeveiligingswet / NIS2** (in force August 15, 2026)?",
+        "options": [
+          "24 hours (followed by a 72-hour incident notification and 1-month final report)",
+          "1 hour with no follow-up reports, because the early warning replaces the subsequent notification and final report under the Dutch statute",
+          "90 days after the incident is classified as significant, followed by a single consolidated report to the national authority",
+          "30 days only, with no early warning or interim notification required unless the operator is classified as essential"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Under QUIC `RFC 9000 §8.1` (`3×` anti-amplification bound), an unvalidated client transmits a single 1,200-byte UDP Initial datagram. What is the exact maximum total number of bytes the QUIC server is permitted to transmit back before validating the client's address? Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An IPv4 `/26` subnet (`255.255.255.192`) is allocated to an isolated Tartarus lab segment. Excluding the network address and the broadcast address, how many usable host IPv4 addresses exist in a `/26` subnet? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "How many contiguous `/24` IPv4 address blocks are contained inside a single `/20` autonomous-system allocation? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "What is the exact minimum length in bytes of a standard IPv4 header with no IP options (`IHL = 5`, where each 32-bit word is 4 bytes)? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the exact Bandwidth-Delay Product (BDP) in **bytes** for a \\(100\\,\\mathrm{Mbps}\\) link (using decimal \\(1\\,\\mathrm{Mbps} = 10^6\\,\\mathrm{bits/s}\\)) with a round-trip time of \\(40\\,\\mathrm{ms}\\) (\\(0.04\\,\\mathrm{s}\\)). Enter the exact integer number of bytes."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under BGP Generalized TTL Security Mechanism (**GTSM, RFC 5082 §3**) protecting a directly connected single-hop eBGP peer (zero intermediate forwarding routers), what exact incoming IP TTL value must the receiving eBGP router require on inbound BGP packets? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Async Rust TLS 1.3 / HTTP/3 Proxy & Tartarus BGP-Defense Crucible",
+    "brief": "Engineer, verify, stress-test, harden, and document the complete NET-121 Async Rust TLS 1.3 / HTTP/3 Proxy and BGP-Defense stack inside an isolated synthetic local or Tartarus 5-AS pod (using strictly RFC 5737/6996 documentation/private IPs and ASNs—never external networks). First, build two integrated layers: (1) `chu-edge`, an asynchronous Rust TLS 1.3 / HTTP/3 reverse proxy modeled cleanly on Cloudflare's sans-IO `quiche` + `tokio-quiche` actor pattern (keeping the protocol state machine cleanly decoupled from UDP/TCP sockets for deterministic byte-buffer testing, enforcing bounded connections, stream-reset rate caps, TLS 1.3-only suites, and strict HTTP/1.1 framing rejection); and (2) declarative FRRouting/BIRD border-router configs across synthetic `AS 65001`–`AS 65005` paired with local RPKI ROA validation, a signed DNSSEC zone, and passive Zeek/Suricata span-port scripts. Second, prove four protocol invariants in `report.md`: sans-IO deterministic `3×` QUIC anti-amplification compliance, RPKI ROV `INVALID` drop behavior, DNSSEC `DS -> DNSKEY -> RRSIG` fail-closed validation, and bounded memory under 10,000-flow replay. Third, execute controlled synthetic Break tests inside the isolated pod simulating a `/25` sub-prefix hijack from rogue `AS 65099`, ambiguous `CL.TE` and QUIC Initial amplification probes, and passive TLS/TCP metadata fingerprinting. Fourth, deploy RPKI hard-drop + GTSM + QUIC `Retry` tokens + verified Zeek/Suricata rules. Finally, draft a Dutch Cbw/NIS2 24h early-warning and EU CRA Annex I network-product dossier with PCAP hashes.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "proxy/src/sans_io.rs",
+      "proxy/src/actor_router.rs",
+      "backbone/frr_rpki_dnssec.conf",
+      "nsm/zeek_suricata_rules.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: decoupled sans-IO Rust TLS 1.3/HTTP/3 proxy plus isolated 5-AS BGP/RPKI/DNSSEC and NSM configs",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: deterministic 3x anti-amplification tests, RPKI ROA filtering, DNSSEC chain validation, and memory cap",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible isolated synthetic /25 BGP hijack, framing/amplification stress, and passive metadata audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: RPKI hard-drop, GTSM, QUIC Retry + stream caps, and validated low-FP Zeek/Suricata detection rules",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: NL Cbw/NIS2 24h incident early warning with PCAP hashes and EU CRA Annex I product dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

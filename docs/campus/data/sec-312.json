@@ -1,0 +1,382 @@
+{
+  "code": "SEC-312",
+  "title": "Digital Forensics, Incident Response & Threat Intelligence",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-3/sec-312/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why does a forensic examiner compute a cryptographic hash of an acquired disk image immediately after acquisition and record it in the chain-of-custody log?",
+      "options": [
+        "To compress the image so it fits on a smaller drive",
+        "To establish a verifiable fingerprint so any later alteration of the evidence is detectable and the copy can be shown to match the source at acquisition",
+        "To compress the evidence image losslessly so that it fits on smaller storage media, since a SHA-256 digest is also used to rebuild any sectors that fail verification when the copy is later restored for analysis",
+        "To encrypt the evidence so no one can read it"
+      ],
+      "answer": 1,
+      "explanation": "A collision-resistant hash such as SHA-256 binds the evidence to a fixed digest; recomputing it later proves integrity, which is central to admissibility and chain of custody."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What is the purpose of using a hardware or software write blocker when imaging a source storage device?",
+      "options": [
+        "To prevent the host from modifying the source media during acquisition so the original evidence remains unaltered",
+        "To accelerate acquisition by caching sectors in the controller, allowing the examiner to mount the evidence read-write for convenience while the original timestamps are restored automatically afterwards by the tool",
+        "To mount the evidence read-write for convenience",
+        "To speed up the disk by caching reads"
+      ],
+      "answer": 0,
+      "explanation": "Operating systems may write metadata on mount; a write blocker enforces read-only access so the source remains forensically sound."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "According to the order of volatility, which evidence source should generally be captured first on a live suspect system?",
+      "options": [
+        "Disk file-system metadata and slack space, because they contain the longest history and are overwritten most quickly by normal system activity once the incident has been reported",
+        "The system's remote logs stored offsite",
+        "Printed documentation",
+        "Registers, cache, and RAM contents, such as running processes and network connections, which are lost at power-off"
+      ],
+      "answer": 3,
+      "explanation": "Volatile data disappears quickly, so collection proceeds from most volatile (memory, network state) to least volatile (disk, archives)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In STIX 2.1, which object type represents a relationship between two other STIX objects, for example linking an Indicator to the Malware it indicates?",
+      "options": [
+        "Observed-data",
+        "Marking-definition",
+        "Grouping, a container that references objects that share an investigation context",
+        "Relationship (SRO)"
+      ],
+      "answer": 3,
+      "explanation": "STIX Relationship Objects (SROs) connect STIX Domain Objects, such as Indicator \"indicates\" Malware, expressing structured analytic links."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What is the role of TAXII 2.1 in a threat-intelligence sharing architecture?",
+      "options": [
+        "A file format that replaces STIX",
+        "A signed file format that replaces STIX objects with compact binary records so that indicators can be stored on endpoint agents without any server infrastructure",
+        "An HTTPS-based protocol for exchanging STIX content through collections and API roots",
+        "A disk imaging tool"
+      ],
+      "answer": 2,
+      "explanation": "TAXII defines how STIX content is transported: servers expose API roots and collections that clients can poll or push to over HTTPS."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under the Traffic Light Protocol (TLP 2.0), what does a `TLP:AMBER` marking permit?",
+      "options": [
+        "Disclosure with no restrictions to anyone",
+        "Sharing limited to the recipient's organization and its clients who need to know, to act on the information",
+        "Sharing only with named individuals present in the exchange, with no forwarding to anyone else, which is the restriction normally applied to TLP:RED rather than AMBER",
+        "Sharing only with no one else, including the recipient's own organization"
+      ],
+      "answer": 1,
+      "explanation": "TLP:AMBER limits distribution to the recipient organization and those clients who need to know to protect themselves; TLP:RED is restricted to named recipients."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What is the central discipline that Analysis of Competing Hypotheses (ACH) imposes on an analyst?",
+      "options": [
+        "Choose the first hypothesis that fits and defend it",
+        "Ignore evidence that contradicts the leading hypothesis",
+        "Select the hypothesis that explains the largest number of observations and then gather additional confirming evidence for it, since consistency with the evidence is the strongest signal that an analyst can rely upon in uncertain cases",
+        "List multiple hypotheses and evaluate evidence by its diagnostic value, focusing on evidence that is inconsistent with hypotheses rather than only confirming one"
+      ],
+      "answer": 3,
+      "explanation": "ACH reduces confirmation bias by comparing each piece of evidence against all hypotheses and emphasizing disconfirming or non-diagnostic evidence."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "A timestamp from a pod whose clock is known to run ahead of true time must be corrected before merging with other logs. What is the correct approach?",
+      "options": [
+        "Discard the log entirely",
+        "Ignore the offset because all clocks are equal",
+        "Apply and document the measured clock offset, preserving the original raw value, and cite how the offset was determined",
+        "Overwrite the raw log with the corrected time"
+      ],
+      "answer": 2,
+      "explanation": "Normalization must be transparent and reversible: keep the original timestamp, record the offset and its source, and state the uncertainty in the timeline."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the EU CRA Article 14 regime effective 11 September 2026, what is the correct sequence of reporting steps for an actively exploited vulnerability?",
+      "options": [
+        "A 24-hour early warning, a 72-hour vulnerability notification, and a final report within 14 days after a corrective measure is available (or one month for severe incidents)",
+        "A single report 30 days after awareness",
+        "A 72-hour early warning followed by a 24-hour notification",
+        "No reports until a patch is distributed to all users"
+      ],
+      "answer": 0,
+      "explanation": "CRA Article 14 sets an early warning within 24 hours of awareness, a notification within 72 hours, and a final report after the corrective measure (14 days) or one month for severe incidents, submitted through the ENISA single reporting platform."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which statement about DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) is correct for the initial notification of a major ICT-related incident?",
+      "options": [
+        "It is due when the post-incident review is complete",
+        "It is due within 4 hours from classification as major AND no later than 24 hours from the moment the entity became aware of the incident",
+        "It is due within 24 hours from classification as major with no awareness limit",
+        "It is due within 72 hours from awareness only"
+      ],
+      "answer": 1,
+      "explanation": "The initial notification is due within four hours from classification of the incident as major, and in any case within 24 hours of the entity becoming aware, whichever is earlier."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "An examiner receives a memory image and a disk image from a synthetic Aegis Commons pod. The memory image shows a process with no corresponding file on disk. Which interpretation is most defensible before further analysis?",
+        "options": [
+          "The process is certainly malicious because it is missing from disk",
+          "The memory image is corrupt and should be discarded",
+          "The process may be memory-only or its backing file may have been deleted or unlinked; corroborate with process metadata, mapped regions, and network artifacts before concluding",
+          "The process is a legitimate kernel worker because kernel threads never have a backing file, so the absence of an on-disk image is expected and requires no further corroboration from other artifacts, provided the process name matches a known system thread"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A chain-of-custody form for a seized storage device lacks the time of one transfer. What is the best remediation?",
+        "options": [
+          "Fill in a plausible time from memory without annotation",
+          "Discard the device",
+          "Document the gap honestly, gather corroborating evidence (access logs, witness statements), and state the limitation in the report",
+          "Add the missing time using the transfer date recorded on the evidence bag and treat the form as complete, since a transfer entry without a time of day has no bearing on the integrity of the hash-verified image"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A STIX 2.1 bundle contains an Indicator whose `valid_until` precedes its `valid_from`. What is the correct handling?",
+        "options": [
+          "Remove all relationships",
+          "Change the TLP marking to RED",
+          "Reject or fix it through schema and semantic validation before publication, because consumers must not receive an invalid temporal range",
+          "Publish it and rely on consumers to ignore the invalid range, because STIX consumers are required to treat any indicator whose temporal bounds are inconsistent as permanently valid until explicitly revoked"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "When building a super-timeline from file system metadata, event logs, and cloud logs, why is it important to normalize all timestamps to UTC and record the source timezone?",
+        "options": [
+          "UTC reduces file sizes because timestamps are stored as shorter integers, and cloud providers always log in local time zones, so conversion is needed only for the cloud logs and never for file system artifacts",
+          "Timezone is irrelevant to ordering events",
+          "Cloud logs only use local time",
+          "Mixed timezones can reorder events and break causal narratives; normalization with the original recorded makes the timeline reproducible and defensible"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "An analyst attributes an intrusion to a named actor solely because a reused infrastructure address appears in a public report. What is the key analytic weakness?",
+        "options": [
+          "Attribution is irrelevant to incident response",
+          "Infrastructure reuse is cryptographic proof of identity",
+          "Infrastructure reuse is strong evidence because an address that appears in a public report was necessarily controlled by the same operator, so attribution may rest on that single indicator together with the reputation of the publishing vendor",
+          "Shared or recycled infrastructure and false flags make single indicators weak; attribution needs multiple independent lines of evidence with explicit confidence and alternatives (as in ACH)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which acquisition choice best supports legal defensibility when imaging a running synthetic cloud workload that cannot be powered off?",
+        "options": [
+          "Snapshot the volume read-only, capture memory and volatile state first, hash everything, log each action with time and operator, and preserve the tool versions",
+          "Copy files by dragging them in a desktop file manager",
+          "Power the workload off to preserve a clean disk, copy the files with a desktop file manager, and compute the hash of the folder afterwards, since volatile memory is not admissible evidence in cloud investigations",
+          "Reboot the workload to flush caches, then image it"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which analytic output is most appropriate for a Traffic Light Protocol `TLP:GREEN` STIX report?",
+        "options": [
+          "Content restricted to the named recipients of a single meeting, with no onward sharing even within the recipients' own organizations",
+          "Content shareable with the wider community within the sharing group but not on public channels",
+          "Content that must be published on the open internet",
+          "Content restricted to named individuals in one meeting"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "An organization becomes aware of a likely major ICT incident and delays classification for several hours. Which DORA reasoning is correct under Delegated Regulation (EU) 2025/301 Article 4(1)(a)?",
+        "options": [
+          "The reporting clock is suspended while classification is pending, so the entity may take up to 72 hours of assessment before any notification obligation arises under the regulation",
+          "Delaying classification can run into the outer limit: notification is still due no later than 24 hours after becoming aware, so prompt classification is essential",
+          "The 4-hour limb restarts whenever classification is revisited",
+          "Delay is irrelevant because only the 4-hour limb exists"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When validating a forensic tool against a known synthetic golden image, which result would indicate the tool is unsuitable?",
+        "options": [
+          "The tool modifies the source or produces output that does not match the known image, indicating unreliable acquisition",
+          "The tool reports the same result across repeated runs",
+          "The tool's output hash matches the expected value but it needs administrator rights to run, which means it should be rejected because every forensic tool must run with standard user rights only",
+          "The output hash matches the expected acquisition hash"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "An analyst finds three hypotheses for a phishing campaign and a piece of evidence consistent with all three. How should ACH treat that evidence?",
+        "options": [
+          "As evidence to remove from the matrix",
+          "As highly diagnostic and decisive",
+          "As proof of the most probable hypothesis",
+          "As having little diagnostic value because it does not discriminate among the hypotheses"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why should a CTI producer attach a confidence level and a source reliability assessment to a finished intelligence report?",
+        "options": [
+          "To let consumers weigh the finding appropriately, separate fact from judgment, and decide proportionate action",
+          "To satisfy a file-size requirement",
+          "To make the report longer",
+          "To avoid being cited"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which element must a TAXII 2.1 client know to retrieve objects from a server collection?",
+        "options": [
+          "The server's API root and collection identifier, plus valid credentials",
+          "The attacker's private key",
+          "The analyst's hash of the report",
+          "The suspect's disk serial number"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A manufacturer becomes aware at 09:00 UTC on Monday of an actively exploited vulnerability in a product within CRA Article 14 scope (after 11 September 2026). By when must the early warning be submitted?",
+        "options": [
+          "13:00 UTC Monday (4 hours)",
+          "09:00 UTC Thursday (72 hours)",
+          "09:00 UTC the following Monday (7 days)",
+          "09:00 UTC Tuesday (24 hours)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "During memory triage of a synthetic host, a process list from one tool disagrees with another tool. What is the best next step?",
+        "options": [
+          "Pick whichever tool you prefer and ignore the other",
+          "Cross-check using independent structures (for example list walking and scanning), record the discrepancy, and note that rootkit-like hiding or tool limits could explain it",
+          "Declare the image invalid",
+          "Reboot the system"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A court challenges a forensic report because the examiner cannot reproduce the timeline from the stated inputs. Which practice would have prevented this?",
+        "options": [
+          "Keeping the scripts and inputs private",
+          "Deterministic scripted pipelines with versioned inputs, recorded hashes, and a documented methodology so another examiner can regenerate the results",
+          "Using only manual spreadsheet edits",
+          "Omitting tool versions"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Two indicator sets observed in a synthetic campaign have sizes \\(|A| = 400\\) and \\(|B| = 350\\), with \\(|A \\cap B| = 150\\) shared indicators. Compute the Jaccard similarity \\(|A \\cap B| / |A \\cup B|\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A financial entity becomes aware of an incident at `00:00 UTC` on day 1 and classifies it as major at `21:00 UTC` the same day. Under the DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb rule (within 4 hours from classification as major AND no later than 24 hours from becoming aware), compute the number of hours remaining after classification until the initial notification is due (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A pod clock runs \\(47\\text{ seconds}\\) fast relative to true UTC. A log line from that pod shows `14:02:12`. Assuming the log time is expressed in UTC, compute the corrected true time as the number of **seconds past** `14:00:00 UTC` (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "The CRA Article 14 final report is due within \\(14\\) days after a corrective measure is available. Compute the length of this window in **hours** (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An evidence collector images \\(1{,}800\\text{ GB}\\) (decimal gigabytes) at a sustained throughput of \\(300\\text{ MB/s}\\) (decimal, \\(0.3\\text{ GB/s}\\)). Compute the acquisition time in **minutes**, rounded to 1 decimal place."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Court-Admissible DFIR, Timeline, and STIX/TAXII Intelligence Investigation",
+    "brief": "Conduct a defensible digital forensics and incident response investigation on a synthetic Aegis Commons incident, from evidence acquisition to published intelligence, using only isolated synthetic data. In Build, create a tamper-evident evidence vault that wraps acquisition of memory, disk, cloud and Kubernetes logs, and network captures with hashing, tool-version capture, and an append-only chain-of-custody ledger; build a scripted fleet triage and super-timeline harness; and implement a STIX 2.1 and TAXII 2.1 publisher that emits TLP-marked bundles. In Prove, validate your tools against known golden images, run STIX schema and semantic checks with no orphaned references, and demonstrate a calibrated Analysis of Competing Hypotheses matrix on a practice case. In Break, face a synthetic counter-deception scenario containing planted false flags, timestomped artifacts, and skewed pod clocks, and document where naive analysis fails. In Defend, harden your pipeline with clock-offset normalization, independent cross-checks, reproducible scripts, and a final defensible attribution statement with explicit confidence. In Litigate, assemble a legal and regulatory package that includes a DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb notification timeline and an EU CRA Article 14 reporting timeline with 24-hour, 72-hour, and final-report milestones.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "vault/chain_of_custody.jsonl",
+      "timeline/super_timeline.csv",
+      "cti/stix_bundle.json",
+      "analysis/ach_matrix.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build evidence vault, timeline harness, and STIX/TAXII pipeline quality",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove tool validation, schema integrity, and analytic soundness",
+        "weight": 25
+      },
+      {
+        "criterion": "Break counter-deception analysis and documented naive-analysis failures",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend normalization, cross-checks, reproducibility, and attribution confidence",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate legal admissibility and DORA/CRA notification timelines",
+        "weight": 10
+      }
+    ]
+  }
+}

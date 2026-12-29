@@ -1,0 +1,386 @@
+{
+  "code": "CHU-6S2",
+  "title": "Security Economics & Mechanism Design",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/seminars/chu-6s2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "According to Ross Anderson and Tyler Moore (*Science*, 2006), what structural economic cause explains why commercial software markets persistently ship insecure systems even when secure engineering techniques are well known?",
+      "options": [
+        "Modern cryptographic primitives require excessive hardware gate counts and CPU cycles that remain economically prohibitive on commercial server processors",
+        "Misaligned incentives and negative externalities: vendors capture network effects while externalizing breach costs onto downstream users",
+        "Statutory product-liability fines across Europe and North America have historically exceeded vendor revenues, halting adoption of automated memory-safety tooling",
+        "Enterprise buyers possess complete visibility into vendor source code quality yet uniformly prefer insecure defaults to minimize compiler build latency"
+      ],
+      "answer": 1,
+      "explanation": "Anderson and Moore demonstrated that information-security failures stem primarily from asymmetric information (Akerlof lemons markets), network-effect races to market, and externalized liability where the party able to prevent harm does not bear the breach loss."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under the classical Gordon-Loeb (2002) information-security investment model (assuming log-convex, strictly diminishing marginal returns on vulnerability reduction and independent single-period loss \\(vL\\)), what universal upper bound holds for optimal investment \\(z^*\\)?",
+      "options": [
+        "\\(z^* \\le 0.50 \\, v L\\) across all risk-neutral organizations",
+        "\\(z^* \\le v L\\) whenever baseline vulnerability exceeds \\(0.50\\)",
+        "\\(z^* \\le \\frac{1}{e} v L \\approx 0.3679 \\, v L\\)",
+        "\\(z^* \\le \\frac{1}{\\pi} L\\) independent of baseline vulnerability \\(v\\)"
+      ],
+      "answer": 2,
+      "explanation": "Gordon and Loeb proved that for broad classes of security breach probability functions with diminishing returns, a risk-neutral firm should never spend more than \\(1/e \\approx 36.79\\%\\) of the expected baseline loss \\(vL\\), and should often concentrate spending on midrange rather than near-100% vulnerabilities."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Hal Varian's (2004) public-goods model of system reliability across \\(N\\) interdependent actors, which aggregation technology directly mirrors a shared open-source dependency chain where a single unpatched component compromises every downstream integrator?",
+      "options": [
+        "Weakest Link, where system reliability equals \\(\\min_i e_i\\)",
+        "Best Shot, where overall ecosystem security equals the maximum individual effort \\(\\max_i e_i\\)",
+        "Total Effort, where overall ecosystem security equals the unweighted sum \\(\\sum_i e_i\\) across participants",
+        "Median Effort, where reliability is determined exclusively by the median maintainer's security budget"
+      ],
+      "answer": 0,
+      "explanation": "In a Weakest Link game (\\(\\min_i e_i\\)), system defense collapses to the lowest-effort node, creating coordination traps where no firm benefits from unilateral investment above the weakest participant unless institutional standards or liability raise the floor."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which pair of mathematical pathologies proved by Douglas Hubbard (2009) and Tony Cox's theorems invalidate standard 5×5 qualitative cyber risk matrices (\"red/yellow/green heat maps\")?",
+      "options": [
+        "Homoscedastic residual clustering and premature Gaussian convergence during multi-trial Monte Carlo simulation runs",
+        "Pareto inefficiency in dominant-strategy clearinghouses and quadratic explosion of Bayes-Nash equilibrium cardinality",
+        "Integer overflow in ordinal multiplication tables and non-invertible Beta-PERT cumulative distribution functions",
+        "Range compression (collapsing wildly different risks into one color) and risk inversion (ranking a lower expected-loss risk strictly higher)"
+      ],
+      "answer": 3,
+      "explanation": "Discretizing continuous probability and impact axes into coarse ordinal buckets compresses vastly different expected losses into identical cells and provably creates pairs where a strictly higher expected-loss scenario receives a lower color rating than a smaller risk."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In Douglas Hubbard's Applied Information Economics (AIE), what is the **Measurement Inversion** error?",
+      "options": [
+        "Plotting breach probability on the horizontal axis and cumulative financial loss on the vertical axis of a Loss Exceedance Curve",
+        "Updating a subjective Beta prior distribution with empirical security-incident frequencies using conjugate Bayesian inference",
+        "Spending measurement budgets on cheap, near-zero-VoI variables while leaving high-impact decision uncertainties unmeasured",
+        "Expressing Annualized Loss Expectancy in single-month operational intervals rather than rolling twelve-month fiscal horizons"
+      ],
+      "answer": 2,
+      "explanation": "Measurement Inversion occurs when organizations obsessively measure cheap, low-VoI metrics (such as phishing-click rates to two decimals) while ignoring the uncertain variables—such as systemic IAM blast radius—whose resolution actually changes capital-allocation decisions."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In Rainer Böhme and Galina Schwartz's (WEIS 2010) unifying cyber-insurance framework, why does correlated monoculture risk (e.g., a zero-day in a dominant cloud control plane or foundation model) threaten commercial insurer solvency even when mean loss rates are known?",
+      "options": [
+        "Cross-firm correlation breaks Law of Large Numbers diversification, triggering simultaneous heavy-tailed claims accumulation",
+        "European prudential regulators prohibit commercial underwriters from pricing cyber catastrophe policies in euros whenever cloud adoption exceeds 50%",
+        "Independent identically distributed loss events mathematically possess infinite second moments whenever policy deductibles fall below 100,000 EUR",
+        "Policyholders universally withhold breach notifications during widespread cloud outages, causing insurers to underestimate average annual claim frequency"
+      ],
+      "answer": 0,
+      "explanation": "Classical insurance relies on pooling independent risks so portfolio variance shrinks with \\(N\\). Correlated monoculture shocks trigger simultaneous claims across many insureds, requiring copula-based tail modeling, sub-limits, and reinsurance layers to avoid ruin."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does requiring verifiable **SLSA v1.2 Build L3** provenance alongside **Source L4** (two-party review) cryptographic attestations alter a cyber-insurance underwriting equilibrium compared to static self-attestation questionnaires?",
+      "options": [
+        "It worsens adverse selection by letting high-risk vendors conceal build infrastructure behind opaque third-party container registries",
+        "It acts as a costly-to-forge verifiable signal reducing adverse selection and insurer monitoring costs",
+        "It completely eliminates the actuarial need for deductibles, coinsurance retention, or catastrophe reinsurance layers across correlated portfolios",
+        "It triggers mandatory classification of commercial cyber-insurance pricing engines as Annex III 5(c) high-risk AI systems under Reg. (EU) 2026/1744"
+      ],
+      "answer": 1,
+      "explanation": "Static questionnaires invite cheap-talk pooling by high-risk applicants. Cryptographic SLSA v1.2 Build L3 (isolated provenance) and Source L4 (enforced two-party review) attestations provide verifiable continuous posture evidence; note also that EU AI Act Annex III 5(c) covers only life and health insurance, never cyber insurance."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under Bruce Schneier's (*Liars and Outliers*, 2012) taxonomy of four societal trust pressures (moral, reputational, institutional, and security systems), which pressures break down first when autonomous, ephemeral AI agents transact at millisecond speed?",
+      "options": [
+        "Cryptographic capability enforcement, OBO identity scoping, and hardware-rooted TEE attestation checks",
+        "Statutory product-liability enforcement, regulatory fines, and collateralized smart-contract escrow slashing",
+        "Deterministic output firewalls, hard budget circuit breakers, and strict schema validation gates",
+        "Moral and slow reputational pressures, since ephemeral Sybil-spawnable agents lack social shame and outrun reputation loops"
+      ],
+      "answer": 3,
+      "explanation": "Schneier shows that moral and reputational pressures scale poorly once defectors become anonymous, numerous, or high-speed. Autonomous AI ecosystems therefore require hard security systems (cryptographic bounds, OBO tokens) backed by enforceable institutional liability."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How did the DARPA AIxCC finale benchmark (`54/63` vulnerabilities discovered, `43/63` patched at `~$152` per task) reshape the microeconomics of open-source bug-bounty markets?",
+      "options": [
+        "Scarcity shifts from raw bug finding to deterministic PoV verification and maintainer triage, exposing naive bounties to AI spam",
+        "It proved that autonomous Cyber Reasoning Systems eliminate all software defects permanently, rendering external vulnerability disclosure obsolete",
+        "It reduced human maintainer code-review effort to near zero by removing the need to test patches for functional regressions",
+        "It forced open-source stewards under EU CRA Art. 24(3) to match underground zero-day broker prices for every reported crash"
+      ],
+      "answer": 0,
+      "explanation": "When autonomous CRS tools collapse discovery cost toward ~$152/task, naive bounty programs face asymmetric triage-flooding from low-cost LLM submissions. Incentive-compatible clearinghouses require reproducible PoV harnesses and submission escrow/reputation staking."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why do cyber-insurance policy analyses warn against creating an **unconditional, heavily subsidized government cyber-liability backstop** without strict risk-priced retention and mandatory control floors?",
+      "options": [
+        "Because statutory sovereign backstops prevent private insurance carriers from purchasing conventional treaty reinsurance layers",
+        "Because unconditional subsidies suppress risk-priced premiums and induce moral hazard, weakening incentives to patch and harden software",
+        "Because EU Cyber Resilience Act Art. 14 prohibits any form of public-private systemic catastrophe coordination across member states",
+        "Because public backstops mathematically force heavy-tailed Pareto severity distributions to collapse into zero-variance Dirac deltas"
+      ],
+      "answer": 1,
+      "explanation": "Unconditional public subsidies externalize tail losses onto taxpayers, blunting risk-based underwriting signals and encouraging firms to under-invest in baseline hygiene. Sound designs pair mandatory retention deductibles and verifiable control standards with conditional extreme-tail tranches."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Under which concrete condition can a rational critical-infrastructure operator's optimal security investment strictly **exceed** the classical Gordon-Loeb \\(1/e \\approx 36.79\\%\\) fraction of single-firm expected loss \\(vL\\)?",
+        "options": [
+          "Whenever the vulnerability-reduction function is strictly smooth, log-convex, and confined to a single independent accounting period",
+          "Whenever the enterprise replaces quantitative Monte Carlo Loss Exceedance Curves with a standard 5x5 ordinal heat map",
+          "Whenever the firm ignores downstream supply-chain liability and models only isolated internal server replacement costs",
+          "When correlated externalities, statutory fines (NIS2/CRA/DORA), or non-convex step controls break Gordon-Loeb assumptions"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Match each cybersecurity public-good problem to Hal Varian's (2004) corresponding aggregation technology: (I) shared open-source dependency tree compromise; (II) global botnet cleanup relying on aggregate ISP filtering; (III) discovering and publishing the first working patch for a critical zero-day protocol flaw.",
+        "options": [
+          "(I) Best Shot; (II) Weakest Link; (III) Total Effort",
+          "(I) Weakest Link; (II) Total Effort; (III) Best Shot",
+          "(I) Total Effort; (II) Best Shot; (III) Weakest Link",
+          "(I) Weakest Link; (II) Best Shot; (III) Total Effort"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What exact curve comparison sits at the core of Hubbard and Seiersen's (2016) *How to Measure Anything in Cybersecurity Risk* boardroom decision workflow?",
+        "options": [
+          "Comparing ordinal likelihood buckets (1–5) against qualitative red/yellow/green impact ratings across departmental risk registers",
+          "Plotting average CVSS base severity scores against total repository lines of code and annual vulnerability ticket counts",
+          "Comparing Inherent and Residual Loss Exceedance Curves (LECs) directly against the Board's explicit Risk Tolerance Curve",
+          "Charting quarterly phishing-simulation click percentages alongside compliance training completion rates without loss distributions"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In algorithmic mechanism design (Nisan et al. 2007), what does the **Revelation Principle** establish for any security clearinghouse or procurement auction?",
+        "options": [
+          "Any indirect mechanism equilibrium is implementable by a direct incentive-compatible mechanism where truthful reporting is an equilibrium",
+          "Every auction clearinghouse must publicly broadcast all participants' private cost structures and cryptographic signing keys after settlement",
+          "First-price sealed-bid procurement auctions are strictly dominant-strategy truthful across all symmetric risk-neutral bidder populations",
+          "No multi-unit security-audit mechanism can simultaneously satisfy individual rationality and incentive compatibility without government subsidies"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Distinguish accurately between **adverse selection** and **moral hazard** in a commercial cyber-insurance portfolio.",
+        "options": [
+          "Adverse selection describes post-breach litigation disputes over war exclusions, whereas moral hazard describes insurer bankruptcy during cloud outages",
+          "Both terms refer exclusively to correlated monoculture failure when a single zero-day hits 40% of insured enterprises simultaneously",
+          "Adverse selection is mitigated solely through raising coverage sub-limits, whereas moral hazard is eliminated solely through static annual surveys",
+          "Adverse selection is pre-contract hidden type (riskier firms pooling in); moral hazard is post-contract hidden action (slacking off)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does an actuarial Monte Carlo simulator using a thin-tailed Gaussian loss-severity distribution systematically underestimate cyber-insurer insolvency risk compared to a heavy-tailed Pareto/lognormal severity model coupled with a tail-dependent copula?",
+        "options": [
+          "Gaussian tails decay exponentially and independence erases joint shocks, severely understating `VaR_99` and `CVaR_99`",
+          "Normal distributions cannot be sampled reproducibly inside Python pseudo-random generators without third-party cryptographic extensions",
+          "Heavy-tailed Pareto severity models mathematically guarantee strictly lower Expected Shortfall (`CVaR_99`) than symmetric Gaussian distributions",
+          "Gaussian models refuse to accept positive monetary loss parameters whenever annualized breach frequency drops below 0.10"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under **DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a)**, which exact two-limb clock governs initial notification of a major ICT-related incident by a European financial entity?",
+        "options": [
+          "Within 24 hours from classification as major OR within 72 hours from initial detection, whichever deadline occurs later",
+          "Within 4 hours from classification as major AND no later than 24 hours from becoming aware of the incident",
+          "Within 72 hours from classification as major with an optional 14-day extension whenever third-party cloud providers are involved",
+          "Within 14 calendar days after a corrective software patch or mitigating control becomes commercially available"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In Saporta and Maraney's (*Practical Fraud Prevention*, 2022) adversarial abuse economics framework, what core tradeoff governs the optimal placement of defensive friction (e.g., step-up authentication or velocity checks) in fintech and e-commerce flows?",
+        "options": [
+          "Maximizing false-positive transaction declines across all payment tiers to guarantee zero fraudulent chargebacks ever settle",
+          "Eliminating all authentication friction and velocity checks so legitimate checkout conversion reaches 100% regardless of fraud losses",
+          "Raising attacker marginal cost above abuse ROI while keeping legitimate-customer abandonment cost below marginal fraud savings",
+          "Replacing quantitative chargeback and conversion telemetry with qualitative 5x5 ordinal threat heat maps"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which European statutory provision explicitly establishes personal management-body accountability and mandatory cybersecurity risk-management oversight for essential and important entities, transposed in the Netherlands via the Cyberbeveiligingswet (Cbw) active 15 August 2026?",
+        "options": [
+          "EU AI Act Digital Omnibus Reg. (EU) 2026/1744 Annex III Point 5(c)",
+          "EU Dual-Use Regulation (EU) 2021/821 Annex I Category 5 Part 2",
+          "IETF PQUIP RFC 9794 Section 3 Hybrid Combiner Compliance Clause",
+          "NIS2 Directive (EU) 2022/2555 Article 20"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the exact economic rationale behind the EU Cyber Resilience Act (Reg. (EU) 2024/2847) distinguishing full commercial manufacturers from **open-source software stewards** under Art. 24(3) (active 11 December 2027)?",
+        "options": [
+          "To exempt commercial software vendors from Art. 14 vulnerability reporting whenever their products bundle at least one open-source dependency",
+          "To internalize commercial free-riding by integrators without chilling voluntary public-goods open-source software development",
+          "To prohibit non-commercial volunteer maintainers from hosting cryptographic source code on public Git repositories inside the EU",
+          "To reclassify all open-source foundations as Annex I high-risk safety components subject to medical-device notified-body audits"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Regarding the **EU AI Act Digital Omnibus Regulation (EU) 2026/1744**, which statement about **Annex III Point 5(c)** insurance risk-assessment systems is legally accurate?",
+        "options": [
+          "Annex III 5(c) designates AI risk-assessment and pricing systems strictly for natural persons in life and health insurance — never cyber insurance",
+          "Annex III 5(c) prohibits all Monte Carlo cyber-insurance pricing simulators across European financial institutions under Art. 5",
+          "Annex III 5(c) applies exclusively to commercial cyber-insurance and autonomous-vehicle underwriting starting 2 August 2028",
+          "Annex III 5(c) exempts health and life insurers completely from EU AI Act conformity assessments until 2035"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In Hubbard's (2009) calibration training methodology, a risk analyst is properly calibrated for **90% confidence intervals** across 50 independent numerical estimation questions when:",
+        "options": [
+          "100% of true answers fall inside their stated bounds because every interval spans several orders of magnitude to eliminate misses",
+          "Exactly 50% of true answers fall inside their stated intervals, matching the median of a symmetric uniform distribution",
+          "Approximately 90% of true values fall inside their stated intervals (neither overconfident at ~50% nor underconfident at 100%)",
+          "All numerical confidence intervals are converted into qualitative labels from 1 (\"Very Low\") to 5 (\"Critical\")"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a cyber-insurance contract designed to counter moral hazard without driving risk-averse enterprises out of the market, why do insurers pair a **deductible / coinsurance retention** with **verifiable telemetry-linked premium discounts**?",
+        "options": [
+          "To guarantee that commercial underwriters pay 100% of first-dollar breach expenses regardless of the insured's patching discipline",
+          "Because fixed policy deductibles mathematically eliminate correlated cloud-monoculture catastrophe accumulation across insured portfolios",
+          "To maximize administrative compliance overhead so only large multinational conglomerates apply for commercial cyber coverage",
+          "Retention preserves skin in the game against moral hazard, while verifiable telemetry discounts counter adverse selection"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In decentralized cryptoeconomic mechanism design (Mei 2022), what economic role does **protocol slashing** play in Proof-of-Stake consensus and verifiable attestation staking?",
+        "options": [
+          "It enforces an automatic collateral penalty on provably equivocating validators, making defection negative-EV",
+          "It artificially delays block confirmation latency so block builders can extract higher Maximal Extractable Value (MEV) fees",
+          "It removes cryptographic signature verification from consensus headers in favor of anonymous peer reputation votes",
+          "It replaces all statutory liability contracts with zero-collateral volunteer participation pools"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When does the Expected Value of Perfect Information (\\(\\mathrm{EVPI}\\)) for measuring an uncertain security variable equal **exactly zero**?",
+        "options": [
+          "Whenever the uncertain security variable exhibits high prior variance across a 90% calibrated confidence interval",
+          "Whenever the optimal investment decision stays unchanged under every possible outcome of that variable",
+          "Whenever the potential single-period breach severity exceeds 1,000,000 EUR under a heavy-tailed Pareto prior",
+          "Whenever the analyst updates breach frequency estimates using a conjugate Bayesian Beta-Binomial model"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under the Gordon-Loeb (2002) vulnerability-reduction function \\(S^I(z, v) = \\frac{v}{(\\alpha z + 1)^\\beta}\\) with \\(\\alpha = 0.0001\\text{ EUR}^{-1}\\), \\(\\beta = 1\\), baseline vulnerability \\(v = 0.64\\), and single-period breach loss \\(L = 1{,}000{,}000\\text{ EUR}\\), the firm chooses investment \\(z \\ge 0\\) to minimize total expected cost \\(C(z) = z + S^I(z, v) L\\). Compute the exact optimal security investment \\(z^*\\) in EUR (enter an exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A critical-infrastructure operator faces a potential single-period breach loss of \\(L = 5{,}000\\text{ kEUR}\\) with baseline vulnerability \\(v = 0.40\\). Under Gordon and Loeb's (2002) universal ceiling \\(z_{\\max} = \\frac{1}{e} v L\\) (using \\(e = \\exp(1) \\approx 2.718281828\\)), compute the theoretical maximum optimal investment \\(z_{\\max}\\) in **thousands of EUR (`kEUR`)**, rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Using Hubbard and Seiersen's (2016) Return on Mitigation metric \\(\\mathrm{RoM} = \\frac{\\mathrm{ALE}_{\\text{inherent}} - \\mathrm{ALE}_{\\text{residual}} - C_{\\text{control}}}{C_{\\text{control}}} \\times 100\\%\\): an organization faces an inherent annual breach probability of \\(0.20\\) with conditional loss severity \\(2{,}500{,}000\\text{ EUR}\\). Deploying SLSA v1.2 Build L3 and Source L4 controls costs \\(C_{\\text{control}} = 80{,}000\\text{ EUR/year}\\) and reduces annual breach probability to \\(0.05\\) (severity unchanged). Compute \\(\\mathrm{RoM}\\) as a percentage (e.g., enter `150` for `150%`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A CISO must decide whether to deploy a security control costing \\(120{,}000\\text{ EUR/year}\\) that fully prevents a \\(1{,}000{,}000\\text{ EUR}\\) breach if a latent supply-chain defect is present. The prior probability that the defect is present is \\(p = 0.20\\) (making \"deploy control\" the cost-minimizing default choice without further information). Compute the exact Expected Value of Perfect Information (\\(\\mathrm{EVPI}\\)) in EUR of a deterministic audit that reveals with certainty whether the defect is present before purchasing the control. Enter the exact integer in EUR."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a sealed-bid reverse Vickrey-Clarke-Groves (VCG) procurement auction awarding \\(k = 2\\) identical security-audit contracts among 4 independent auditors whose truthful private cost bids are \\(c_1 = 30{,}000\\text{ EUR}\\), \\(c_2 = 42{,}000\\text{ EUR}\\), \\(c_3 = 55{,}000\\text{ EUR}\\), and \\(c_4 = 70{,}000\\text{ EUR}\\), the two lowest-cost auditors (Auditor 1 and Auditor 2) win. Under the VCG Clarke-pivot payment rule, what exact payment (in EUR) does Auditor 1 receive? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Cyber-Insurance, Vulnerability-Market & EU CRA Liability Mechanism Design Studio",
+    "brief": "Architect, formally prove, adversarially game, harden, and litigate a deterministic Multi-Agent Security Economics and Risk-Transfer Simulator in an isolated synthetic lab environment anchored to HeavenForge's Hague-Style Moot Court. In the Build phase, implement a seed-reproducible Python/Rust economic simulator modeling a synthetic European critical-infrastructure ecosystem of 50 interdependent operators, 10 upstream software/AI vendors, 1 bug-bounty clearinghouse, and 3 competing cyber insurers—incorporating Hubbard and Seiersen calibrated Beta-PERT and heavy-tailed Pareto/lognormal Loss Exceedance Curves (LECs), `VaR_99`, `CVaR_99`, Return on Mitigation (`RoM`), Varian weakest-link/total-effort dependency graphs, AIxCC-era vulnerability pricing, and EU CRA/NIS2/DORA statutory fine schedules. In the Prove phase, submit closed-form analytical proofs covering: (1) Gordon-Loeb \\(1/e\\) optimality and its breakdown under correlated statutory externalities; (2) an explicit 5x5 ordinal risk-matrix rank-inversion counterexample (Hubbard/Cox); (3) Bayes-Nash or dominant-strategy incentive compatibility of your clearinghouse mechanism; and (4) positive Value of Information (`EVPI`/`EVII`) for continuous SLSA v1.2 verification. In the Break phase, attack a peer team's mechanism in simulation to trigger moral-hazard loss ratios above 1.0, adverse-selection death spirals, 40%-node correlated monoculture insurer ruin, and LLM-generated bounty spam saturation. In the Defend phase, redesign contracts using verifiable SLSA v1.2 Build L3 and Source L4 underwriting triggers, deductibles, coinsurance, conditional extreme-tail reinsurance (avoiding unconditional subsidized backstop moral hazard), and PoV-escrow triage—verifying 99.5% insurer solvency across 10,000 Monte Carlo trials. In the Litigate phase, defend quantitative LEC evidence and EU CRA Art. 14/24(3), NIS2 Art. 20, DORA, and EU AI Act liability allocations in a Moot Court brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/lec_simulator.py",
+      "src/mechanism_market.py",
+      "proofs/equilibrium_derivations.md",
+      "tests/test_invariants.py",
+      "moot/liability_policy_brief.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible 50-firm Monte Carlo LEC/CVaR/RoM engine, Varian graph, bounty clearinghouse, and insurance contracts",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight Gordon-Loeb, Cox matrix-inversion, VCG/IC equilibrium, and positive VoI mathematical proofs",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: quantitative simulation of moral hazard, adverse selection, correlated tail ruin, and bounty spam attacks",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: SLSA v1.2 Build L3/Source L4 underwriting, deductible/reinsurance layering, PoV escrow, and 10k-trial solvency check",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Hague-Style Moot Court brief reconciling EU CRA, NIS2 Art. 20, DORA two-limb rules, and AI Act liability",
+        "weight": 15
+      }
+    ]
+  }
+}

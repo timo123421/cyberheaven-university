@@ -1,0 +1,385 @@
+{
+  "code": "ELC-402",
+  "title": "Kernel & Hypervisor Vulnerability Research & Mitigation",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-402/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In December 2025, the Linux kernel concluded Rust's experimental status, yet `CVE-2025-68260` surfaced a real defect in `rust_binder`. What core engineering lesson does this event teach kernel security architects?",
+      "options": [
+        "Rust gives no benefit against spatial buffer overflows, so rewriting drivers brings no reduction in memory-corruption bugs at all",
+        "Linux abandoned Rust support immediately after December 2025 because the rust_binder defect proved the language unsuitable for kernel code and the project reverted every Rust driver to C",
+        "Race conditions only occur in userspace Python code, so a kernel driver written in Rust cannot contain any synchronization defect",
+        "Memory safety removes most classic corruption bugs, but races, lock-order errors and unsafe boundaries still need sanitizers, lockdep and formal methods"
+      ],
+      "answer": 3,
+      "explanation": "Safe Rust eliminates data races and spatial/temporal memory corruption in safe code, yet kernel subsystems interfacing with C via `unsafe` intrusive lists and complex locking still require KCSAN, `lockdep`, strict `// SAFETY:` reviews, and formal state-machine invariants."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How does a guest-to-host double-fetch TOCTOU defect occur inside a virtual `virtio` device emulator, and what is the canonical defensive fix?",
+      "options": [
+        "Double-fetching occurs when the host CPU lacks AVX-512 vector support; enabling SIMD instructions in the device model eliminates the problem",
+        "Reading a guest-RAM descriptor length twice lets another vCPU change it between check and use; the fix is to copy the header once into host-private memory",
+        "Double-fetching is prevented by enabling W^X on guest userspace pages, which stops the guest from rewriting descriptors during emulation",
+        "Double-fetching only happens on single-core physical hosts with no concurrency, so pinning the emulator thread to one core and using a lock-free queue removes the defect entirely"
+      ],
+      "answer": 1,
+      "explanation": "Shared guest RAM can be modified concurrently by another guest vCPU. Performing a single `READ_ONCE` / volatile copy into a host-private struct before bounds checking guarantees that validation and consumption inspect the exact same value."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why did replacing raw 32-bit `atomic_t` reference counters with Linux's saturating `refcount_t` close an entire class of kernel use-after-free defects?",
+      "options": [
+        "Saturating arithmetic stops a counter from wrapping from \\(2^{32}-1\\) to \\(0\\) and freeing an object while live pointers remain",
+        "refcount_t executes inside the hardware IOMMU instead of the CPU, so reference updates cannot be reordered by speculative loads",
+        "refcount_t encrypts every heap pointer with AES-GCM, so a stale pointer cannot be dereferenced after the object is freed at all",
+        "refcount_t disables kernel preemptive scheduling, so two threads can never increment the same counter concurrently, which removes the race"
+      ],
+      "answer": 0,
+      "explanation": "When a raw counter wraps around to zero, a subsequent decrement frees a still-referenced kernel object. Saturating `refcount_t` pins the object permanently in memory on overflow, converting a potential use-after-free into a safe, logged memory leak."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Szekeres et al.'s *SoK: Eternal War in Memory* (IEEE S&P 2013), why did hardware-enforced W^X / DEP alone fail to stop control-flow corruption?",
+      "options": [
+        "DEP protects only stack frames on 16-bit processors, so modern kernels never relied on it for control-flow defense and the 2013 survey measured only userland exploits",
+        "DEP disables the kernel page tables completely, so attackers can map writable code pages directly into the address space",
+        "Code reuse jumps through existing executable instructions without injecting new bytes, so kernel CFI and return-address protection (CET, PAC) are needed",
+        "W^X automatically turns off kASLR, so attackers always know where the kernel text sits and can inject new code at a fixed address"
+      ],
+      "answer": 2,
+      "explanation": "DEP/W^X prevents executing data pages, yet corrupted function pointers or return addresses can still chain existing executable code sequences; forward-edge kCFI and backward-edge shadow stacks / ARM PAC constrain control transfers to valid program graph edges."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why can hardware EPT/NPT CPU virtualization page tables alone NOT stop a compromised PCIe pass-through device (SR-IOV VF) inside a KVM guest from issuing unauthorized DMA into host kernel RAM?",
+      "options": [
+        "EPT/NPT translate only CPU-generated accesses, but bus-master DMA bypasses the CPU MMU unless an IOMMU (VFIO DMA remapping) constrains it",
+        "EPT/NPT support only 32-bit guest operating systems, so every 64-bit pass-through device runs outside any second-level translation and sees host physical addresses",
+        "PCIe devices cannot perform DMA on x86-64 hosts, so the risk exists only for legacy PCI cards that predate the IOMMU specification",
+        "KVM automatically disables EPT whenever SR-IOV is active, so the guest page tables are used directly by the device for DMA mapping"
+      ],
+      "answer": 0,
+      "explanation": "CPU virtualization page tables govern CPU loads and stores only. Hardware IOMMU translation tables (managed via VFIO groups) enforce IOVA-to-HPA isolation and interrupt remapping for device-initiated DMA transactions."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In IBM/Red Hat KVM hardening (`sVirt`), how does SELinux Multi-Category Security (MCS) confinement limit blast radius if a bug occurs inside a userspace QEMU device model?",
+      "options": [
+        "It encrypts every VMEXIT instruction inside the CPU microcode so that a compromised QEMU process cannot observe guest register state, memory contents or virtual device descriptors",
+        "It formally proves that QEMU contains zero memory bugs, which removes the need for any other containment of the userspace process",
+        "It gives each QEMU process and its disk image a unique MCS category pair, so a compromised VMM cannot touch neighboring VMs or host resources",
+        "It replaces KVM with a bare-metal BIOS bootloader, so guests boot without any hypervisor code running in the host kernel at all"
+      ],
+      "answer": 2,
+      "explanation": "`sVirt` applies unique per-VM SELinux MCS labels to each userspace VMM process and storage object, confining userspace emulator flaws strictly to that single tenant's resources (while still requiring kernel hardening for Ring-0 KVM boundaries)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "According to IBM's KVM Security engineering guide, why do guest graphical consoles (VNC and SPICE) remain an acute hardening pitfall even when `libvirtd` remote management uses mutual X.509 TLS?",
+      "options": [
+        "VNC and SPICE automatically disable IOMMU DMA translation whenever a graphical console is attached to the guest virtual machine",
+        "VNC and SPICE sit outside the libvirt API, so they need explicit localhost or SSH binding or QEMU mutual TLS verification",
+        "libvirtd forbids enabling TLS on Linux bridges, so remote administration of guest consoles must always travel unencrypted over the LAN",
+        "VNC only runs inside UEFI Secure Boot, so consoles on non-UEFI guests are never exposed to the network at any point in time"
+      ],
+      "answer": 1,
+      "explanation": "Securing `libvirtd` protects management RPCs only; guest framebuffer consoles open separate QEMU listening sockets that must be independently confined to localhost/SSH tunnels or authenticated via explicit X.509 mTLS policies."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Ligh et al.'s *The Art of Memory Forensics*, how does cross-view detection (`psxview`) uncover kernel-level Direct Kernel Object Manipulation (DKOM) that unlinks a process from standard active-process lists?",
+      "options": [
+        "By trusting userland `ps` output as ground truth",
+        "By formatting the swap partition before imaging RAM",
+        "By disabling page-table translation during live execution",
+        "By correlating independent kernel structures—active process lists, thread/CSRSS tables, and physical pool-tag scans—to flag discrepancies where an active object vanishes from one view"
+      ],
+      "answer": 3,
+      "explanation": "Unlinking an `_EPROCESS` or `task_struct` entry hides a process from linked-list traversal while leaving intact thread schedulers, handle tables, and physical pool allocations; cross- view correlation exposes the inconsistency deterministically."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What is the defensive rationale behind Bring-Your-Own-Vulnerable-Driver (BYOVD) blocklists, HVCI/kernel lockdown, and migrating drivers to userspace frameworks (FUSE/VFIO/UMDF)?",
+      "options": [
+        "BYOVD defenses eliminate the need for TLS certificates on web servers",
+        "Userspace drivers run directly inside CPU Ring -2 (SMM)",
+        "Validly signed legacy vendor drivers satisfy OS signature checks yet can expose overly permissive `ioctl` primitives; shrinking Ring-0 driver surfaces and revoking vulnerable signed binaries closes this trust gap",
+        "Kernel lockdown disables all Linux syscalls"
+      ],
+      "answer": 2,
+      "explanation": "Code signing attests publisher identity rather than bug absence. Revoking known vulnerable signed drivers, enforcing kernel lockdown/HVCI, and shifting device logic out of Ring-0 drastically reduce the kernel attack surface."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why is writing rich typed resource descriptions in `syzkaller` (`.txt` syzlang grammars) essential when fuzzing stateful synthetic kernel modules in Foundry?",
+      "options": [
+        "Without typed file descriptors and resource dependencies, random syscall mutations rarely pass initial handle validation to reach deep multi-step state-machine paths",
+        "`syzkaller` cannot execute without a live Internet connection",
+        "Syzlang grammars disable KASAN and KCSAN to maximize throughput",
+        "Typed descriptions automatically generate formal Lean 4 proofs"
+      ],
+      "answer": 0,
+      "explanation": "Typed syzlang descriptions link `open`/`ioctl` return resources to downstream calls, letting coverage-guided fuzzing explore deep concurrent state transitions and emit deterministic minimal crash reproducers for root-cause patching."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which combination of Linux kernel debugging sanitizers specifically detects (1) spatial and temporal heap out-of-bounds / use-after-free bugs, and (2) concurrent kernel data races in an isolated Tartarus fuzzing build?",
+        "options": [
+          "KASAN (memory safety) and KCSAN (data races)",
+          "SMEP (memory safety) and kASLR (data races)",
+          "SELinux (memory safety) and RPKI (data races)",
+          "OpenSTA (memory safety) and LVS (data races)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does allocating sensitive pointer-bearing kernel structs from isolated dedicated `kmem_cache` slabs (or randomized/virtual slab arenas such as `RANDOM_KMALLOC_CACHES` / `SLAB_VIRTUAL`) raise the defensive bar against temporal memory bugs?",
+        "options": [
+          "It eliminates all reference-count overflows at compile time, so use-after-free bugs in the allocator can no longer occur even when a driver frees an object twice",
+          "It removes the need for mutexes or RCU grace periods, because each cache serializes every access to its own objects",
+          "It separates freed slots from general kmalloc allocations, hindering same-slab type confusion, though the root-cause UAF still needs patching",
+          "It moves kernel memory allocations into guest userspace, which means a freed object can only be reused by the same process"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In Linux Read-Copy-Update (RCU) synchronization, what invariant must a writer obey before freeing an old version of a shared kernel structure?",
+        "options": [
+          "Disable all hardware interrupts permanently across every CPU so that no reader can be preempted while holding a reference",
+          "Immediately call kfree() before updating the pointer so that new readers can never observe the old structure version",
+          "Flush the external PCIe NIC ring buffer so that no device still holds a DMA reference to the old structure, then clear the interrupt mask on each core",
+          "Wait for a full grace period (synchronize_rcu or call_rcu) so every pre-existing reader has left its critical section"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How do forward-edge fine-grained Kernel Control-Flow Integrity (kCFI) and backward-edge Intel CET Shadow Stacks / ARM PAC complement each other?",
+        "options": [
+          "kCFI protects return addresses, while Shadow Stacks validate ioctl buffer lengths before they reach the copy routines",
+          "kCFI validates indirect call and jump target type hashes, while Shadow Stacks or PAC protect return-address integrity",
+          "Both mechanisms protect only userspace JavaScript engines, so a kernel ROP chain is out of scope for either defense and neither is compiled into mainline kernels",
+          "kCFI encrypts kernel slab objects while PAC disables DMA, so together they close the heap and device attack surfaces"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Matrosov, Rodionov, and Bratus's *Rootkits and Bootkits*, what is the \"early compromise asymmetry\" principle governing pre-OS boot chains?",
+        "options": [
+          "Userland antivirus starts earlier than UEFI firmware, so it can always inspect and block a tampered boot loader before it runs",
+          "Kernel-mode drivers always execute before the CPU reset vector, so a driver-level monitor observes every firmware stage and can veto a malicious option ROM before it ever executes",
+          "Earlier boot stages build what later OS monitors trust, so an undetected compromise below the loader (SPI or UEFI) can blind introspection unless rooted in hardware-verified boot",
+          "UEFI Secure Boot eliminates all kernel memory-corruption bugs once the platform key is enrolled, so runtime kernel hardening is optional"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which four key databases define the standard UEFI Secure Boot cryptographic trust hierarchy audited during firmware integrity verification?",
+        "options": [
+          "PK (Platform Key), KEK (Key Exchange Key), db (authorized signature database) and dbx (revoked signature database)",
+          "SRK (Storage Root Key), EK (Endorsement Key), AIK (Attestation Identity Key) and PCR (Platform Configuration Register)",
+          "KEK (Key Exchange Key), MOK (Machine Owner Key), SBAT (Secure Boot Advanced Targeting) and DBX (device blacklist)",
+          "PK (Platform Key), DEK (Disk Encryption Key), TPM (Trusted Platform Module) and CRL (Certificate Revocation List) store"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why do disaggregated Rust Virtual Machine Monitors (such as Firecracker and Cloud Hypervisor) reduce hypervisor attack surface compared with monolithic legacy emulators?",
+        "options": [
+          "They eliminate hardware VT-x and AMD-V virtualization entirely, relying on language-level isolation inside a single process and a shared guest address space",
+          "They run every guest operating system inside CPU Ring 0 directly, which removes the cost of VMEXIT transitions completely",
+          "They disable all guest-to-host VMEXIT transitions, so the device model never has to parse guest-controlled descriptors",
+          "They drop legacy device models, use minimal virtio backends in memory-safe Rust, and confine the VMM with seccomp-bpf and sVirt"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What security property does `libvirt`'s `nwfilter` driver enforce on KVM virtual bridges according to IBM's KVM Security architecture?",
+        "options": [
+          "Hardware laser-fault detection on RAM DIMMs so that physical glitching of memory cells is reported to the hypervisor",
+          "Per-guest Layer 2/3 filtering, including anti-MAC-spoofing and anti-IP-spoofing rules, that blocks guest-to-guest pivoting",
+          "Automatic formal verification of guest Linux network drivers before the virtual NIC is attached to the virtual bridge, rejecting any driver that cannot be proven free of overflows",
+          "Mandatory replacement of TCP with UDP on every virtual bridge to prevent connection-state exhaustion in the host kernel"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In a defensive `ELC-402` vulnerability-triage workflow inside Tartarus, what is the exact permitted scope of a Proof-of-Vulnerability / Proof-of-Defect (PoV) artifact?",
+        "options": [
+          "A live remote privilege-escalation chain demonstrated against a public cloud provider to prove the defect is exploitable in practice and to measure how quickly the provider notices",
+          "A minimal deterministic crash reproducer on an isolated synthetic target, with root cause, verified patch and regression test, never an escalation chain",
+          "An obfuscated kernel rootkit deployed across campus servers to show that the defect can persist across reboots in production",
+          "A crash screenshot with no reproducer, no patch and no regression test, because publishing details would help attackers"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why can container namespaces and `cgroups v2` still present a larger kernel attack surface than hardware-virtualized microVMs for untrusted multi-tenant code?",
+        "options": [
+          "Containers cannot run Linux ELF binaries, so they need a translation layer that enlarges the host kernel interface and its attack surface",
+          "Containers lack network interfaces, so every packet must be proxied through privileged host helper processes",
+          "MicroVMs execute inside the browser DOM, so their device emulation is exposed to the same-origin policy",
+          "All containers share one host kernel syscall and driver ABI, while microVMs add VT-x/AMD-V and a minimal VMM boundary"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When porting a synthetic C `virtio` descriptor parser into Rust behind an FFI boundary, what must accompany every remaining `unsafe` block to satisfy CHU's verification discipline?",
+        "options": [
+          "A `#[allow(warnings)]` attribute silencing compiler checks",
+          "Removal of all bounds checks for performance",
+          "Explicit `// SAFETY:` precondition invariants justifying pointer validity, alignment, aliasing, and lifetime bounds, verified via Miri/ASAN and bounded unit/fuzz tests",
+          "Conversion of all slices into raw `void*` global pointers"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under canonical SLSA v1.2 (verified against `slsa.dev`), what exact assurance combination governs hermetic Foundry kernel-patch builds and mandatory two-party human code review?",
+        "options": [
+          "Build L3 (isolated build with unforgeable provenance) and Source L4 (two-party review on protected branches)",
+          "Build L2 (hosted build with signed provenance) and Source L1 (version control), which already cover mandatory two-party review",
+          "Build L1 only, because SLSA v1.2 abolished Source levels and folded review into the provenance attestation format",
+          "Source L2 without version control history, because tamper-evident review needs only a signed release tarball per patch"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Windows kernel internals (Dang et al., *Practical Reverse Engineering*), what constraint does an Interrupt Request Level (IRQL) at `DISPATCH_LEVEL` or higher impose on kernel driver memory access?",
+        "options": [
+          "Drivers at `DISPATCH_LEVEL` can execute arbitrary user-mode GUI dialogs",
+          "Higher IRQLs automatically enable user-mode paging",
+          "IRQLs only exist on RISC-V microcontrollers",
+          "Kernel code running at `DISPATCH_LEVEL` or above cannot incur page faults, so touching paged-pool memory triggers a fatal bugcheck unless locked in NonPaged Pool"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847), when do (1) Article 14 mandatory actively-exploited vulnerability reporting and (2) Article 24(3) open-source steward obligations / full CE conformity enter into force respectively?",
+        "options": [
+          "January 1, 2025 and June 1, 2026",
+          "December 2, 2027 and August 2, 2028",
+          "September 11, 2026 and December 11, 2027",
+          "August 15, 2026 and January 17, 2025"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In Linux kernel and hypervisor coordinated vulnerability disclosure (Linux Foundation CVD / `security@kernel.org` norms), what is the primary goal of a short coordinated embargo paired with a regression test and patch diff?",
+        "options": [
+          "To conceal the root cause permanently from downstream users, so that attackers cannot study the fix in distribution kernels",
+          "To give maintainers and distributions a bounded window to validate, backport and ship patches before public details enable abuse",
+          "To avoid ever issuing a CVE identifier, because an embargoed defect is tracked privately and never needs a public record or a downstream advisory",
+          "To bypass the CRA Art. 14 reporting timelines, since an embargo suspends all manufacturer notification obligations"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A synthetic SLUB slab page has size \\(4096\\,\\mathrm{bytes}\\) with zero per-page header overhead in a simplified model, and stores fixed-size kernel session objects of \\(192\\,\\mathrm{bytes}\\) each. What is the maximum integer number of complete objects that fit inside one page?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "On x86-64 four-level paging, how many low-order virtual address bits form the byte offset inside a single \\(2\\,\\mathrm{MiB}\\) huge page? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A synthetic `virtio` split virtqueue has `queue_size = 256` descriptors, where each `vring_desc` structure occupies exactly \\(16\\,\\mathrm{bytes}\\). Compute the exact total size in bytes of the descriptor table."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Suppose a simplified kASLR implementation places a kernel image aligned on a \\(2\\,\\mathrm{MiB}\\) boundary uniformly at random across a \\(1\\,\\mathrm{GiB}\\) (\\(1024\\,\\mathrm{MiB}\\)) virtual address window. How many bits of entropy does this randomization provide? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "ARM Memory Tagging Extension (MTE) uses 4-bit allocation tags (\\(2^4 = 16\\) distinct tag values) on 16-byte memory granules. What is the exact probability (expressed as a percentage from 0 to 100, to 2 decimal places) that a single blind guess matches a uniformly random 4-bit allocation tag?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Defender-Framed Synthetic Kernel & Micro-VMM Isolation Hardening Studio",
+    "brief": "Build, verify, triage, harden, and govern an isolated synthetic kernel-and-VMM defense testbed operating strictly inside air-gapped local or Tartarus/Foundry sandboxes against clean-room educational targets only (zero production targets, zero escalation payloads). First, build a synthetic educational character-device kernel module or equivalent isolated ring-buffer service (`chu_ringdev`) paired with a minimal synthetic virtual-device descriptor parser (`chu_vdev`), instrumented with KASAN/ASAN, KCSAN/TSAN, and a typed coverage-guided fuzzing harness (`syzkaller` grammar or `qtest`/LibFuzzer). Second, formally state and prove three defensive invariants: saturating `refcount_t` + RCU lifetime safety, single-fetch private-buffer copying closing guest-to-host TOCTOU double-fetch races, and minimal `seccomp-bpf` + `sVirt`/IOMMU confinement boundaries. Third, reproduce three seeded synthetic defect classes (concurrent lifetime race, guest-descriptor double-fetch bounds bug, and overly permissive confinement) strictly as deterministic minimal sanitizer crash Proof-of-Defect (PoV) harnesses accompanied by call-trace and memory-forensics root-cause analyses. Fourth, patch all three defects cleanly, port the synthetic descriptor parser into memory-safe Rust with audited `// SAFETY:` comments, enforce `seccomp`/`sVirt` confinement, and verify 1,000,000+ zero-crash regression fuzz runs. Finally, deliver a Linux Foundation CVD advisory, EU CRA Art. 14 / SLSA v1.2 Build L3 & Source L4 provenance checklist, and EU Dual-Use Regulation (EU) 2021/821 screening brief in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chu_ringdev_vdev/",
+      "src/rust_vdev_parser/",
+      "fuzz/syz_or_libfuzzer_harness/",
+      "tests/test_regression_confinement.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean-room synthetic kernel/VMM testbed with sanitizer & coverage-guided fuzz harnesses",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: lifetime/RCU, single-fetch TOCTOU, and minimal seccomp/sVirt confinement specifications",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: deterministic non-weaponized sanitizer PoVs and forensic root-cause analyses",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: root-cause patches, safe Rust parser with audited SAFETY invariants, and 1M-run regression",
+        "weight": 30
+      },
+      {
+        "criterion": "Litigate: Linux Foundation CVD advisory, CRA Art. 14 / SLSA v1.2 checklist, and EU 2021/821 memo",
+        "weight": 10
+      }
+    ]
+  }
+}

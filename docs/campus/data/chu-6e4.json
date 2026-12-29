@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6E4",
+  "title": "State-Actor CTI & Campaign Attribution",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In Richards J. Heuer Jr.'s **Analysis of Competing Hypotheses (ACH)** (*Psychology of Intelligence Analysis*, 1999), why must an analyst focus primarily on evidence that is **inconsistent** with hypotheses rather than counting items that appear consistent?",
+      "options": [
+        "Inconsistent evidence falsifies hypotheses, while consistent items often fit several and feed confirmation bias",
+        "Intelligence analysts may record only two pieces of evidence",
+        "Inconsistent evidence automatically proves legal responsibility of a state under international law, so it ranks above any consistent item",
+        "ACH prohibits the use of likelihood ratios"
+      ],
+      "answer": 0,
+      "explanation": "Many common indicators (e.g., commodity tools, standard encryption) are consistent with every actor and have near-zero diagnosticity. Heuer's ACH works across rows to identify inconsistencies that falsify hypotheses and counteract human confirmation bias."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Comparing attribution diagnosticity and cost of forgery, why does a rare shared private-key code-signing infrastructure pattern linking two intrusions carry far higher diagnosticity than an embedded foreign-language compiler debug path?",
+      "options": [
+        "Compiler debug paths cannot be read by Ghidra",
+        "Private keys embed the nation-state's ISO country code in their ASN.1 headers",
+        "Language strings are cheap to plant as false flags, whereas shared signing infrastructure is costly to fake",
+        "Language strings never appear in real intrusion binaries"
+      ],
+      "answer": 2,
+      "explanation": "Deception-aware CTI weights evidence by cost of forgery. Trivial strings, timezones, and publicly available scripts are easily mimicked in false-flag operations (such as historical Olympic Destroyer patterns), while shared operational infrastructure or bespoke signing keys carry much higher cost of forgery."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How do state-aligned actors use **Operational Relay Boxes (ORBs)**—networks of compromised consumer routers and small-office appliances—to degrade traditional network-indicator attribution?",
+      "options": [
+        "ORBs replace TCP/IP with optical fiber-only routing, so network sensors lose the ability to observe the traffic at all",
+        "ORBs permanently encrypt all host memory on victim endpoints, so memory forensics cannot recover any artifact of the intrusion",
+        "ORBs route C2 through rotating innocent devices, breaking static IP/ASN correlation",
+        "ORBs force defenders to disable STIX 2.1 serialization"
+      ],
+      "answer": 2,
+      "explanation": "Because ORB exit nodes belong to unrelated victims and rotate rapidly, static IP/ASN reputation blocklists lose utility quickly; disciplined defenders pivot to higher-pyramid behavioral tradecraft, infrastructure provisioning telemetry, and post-compromise TTPs."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why do senior CTI leads layer **Thomas Rid and Ben Buchanan's Q Model** (tactical, operational, strategic attribution) on top of **Caltagirone et al.'s Diamond Model** before briefing cabinet ministers or legal counsel?",
+      "options": [
+        "Diamond structures technical events; the Q Model adds tradecraft, intent, and policy context",
+        "The Diamond Model cannot represent victim or infrastructure vertices, so a second model is needed to supply those missing elements",
+        "The Q Model automates firewall rule generation in Zeek, which is why senior leads add it before every briefing to cabinet ministers",
+        "Rid and Buchanan prohibit technical indicator correlation, so their model replaces the Diamond Model whenever legal counsel is present"
+      ],
+      "answer": 0,
+      "explanation": "Technical clustering alone does not answer strategic questions of intent, command hierarchy, or diplomatic proportionality. The Q Model explicitly bridges technical forensics (tactical), campaign tradecraft (operational), and geopolitical/policy context (strategic)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why do mature CTI teams track an emerging intrusion set under a neutral **activity cluster** label (such as `UNC-xxxx` or `TEMP.xxxx`) for months before merging it into a named state-sponsored threat group?",
+      "options": [
+        "STIX 2.1 forbids assigning human-readable names to threat actors, so every intrusion set must carry a numeric label permanently",
+        "Neutral cluster labels automatically prevent ORB relay rotation, which is why teams keep them until the infrastructure stabilizes",
+        "Only national parliaments may legally read Diamond Model graphs, so private teams must use anonymous cluster names in every report",
+        "Neutral clusters preserve analytic discipline and avoid contaminating hypotheses through shared tooling or contractor overlap"
+      ],
+      "answer": 3,
+      "explanation": "Prematurely equating a fresh intrusion cluster with a famous APT group anchors subsequent analysis, hides shared quartermaster/contractor overlaps, and invites false-flag deception."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In Roberts and Brown's **F3EAD** operational cycle (*Intelligence-Driven Incident Response*, 2017) as taught in `CHU-6E4`, how is the **Disrupt** stage defined for enterprise and civilian defenders?",
+      "options": [
+        "Conducting retaliatory intrusion operations against adversary servers, because disruption is only effective when it touches infrastructure outside the victim",
+        "Internal defensive disruption, meaning Mitigate, Remediate, and Rearchitect on the defender's own networks, excluding unlawful hacking back",
+        "Deleting all forensic logs immediately on detection, which denies the adversary any record and shortens the incident timeline",
+        "Publishing stolen victim credentials to deter adversaries"
+      ],
+      "answer": 1,
+      "explanation": "Civilian F3EAD operationalizes intelligence internally to deny adversary objectives (containment, credential revocation, architectural hardening) while respecting the lesson of *Moonlight Maze* against premature naive remediation that tips off an actor before scope is understood."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Under the **UN OHCHR / UC Berkeley *Berkeley Protocol on Digital Open Source Investigations*** (`HR/PUB/20/2`), what mandatory integrity steps must a CTI team perform when incorporating a leaked messaging-channel post and a facility photograph into an attribution dossier?",
+      "options": [
+        "Archive the post through a public web archive and treat the archive link as verification",
+        "Hash the original, log UTC acquisition and custody, corroborate independently, and record limits",
+        "Confirm the account name matches the claimed unit and treat that as authentication",
+        "Share the post internally with an analyst note on its credibility and keep no copy"
+      ],
+      "answer": 1,
+      "explanation": "The Berkeley Protocol establishes international evidentiary standards for OSINT: rigorous preservation (hashing + collection metadata), documented chain of custody, independent verification/corroboration, and transparent reporting of uncertainty."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Florian Skopik's *Collaborative Cyber Threat Intelligence* (Auerbach / CRC Press, 2017), how does the **EU FP7 ECOSSIAN** three-tier architecture (`O-SOC -> N-SOC -> E-SOC`) solve cross-border European situational awareness without violating national security or GDPR boundaries?",
+      "options": [
+        "It streams all raw packet captures to a single public website, so every operator can search the combined data without a broker",
+        "It moves sanitized telemetry up from Organizational to National to European SOCs under trust-brokerage and data-minimization rules",
+        "It bans private enterprises from operating internal SOCs, so national teams collect all telemetry directly from enterprise networks",
+        "It replaces national CSIRTs with commercial moderators"
+      ],
+      "answer": 1,
+      "explanation": "ECOSSIAN and Dutch TNO sectoral ISAC models decouple sensitive raw enterprise data (kept at O-SOC) from abstracted, sanitized indicators and behavioral alerts escalated through N-SOC to E-SOC, reconciling GDPR/legal constraints with collective defense."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How should a CTI unit share actionable attribution-derived behavioral detections with `400` European critical-infrastructure operators under NIS2/CSIRT channels while protecting a sensitive collection source?",
+      "options": [
+        "Use TLP 2.0 tearlines: keep sources at TLP:RED and release behavioral detections at TLP:AMBER+STRICT or TLP:CLEAR",
+        "Share the full dossier at TLP:AMBER with all 400 operators",
+        "Share only IP addresses at TLP:CLEAR and keep behavioral detections inside the CSIRT",
+        "Mark the whole package TLP:RED and brief each operator individually over the phone"
+      ],
+      "answer": 0,
+      "explanation": "TLP 2.0 tearline sanitization separates protected sources and methods (`TLP:RED`) from reproducible host/network behavioral detections (`TLP:AMBER+STRICT` / `TLP:CLEAR`) so defenders can act immediately without burning collection capability."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "During an automated Tier 1 CTI triage run, a local LLM assistant summarizing `5,000` synthetic log lines fabricates a plausible-sounding link between a lab binary and a real historical APT group not supported by any log entry. Which architectural control prevents this hallucination from entering the attribution dossier?",
+      "options": [
+        "Trust the model whenever its prose sounds confident",
+        "Remove all timestamps from the synthetic logs, so the model cannot form temporal links that might mislead its summary",
+        "Increase the prompt length to 100,000 tokens without grounding checks",
+        "Every claim must resolve to hashed STIX objects and live ATT&CK/ATLAS IDs, then pass human ACH review"
+      ],
+      "answer": 3,
+      "explanation": "Grounded CTI pipelines treat LLM outputs strictly as untrusted candidate summaries: every entity, TTP ID, and evidence edge must resolve to hashed evidence-vault records and pass human-led ACH falsification and sensitivity checks."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In `CHU-6E4`'s Prove phase, what exact purpose does **leave-one-out sensitivity analysis** on an Analysis of Competing Hypotheses (ACH) matrix serve?",
+        "options": [
+          "It finds single-point evidence whose removal or exposure as a false flag would flip the leading hypothesis",
+          "It deletes every hypothesis except the analyst's favorite prior, which simplifies the matrix before any evidence is scored",
+          "It encrypts the STIX 2.1 bundle with AES-256-GCM, so that individual evidence items can be removed without leaking the others",
+          "It converts behavioral Sigma rules into raw IPv4 blocklists"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **David Bianco's Pyramid of Pain** applied to ORB-backed state-actor campaigns, why do defenders prioritize behavioral TTP detections (e.g., anomalous kernel-driver loading or credential-access chains) over file hashes and IP addresses?",
+        "options": [
+          "IP addresses cannot be logged by Zeek sensors, so behavioral detections are the only artifact type that analysts can record at all",
+          "Behavioral detections always produce zero false positives without tuning, so they are cheaper to operate than indicator lists",
+          "Hashes and ORB IP addresses can be rotated cheaply in hours, whereas changing core TTPs imposes high engineering friction",
+          "STIX 2.1 forbids recording SHA-256 file hashes"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "An adversary compromises a legitimate municipal government web server in a neutral third country to stage payloads targeting European energy utilities. What is the disciplined CTI handling of that municipal server?",
+        "options": [
+          "Publicly attribute the intrusion to the neutral third country's government immediately",
+          "Launch an offensive wipe against the municipal server",
+          "Treat it as compromised third-party staging infrastructure and notify discreetly without blaming the victim state",
+          "Exclude the server's artifacts from the evidence vault entirely"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which four core vertices define **Caltagirone, Pendergast, and Betz's Diamond Model of Intrusion Analysis**?",
+        "options": [
+          "Confidentiality, Integrity, Availability, and Non-Repudiation",
+          "Build, Prove, Break, and Defend, which structure the stages of the course's signature laboratory exercise for each team",
+          "Adversary, Capability, Infrastructure, and Victim",
+          "Prevention, Detection, Response, and Recovery"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In **STIX 2.1**, why is encoding an explicit integer `confidence` scale (`0–100`) alongside source-corroboration metadata on `relationship` and `intrusion-set` objects essential for federated CTI sharing?",
+        "options": [
+          "It stops tentative low-confidence hypotheses from being mistaken for verified attribution facts",
+          "It forces every TAXII server to block traffic automatically whenever confidence exceeds 10",
+          "It removes the need for TLP 2.0 markings",
+          "It guarantees admissibility in international courts without chain of custody"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "When validating a CTI dossier against **MITRE ATLAS v2026.10** inside CHU's Git Curriculum-CI, what silent failure mode does live taxonomy validation prevent?",
+        "options": [
+          "Failing to attach a confidence value to every relationship in the STIX bundle",
+          "Citing silently retired or nonexistent ATLAS technique IDs",
+          "Using lowercase identifiers where the taxonomy requires uppercase technique names",
+          "Mixing ATT&CK Enterprise and Mobile matrices inside a single intrusion set object"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In analyzing a synchronized hybrid campaign where a destructive utility wiper coincides with coordinated online disinformation (*The Invisible Front* perspective), what mistake must an attribution analyst avoid?",
+        "options": [
+          "Correlating timestamps across cyber telemetry and information-environment feeds, since temporal analysis is unreliable in hybrid operations",
+          "Preserving OSINT posts with Berkeley Protocol hashing, because preserved copies can bias the analyst toward the earliest claim",
+          "Testing a competing hypothesis of opportunistic third-party amplification",
+          "Assuming temporal coincidence alone proves unified command without independent linking evidence"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During `CHU-6E4`'s Break phase, an adversary leaks an unverified \"insider attribution scoop\" onto a public forum pointing to State Actor Beta to bias analyst teams. Which cognitive bias identified by Heuer (1999) is this deception operation primarily exploiting?",
+        "options": [
+          "Hardware branch-prediction speculation, which makes analysts overweight the most recently executed instruction sequence",
+          "Symmetric-key padding bias, which causes weak ciphertext patterns to appear in the leaked attribution documents",
+          "Anchoring and confirmation bias: fixing on an early vivid claim and discounting contradictory forensic evidence",
+          "Buffer-alignment truncation, which hides the final bytes of the leaked message from the analyst's text editor"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does *Moonlight Maze* remain a canonical teaching case in Roberts and Brown's *Intelligence-Driven Incident Response* regarding premature remediation?",
+        "options": [
+          "It proved that firewalls should never be deployed on government networks, since they cause intruders to escalate privileges",
+          "Fixing one visible indicator before scoping lets the adversary switch channels while access persists",
+          "It demonstrated that IP blocklists permanently stop nation-state intrusions",
+          "It occurred before TCP/IP existed, so it shows that attribution needed no technical evidence in the earliest investigations"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In `CHU-6E4`'s Litigate phase before a simulated Foreign Ministry / EU Council working group, what is the critical distinction between **technical attribution** and **legal/political state attribution**?",
+        "options": [
+          "Technical attribution carries calibrated uncertainty",
+          "Technical attribution is binding on States once a CSIRT publishes it",
+          "Legal attribution is a technical finding that requires no sovereign decision",
+          "Political attribution requires a higher confidence score than legal attribution"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under KU Leuven's GDPR sharing analysis in Skopik (2017) (*Collaborative Cyber Threat Intelligence*, Ch. 7), which technical safeguard best reconciles cross-border CSIRT CTI exchange with European personal-data protection rules?",
+        "options": [
+          "Publish full raw employee email archives in TAXII feeds, because security purposes override all other data-protection principles",
+          "Refuse to share any indicator across EU borders",
+          "Rely exclusively on verbal phone calls with no audit trail, since oral exchange falls outside the scope of data-protection law",
+          "Apply data minimization, pseudonymization, purpose limitation, and documented lawful basis such as Recital 49 network security"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under **Traffic Light Protocol (`TLP 2.0`)**, what is the exact sharing boundary of `TLP:AMBER+STRICT` compared to standard `TLP:AMBER`?",
+        "options": [
+          "It permits unlimited public web publication, which makes it the most permissive marking available under TLP 2.0",
+          "It limits disclosure to the recipient organization, excluding the external partners TLP:AMBER may allow",
+          "It is reserved for classified military nuclear codes, so ordinary CTI exchanges never use it in practice",
+          "It permits automatic sharing with external commercial clients and vendors, which TLP:AMBER forbids without consent"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When an ACH matrix contains an evidence row whose consistency rating is identical (`+` or `C`) across ALL four competing hypotheses \\(H_1, H_2, H_3, H_4\\), what is that evidence item's diagnosticity?",
+        "options": [
+          "Zero diagnosticity: it does not discriminate among the hypotheses and should be discounted when ranking them",
+          "Maximum diagnosticity, because it confirms every hypothesis simultaneously and so supports the best-fitting one most strongly",
+          "Negative infinity diagnosticity, because an item consistent with all hypotheses contradicts the requirement for mutual exclusivity",
+          "It automatically proves a fifth unmodeled state actor, since uniform consistency signals a missing row in the matrix"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which observable forensic artifact typically sits **higher** on the cost-of-forgery ladder during state-actor campaign clustering?",
+        "options": [
+          "A cleartext string naming a geopolitical rival inside a dropper script",
+          "The compilation timestamp in a PE header, since build times are hard to alter without breaking signatures",
+          "The default HTTP User-Agent copied from a public browser, since it matches the behavior of a specific operator",
+          "Custom protocol quirks, recurring build-toolchain invariants, and overlapping private provisioning channels"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In a Dutch TNO sectoral ISAC trust-brokerage model (Skopik 2017, Ch. 5), why is neutral third-party facilitation often essential for competing critical-infrastructure companies to share live intrusion telemetry?",
+        "options": [
+          "ISACs replace criminal courts, so members file complaints with the broker instead of with law enforcement agencies",
+          "A neutral broker eases reputational, antitrust, and regulatory fears via vetted membership and Chatham House rules",
+          "Competitors are legally prohibited from using TLS encryption with each other",
+          "Automated SIEM tools cannot export JSON without a broker, so the third party operates the technical conversion"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Before observing a high-cost-of-forgery signing-infrastructure artifact \\(E\\), a CTI team assigns prior probability \\(P(H_1) = 0.25\\) to hypothesis \\(H_1\\) (*State Actor Alpha*) and \\(P(\\neg H_1) = 0.75\\) to its complement. The artifact has conditional likelihood \\(P(E \\mid H_1) = 0.80\\) and false-flag/alternative likelihood \\(P(E \\mid \\neg H_1) = 0.10\\). Using Bayes' theorem, compute the posterior probability \\(P(H_1 \\mid E)\\) expressed as a **percentage** rounded to `2` decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a deception-weighted ACH matrix with `4` evidence items carrying weights \\(w = [1, 2, 4, 5]\\), Hypothesis \\(H_A\\) is inconsistent (`1`) with items `1` and `2` (weights `1` and `2`) and consistent (`0`) with items `3` and `4`. Hypothesis \\(H_B\\) is inconsistent (`1`) only with item `4` (weight `5`) and consistent/neutral (`0`) with items `1`, `2`, and `3`. Defining weighted inconsistency as \\(S(H) = \\sum_{i=1}^{4} w_i \\cdot \\mathbb{I}[\\text{inconsistent}(E_i, H)]\\), compute the absolute difference \\(|S(H_B) - S(H_A)|\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A low-cost compiler-language string has likelihoods \\(P(E_{\\text{low}} \\mid H) = 0.60\\) and \\(P(E_{\\text{low}} \\mid \\neg H) = 0.50\\), whereas a high-cost shared code-signing infrastructure overlap has \\(P(E_{\\text{high}} \\mid H) = 0.72\\) and \\(P(E_{\\text{high}} \\mid \\neg H) = 0.04\\). Compute the ratio of their likelihood ratios, \\(\\mathrm{LR}_{\\text{high}} / \\mathrm{LR}_{\\text{low}}\\), where \\(\\mathrm{LR} = P(E \\mid H) / P(E \\mid \\neg H)\\). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Across `4` competing attribution hypotheses \\(H_1, H_2, H_3, H_4\\), an evidence item receives numerical consistency scores \\([2, 2, -2, -2]\\). Compute the exact **population variance** \\(\\sigma^2 = \\frac{1}{4}\\sum_{j=1}^{4}(x_j - \\bar{x})^2\\) of these scores as a diagnosticity metric. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An adversary rotates compromised Operational Relay Box (ORB) exit IP addresses every `6` hours, while a defender's manual IP-blocklist review and deployment workflow takes `18` hours from initial alert to firewall enforcement. How many complete `6`-hour ORB rotation epochs elapse before the very first manual IP-blocklist entry deploys? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Falsifiable State-Actor CTI, ACH Attribution & Berkeley-Protocol Dossier Studio",
+    "brief": "Engineer, mathematically stress-test, defend, and litigate a complete **Falsifiable Campaign Attribution & Threat-Intelligence Platform** strictly over synthetic intrusion telemetry inside an isolated Aegis Commons / local Python environment (zero real-world victim data or active offensive counter-operations). First (Build), implement three integrated components: (1) a Diamond-Model graph store and schema-valid **STIX 2.1** bundle exporter embedding explicit `0–100` confidence scores and live **MITRE ATT&CK / ATLAS v2026.10** mappings; (2) a quantitative Python **Analysis of Competing Hypotheses (ACH)** engine implementing Heuer's 8-step workflow with deception-cost weighting and per-evidence diagnosticity variance across at least four competing hypotheses; and (3) a **Berkeley-Protocol** OSINT/forensic evidence vault recording cryptographic hashes, UTC acquisition logs, and chain-of-custody trails. Second (Prove), run automated leave-one-out sensitivity analysis exposing any single-point evidence fragility, pass STIX 2.1 schema and live taxonomy validation, and audit vault chain-of-custody completeness. Third (Break), inject three adversarial counter-attribution challenges: planted false-flag language/tooling decoys, rapid Operational Relay Box (ORB) C2 rotation severing static IP/ASN correlation, and a biased open-source leak attempting to trigger analyst confirmation bias or LLM summary hallucination. Fourth (Defend), recalibrate ACH weights and estimative confidence transparently, replace brittle IP IOCs with resilient behavioral Sigma/Zeek detections targeting invariant tradecraft, and emit three TLP 2.0 tearline packages (`TLP:RED`, `TLP:AMBER+STRICT`, `TLP:CLEAR`). Fifth (Litigate), write a Moot Court admissibility brief and diplomatic threshold memo (advisory vs. retorsion vs. CFSP sanctions) in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/diamond_stix_exporter.py",
+      "src/ach_engine.py",
+      "src/berkeley_vault.py",
+      "detections/behavioral_sigma_zeek.yaml",
+      "tests/test_ach_sensitivity.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: Diamond-Model STIX 2.1 exporter, 8-step quantitative ACH engine, and Berkeley-Protocol evidence vault",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: leave-one-out sensitivity proof, STIX/live-taxonomy validation, and chain-of-custody audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured diagnosis of false-flag decoys, ORB churn, and biased OSINT/LLM-poisoning injects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: deception-weighted ACH recalibration, resilient behavioral detections, and TLP 2.0 multi-tier tearlines",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Berkeley-Protocol admissibility defense and Rid-Buchanan / EU diplomatic threshold analysis",
+        "weight": 15
+      }
+    ]
+  }
+}

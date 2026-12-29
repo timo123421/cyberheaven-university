@@ -1,0 +1,384 @@
+{
+  "code": "ELC-405",
+  "title": "Smart-Contract, DeFi, MEV & Cryptoeconomic Security",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/electives/elc-405/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "An ERC-4626 vault mints shares as assets x totalSupply / totalAssets. Why does the standard recommend rounding DOWN when computing shares minted on deposit, and rounding UP when computing shares burned on a withdrawal of a fixed asset amount?",
+      "options": [
+        "Rounding direction has no effect on solvency; it is purely a gas optimisation chosen by the contract developer for cheaper arithmetic",
+        "Every rounding error should favour the vault and its existing holders, so repeated tiny deposits and withdrawals cannot extract value",
+        "Rounding up on deposit is impossible in the EVM because Solidity has no division operator for unsigned integers at all",
+        "Rounding down on deposit makes the vault insolvent on purpose so that withdrawals can always be paid in full by the treasury"
+      ],
+      "answer": 1,
+      "explanation": "Rounding against the actor and in favour of the vault prevents dust-extraction loops and share-price manipulation. Deposits and mints must not give more shares than the assets are worth, and withdrawals must not burn fewer shares than the assets taken."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Which sequence describes the classic ERC-4626 first-depositor inflation (donation) attack on an empty vault with no virtual-share offset?",
+      "options": [
+        "The attacker deletes the vault contract with selfdestruct and refunds users, which resets the share price to its initial value and invalidates all outstanding approvals",
+        "The attacker waits for governance to pause the vault, then drains it through an emergency withdrawal path with no share checks",
+        "The attacker signs a message on behalf of the victim with a stolen private key and withdraws the victim's shares directly",
+        "Deposit 1 wei, donate a large sum directly to inflate the share price, so the victim's deposit rounds to zero shares and the attacker redeems everything"
+      ],
+      "answer": 3,
+      "explanation": "Direct token donation raises totalAssets without minting shares. With a tiny supply the victim's deposit rounds to zero shares and the attacker's single share claims everything. Virtual shares and assets, or a minimum initial deposit burned to a dead address, remove it."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A lending protocol reads a collateral price from the instantaneous reserves of a single constant-product pool. Why is this design exploitable using a flash loan within one transaction?",
+      "options": [
+        "A flash loan can temporarily move the pool price at no lasting cost, so the oracle reports a skewed value the attacker borrows against",
+        "Flash loans change the block timestamp seen by the pool, which makes every time-weighted oracle return a stale price across all block heights",
+        "Flash loans permanently freeze the pool until the loan is repaid, so other users cannot trade against the reserves",
+        "The EVM forbids reading the reserves of a pool inside the same transaction that changed them, so the oracle uses old data"
+      ],
+      "answer": 0,
+      "explanation": "Spot prices from one pool are not manipulation-resistant. Within a single atomic transaction the attacker borrows, skews the reserves, interacts with the victim protocol, restores the pool and repays the flash loan. Time-weighted or multi-source oracles raise the cost."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which defensive ordering of operations inside a withdraw function best prevents reentrancy (the pattern behind the 2016 DAO incident)?",
+      "options": [
+        "Send the ether first, then update the balance, because the transfer must succeed before the ledger entry is reduced",
+        "Call the external contract, then check the balance, so that the caller's final state can be validated after every callback",
+        "Checks, then effects (state update), then interactions (external call), optionally with a reentrancy guard",
+        "Update the balance only after the transaction is mined, so that a reverted call never leaves the ledger partially changed"
+      ],
+      "answer": 2,
+      "explanation": "Updating the accounting state before any external call means a reentrant call observes the already reduced balance. A non-reentrant lock adds defence for cross-function and read-only reentrancy."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In a sandwich attack on a public-mempool swap, what does the searcher do?",
+      "options": [
+        "Changes the victim's signature so that the router accepts a different recipient, then forwards the output to the attacker",
+        "Buys just before the victim to raise the price, lets the victim trade at a worse price, then sells right after for profit",
+        "Reverts the victim's transaction permanently by filling the block with higher-priced transactions that are never included on chain",
+        "Mines a block with a different chain ID so that the victim's order executes on a fork where the pool price is manipulated"
+      ],
+      "answer": 1,
+      "explanation": "The searcher front-runs and back-runs the victim's order using priority fees or bundle ordering, profiting from the victim's slippage. Private order flow, tight slippage limits and batch auctions with uniform clearing prices reduce this extraction."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "On Solana with the Anchor framework, which account validation failure was repeatedly exploited in real incidents?",
+      "options": [
+        "Missing signer, owner or canonical-PDA checks, which let an attacker supply look-alike accounts",
+        "Using Rust instead of Solidity, because the Rust toolchain compiles programs that read uninitialised memory",
+        "Compiling with optimisation level 3, which removes the bounds checks that guard every account lookup",
+        "Storing the program in a git repository, which exposes the program ID and lets anyone redeploy it"
+      ],
+      "answer": 0,
+      "explanation": "Solana programs receive their accounts from the caller, so the program must verify signers, account owners, discriminators and derive PDAs with the canonical bump. Anchor constraints encode these checks declaratively."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What does a Uniswap-v3-style geometric TWAP oracle store, and why does it make single-block manipulation more expensive?",
+      "options": [
+        "The latest trade price only, which a single large swap in the current block can set to any value for free",
+        "A random number from a validator that is hashed with the pool address to prevent anyone from predicting the price in the next block",
+        "A cumulative sum of log prices (ticks) per second, so the window average needs a distortion held across many blocks",
+        "A signed price from a trusted exchange employee, refreshed in every block through a privileged keeper address"
+      ],
+      "answer": 2,
+      "explanation": "The cumulative tick accumulator lets a consumer compute the geometric mean price over any window. A manipulator must hold a distorted price across the window, exposing capital to arbitrage losses, which raises the attack cost relative to a spot read."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which tool class is best suited for finding broken protocol invariants such as \"total debt never exceeds total collateral value\" with stateful random call sequences?",
+      "options": [
+        "A spell checker that flags misspelled identifiers, which are the most common source of accounting errors in vaults",
+        "A linter that checks only indentation and naming style, which catches the typos that break protocol accounting",
+        "A block explorer that shows past transactions, which reveals invariant violations after they have been exploited",
+        "An invariant fuzzer such as Foundry or Echidna, complemented by Halmos or Certora for proofs"
+      ],
+      "answer": 3,
+      "explanation": "Invariant fuzzers explore sequences of calls and check global properties after each step. Formal verification can then prove selected properties for all inputs within model bounds."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "The 2025 Bybit theft of roughly 1.5 billion US dollars of ether is best classified as which kind of failure?",
+      "options": [
+        "A compromise of the signing workflow: the multisig interface and signer tooling showed transactions that differed from what was signed",
+        "A bug in the Ethereum proof-of-stake consensus protocol that let an attacker rewrite recent blocks and drain the cold wallet within a single epoch",
+        "A rounding error in an AMM that let the thieves swap tiny amounts repeatedly until the reserves were empty",
+        "A reentrancy bug in a lending vault that allowed repeated withdrawals before the balance was updated"
+      ],
+      "answer": 0,
+      "explanation": "The attack altered what signers saw and approved. Defences include independent transaction decoding on an air-gapped device, hardware wallets with clear signing, allow-listed destinations and delay or limit controls on cold-wallet movements."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is the core idea of cryptoeconomic security in a proof-of-stake chain?",
+      "options": [
+        "Validators are trusted because they are well known institutions, so the protocol needs no penalties",
+        "Rewards are paid randomly and no penalties exist, so participants choose validators by expected income only and the protocol relies on reputation",
+        "Security rests on the source code being secret, so incentives for validators are not part of the design",
+        "Misbehaviour such as equivocation is made provably costly by slashing, so attack cost exceeds expected gain"
+      ],
+      "answer": 3,
+      "explanation": "Cryptoeconomic designs align incentives: attacks must be attributable and punishable, and the stake at risk should exceed the profit from subverting the protocol."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A constant-product AMM satisfies x * y = k. After a trader adds dx of token X (zero fee), what is the new reserve of token Y?",
+        "options": [
+          "y + dx, because every unit of X added creates one unit of new Y liquidity in the pool",
+          "y - dx, because the pool pays out the same number of tokens it received from the trader",
+          "k / (x + dx), because the product of the reserves must remain equal to k",
+          "k * (x + dx), because the invariant scales with the amount of X deposited by the trader"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In a protocol using the checks-effects-interactions pattern, which of the following is still vulnerable to read-only reentrancy?",
+        "options": [
+          "A view function that another protocol reads as a price source during a callback, before the first protocol finished updating state",
+          "A pure function that returns a constant, because it can still be called while the contract is in an inconsistent intermediate state",
+          "A constructor that sets the owner, since it runs while the contract's storage is being initialised by the factory contract",
+          "An internal function that is never called, because dead code can still be reached through the proxy's delegatecall dispatcher"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which mitigation specifically addresses unbounded gas griefing and denial of service in a payout loop over an attacker-extendable array?",
+        "options": [
+          "Increasing the block gas limit permanently, so that the loop over every recipient always fits inside one block",
+          "Asking the attacker politely to stop appending new recipients to the payout array after the first distribution round",
+          "Removing the owner role from the contract so that nobody can change the recipient list after deployment of the vault",
+          "Pull-based payments, where each recipient withdraws their own balance, with bounded or paginated iteration"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What was the root cause of the 2017 Parity multisig library incident in which a user accidentally froze hundreds of thousands of ether?",
+        "options": [
+          "A rounding error in the swap function that let the attacker withdraw slightly more than deposited, repeated many times through a flash loan",
+          "An unprotected initialisation of a shared library contract that was then self-destructed, breaking wallets that delegated to it",
+          "A compromised miner that reordered the freezing transaction ahead of the withdrawals in the same block it produced",
+          "A consensus fork that split the chain so that the multisig library existed on only one of the two resulting branches"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Under proposer-builder separation, which party typically assembles the block ordering that MEV searchers influence through bundles?",
+        "options": [
+          "The wallet user interface, which orders the pending transactions by fee before presenting them to the validator network",
+          "The block explorer, which publishes the bundle contents to searchers so that they can compete for the same opportunity",
+          "A block builder, who sells the block to the proposer through a relay",
+          "The Solidity compiler, which orders storage writes in the bytecode so that searchers can predict the final state of the block"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which design reduces sandwich extraction at the protocol level rather than relying on the user?",
+        "options": [
+          "Frequent batch auctions or intent-based settlement that clear all orders in a window at one uniform price",
+          "Publishing every pending order on social media so that all participants see the same information before they trade",
+          "Raising the slippage tolerance to 50 percent so that the victim's order is never reverted by the router",
+          "Using only market orders with no price limit, which prevents searchers from predicting the final execution price at all"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A governance token vote can be swung by borrowing tokens through a flash loan in the same block as the snapshot. Which control best prevents it?",
+        "options": [
+          "Allowing unlimited voting power per address, so large holders cannot be diluted by borrowed tokens",
+          "Executing proposals instantly after the vote closes, so that borrowed tokens are returned before the snapshot",
+          "Hiding the vote tallies until execution, so that flash-loan borrowers cannot see whether their vote is decisive",
+          "Voting power read from a past block checkpoint, plus a timelock before execution"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which property distinguishes a signature replay across chains or contracts, and what prevents it?",
+        "options": [
+          "It can occur only on Bitcoin, because EVM chains never accept a signature created for another deployment",
+          "It is prevented by using lower case hex in the signature encoding, which makes the recovered address unique per network and per contract",
+          "A signature for one deployment is accepted by another; prevent it with EIP-712 domain separation (chain ID, contract, nonce)",
+          "It is prevented by shortening the signature to 64 bytes, which binds the signer to a single contract address"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why is tx.origin authorisation considered unsafe in smart contracts?",
+        "options": [
+          "tx.origin is always the zero address inside a contract call, so comparing it against the owner always fails",
+          "A malicious contract that the user is tricked into calling can forward calls to the victim while tx.origin still equals the user",
+          "tx.origin consumes too much storage gas when it is compared with the owner, which makes the guarded function unusable in practice for contracts with many users",
+          "tx.origin cannot be read inside a modifier, so contracts that use it for access control revert on every call"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "When auditing a lending protocol, which liquidation property should be checked first for solvency risk?",
+        "options": [
+          "That liquidation bonuses are always zero, so liquidators never take value from the borrower during a liquidation",
+          "That the interface colours match the brand and the explorer labels the contract, so users recognise the protocol",
+          "That unhealthy positions can be liquidated profitably and promptly under stressed gas and oracle conditions, so bad debt cannot build up",
+          "That users cannot repay their loans before maturity, because early repayment would break the interest accrual schedule of the pool and lenders would lose yield"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "An upgradeable proxy contract uses delegatecall to an implementation. Which storage mistake can corrupt state across upgrades?",
+        "options": [
+          "Reordering or inserting state variables in a new implementation so the slot layout no longer matches the proxy's storage",
+          "Using more than one external function in the implementation, because the proxy can store only one selector at a time and loses the others",
+          "Adding comments to the implementation source, which changes the metadata hash that the proxy verifies on every call",
+          "Using uint256 for balances, because the proxy reserves the upper bits of every slot for its own admin address"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the EU Markets in Crypto-Assets Regulation (Regulation (EU) 2023/1114), which entity class is primarily authorised and supervised for custody and trading platform services?",
+        "options": [
+          "Anonymous developers of open-source code",
+          "Miners",
+          "Crypto-asset service providers (CASPs)",
+          "Hardware wallet manufacturers only"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A financial entity under DORA classifies an ICT incident as major. What are the two limbs of the initial-notification deadline in Delegated Regulation (EU) 2025/301 Art. 4(1)(a)?",
+        "options": [
+          "Within 72 hours of the incident and within 30 days of the final report, as for personal data breaches under the GDPR",
+          "Within 4 hours from the classification as major and no later than 24 hours from becoming aware of the incident",
+          "Within 1 hour of becoming aware of the incident, irrespective of whether it has been classified as major",
+          "Within 5 working days of becoming aware of the incident, followed by an intermediate report after 30 days"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why is a time-lock plus multisig control on an admin function a stronger defence than a single externally owned account?",
+        "options": [
+          "It makes transactions free for administrators, because the delay lets the network batch their calls",
+          "It removes the need for audits, since a second signature is equivalent to an independent code review",
+          "It guarantees the code has no bugs, because every upgrade must be approved by several independent keys and the delay",
+          "No single key can act immediately, and users get a public delay window to exit or react to malicious changes"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What does formal verification of a Solidity contract with a prover add beyond fuzzing?",
+        "options": [
+          "A proof that a property holds for all inputs and states within the modelled semantics, with the specification limits explicit",
+          "It makes the contract cheaper to deploy, because verified bytecode skips the runtime checks inserted by the compiler and the optimiser",
+          "It removes the need to define properties, since the prover derives the intended behaviour from the source code",
+          "It audits the legal compliance of the token issuer, because the prover checks the contract against the MiCA text"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A zero-fee constant-product AMM holds reserves x = 1000 of token X and y = 4000 of token Y. A trader deposits dx = 1000 of token X. Using dy = y - x*y/(x + dx), compute the amount of token Y paid out. Enter the exact value in token Y units."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A constant-product pool with a 0.3 percent fee has reserves x = 100000 and y = 100000. A trader swaps dx = 10000 of token X in. With integer arithmetic, the output is floor(y * dx * 997 / (x * 1000 + dx * 997)). Compute the amount of token Y out as a whole number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An ERC-4626 vault has totalSupply = 1000 shares and totalAssets = 3001 assets. A user deposits 10 assets. Using floor rounding, shares = floor(10 * 1000 / 3001). Compute the number of shares minted as a whole number."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A lending position has collateral value 15000 USD, a liquidation threshold LT = 0.80 and debt 10000 USD. The health factor is HF = (collateral x LT) / debt. Compute HF as a decimal number rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A geometric time-weighted average price (TWAP) covers two intervals of equal duration with price 100 in the first and price 400 in the second. The geometric TWAP is the square root of (100 x 400). Compute the TWAP in price units."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Adversarial DeFi Settlement & Invariant Audit Studio",
+    "brief": "Design, deploy and attack a synthetic institutional settlement and DeFi suite on a private, isolated Tartarus chain, never on a live network. Build an ERC-4626 tokenized treasury vault with explicit rounding rules and an inflation-attack defence, a constant-product AMM with a flash-loan interface and a geometric TWAP oracle that has staleness and deviation circuit breakers, a collateralized lending module with health-factor liquidation, and a commit-reveal or batch-auction clearing path designed to suppress sandwich extraction; add a minimal Rust escrow program that enforces signer, owner and canonical PDA checks so that you can compare Ethereum and Solana threat surfaces. Prove the rounding monotonicity, AMM invariant preservation, solvency and liquidation bounds with written arguments and with Foundry invariant tests plus a symbolic or formal property check. Break your own suite with sandboxed exploit simulations of donation inflation, flash-loan oracle skew, reentrancy and read-only reentrancy, sandwich extraction and a governance snapshot swing. Defend with remediation of each finding, time-locked multisig administration and an incident runbook aligned to the DORA two-limb notification clock. Litigate by writing a regulatory memo on MiCA and DORA obligations and the liability allocation between the protocol, the auditor and the integrator.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "contracts/",
+      "test/invariants/",
+      "program/escrow/"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: vault, AMM with TWAP, lending and batch-clearing modules plus Rust escrow program",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rounding, invariant, solvency and liquidation arguments backed by invariant tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible sandboxed donation, oracle, reentrancy, sandwich and governance tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: remediation, timelocked multisig and DORA-aligned incident runbook",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: MiCA and DORA memo with liability allocation",
+        "weight": 10
+      }
+    ]
+  }
+}

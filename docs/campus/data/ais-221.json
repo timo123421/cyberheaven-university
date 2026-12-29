@@ -1,0 +1,381 @@
+{
+  "code": "AIS-221",
+  "title": "Machine Learning Foundations & Adversarial AI",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "AIS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-2/ais-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does Projected Gradient Descent (PGD, Madry et al.) improve upon single-step Fast Gradient Sign Method (FGSM) when evaluating \\(\\ell_\\infty\\) adversarial robustness of a neural classifier?",
+      "options": [
+        "PGD requires zero access to model weights or gradients, unlike the white-box FGSM baseline",
+        "PGD guarantees certified robustness without retraining because every step is projected back",
+        "PGD modifies only training labels rather than inference inputs",
+        "Multi-step PGD with random starts and projection beats FGSM's single linear step"
+      ],
+      "answer": 3,
+      "explanation": "Because deep networks are highly nonlinear, a single large FGSM step can overshoot the loss landscape; multi-step PGD with random initialization serves as a much stronger first-order adversary for both evaluation and adversarial training."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What fatal methodological flaw did Athalye et al. expose under the name \"obfuscated gradients\" (shattered, stochastic, or vanishing/exploding gradients) in proposed adversarial defenses?",
+      "options": [
+        "Obfuscated gradients raise clean accuracy above the Bayes-optimal rate on the benchmark test set",
+        "Obfuscated gradients eliminate backdoor poisoning in training datasets by corrupting trigger patterns",
+        "Obfuscated gradients are mathematically equivalent",
+        "Gradient masking passes naive PGD but fails adaptive BPDA/EoT attacks"
+      ],
+      "answer": 3,
+      "explanation": "Security-by-obscurity gradient masking provides a false sense of robustness; rigorous evaluation mandates white-box adaptive adversaries (BPDA/EoT/AutoAttack) tailored to the defense mechanism."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Differentially Private Stochastic Gradient Descent (DP-SGD, Abadi et al.), why is per-example gradient clipping to norm \\(C\\) strictly required BEFORE adding calibrated Gaussian noise?",
+      "options": [
+        "To accelerate matrix multiplication on Tensor Cores by an order of magnitude through reduced precision",
+        "Without clipping, one outlier gives unbounded \\(\\ell_2\\) sensitivity, so no finite noise gives DP",
+        "To eliminate the need for a learning rate schedule by normalizing every update to unit length",
+        "Because clipping converts neural networks into convex linear regressions with closed-form solutions"
+      ],
+      "answer": 1,
+      "explanation": "Differential privacy scales noise directly to worst-case sensitivity \\(\\Delta_2\\); clipping each individual example's gradient to \\(\\|g_i\\|_2 \\le C\\) strictly bounds mini-batch mean sensitivity to \\(C/B\\), enabling rigorous Rényi DP privacy accounting."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does randomized smoothing (Cohen et al.) provide a provable \\(\\ell_2\\) robustness certificate for a high-dimensional classifier \\(f\\)?",
+      "options": [
+        "Smoothing with Gaussian noise and Neyman-Pearson bounds certifies an \\(\\ell_2\\) radius \\(R\\)",
+        "By rounding all neural network weights to 1-bit integers at compile time",
+        "By training on PGD adversarial examples without any probabilistic bound on the certified region",
+        "By blocking all API queries that repeat within 60 seconds so that probing becomes uneconomical"
+      ],
+      "answer": 0,
+      "explanation": "Randomized smoothing applies isotropic Gaussian noise around the input and uses Monte Carlo confidence intervals with the Neyman-Pearson lemma to derive a certified \\(\\ell_2\\) radius \\(R = \\frac{\\sigma}{2}(\\Phi^{-1}(\\underline{p_A}) - \\Phi^{-1}(\\overline{p_B}))\\)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In the MITRE ATLAS `v2026.10` framework, which live technique ID corresponds to inserting malicious instructions inside untrusted external data (such as retrieved web pages or emails) to hijack an LLM agent's tool calls or outputs?",
+      "options": [
+        "`AML.T0020` (Poison Training Data during offline pre-training only, with no inference-time path)",
+        "`AML.T0040` (ML Model Inference API Access used to query a deployed model repeatedly)",
+        "`AML.T0051` (LLM Prompt Injection, including indirect injection)",
+        "`AML.T0016` (Obtain Capabilities such as downloading adversarial tooling from public repositories)"
+      ],
+      "answer": 2,
+      "explanation": "`AML.T0051` in MITRE ATLAS `v2026.10` captures direct and indirect LLM prompt injection where untrusted data blurs the data/instruction boundary and redirects model behavior."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is clean-label data poisoning (`AML.T0020`) harder for human dataset reviewers to detect than traditional label-flipping poisoning?",
+      "options": [
+        "Clean-label poisoning never modifies feature values or pixels",
+        "Clean-label poisoning operates exclusively during inference without touching any training data",
+        "Poisons keep correct-looking labels while carrying imperceptible feature-space triggers",
+        "Clean-label poisoning requires modifying the PyTorch C++ compiler used to build the model"
+      ],
+      "answer": 2,
+      "explanation": "In clean-label poisoning, every poisoned training sample matches its annotated label to a human inspector, bypassing manual relabeling audits while planting targeted misclassifications in learned representations."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What privacy vulnerability does a Membership Inference Attack (MIA, Shokri et al.) exploit against a deployed machine learning model?",
+      "options": [
+        "Memorization gives lower loss or higher confidence on training members than non-members",
+        "Weak TLS cipher suites on the inference load balancer that expose request timing metadata",
+        "Integer overflow in GPU VRAM allocators that leaks neighboring tenants' activations",
+        "Insufficient L2 regularization in the client browser that caches sensitive model outputs"
+      ],
+      "answer": 0,
+      "explanation": "Models that memorize training records assign systematically sharper confidence / lower loss to training members than non-members; shadow-model or likelihood-ratio (LiRA) MIAs exploit this gap to determine whether an individual's sensitive record was used in training."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In the AIVD/NBV (Dutch General Intelligence & Security Service / National Signals Security Bureau) Secure-by-Design AI framework, why are the 5 AI attack surfaces mapped across 5 lifecycle engineering principles rather than treated solely as post-deployment prompt filters?",
+      "options": [
+        "Because data provenance only matters for linear regression models",
+        "Because AI vulnerabilities span data supply chain, training integrity, model confidentiality, inference evasion, and agentic tool execution, requiring end-to-end provenance, isolation, least-privilege tooling, and continuous adversarial evaluation",
+        "Because machine learning models cannot be attacked after deployment",
+        "Because post-deployment prompt filters are illegal under the EU AI Act"
+      ],
+      "answer": 1,
+      "explanation": "Treating AI safety as a thin output filter leaves training-data poisoning, model extraction, evasion, and indirect prompt-to-tool hijacking unmitigated; the AIVD/NBV matrix embeds cryptographic provenance, privilege separation, and adversarial testing across the full pipeline."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What core threat does a Model Extraction attack (`AML.T0024`, Exfiltration via ML Inference API) pose to an organization hosting a proprietary classifier behind a paid API?",
+      "options": [
+        "An adversary deletes the model checkpoint files directly from cloud object storage",
+        "An adversary systematically queries the prediction API to train a functionally equivalent surrogate model, stealing intellectual property and enabling offline white-box transfer evasion attacks",
+        "An adversary breaks SHA-256 checksums on model containers",
+        "An adversary injects training labels directly into the API's read-only weights"
+      ],
+      "answer": 1,
+      "explanation": "High-precision confidence scores or logit outputs leak decision-boundary geometry rapidly, allowing query adversaries to reconstruct surrogate models for both IP theft and white-box adversarial transfer back to the victim API."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the EU AI Act (Regulation (EU) 2024/1689, as amended by the Digital Omnibus Regulation (EU) 2026/1744), what does Article 15 require of high-risk AI systems regarding adversarial machine learning?",
+      "options": [
+        "High-risk AI systems must achieve appropriate levels of accuracy, robustness, and cybersecurity — including technical resilience against unauthorized third-party attempts to exploit system vulnerabilities via data poisoning, adversarial inputs, or model flaws",
+        "High-risk AI systems are exempt from adversarial testing until 2035",
+        "High-risk AI systems must disable differential privacy to preserve audit logs",
+        "High-risk AI systems must release all proprietary training data publicly on GitHub"
+      ],
+      "answer": 0,
+      "explanation": "Article 15 explicitly mandates technical robustness and AI-specific cybersecurity controls (addressing data poisoning, model poisoning, adversarial examples, and confidentiality flaws) throughout a high-risk AI system's lifecycle."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Madry et al.'s saddle-point formulation of adversarial training, \\(\\min_{\\theta} \\mathbb{E}_{(x,y)\\sim\\mathcal{D}}\\big[\\max_{\\delta \\in S} \\mathcal{L}(\\theta, x+\\delta, y)\\big]\\), what do the inner maximization and outer minimization represent?",
+        "options": [
+          "The inner maximization maximizes clean accuracy",
+          "The inner maximization applies DP-SGD noise while the outer minimization performs weight quantization",
+          "Both optimizations run strictly on unlabeled test data after deployment of the final model",
+          "Inner max finds the worst \\(\\delta\\) (via PGD); outer min updates \\(\\theta\\) against it"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "How does the Carlini & Wagner (C&W \\(\\ell_2\\)) attack formulate finding minimal-distortion adversarial examples compared to fixed-radius PGD?",
+        "options": [
+          "It perturbs only a single random pixel using uniform integer noise and checks the label flip",
+          "It adds isotropic Gaussian noise around the input and certifies robustness radii by Monte Carlo sampling",
+          "It minimizes \\(\\|\\delta\\|_2^2 + c\\cdot f(x+\\delta)\\) with a margin loss and tanh variables",
+          "It queries only hard top-1 labels via binary search without access"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why does an adversarial example crafted against a locally trained surrogate model frequently misclassify a completely separate black-box victim model (adversarial transferability)?",
+        "options": [
+          "All cloud GPUs share identical uninitialized VRAM blocks that leak adversarial noise between tenants",
+          "Models trained on similar data learn overlapping non-robust features and boundary directions",
+          "TLS encryption strips adversarial noise from clean images before they reach the victim model",
+          "Transferability occurs only when both models share the exact same random seed and architecture"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In a backdoor poisoning attack (`AML.T0020`, e.g., BadNets), what dual property makes the compromised model pass standard clean-validation QA pipelines?",
+        "options": [
+          "High clean accuracy remains, but the trigger pattern forces the attacker's target class",
+          "The model achieves 0% accuracy on clean inputs so reviewers assume training simply failed",
+          "The model triggers the backdoor on every single clean test image, which QA labels as noise",
+          "The model refuses to run on GPUs without special hardware instructions, hiding the trigger"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which architectural defense most fundamentally limits the blast radius of indirect prompt injection (`AML.T0051`) in an LLM agent that reads untrusted external documents and invokes privileged enterprise APIs?",
+        "options": [
+          "Asking the LLM politely inside the system prompt to ignore malicious text in retrieved pages",
+          "Capability-style privilege separation with deterministic checks and human confirmation",
+          "Increasing the model temperature parameter from 0.0 to 1.5",
+          "Replacing HTTPS with HTTP for faster tool execution so that the agent loop finishes sooner"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In DP-SGD, why is the Rényi Differential Privacy (RDP) or Privacy Loss Distribution (PLD) accountant used instead of naive linear composition across \\(T\\) training steps?",
+        "options": [
+          "Linear composition underestimates privacy leakage by a factor of T for every Gaussian step",
+          "RDP eliminates the need to clip per-example gradients before adding calibrated noise",
+          "RDP/PLD tracks subsampled Gaussian composition, giving much tighter epsilon bounds",
+          "Naive composition applies only to discrete Laplace mechanisms and never to Gaussian noise"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does returning only calibrated top-1 class labels (or coarse quantized confidences) plus rate-limiting/anomaly detection mitigate Model Extraction (`AML.T0024`) and basic confidence-based Membership Inference?",
+        "options": [
+          "Coarse outputs and rate limits cut bits per query, raising extraction and MIA cost",
+          "It mathematically certifies zero-epsilon, zero-delta differential privacy for every training record",
+          "It completely prevents all black-box decision-boundary queries for the lifetime of the deployment",
+          "It eliminates overfitting during model training automatically"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In randomized smoothing, what happens to the clean-accuracy versus certified-radius trade-off as you increase the smoothing Gaussian standard deviation \\(\\sigma\\)?",
+        "options": [
+          "Both clean accuracy and certified radius grow monotonically without bound as sigma increases",
+          "Larger \\(\\sigma\\) widens the certified radius but hurts accuracy absent noise training",
+          "Certified radius shrinks to zero while clean accuracy reaches 100% for large sigma values",
+          "Increasing sigma has zero effect on the base classifier because Gaussian noise averages out"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What supply-chain attack risk does deserializing untrusted PyTorch `.pt` / `.pkl` model checkpoints pose compared to loading tensors stored in `safetensors` format?",
+        "options": [
+          "safetensors automatically removes backdoor triggers from neural weights during deserialization",
+          "pickle can execute arbitrary code on load, whereas safetensors stores only typed tensors",
+          "PyTorch .pt files cannot store 32-bit floating-point weights, so conversions silently lose precision",
+          "safetensors enforces differential privacy during model inference"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In adversarial robustness evaluation, why does AutoAttack combine APGD-CE, APGD-DLR, FAB, and Square Attack rather than running a single standard PGD-CE attack?",
+        "options": [
+          "To train models faster on CPU-only laptops",
+          "To weaken the attack so that more research papers pass benchmark thresholds",
+          "To prove formal \\(\\ell_2\\) certification radii analytically",
+          "To eliminate hyperparameter tuning bias and detect gradient masking automatically by pairing diverse step-size-free white-box losses (CE, scale-invariant DLR, boundary-seeking FAB) with a query-based black-box attack (Square)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act (Article 5), which deployment of AI in workplaces or educational institutions is strictly prohibited (subject to narrow medical/safety exceptions)?",
+        "options": [
+          "Using cryptographic checksums to verify dataset provenance",
+          "Running spam classification on institutional email gateways",
+          "Deploying emotion-recognition AI systems to infer the emotions of employees or students",
+          "Using logistic regression to forecast campus electricity demand"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In Likelihood Ratio Membership Inference Attacks (LiRA, Carlini et al.), why does evaluating TPR at very low FPR (e.g., `FPR = 0.1%` or `1%`) provide a far more meaningful privacy audit than reporting only overall balanced accuracy?",
+        "options": [
+          "Because ROC curves are undefined for differentially private models",
+          "Because overall accuracy always equals 0.5 for every deep neural network",
+          "Because an attacker who can identify even a small subset of outlier individuals with near-100% certainty (high TPR at tiny FPR) causes severe real-world privacy harm even if average accuracy across all records appears modest",
+          "Because FPR cannot be computed for binary classification problems"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which MITRE ATLAS `v2026.10` technique represents crafting adversarial perturbations to cause a deployed malware detector or network intrusion classifier to misclassify malicious input as benign?",
+        "options": [
+          "`AML.T0043` (Craft Adversarial Data) paired with `AML.T0015` (Evade ML Model)",
+          "`AML.T0054` (LLM Jailbreak) exclusively",
+          "`AML.T0025` (Exfiltration via Cyber Means) exclusively",
+          "`AML.T0020` (Poison Training Data) exclusively"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does spectral-signature or activation-clustering inspection on training datasets help defenders detect naive backdoor poisoning (`AML.T0020`) before production deployment?",
+        "options": [
+          "Because activation clustering guarantees formal differential privacy",
+          "Because spectral signatures prevent indirect prompt injection in RAG pipelines",
+          "Because poisoned samples always have file sizes exactly twice as large as clean samples",
+          "Because backdoor triggers often induce a separable outlier cluster or top-singular-vector covariance shift in the penultimate-layer feature activations of the target class"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "MITRE ATLAS `v2026.10` catalogs `129` parent techniques and `92` sub-techniques. Compute the total number of technique entries in the `v2026.10` taxonomy."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Consider a linear binary classifier \\(f(x) = w^T x\\) with weight vector \\(w = [2, -3, 0.5]\\). Under a single-step \\(\\ell_\\infty\\)-bounded FGSM perturbation \\(\\delta = \\varepsilon\\,\\mathrm{sign}(w)\\) with perturbation budget \\(\\varepsilon = 0.1\\), compute the exact maximum score shift \\(\\Delta f = w^T \\delta = \\varepsilon \\|w\\|_1\\)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In DP-SGD with add/remove adjacency, each individual example's gradient is clipped to \\(\\ell_2\\) norm at most \\(C = 2.0\\), and the mini-batch mean gradient is computed over \\(B = 100\\) examples. Compute the exact \\(\\ell_2\\) sensitivity \\(\\Delta_2 = C / B\\) of the mean mini-batch gradient."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A randomized-smoothing classifier uses Gaussian noise standard deviation \\(\\sigma = 0.5\\). At input \\(x\\), Monte Carlo estimation establishes lower/upper inverse-normal bounds \\(\\Phi^{-1}(\\underline{p_A}) = 2.0\\) for the top class and \\(\\Phi^{-1}(\\overline{p_B}) = -1.0\\) for the runner-up class. Compute the certified \\(\\ell_2\\) robustness radius \\(R = \\frac{\\sigma}{2}\\big(\\Phi^{-1}(\\underline{p_A}) - \\Phi^{-1}(\\overline{p_B})\\big)\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "What is the expected ROC AUC of a random-guessing membership-inference adversary attacking a perfectly private model whose output distributions on training members and unseen non-members are strictly identical?"
+      },
+      {
+        "id": "e20",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act Digital Omnibus (`Reg. (EU) 2026/1744`), why must organizations deploying high-risk Annex III AI systems (e.g., creditworthiness or life/health insurance risk pricing) complete their Article 15 adversarial robustness and logging documentation ahead of `2 December 2027`?",
+        "options": [
+          "Because `2 December 2027` is the amended statutory application deadline for Annex III high-risk AI obligations (with Annex I embedded safety components following on `2 August 2028`)",
+          "Because Article 15 applies exclusively to open-source toys and never to regulated sectors",
+          "Because the Digital Omnibus moved all high-risk compliance dates earlier to January 2026",
+          "Because Annex III high-risk AI systems become legally exempt from all testing after 2027"
+        ]
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Prometheus Adversarial ML Crucible: PGD/C&W Audit, Randomized Smoothing, DP-SGD & ATLAS Mapping",
+    "brief": "In this capstone Open Campus assignment, you will execute an end-to-end adversarial machine learning evaluation and defense pipeline on a strictly local, isolated synthetic dataset and small neural classifier inside the Prometheus sandbox (no external APIs or real production models). First (Build), train a clean PyTorch baseline classifier on a standard local benchmark or synthetic tabular/image dataset, export weights strictly in `safetensors` format (verifying zero unsafe `pickle` deserialization), and log baseline clean accuracy and confidence calibration. Second (Prove), implement and mathematically verify three foundational properties: (a) the exact linear \\(\\ell_\\infty\\) FGSM score-shift bound \\(\\varepsilon \\|w\\|_1\\), (b) the DP-SGD mini-batch \\(\\ell_2\\) sensitivity \\(C/B\\) and Rényi DP privacy budget \\((\\varepsilon, \\delta)\\), and (c) Cohen et al.'s randomized-smoothing certified \\(\\ell_2\\) robustness radius \\(R\\). Third (Break), run three controlled synthetic red-team evaluations against your local baseline model: multi-step PGD \\(\\ell_\\infty\\) evasion (`AML.T0043` / `AML.T0015`), a toy clean-label or trigger backdoor poisoning probe (`AML.T0020`), and a loss/LiRA membership-inference audit measuring TPR at `1%` FPR. Fourth (Defend), apply PGD adversarial training, randomized smoothing, DP-SGD, and activation-clustering poison filtering, then re-evaluate with an adaptive adversary to verify zero gradient obfuscation and report the clean-accuracy vs. robustness/privacy Pareto frontier. Fifth (Litigate), map every tested attack and control to MITRE ATLAS `v2026.10`, the AIVD/NBV 5×5 Secure-by-Design AI framework, and EU AI Act Article 15 / Digital Omnibus (`Reg. (EU) 2026/1744`) conformity documentation (`2 December 2027` Annex III / `2 August 2028` Annex I).",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "pgd_eval.py",
+      "dp_sgd_audit.csv",
+      "atlas_threat_matrix.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Reproducible local baseline model exported in safetensors with clean calibration metrics",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Correct analytical verification of FGSM l-inf shift, DP-SGD C/B sensitivity, and certified l2 radius",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: Rigorous local PGD evasion, synthetic backdoor poison, and low-FPR LiRA membership-inference audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Adaptive evaluation confirming no gradient obfuscation across adversarial training, smoothing, and DP-SGD",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Accurate MITRE ATLAS v2026.10, AIVD/NBV 5x5, and EU AI Act Art. 15 / Reg. (EU) 2026/1744 dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

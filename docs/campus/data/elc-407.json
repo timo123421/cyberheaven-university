@@ -1,0 +1,384 @@
+{
+  "code": "ELC-407",
+  "title": "Maritime, Aviation & Rail Cyber-Physical Defense",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-407/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Which IACS unified requirements set cyber-resilience rules for ships contracted for construction on or after 1 July 2024?",
+      "options": [
+        "UR E26 (cyber resilience of ships) and UR E27 (of onboard systems and equipment)",
+        "UR S1 and UR S2, which cover hull strength only and contain no cyber requirements for navigation systems",
+        "UR M10 only, which covers pipe fittings and has been extended to require encrypted engine telemetry",
+        "None, because IMO has banned all shipboard networks that connect operational technology to shore systems"
+      ],
+      "answer": 0,
+      "explanation": "IACS UR E26 addresses the ship as a whole and UR E27 the onboard systems and equipment. They complement the IMO resolution requiring cyber risk to be addressed in the safety management system."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is the Automatic Identification System (AIS) easy to spoof, and what is a defender's first practical check?",
+      "options": [
+        "AIS messages are encrypted and signed, so spoofing is impossible unless the ship's private key is stolen",
+        "AIS only runs on submarines, so surface ships rely entirely on radar and need no plausibility check of reported positions",
+        "AIS broadcasts are unauthenticated, so cross-check position against radar, IMU and dead-reckoning before trusting it",
+        "AIS can be spoofed only by the ship's own captain, so the master's login is the only control that is required"
+      ],
+      "answer": 2,
+      "explanation": "AIS was designed for collision avoidance without message authentication. Sensor fusion with independent sources such as radar, gyrocompass, speed log and inertial dead reckoning exposes impossible jumps and inconsistent tracks."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A synthetic GNSS spoofing drill reports a position jump of 2400 m within 120 s for a ship that cruises at about 8 m/s. What does the implied speed indicate?",
+      "options": [
+        "A normal manoeuvre, because modern vessels can briefly exceed their service speed during a hard turn or a collision-avoidance action, so no alert is needed unless it repeats",
+        "An implied 20 m/s, about 39 knots and far above the vessel's cruise, so the fix is implausible and should be rejected with an alert",
+        "A radar fault, because a jump of this size is typical of a clutter return wrongly associated with the track",
+        "An unreadable message, which the receiver should drop without logging because the checksum cannot be trusted"
+      ],
+      "answer": 1,
+      "explanation": "Distance divided by time gives 20 m/s, which is about 39 knots. A kinematic plausibility gate against maximum possible speed is a cheap and effective spoofing detector."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What is the role of ARINC 664 part 7 (AFDX) virtual links and the Bandwidth Allocation Gap (BAG)?",
+      "options": [
+        "To encrypt passenger Wi-Fi traffic on the aircraft so that cabin devices cannot sniff each other's sessions",
+        "To order catering and duty-free sales through the avionics network without involving the ground handling company or the airline",
+        "To compress cockpit video so that it fits through the limited bandwidth of the switched avionics Ethernet link",
+        "To bound each virtual link's rate and jitter so a faulty low-criticality source cannot starve flight-critical traffic"
+      ],
+      "answer": 3,
+      "explanation": "Each virtual link has a maximum frame length and a minimum BAG interval enforced by traffic policing in the switch, which gives deterministic latency bounds and spatial and temporal isolation."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "An AFDX virtual link has Lmax = 1500 bytes (12,000 bits) and BAG = 16 ms. Which statement about its maximum rate and its security role is correct?",
+      "options": [
+        "750 Mbps, because the BAG is entered in microseconds instead of milliseconds",
+        "7.5 kbps, because the frame length is divided by the product of BAG and frame count",
+        "750 kbps, the frame length divided by the BAG, which the switch policer enforces so that a faulty source cannot exceed it",
+        "12 Mbps, because the rate equals the frame length divided by the clock period of the bus"
+      ],
+      "answer": 2,
+      "explanation": "12,000 bits / 16 ms = 750 kbps. Each virtual link has a maximum frame length and a minimum BAG interval enforced by traffic policing in the switch, which gives deterministic latency bounds."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is ADS-B in its basic form vulnerable to spoofing, and what does a plausibility filter use?",
+      "options": [
+        "Messages are unauthenticated broadcasts; a filter checks kinematics, multilateration from several receivers and other surveillance",
+        "ADS-B is always encrypted, so a spoofed target must carry a valid aircraft key that the filter looks up in a database",
+        "ADS-B works only on the ground, so a filter in the air traffic centre never sees airborne targets in flight",
+        "Filters rely on the claimed altitude and speed in the message, which are trusted because the message carries a valid checksum"
+      ],
+      "answer": 0,
+      "explanation": "Anyone with a transmitter can emit ADS-B squitters. Time-difference-of-arrival across ground stations and kinematic checks against primary radar help flag false targets."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "An ETCS train decelerates at a constant 0.5 m/s^2 from 30 m/s. Which formula gives its braking distance and what is the result?",
+      "options": [
+        "d = v / a = 60 m, because the train covers its speed divided by its deceleration",
+        "d = v * a = 15 m, because distance grows with both speed and braking intensity",
+        "d = 2 a v = 30 m, because the energy to be dissipated is proportional to both factors",
+        "d = v^2 / (2 a) = 900 m, from v^2 = 2 a d"
+      ],
+      "answer": 3,
+      "explanation": "From v^2 = 2 a d, d = 900 / 1.0 = 900 m. Safe braking models must add margins for adhesion, gradient and reaction delay, and a cyber attack that falsifies speed or position directly erodes those margins."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What is the defining requirement of a railway \"safe state\" for an interlocking under a cyber-fault condition?",
+      "options": [
+        "Maximise throughput by clearing all signals so that trains do not queue while the cyber fault is investigated",
+        "Fail to the restrictive state: signals to danger, points locked and trains stopped, whatever the corrupted input says",
+        "Freeze the display only, so that the signaller keeps the last known aspect while the faulty data is discarded",
+        "Open all level crossings so that road users are not trapped when the signalling system stops responding to the control centre"
+      ],
+      "answer": 1,
+      "explanation": "Safety logic is designed to be fail-safe. A compromise of communications must lead to the most restrictive aspect, not to an unsafe permissive output."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which standard family is the primary cybersecurity reference for industrial automation and control systems across maritime, rail and many other sectors?",
+      "options": [
+        "ISO 9001",
+        "IEC 60825",
+        "IEC 62443, with zones and conduits and security levels",
+        "ISO 216"
+      ],
+      "answer": 2,
+      "explanation": "IEC 62443 defines zones and conduits, security levels, and requirements for asset owners, integrators and product suppliers, and sector standards such as the rail TS 50701 build on it."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A risk register uses a non-linear 1-3-7 weighting for Low, High and Critical findings. What score results from 1 Critical, 4 High and 6 Low findings?",
+      "options": [
+        "25 = 1 x 7 + 4 x 3 + 6 x 1, so one critical finding is not hidden by many lower ones",
+        "11, because the findings are counted without the non-linear weights and every finding contributes one point to the total score",
+        "21, because High findings are weighted 2 instead of 3",
+        "43, because Low findings are weighted 4 rather than 1"
+      ],
+      "answer": 0,
+      "explanation": "1 x 7 + 4 x 3 + 6 x 1 = 7 + 12 + 6 = 25. Non-linear weights stop many low findings from masking a few critical ones in a prioritisation list."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a shipboard network, which placement of a navigation-data gateway follows NIST SP 800-82 Rev. 3 segmentation principles?",
+        "options": [
+          "Directly on the crew Wi-Fi, so that officers can reach navigation data from their cabins without a VPN",
+          "In the same flat VLAN as the passenger entertainment system, to simplify cabling and maintenance",
+          "On the public internet with port forwarding, so that the shore office can poll the gateway directly",
+          "In a DMZ between bridge OT and ship IT, with default-deny and one-way flow where possible"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which measure most effectively protects against a malicious USB device plugged into an engine-control workstation during port maintenance?",
+        "options": [
+          "Allowing any removable media for convenience, since crews cannot wait for approved devices during short port calls and tight turnaround schedules",
+          "Port control and device allow-listing, scanning stations for approved media and removal of unneeded ports from critical hosts",
+          "Painting the port red so that engineers notice it and avoid plugging in personal devices during maintenance",
+          "Using a longer USB cable so that the engineer's laptop sits outside the machinery space during the update"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What does EASA Part-IS (Implementing Regulation (EU) 2023/203) require of aviation organisations?",
+        "options": [
+          "An information security management system covering risks to aviation safety, with incident detection, reporting and response",
+          "A uniform paint scheme for aircraft registered in the Union, so that inspectors can identify the operator from the ground quickly",
+          "A ban on all IT systems that are connected to the maintenance network of the organisation",
+          "Publication of passenger lists to the competent authority within an hour after every departure of an aircraft"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In DO-326A / ED-202A airworthiness security, what is the purpose of a security risk assessment?",
+        "options": [
+          "To select cabin furniture that satisfies the flammability tests of the certification basis for new aircraft",
+          "To schedule crew rosters so that no single pilot is exposed to the same maintenance laptop twice in a row",
+          "To identify threat scenarios with safety effects and derive security requirements and verification that keep the aircraft safe",
+          "To measure engine noise levels during take-off for the airport's environmental permit and noise abatement plan and local curfews"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which feature of AFDX makes a babbling-idiot fault in a low-priority end system containable?",
+        "options": [
+          "Shared collision domains, which let every end system detect and drop a babbling neighbour on the same cable",
+          "Switch-level policing of each virtual link against its BAG and maximum frame length",
+          "Random back-off after collisions, which spreads a faulty sender's frames evenly over time at each port",
+          "A single shared cable, so that a faulty end system cannot reach any other destination than its neighbour"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A railway signalling engineer proposes sending interlocking commands over a public cellular network without end-to-end protection. Which standard principle is violated?",
+        "options": [
+          "Using redundant cabling between the interlocking and the lineside objects, which already guarantees integrity and authenticity of every message",
+          "Applying a proprietary, undocumented message format on the radio link, which is safe because attackers cannot decode it",
+          "Relying on the cellular operator's link encryption alone, which protects the radio hop but not the end-to-end safety messages",
+          "Safety communication over an open network needs authentication, integrity, replay protection and timeouts, as in EN 50159"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which layered approach is recommended when a vessel's electronic chart display (ECDIS) must ingest software updates?",
+        "options": [
+          "Signed updates verified on a dedicated update workstation, with offline validation, integrity checks and a rollback copy",
+          "Downloading updates from a random website that offers the newest chart data, as long as the file looks official and carries a version number",
+          "Disabling chart updates forever, so that the display software never changes after the type approval is granted",
+          "Sharing the administrator password among all officers so that whoever is on watch can install updates at once"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What distinguishes GNSS jamming from GNSS spoofing?",
+        "options": [
+          "They are identical, because both degrade the receiver's position solution until the vessel loses its fix and must navigate by dead reckoning",
+          "Jamming broadcasts false but valid-looking signals, while spoofing only blocks the legitimate ones",
+          "Jamming denies reception by overpowering the signal, while spoofing transmits counterfeit signals that mislead the receiver",
+          "Spoofing happens only underwater, whereas jamming is limited to surface vessels in open sea"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which mitigation best reduces dependence on a single GNSS source in a ship or train?",
+        "options": [
+          "Use a bigger antenna only, so the receiver can lock onto weaker satellite signals than a spoofer can generate in the same band",
+          "Use only one constellation, so that the receiver does not need to reconcile conflicting position solutions",
+          "Turn off the receiver whenever an alarm is raised and rely on the last known position until arrival",
+          "Multi-sensor fusion with inertial navigation, multiple constellations and frequencies, plus anomaly alarms"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under the EU NIS2 framework, transport sectors such as air, rail, water and road are classified as which kind of entities?",
+        "options": [
+          "Out of scope, since transport sectors are covered exclusively by international maritime and aviation conventions and by national transport law",
+          "Essential or important entities in a high-criticality sector, subject to risk management measures and incident reporting",
+          "Only micro enterprises with fewer than ten staff, which are the only transport entities covered by the directive",
+          "Public administration entities only, so private operators of ports, airlines and railways fall outside the scope"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What should a synthetic digital twin used for this course contain to keep the exercise safe?",
+        "options": [
+          "Simulated or recorded synthetic traffic and models only, isolated from any real operational vessel, aircraft or railway",
+          "A live connection to an operating ship's bus, restricted to read-only monitoring during scheduled port calls with the master's consent",
+          "Real passenger data pseudonymised by the operator, so that the twin reproduces realistic movement patterns",
+          "Remote access to a live signalling centre through a read-only jump host approved by the infrastructure manager"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which ETCS or interlocking design principle limits the impact of a falsified balise message or movement authority?",
+        "options": [
+          "Accept any message with a valid checksum, because the checksum proves that the balise was not altered in transit",
+          "Ignore all messages from balises and rely only on the driver's reading of the lineside signals and the timetable of the day",
+          "Cross-check against odometry and independent sources with timeouts and fail-safe reaction, plus cryptographic radio authentication",
+          "Trust the last message forever, so that a transient loss of balise data never forces an unnecessary emergency brake"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "An AIS track shows a vessel teleporting 20 nautical miles in one minute. Which response belongs in a defender's playbook?",
+        "options": [
+          "Reroute the ship toward the position, because the track is the most recent information available on the chart and must be treated as authoritative",
+          "Flag the track as implausible, cross-verify with radar and other sources, log evidence and notify the master and authority",
+          "Delete the track silently from the display so that watchkeepers are not distracted by a false contact",
+          "Declare an emergency without checking, because a teleporting vessel indicates an imminent collision risk"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which of the following is a legitimate objective of a tabletop exercise for a port operator?",
+        "options": [
+          "Discovering the home addresses of employees, in order to plan a realistic physical intrusion exercise on the premises",
+          "Training attackers on the port's real control systems so that they know the layout before an incident",
+          "Publishing real vulnerabilities before patching, to put pressure on suppliers to respond quickly",
+          "Practising coordinated response between terminal, shipping line, port authority and CSIRT in a cyber incident scenario"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What does a fail-safe Level 3.5 DMZ accomplish between enterprise IT and process control networks?",
+        "options": [
+          "It brokers and inspects traffic so no direct IT-OT sessions exist, and compromise of one side does not give direct reach",
+          "It stores passenger tickets and booking records so that the shore office can reconcile them with the manifest",
+          "It increases the bandwidth of the radar link between the antenna and the display unit on the bridge",
+          "It replaces all firewalls with hubs so that the traffic between the zones can be monitored passively by every host on the segment"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An AFDX virtual link has a maximum frame length Lmax = 1000 bytes (8000 bits) and a bandwidth allocation gap BAG = 8 ms. Its maximum bit rate is Lmax / BAG. Compute it in kilobits per second (1 kbps = 1000 bits per second)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A train brakes with constant deceleration a = 0.8 m/s^2 from v = 40 m/s. Using d = v^2 / (2 a), compute the braking distance in metres."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An ARINC 429 word has 32 bits: 8 label bits, 2 SDI bits, 2 SSM bits and 1 parity bit, with the remaining bits as the data field. Compute the number of data-field bits."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A spoofed AIS position jumps by 3600 m in 60 s. Compute the implied speed in metres per second."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A risk register uses a non-linear weighting of 7 per Critical, 3 per High and 1 per Low finding. Compute the total score for 2 Critical, 3 High and 4 Low findings."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Multimodal Safe-State Transport Defense Bench",
+    "brief": "Assemble a modular three-domain cyber-physical defense suite that runs only on synthetic digital twins inside the isolated Tartarus and HeavenForge OT lab, never against a real vessel, aircraft or railway. Build a maritime navigation guardian that ingests synthetic NMEA and AIS or GNSS simulator telemetry and fuses it with an inertial and speed-log Kalman filter behind a segmented shipboard DMZ, an avionics guard that enforces ARINC 664 virtual-link BAG policing and runs an ADS-B plausibility verifier, and a railway interlocking monitor that drives a miniature signalling model to a restrictive safe state on any integrity fault. Prove the kinematic rejection thresholds, the AFDX worst-case latency bound and the interlocking safe-state invariant. Break the suite with sandboxed fault and spoofing simulations, such as a synthetic position jump, a babbling low-criticality port, a forged balise message and a replayed command. Defend with remediation, authenticated and time-bounded safety communications and a coordinated multi-operator incident playbook. Litigate by writing a compliance memo that maps the design to IACS UR E26 and E27, EASA Part-IS, NIS2 and rail TS 50701 obligations and allocates liability between operator and supplier.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/maritime_guard/",
+      "src/avionics_guard/",
+      "src/rail_guard/"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: maritime fusion guardian, AFDX policer with ADS-B filter, rail safe-state monitor",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: kinematic thresholds, AFDX latency bound and interlocking invariant",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic spoofing, babbling-port, forged-message and replay tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: remediation, authenticated safety comms and multi-operator incident playbook",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: UR E26/E27, Part-IS, NIS2 and TS 50701 compliance and liability memo",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,755 @@
+{% extends "main.html" %}
+
+{% block site_nav %}{% endblock %}
+
+{% block container %}
+<div class="chu-home">
+
+  <!-- ==================================================================== -->
+  <!-- 1. FULL-BLEED INSTITUTIONAL HERO WITH MUTED-BY-DEFAULT AMBIENT MOTION FILM -->
+  <!-- ==================================================================== -->
+  <section class="chu-hero" aria-label="CyberHeaven University Founding Overview">
+    <div class="chu-hero__media">
+      <video
+        id="chu-hero-video"
+        class="chu-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="{{ 'assets/video/hero-loop-poster.webp' | url }}"
+        aria-hidden="true"
+      >
+        <source src="{{ 'assets/video/hero-loop.mp4' | url }}" type="video/mp4">
+      </video>
+      <img
+        class="chu-hero__poster-fallback"
+        src="{{ 'assets/video/hero-loop-poster.webp' | url }}"
+        alt="CyberHeaven University European Research Campus architectural illustration"
+      >
+    </div>
+    <div class="chu-hero__scrim" aria-hidden="true"></div>
+
+    <div class="chu-container">
+      <div class="chu-hero__inner">
+        <div class="chu-hero__kicker">
+          <img class="chu-hero__seal-mini" src="{{ 'assets/brand/chu-seal.svg' | url }}" alt="" aria-hidden="true">
+          <span>Founding Curriculum-as-Code &bull; Edition v1.1 &bull; Verified 2026-12-29</span>
+        </div>
+
+        <h1 class="chu-hero__title">CyberHeaven University</h1>
+        <p class="chu-hero__subtitle">
+          Adversarial Systems, Mathematical Proof, Sovereign Infrastructure &amp; Law &mdash;
+          engineered from first principles and back-cast from 2031.
+        </p>
+
+        <div class="chu-hero__actions">
+          <a class="chu-btn chu-btn--primary" href="{{ 'campus/' | url }}">Enter Open Campus</a>
+          <a class="chu-btn chu-btn--amber" href="{{ 'catalog/' | url }}">Explore 115 Courses</a>
+          <a class="chu-btn chu-btn--hero-ghost" href="{{ 'campus/verify/' | url }}">Verify a Certificate</a>
+          <a class="chu-btn chu-btn--hero-ghost" href="{{ 'charter/v1.1-en/' | url }}">Founding Charter v1.1</a>
+        </div>
+
+        <div class="chu-hero__status-note" role="note">
+          <span class="chu-badge chu-badge--amber">Transparency</span>
+          <span>
+            CyberHeaven University is an open-source founding curriculum blueprint and Open Campus platform;
+            it is not yet an accredited university and does not award state-accredited degrees.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="chu-hero-motion-toggle"
+      class="chu-hero__motion-btn"
+      aria-pressed="false"
+    >
+      Pause Ambient Film
+    </button>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 2. KEY INSTITUTIONAL NUMBERS STRIP                                   -->
+  <!-- ==================================================================== -->
+  <section class="chu-metrics-strip" aria-label="Curriculum Architecture Key Numbers">
+    <div class="chu-container">
+      <div class="chu-metrics-grid">
+        <div class="chu-metric">
+          <span class="chu-metric__value">115</span>
+          <span class="chu-metric__label">Registered Curriculum Units (47 B.Sc., 4 Gates, 12 Electives, 3 EAC, 49 M.Sc.)</span>
+        </div>
+        <div class="chu-metric">
+          <span class="chu-metric__value chu-metric__value--amber">8</span>
+          <span class="chu-metric__label">HeavenForge Sovereign Labs ($20.6M launch / $39.1M full fit-out)</span>
+        </div>
+        <div class="chu-metric">
+          <span class="chu-metric__value">10 + 5</span>
+          <span class="chu-metric__label">Runnable Python Lab Suites + Formal/Rust/IaC Source Stacks</span>
+        </div>
+        <div class="chu-metric">
+          <span class="chu-metric__value chu-metric__value--amber">238</span>
+          <span class="chu-metric__label">Research Library Sources Synthesized into Original Syllabi</span>
+        </div>
+        <div class="chu-metric">
+          <span class="chu-metric__value">&le; 18%</span>
+          <span class="chu-metric__label">Living Syllabus Annual Rule (&ge;82% NVAO-Locked Stable Core)</span>
+        </div>
+        <div class="chu-metric">
+          <span class="chu-metric__value chu-metric__value--amber">62.7</span>
+          <span class="chu-metric__label">Audited Examiner-Hours / Year (67 Staff at 800-Student Steady State)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 3. MISSION & SEVEN STRUCTURAL FAILURES MANIFESTO                     -->
+  <!-- ==================================================================== -->
+  <section class="chu-section" id="manifesto">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Institutional Mission &amp; Founding Manifesto</div>
+        <h2 class="chu-section__title">Resolving Seven Structural Failures of Conventional Cybersecurity Degrees</h2>
+        <p class="chu-section__lead">
+          When security is bolted onto computer science or public policy as a late elective, graduates enter the
+          2031 post-quantum, agentic-AI, and statutory-liability era trained for the exact tasks automated fastest.
+          CyberHeaven University integrates mathematics, bare-metal systems, living adversary ranges, and European
+          cyber law from Semester 1.
+        </p>
+      </div>
+
+      <div class="chu-manifesto-grid">
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 01 &mdash; LATE INTEGRATION</span>
+          <h3 class="chu-failure-card__title">Security Deferred to Year 3 or M.Sc.</h3>
+          <p class="chu-failure-card__problem">Students internalize unsafe C/Python habits and treat threat modeling as an afterthought.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Adversarial-by-default from Semester 1 (<code>SEC-111</code>, <code>SYS-111</code>, <code>PRG-111</code>).</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 02 &mdash; PROOF CHASM</span>
+          <h3 class="chu-failure-card__title">Code Disconnected from Formal Proof</h3>
+          <p class="chu-failure-card__problem">LLMs score high on boilerplate code generation yet collapse on formal proof construction (13.95% on VeriContest ProofGen).</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Math-to-Metal Traceability binding 25 ECTS <code>MTH</code> &amp; 14 ECTS <code>STA</code> to Rocq 9.3, Lean 4, Verus &amp; Rust.</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 03 &mdash; STATIC SANDBOXES</span>
+          <h3 class="chu-failure-card__title">Disposable VMs Without Operational Friction</h3>
+          <p class="chu-failure-card__problem">Isolated CTF puzzles fail to prepare engineers for chained intrusions, degraded telemetry, and SLA clocks.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Living Adversary Infrastructure via air-gapped <em>Tartarus</em> Tier-4 Range and <em>Aegis Commons</em> 24/7 SOC.</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 04 &mdash; DISCIPLINARY SILOS</span>
+          <h3 class="chu-failure-card__title">Hardware, Software &amp; Law Taught Apart</h3>
+          <p class="chu-failure-card__problem">Cryptographers miss side-channels; red-teamers miss CRA/DORA statutory escalation clocks; counsel misses AgBOMs.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Every signature project runs the unified Five-Phase Loop: <code>Build &rarr; Prove &rarr; Break &rarr; Defend &rarr; Litigate</code>.</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 05 &mdash; BINARY AI RULES</span>
+          <h3 class="chu-failure-card__title">Unenforceable Bans or Unverified Slop</h3>
+          <p class="chu-failure-card__problem">Blanket AI bans fail in practice while unverified LLM code erodes foundational skill and triggers personal liability.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Bimodal AI Doctrine separating air-gapped <code>Tier 0</code> mastery from audited <code>Tier 1</code> CRS orchestration.</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 06 &mdash; CURRICULUM LAG</span>
+          <h3 class="chu-failure-card__title">3&ndash;5 Year Committee Refresh Cycles</h3>
+          <p class="chu-failure-card__problem">Monthly MITRE ATLAS releases and EU statutory dates outpace traditional paper syllabus revisions.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> <code>&le;18%</code> Living Syllabus Rule verified by quarterly Curriculum-CI over an NVAO-locked <code>&ge;82%</code> stable core.</p>
+        </article>
+
+        <article class="chu-failure-card">
+          <span class="chu-failure-card__num">FAILURE 07 &mdash; OPAQUE CREDENTIALS</span>
+          <h3 class="chu-failure-card__title">Unverifiable Letter-Grade Transcripts</h3>
+          <p class="chu-failure-card__problem">Bare GPAs cannot prove whether a graduate genuinely built, proved, or defended complex artifacts independently.</p>
+          <p class="chu-failure-card__solution"><strong>CHU Solution:</strong> Dual Shadow Transcript pairing EU <code>ELM/EDC</code> recognition with Ed25519-signed Open Badges 3.0 / W3C VCDM 2.0 proofs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 4. ACADEMIC PROGRAMS GRID (EXACT ECTS & 2:1 US CH)                   -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--slate" id="programs">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Degree Blueprints &amp; Credit Architecture</div>
+        <h2 class="chu-section__title">Four Rigorously Audited Academic Pathways</h2>
+        <p class="chu-section__lead">
+          Calibrated to the Dutch WO / Bologna workload norm (<code>1 ECTS = 28 h</code>, <code>18&ndash;20 week</code> semesters,
+          <code>40.0 h/wk</code> four-year average) and standardized <code>2:1</code> US Credit Hour equivalency.
+        </p>
+      </div>
+
+      <div class="chu-programs-grid">
+        <article class="chu-program-card">
+          <div class="chu-program-card__media">
+            <img src="{{ 'assets/images/institution/program-bsc.webp' | url }}" alt="B.Sc. ASCE architectural illustration" loading="lazy">
+            <span class="chu-program-card__credits">240 ECTS / 120 US CH</span>
+          </div>
+          <div class="chu-program-card__body">
+            <span class="chu-program-card__meta">4 YEARS &bull; 47 UNITS &bull; 4 QUALIFYING GATES</span>
+            <h3 class="chu-program-card__title">B.Sc. in Adversarial Systems &amp; Cybersecurity Engineering (ASCE)</h3>
+            <p class="chu-program-card__desc">
+              Eight 30-ECTS semesters, two operational Summer Forges (<code>FRG-251</code>, <code>FRG-351</code>),
+              four cumulative Qualifying Gates (<code>GATE-I&ndash;IV</code>), and the 21-ECTS capstone <em>Project Phoenix</em>.
+            </p>
+            <a class="chu-program-card__link" href="{{ 'programs/bsc/' | url }}">Inspect B.Sc. ASCE Curriculum &rarr;</a>
+          </div>
+        </article>
+
+        <article class="chu-program-card">
+          <div class="chu-program-card__media">
+            <img src="{{ 'assets/images/institution/program-msc.webp' | url }}" alt="M.Sc. FCAD architectural illustration" loading="lazy">
+            <span class="chu-program-card__credits">120 ECTS / 60 US CH</span>
+          </div>
+          <div class="chu-program-card__body">
+            <span class="chu-program-card__meta">2 YEARS &bull; 49 REGISTERED UNITS &bull; TRACKS A&ndash;F</span>
+            <h3 class="chu-program-card__title">M.Sc. in Frontier Cybersecurity &amp; Autonomous Defense (FCAD)</h3>
+            <p class="chu-program-card__desc">
+              20 ECTS Universal Core + 30 ECTS Specialization Track (AI/CRS, PQC/PETs, Silicon/CPS/Space, Formal OS,
+              Offensive/Supply Chain, or Law/Crisis) + 20 ECTS Cross-Track Seminars + 20 ECTS Residency + 30 ECTS Thesis.
+            </p>
+            <a class="chu-program-card__link" href="{{ 'programs/msc/' | url }}">Inspect M.Sc. FCAD Tracks &rarr;</a>
+          </div>
+        </article>
+
+        <article class="chu-program-card">
+          <div class="chu-program-card__media">
+            <img src="{{ 'assets/images/institution/program-honors-4plus1.webp' | url }}" alt="5-Year Integrated Honors 4+1 illustration" loading="lazy">
+            <span class="chu-program-card__credits">300 ECTS / 150 US CH</span>
+          </div>
+          <div class="chu-program-card__body">
+            <span class="chu-program-card__meta">5 YEARS &bull; 300 DISTINCT ECTS &bull; GATE-II &ge; 85%</span>
+            <h3 class="chu-program-card__title">5-Year Integrated Honors Fast-Track (4+1)</h3>
+            <p class="chu-program-card__desc">
+              Verified overlap arithmetic: 180 exclusive B.Sc. ECTS (Years 1&ndash;3) + 60 dual-qualified integrated Year 4
+              ECTS + 60 exclusive M.Sc. ECTS (Year 5), unlocked by achieving &ge;85% on Qualifying Gate II.
+            </p>
+            <a class="chu-program-card__link" href="{{ 'programs/honors-4plus1/' | url }}">Inspect 4+1 Honors Pathway &rarr;</a>
+          </div>
+        </article>
+
+        <article class="chu-program-card">
+          <div class="chu-program-card__media">
+            <img src="{{ 'assets/images/institution/program-eac.webp' | url }}" alt="Optional ABET EAC Physics Dual-Track illustration" loading="lazy">
+            <span class="chu-program-card__credits">+16 ECTS / +8 US CH</span>
+          </div>
+          <div class="chu-program-card__body">
+            <span class="chu-program-card__meta">CONCURRENT TRACK &bull; 256 ECTS TOTAL &bull; PHY-131/231/331</span>
+            <h3 class="chu-program-card__title">Optional ABET EAC Physics Dual-Track</h3>
+            <p class="chu-program-card__desc">
+              Adds Calculus-Based Mechanics &amp; Waves (<code>PHY-131</code>, 6 ECTS), Electromagnetism &amp; Circuits
+              (<code>PHY-231</code>, 5 ECTS), and Semiconductor &amp; Photonics Lab (<code>PHY-331</code>, 5 ECTS) to satisfy
+              ABET EAC's 30 US CH math-and-basic-science floor.
+            </p>
+            <a class="chu-program-card__link" href="{{ 'programs/eac-track/' | url }}">Inspect ABET EAC Physics Track &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 5. HEAVENFORGE LABS VISUAL GALLERY (8/8 VERIFIED AI COVERS)          -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--dark" id="heavenforge">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Living Adversary Infrastructure</div>
+        <h2 class="chu-section__title">Eight Dedicated HeavenForge Sovereign Laboratories</h2>
+        <p class="chu-section__lead">
+          Physically isolated ranges, Faraday benches, confidential GPU clusters, and judicial amphitheaters governed
+          under EU Dual-Use Regulation (EU) 2021/821 &mdash; complemented by 10 verified runnable Python labs and
+          5 formal/Rust/IaC stacks open-sourced in this repository.
+        </p>
+      </div>
+
+      <div class="chu-labs-grid">
+        <a class="chu-lab-card" href="{{ 'heavenforge/tartarus/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-tartarus.webp' | url }}" alt="Tartarus Tier-4 Cyber Range" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 01 &bull; AIR-GAPPED</span>
+            <h3 class="chu-lab-card__title">Tartarus Tier-4 Cyber Range</h3>
+            <p class="chu-lab-card__desc">&gt;2,000 bare-metal cores, hardware BGP pods, synthetic hospital/bank/telecom twins, physical kill-switches.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/silicon-photonics/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-silicon.webp' | url }}" alt="Silicon, Photonics and Side-Channel Lab" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 02 &bull; HARDWARE ROOT</span>
+            <h3 class="chu-lab-card__title">Silicon, Photonics &amp; Side-Channel Lab</h3>
+            <p class="chu-lab-card__desc">SPA/DPA power benches, EMFI/laser fault injection, ChipWhisperer, and CHERI/PQC FPGA instrumentation.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/ot-ics-mobility/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-ot-ics.webp' | url }}" alt="OT/ICS and Autonomous Mobility Micro-Twin" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 03 &bull; CYBER-PHYSICAL</span>
+            <h3 class="chu-lab-card__title">OT/ICS &amp; Mobility Micro-Twin</h3>
+            <p class="chu-lab-card__desc">Industrial PLCs, IEC 62443 mini-substation with segregated SIS, CAN-bus bench, and shielded drone cage.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/rf-orbital/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-rf-orbital.webp' | url }}" alt="RF, 5G/6G and Orbital Ground Station" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 04 &bull; SPECTRUM &amp; SPACE</span>
+            <h3 class="chu-lab-card__title">RF, 5G/6G &amp; Orbital Station</h3>
+            <p class="chu-lab-card__desc">RF anechoic chamber, SDR benches, private 5G/6G SA core, and licensed rooftop CubeSat uplink station.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/prometheus-ai/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-prometheus.webp' | url }}" alt="Prometheus Sovereign AI and Fuzzing Cluster" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 05 &bull; SOVEREIGN AI</span>
+            <h3 class="chu-lab-card__title">Prometheus AI &amp; Fuzzing Cluster</h3>
+            <p class="chu-lab-card__desc">On-prem Intel TDX / AMD SEV-SNP hosts paired with Nvidia H200/B200 GPU-CC nodes for CRS &amp; fuzzing.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/aegis-soc/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-aegis.webp' | url }}" alt="Aegis Commons 24/7 Live SOC" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 06 &bull; LIVE DEFENCE</span>
+            <h3 class="chu-lab-card__title">Aegis Commons 24/7 Live SOC</h3>
+            <p class="chu-lab-card__desc">Humane shift defence of non-critical campus enclaves wired into DORA, NIS2/Cbw, and CRA simulators.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/formal-foundry/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-foundry.webp' | url }}" alt="Formal Verification and SLSA v1.2 Foundry" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 07 &bull; ASSURANCE</span>
+            <h3 class="chu-lab-card__title">Formal Verification &amp; SLSA Foundry</h3>
+            <p class="chu-lab-card__desc">Air-gapped HSM signing vaults, hermetic Nix builders (SLSA v1.2 Build L3 / Source L4), Rocq/Lean/Verus clusters.</p>
+          </div>
+        </a>
+
+        <a class="chu-lab-card" href="{{ 'heavenforge/moot-court/' | url }}">
+          <div class="chu-lab-card__img-wrap">
+            <img src="{{ 'assets/images/institution/lab-moot-court.webp' | url }}" alt="Hague-Style Moot Court and War Room" loading="lazy">
+          </div>
+          <div class="chu-lab-card__body">
+            <span class="chu-lab-card__num">LAB 08 &bull; LAW &amp; CRISIS</span>
+            <h3 class="chu-lab-card__title">Hague-Style Moot Court &amp; War Room</h3>
+            <p class="chu-lab-card__desc">Cyber-litigation amphitheater for CRA liability hearings, AI Act audits, and executive crisis simulations.</p>
+          </div>
+        </a>
+      </div>
+
+      <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a class="chu-btn chu-btn--primary" href="{{ 'heavenforge/' | url }}">HeavenForge Overview &amp; CapEx/TCO</a>
+        <a class="chu-btn chu-btn--hero-ghost" href="{{ 'labs/' | url }}">Run the 10 Open-Source Python Labs &amp; 5 Formal Stacks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 6. FIVE-PHASE PEDAGOGY & BIMODAL AI DOCTRINE                         -->
+  <!-- ==================================================================== -->
+  <section class="chu-section" id="pedagogy">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Pedagogical Architecture</div>
+        <h2 class="chu-section__title">The Five-Phase Course Loop &amp; Bimodal AI Doctrine</h2>
+        <p class="chu-section__lead">
+          No learner attacks a system without first building and proving its invariants, and no vulnerability analysis
+          concludes without engineered defence and statutory accountability.
+        </p>
+      </div>
+
+      <div class="chu-phases-grid">
+        <div class="chu-phase-step">
+          <span class="chu-phase-step__index">PHASE 01</span>
+          <h3 class="chu-phase-step__name">Build</h3>
+          <p class="chu-phase-step__text">Construct the primitive, protocol, kernel module, or agentic guardrail from bare specifications.</p>
+        </div>
+        <div class="chu-phase-step">
+          <span class="chu-phase-step__index">PHASE 02</span>
+          <h3 class="chu-phase-step__name">Prove</h3>
+          <p class="chu-phase-step__text">Establish algebraic, statistical, or machine-checked invariants (Lean 4, Rocq 9.3, Verus, TLA+).</p>
+        </div>
+        <div class="chu-phase-step">
+          <span class="chu-phase-step__index">PHASE 03</span>
+          <h3 class="chu-phase-step__name">Break</h3>
+          <p class="chu-phase-step__text">Diagnose injected faults and boundary failures strictly inside isolated synthetic HeavenForge sandboxes.</p>
+        </div>
+        <div class="chu-phase-step">
+          <span class="chu-phase-step__index">PHASE 04</span>
+          <h3 class="chu-phase-step__name">Defend</h3>
+          <p class="chu-phase-step__text">Ship constant-time patches, telemetry rules, containment isolation, and regression-free mitigations under SLA.</p>
+        </div>
+        <div class="chu-phase-step">
+          <span class="chu-phase-step__index">PHASE 05</span>
+          <h3 class="chu-phase-step__name">Litigate</h3>
+          <p class="chu-phase-step__text">Author CRA 24h/72h notifications, DORA reports, CVD disclosures, and evidentiary dossiers for judicial review.</p>
+        </div>
+      </div>
+
+      <div class="chu-bimodal-grid">
+        <article class="chu-tier-card chu-tier-card--tier0">
+          <span class="chu-badge chu-badge--amber">TIER 0 &mdash; AIR-GAPPED MASTERY</span>
+          <h3>Zero AI Assistance for Foundations &amp; Core Vivas</h3>
+          <p>
+            Mandatory across Year 1 bare-metal programming, mathematical proofs, cryptographic primitives, Qualifying Gates
+            I&ndash;II, and chalkboard oral defences. Protects durable personal reasoning inside physically isolated,
+            RF-shielded examination environments audited at <code>62.7 examiner-hours/year</code>.
+          </p>
+        </article>
+
+        <article class="chu-tier-card chu-tier-card--tier1">
+          <span class="chu-badge chu-badge--teal">TIER 1 &mdash; AUDITED FORCE-MULTIPLIER</span>
+          <h3>Disciplined AI Orchestration with Signed Provenance</h3>
+          <p>
+            Mandatory in Cyber Reasoning Systems, fuzzing harnesses, static-analysis triage, and M.Sc. research.
+            Students submit signed prompt/agent audit logs, independently verify every generated patch, and assume full
+            human engineering accountability under EU AI Act <code>(EU) 2024/1689</code> + Digital Omnibus <code>(EU) 2026/1744</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 7. INTERACTIVE OPEN CAMPUS EXPLAINER                                 -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--dark" id="open-campus">
+    <div class="chu-container" id="chu-campus-explainer">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">GitHub-Native Self-Paced Platform</div>
+        <h2 class="chu-section__title">Open Campus: Learn &rarr; Practice &rarr; Exam &rarr; Verifiable Certificate</h2>
+        <p class="chu-section__lead">
+          Every one of our 115 courses is open to study globally with zero tuition, zero proprietary LMS lock-in,
+          and cryptographically signed certificates verified right in your browser.
+        </p>
+      </div>
+
+      <div class="chu-campus-flow" role="tablist" aria-label="Open Campus Four-Step Workflow">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="chu-campus-step is-active"
+          data-detail="Browse all 115 B.Sc. ASCE, M.Sc. FCAD, Qualifying Gate, Elective, and EAC syllabi — complete with 16-week schedules, ILOs, Math-to-Metal links, oral defence banks, and Common Cartridge (.imscc) packages for Canvas/Moodle."
+          data-href="{{ 'catalog/' | url }}"
+          data-cta="Explore Master Course Catalog"
+        >
+          <span class="chu-campus-step__num">STEP 01</span>
+          <span class="chu-campus-step__title">Learn</span>
+          <span class="chu-campus-step__summary">Study full open-source syllabi, readings &amp; 10 runnable Python labs.</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="chu-campus-step"
+          data-detail="Test your mastery directly in the browser on every course's Open Campus page with 10 instant-feedback multiple-choice questions featuring MathJax equations and detailed engineering explanations."
+          data-href="{{ 'campus/courses/' | url }}"
+          data-cta="Launch a Practice Quiz"
+        >
+          <span class="chu-campus-step__num">STEP 02</span>
+          <span class="chu-campus-step__title">Practice</span>
+          <span class="chu-campus-step__summary">10 instant-feedback MCQs per course with MathJax explanations.</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="chu-campus-step"
+          data-detail="Complete the 20-question open-book online Graded Exam (MCQ + exact numeric problems) and Five-Phase Signature Lab repository, then submit via prefilled GitHub Issue Forms. GitHub Actions decrypts the encrypted answer bank, grades automatically (3 attempts/24h cap), and validates your repo structure."
+          data-href="{{ 'campus/dashboard/' | url }}"
+          data-cta="Open Student Dashboard"
+        >
+          <span class="chu-campus-step__num">STEP 03</span>
+          <span class="chu-campus-step__title">Exam &amp; Lab</span>
+          <span class="chu-campus-step__summary">Automated GitHub Actions grading + Signature Lab repo verification.</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="chu-campus-step"
+          data-detail="Passing both the exam (>=70%) and Five-Phase assignment auto-issues an Ed25519-signed W3C VCDM 2.0 / Open Badges 3.0 certificate with W3C Bitstring Status List revocation, printable PDF diploma view, and LinkedIn certification link."
+          data-href="{{ 'campus/verify/' | url }}"
+          data-cta="Open Certificate Verifier"
+        >
+          <span class="chu-campus-step__num">STEP 04</span>
+          <span class="chu-campus-step__title">Verifiable Cert</span>
+          <span class="chu-campus-step__summary">In-browser WebCrypto Ed25519 verification, Bitstring status &amp; PDF diploma.</span>
+        </button>
+      </div>
+
+      <div class="chu-campus-detail">
+        <p class="chu-campus-detail__copy" id="chu-campus-step-detail">
+          Browse all 115 B.Sc. ASCE, M.Sc. FCAD, Qualifying Gate, Elective, and EAC syllabi &mdash; complete with
+          16-week schedules, ILOs, Math-to-Metal links, oral defence banks, and Common Cartridge (.imscc) packages for Canvas/Moodle.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <a id="chu-campus-step-cta" class="chu-btn chu-btn--primary" href="{{ 'catalog/' | url }}">Explore Master Course Catalog</a>
+          <a class="chu-btn chu-btn--hero-ghost" href="{{ 'campus/' | url }}">How Open Campus Works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 8. ARCHITECTURAL MOTION FILM SHOWCASE (3 NARRATED MP4 FILMS)          -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--slate" id="films">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Visual Architecture Tour</div>
+        <h2 class="chu-section__title">Campus, HeavenForge &amp; Program Showcase Films</h2>
+        <p class="chu-section__lead">
+          Three narrated 720p H.264 architectural documentary motion films (neural voiceover plus an original synthesized
+          ambient score, with English closed captions), rendered programmatically from CyberHeaven University's verified
+          architectural Ligne Claire illustrations &mdash; not live-action footage or generative AI video.
+        </p>
+      </div>
+
+      <div class="chu-video-grid">
+        <figure class="chu-video-card" style="margin: 0;">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="{{ 'assets/video/campus-tour-poster.webp' | url }}"
+          >
+            <source src="{{ 'assets/video/campus-tour.mp4' | url }}" type="video/mp4">
+            <track kind="captions" src="{{ 'assets/video/campus-tour.vtt' | url }}" srclang="en" label="English">
+          </video>
+          <figcaption class="chu-video-card__body">
+            <h3 class="chu-video-card__title">Campus &amp; Institutional Architecture Tour</h3>
+            <p class="chu-video-card__caption">
+              Narrated documentary motion film (~93 s, captions available) rendered from CHU architectural artwork spanning the European campus hall,
+              Years 1&ndash;4, Qualifying Gates I&ndash;IV, and governance/accreditation portals.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="chu-video-card" style="margin: 0;">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="{{ 'assets/video/heavenforge-tour-poster.webp' | url }}"
+          >
+            <source src="{{ 'assets/video/heavenforge-tour.mp4' | url }}" type="video/mp4">
+            <track kind="captions" src="{{ 'assets/video/heavenforge-tour.vtt' | url }}" srclang="en" label="English">
+          </video>
+          <figcaption class="chu-video-card__body">
+            <h3 class="chu-video-card__title">HeavenForge 8-Lab Sovereign Infrastructure Tour</h3>
+            <p class="chu-video-card__caption">
+              Narrated documentary motion film (~102 s, captions available) rendered from all 8/8 verified CHU HeavenForge architectural illustrations,
+              from air-gapped Tartarus and Silicon/Photonics to the Hague-Style Moot Court.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="chu-video-card" style="margin: 0;">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="{{ 'assets/video/programs-overview-poster.webp' | url }}"
+          >
+            <source src="{{ 'assets/video/programs-overview.mp4' | url }}" type="video/mp4">
+            <track kind="captions" src="{{ 'assets/video/programs-overview.vtt' | url }}" srclang="en" label="English">
+          </video>
+          <figcaption class="chu-video-card__body">
+            <h3 class="chu-video-card__title">Degrees &amp; Six M.Sc. Frontier Tracks Overview</h3>
+            <p class="chu-video-card__caption">
+              Narrated documentary motion film (~84 s, captions available) rendered from CHU architectural artwork presenting B.Sc. ASCE, M.Sc. FCAD
+              Tracks A&ndash;F, 5-Year Integrated Honors (4+1), and Optional ABET EAC Physics.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 9. 2027-2031 FOUNDING ROADMAP PREVIEW                                -->
+  <!-- ==================================================================== -->
+  <section class="chu-section" id="roadmap">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">2027&ndash;2031 Institutional Horizon</div>
+        <h2 class="chu-section__title">Five-Year Founding Launch Roadmap</h2>
+        <p class="chu-section__lead">
+          Anchored to statutory Dutch NVAO <code>verzwaarde TNO</code> filing (with pre-signed Joint Degree fallback MOU),
+          EU AI Act Annex III (2 Dec 2027), and EU CRA CE / OSS Steward compliance (11 Dec 2027).
+        </p>
+      </div>
+
+      <div class="chu-roadmap-grid">
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 0 &bull; Q1&ndash;Q2 2027</span>
+          <h3 class="chu-roadmap-card__title">Foundation &amp; TNO</h3>
+          <p class="chu-roadmap-card__text">File LEO ho dossier, appoint Export Officer, deploy $10&ndash;12M Tranche 1 MVP labs, sign fallback MOU.</p>
+        </div>
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 1 &bull; FALL 2027</span>
+          <h3 class="chu-roadmap-card__title">Cohort 1 Launch</h3>
+          <p class="chu-roadmap-card__text">Up to 80 B.Sc. + 40 M.Sc. pioneers; live Aegis SOC &amp; Moot Court; CRA &amp; AI Act checkpoints.</p>
+        </div>
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 2 &bull; 2028</span>
+          <h3 class="chu-roadmap-card__title">Lab Scaling ($20.6M)</h3>
+          <p class="chu-roadmap-card__text">Commission Silicon, OT/ICS &amp; RF/Orbital labs; inaugural GATE-I &amp; Summer Forge I; ~35 faculty.</p>
+        </div>
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 3 &bull; SUMMER 2029</span>
+          <h3 class="chu-roadmap-card__title">First M.Sc. Class</h3>
+          <p class="chu-roadmap-card__text">Inaugural M.Sc. FCAD graduates defend theses; first GATE-II &ge;85% Honors 4+1 cohort selected.</p>
+        </div>
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 4 &bull; 2030</span>
+          <h3 class="chu-roadmap-card__title">NVAO 3-Yr Review</h3>
+          <p class="chu-roadmap-card__text">Standards 10 &amp; 11 review, GATE-III 48h crisis, Project Phoenix launch, scale toward $39.1M labs.</p>
+        </div>
+        <div class="chu-roadmap-card">
+          <span class="chu-roadmap-card__period">PHASE 5 &bull; SUMMER 2031</span>
+          <h3 class="chu-roadmap-card__title">First B.Sc. Class</h3>
+          <p class="chu-roadmap-card__text">Inaugural B.Sc. ASCE graduates pass GATE-IV; initiate formal 18-month ABET CAC cycle.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <a class="chu-btn chu-btn--secondary" href="{{ 'institution/roadmap-2027-2031/' | url }}">Read Full 2027&ndash;2031 Roadmap &amp; Risk Register &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 10. CONCISE FAQ ACCORDION                                            -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--slate" id="faq">
+    <div class="chu-container">
+      <div class="chu-section__header">
+        <div class="chu-eyebrow">Frequently Asked Questions</div>
+        <h2 class="chu-section__title">Accreditation, Open Campus &amp; Credential Integrity</h2>
+      </div>
+
+      <div class="chu-faq-list">
+        <details class="chu-faq-item">
+          <summary>Is CyberHeaven University currently an accredited degree-granting university?</summary>
+          <p>
+            No. CyberHeaven University is currently an open-source founding curriculum blueprint (Edition v1.1)
+            and self-paced Open Campus platform. It is not yet accredited by NVAO, ABET, or any national ministry,
+            and Open Campus certificates are non-accredited Certificates of Completion &mdash; not statutory academic degrees.
+          </p>
+        </details>
+
+        <details class="chu-faq-item">
+          <summary>How much does the Open Campus cost, and what do I need to participate?</summary>
+          <p>
+            All 115 course packs, practice quizzes, runnable Python labs, and automated GitHub Actions grading are
+            100% free and open-source. You only need a free GitHub account to submit graded exams and public
+            Signature Lab assignment repositories.
+          </p>
+        </details>
+
+        <details class="chu-faq-item">
+          <summary>How are Open Campus certificates cryptographically verified without a central login server?</summary>
+          <p>
+            Every certificate is a W3C Verifiable Credential Data Model 2.0 / Open Badges 3.0 JSON-LD document signed
+            with CyberHeaven University's Ed25519 issuer key (<code>eddsa-jcs-2022</code>) and linked to a signed
+            131,072-bit W3C Bitstring Status List for privacy-preserving revocation. Our browser verifier checks both
+            signatures locally via native WebCrypto.
+          </p>
+        </details>
+
+        <details class="chu-faq-item">
+          <summary>Can universities or instructors import CHU courses into Canvas, Moodle, or Blackboard?</summary>
+          <p>
+            Yes. The repository includes an IMS Common Cartridge (<code>.imscc</code>) exporter generating standards-compliant
+            packages for Canvas, Moodle, Blackboard, and Sakai. See the <a href="{{ 'campus/' | url }}">Open Campus Guide</a>
+            for import instructions.
+          </p>
+        </details>
+
+        <details class="chu-faq-item">
+          <summary>Why does CHU separate Tier 0 (air-gapped) and Tier 1 (AI-assisted) coursework?</summary>
+          <p>
+            Unrestricted AI generation erodes foundational systems intuition, while blanket bans leave graduates unprepared
+            to build and audit Cyber Reasoning Systems. Tier 0 safeguards core mastery and oral defences; Tier 1 requires
+            signed prompt/agent audit logs and rigorous human verification of every generated artifact.
+          </p>
+        </details>
+      </div>
+
+      <div style="margin-top: 1.4rem;">
+        <a class="chu-btn chu-btn--ghost" href="{{ 'campus/faq/' | url }}">Read Complete Open Campus FAQ &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- 11. HONEST STATUS DISCLAIMER & RESEARCH ATTRIBUTION POLICY           -->
+  <!-- ==================================================================== -->
+  <section class="chu-section chu-section--dark" id="disclaimers">
+    <div class="chu-container">
+      <div class="chu-notice-grid">
+        <div class="chu-notice-box chu-notice-box--amber" role="note">
+          <h3>Institutional Status &amp; Non-Accreditation Notice</h3>
+          <p>
+            <strong>CyberHeaven University is an open-source founding curriculum blueprint and Open Campus platform;
+            it is not yet an accredited university and does not award state-accredited degrees.</strong>
+          </p>
+          <p>
+            Draft accreditation dossiers (<a href="{{ 'institution/accreditation/nvao-leo-ho-dossier/' | url }}" style="color:#48cae4;">NVAO LEO ho</a>,
+            <a href="{{ 'institution/accreditation/abet-cac-eac/' | url }}" style="color:#48cae4;">ABET CAC/EAC</a>, and
+            <a href="{{ 'institution/accreditation/oer-draft/' | url }}" style="color:#48cae4;">Draft OER</a>) are published openly
+            for peer scrutiny ahead of planned institutional incorporation and statutory review.
+          </p>
+        </div>
+
+        <div class="chu-notice-box chu-notice-box--teal">
+          <h3>Research Library Attribution &amp; Copyright Policy</h3>
+          <p>
+            All 115 syllabi and institutional specifications synthesize <strong>238 scholarly monographs, peer-reviewed papers,
+            technical specifications, and public standards</strong> in original prose with standard
+            academic bibliographic citations.
+          </p>
+          <p>
+            Strict copyright hygiene applies across this portal: verbatim quotations are limited to at most two sentences with
+            page references, and zero copyrighted books, third-party PDFs, certification exam banks, or private records are
+            hosted or redistributed. All adversarial engineering topics are presented strictly in defensive, isolated synthetic
+            laboratory framing under the <a href="{{ 'institution/ethics-covenant/' | url }}" style="color:#48cae4;">CHU Adversarial Ethics Covenant</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

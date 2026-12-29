@@ -1,0 +1,376 @@
+{
+  "code": "STA-311",
+  "title": "Stochastic Processes, Extreme Value & Tail-Risk Modeling",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "STA",
+  "track": null,
+  "ects": 4,
+  "us_ch": 2.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/sta-311/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "For a finite-state absorbing Discrete-Time Markov Chain (DTMC) whose transition matrix in canonical form has transient submatrix \\(Q\\), what does entry \\((i, j)\\) of the fundamental matrix \\(N = (I - Q)^{-1}\\) represent?",
+      "options": [
+        "The expected total number of visits to transient state \\(j\\) before absorption, given the chain starts in transient state \\(i\\)",
+        "The probability of transitioning directly from state \\(i\\) to absorbing state \\(j\\) in one step",
+        "The probability of eventual absorption in absorbing state j starting from transient state i, so each row of N sums to one and N can be read directly as the absorption probability matrix of the chain",
+        "The stationary probability mass of state \\(j\\) as \\(t \\to \\infty\\)"
+      ],
+      "answer": 0,
+      "explanation": "Because \\(N = (I - Q)^{-1} = \\sum_{k=0}^{\\infty} Q^k\\) and \\((Q^k)_{ij}\\) is the probability of occupying transient state \\(j\\) at step \\(k\\) starting from \\(i\\), summing over all \\(k \\ge 0\\) yields the expected number of visits to \\(j\\) prior to absorption. Summing row \\(i\\) of \\(N\\) gives the expected steps until absorption from state \\(i\\)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A univariate Hawkes process has conditional intensity \\(\\lambda(t) = \\mu + \\sum_{t_i < t} \\alpha e^{-\\beta (t - t_i)}\\) with \\(\\mu, \\alpha, \\beta > 0\\). What exact condition guarantees a stationary, non-explosive (subcritical) process?",
+      "options": [
+        "\\(\\alpha \\cdot \\beta < 1\\)",
+        "The kernel peak alpha exceeds the baseline mu, so that the first event in any cluster always triggers at least one offspring before the intensity decays back down to the baseline level mu",
+        "\\(\\mu / \\beta < 1\\)",
+        "Branching ratio \\(\\eta = \\int_0^\\infty \\alpha e^{-\\beta s}\\,ds = \\alpha / \\beta < 1\\)"
+      ],
+      "answer": 3,
+      "explanation": "Each event triggers an expected \\(\\eta = \\alpha / \\beta\\) direct offspring events. By Galton-Watson branching theory, the Hawkes process admits a finite stationary intensity \\(\\Lambda = \\mu / (1 - \\eta)\\) if and only if the branching ratio satisfies \\(\\eta < 1\\)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why can the exact log-likelihood of an exponential-kernel Hawkes process on \\(N\\) observed timestamps be evaluated in \\(O(N)\\) time rather than \\(O(N^2)\\) time?",
+      "options": [
+        "Because the exponential kernel truncates memory to the two most recent events, the double sum has only O(N) non-zero terms, and the compensator is evaluated exactly by the trapezoid rule applied to those adjacent pairs",
+        "Because Hawkes processes have independent increments like a homogeneous Poisson process",
+        "Because the compensator integral \\(\\int_0^T \\lambda(t)\\,dt\\) is identically zero for exponential kernels",
+        "Because the sum \\(A(i) = \\sum_{j < i} e^{-\\beta(t_i - t_j)}\\) satisfies the Markovian recursion \\(A(i) = e^{-\\beta(t_i - t_{i-1})}(1 + A(i-1))\\)"
+      ],
+      "answer": 3,
+      "explanation": "The memoryless scaling property of the exponential decay allows the excitation accumulator \\(A(i)\\) to be updated in \\(O(1)\\) per timestamp via \\(A(i) = e^{-\\beta(t_i - t_{i-1})}(1 + A(i-1))\\), reducing full log-likelihood evaluation from \\(O(N^2)\\) to \\(O(N)\\)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In the Fisher-Tippett-Gnedenko Generalized Extreme Value (GEV) distribution with shape parameter \\(\\xi\\), which regime characterizes heavy-tailed power-law cyber losses (Fréchet domain of attraction) where extreme catastrophes dominate expected loss?",
+      "options": [
+        "\\(\\xi > 0\\) (Fréchet domain with polynomial tail decay \\(P(X > x) \\sim x^{-1/\\xi}\\))",
+        "\\(\\xi = 0\\) (Gumbel domain with exponential-type tails)",
+        "Xi greater than 1 is required, since only then does the distribution have a finite right endpoint and bounded losses; any shape between 0 and 1 gives a light tail with all moments finite",
+        "\\(\\xi < 0\\) (Weibull domain with a finite right endpoint)"
+      ],
+      "answer": 0,
+      "explanation": "The GEV shape parameter \\(\\xi\\) governs tail weight: \\(\\xi < 0\\) gives bounded Weibull tails, \\(\\xi = 0\\) gives light exponential/Gumbel tails, and \\(\\xi > 0\\) gives heavy polynomial Fréchet tails where moments of order \\(k \\ge 1/\\xi\\) diverge."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "According to the Pickands-Balkema-de Haan theorem, if threshold exceedances \\(Y = X - u \\mid X > u\\) follow a Generalized Pareto Distribution \\(\\mathrm{GPD}(\\sigma_u, \\xi)\\) with \\(\\xi < 1\\), how does the Mean Excess Function \\(e(u) = \\mathbb{E}[X - u \\mid X > u]\\) behave as the threshold \\(u\\) increases?",
+      "options": [
+        "It decays exponentially to a constant equal to the shape parameter xi, so a flat region in the MRL plot above the threshold indicates xi = 0 and any upward trend signals a data error rather than a heavy tail",
+        "It oscillates periodically with the sample size \\(n\\)",
+        "It decays exponentially to zero regardless of \\(\\xi\\)",
+        "It is linear in \\(u\\) with slope \\(\\xi / (1 - \\xi)\\), providing the visual diagnostic behind the Mean Residual Life (MRL) plot"
+      ],
+      "answer": 3,
+      "explanation": "For \\(\\mathrm{GPD}(\\sigma_u, \\xi)\\) with \\(\\xi < 1\\), shifting threshold from \\(u_0\\) to \\(u > u_0\\) preserves \\(\\xi\\) and scales \\(\\sigma_u = \\sigma_{u_0} + \\xi(u - u_0)\\), yielding \\(e(u) = \\frac{\\sigma_{u_0} + \\xi(u - u_0)}{1 - \\xi}\\), which is affine in \\(u\\) with slope \\(\\xi/(1 - \\xi)\\)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why did Gaussian-copula systemic risk models catastrophically underestimate joint extreme losses across correlated institutions?",
+      "options": [
+        "Gaussian copulas cannot accept positive correlation matrices",
+        "For any correlation \\(\\rho < 1\\), the bivariate Gaussian copula has exact upper tail dependence coefficient \\(\\lambda_U = 0\\), making joint extreme crashes asymptotically independent",
+        "Gaussian copulas enforce \\(\\lambda_U = 1\\) even when \\(\\rho = 0\\)",
+        "Because Gaussian copulas force identical marginal distributions across institutions, they cannot represent differing loss severities, so the joint-default probability is understated whenever the marginal tails are heavier than normal, whatever the correlation"
+      ],
+      "answer": 1,
+      "explanation": "Even at high linear correlation (e.g., \\(\\rho = 0.8\\)), a bivariate Gaussian copula satisfies \\(\\lambda_U = \\lim_{q \\to 1^-} P(U_2 > q \\mid U_1 > q) = 0\\). By contrast, Student-\\(t\\) and Gumbel copulas retain strictly positive upper tail dependence \\(\\lambda_U > 0\\), capturing synchronized systemic failures such as shared cloud or software supply-chain compromises."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which Artzner et al. coherence axiom does Value-at-Risk (\\(\\mathrm{VaR}_\\alpha\\)) violate on heavy-tailed or discrete binary cyber-loss portfolios, whereas Expected Shortfall (\\(\\mathrm{ES}_\\alpha\\)) satisfies it universally?",
+      "options": [
+        "Subadditivity (\\(\\rho(X + Y) \\le \\rho(X) + \\rho(Y)\\)), meaning \\(\\mathrm{VaR}\\) can paradoxically penalize diversification",
+        "Positive homogeneity",
+        "Translation invariance",
+        "Normalisation, because VaR of an empty position is undefined for discrete binary losses, whereas Expected Shortfall always returns zero for the empty portfolio, which is why regulators moved from VaR to ES"
+      ],
+      "answer": 0,
+      "explanation": "\\(\\mathrm{VaR}_\\alpha\\) satisfies monotonicity, translation invariance, and positive homogeneity, but violates subadditivity for skewed/discrete and heavy-tailed losses (e.g., \\(\\mathrm{VaR}_{0.99}(L_1 + L_2) > \\mathrm{VaR}_{0.99}(L_1) + \\mathrm{VaR}_{0.99}(L_2)\\)). Expected Shortfall (\\(\\mathrm{ES}_\\alpha\\)) satisfies all four coherence axioms."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Ogata's thinning algorithm for simulating a univariate Hawkes process on \\([0, T]\\), why is the upper-bound intensity \\(\\bar{\\lambda}\\) updated immediately after every *accepted* jump but allowed to decrease after a *rejected* candidate timestamp?",
+      "options": [
+        "Because acceptance probabilities in thinning are allowed to exceed 1",
+        "Because rejected timestamps add negative mass to the kernel",
+        "Because for a monotonically decreasing excitation kernel, \\(\\lambda(t)\\) decays strictly between jumps and jumps upward only at accepted events, so \\(\\lambda(t^*)\\) at any rejected point \\(t^*\\) remains a valid upper bound until the next jump",
+        "Because Ogata's algorithm assumes a constant homogeneous Poisson rate throughout \\([0, T]\\)"
+      ],
+      "answer": 2,
+      "explanation": "With a non-increasing kernel \\(\\phi(s) = \\alpha e^{-\\beta s}\\), \\(\\lambda(t)\\) is strictly non-increasing between events. Thus at candidate time \\(t^*\\), \\(\\lambda(t^*) \\le \\bar{\\lambda}\\) validates the rejection probability \\(1 - \\lambda(t^*)/\\bar{\\lambda}\\), and if rejected, tightening \\(\\bar{\\lambda} \\leftarrow \\lambda(t^*)\\) keeps the bound valid while reducing wasted proposals."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In Page's sequential CUSUM change-point detector \\(S_n = \\max(0, S_{n-1} + \\log\\frac{f_1(X_n)}{f_0(X_n)})\\), what is the exact role of clamping \\(S_n\\) at zero?",
+      "options": [
+        "To make the false-alarm rate identically zero for any finite threshold \\(h\\)",
+        "To prevent negative drift during long pre-change nominal operation from delaying detection once the distribution shifts from \\(f_0\\) to \\(f_1\\)",
+        "To normalize the likelihood ratio into a probability mass function",
+        "To ensure the test requires no knowledge of \\(f_0\\) or \\(f_1\\)"
+      ],
+      "answer": 1,
+      "explanation": "Under the pre-change law \\(f_0\\), \\(\\mathbb{E}_0[\\log(f_1/f_0)] = -D_{\\mathrm{KL}}(f_0 \\| f_1) < 0\\). Without the reflection barrier at 0, \\(S_n\\) would drift arbitrarily far negative before an attack begins, forcing an arbitrarily long recovery lag after the change point."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why is fitting a Generalized Pareto tail model (`POT`) preferred over Block Maxima (`GEV`) when estimating extreme DDoS packet-rate quantiles from a 90-day telemetry capture?",
+      "options": [
+        "POT requires no threshold selection whatsoever",
+        "Block Maxima cannot model heavy tails with \\(\\xi > 0\\)",
+        "Block Maxima discards all secondary extreme surges within each block, whereas POT retains every observation exceeding threshold \\(u\\), yielding tighter parameter confidence intervals from limited operational history",
+        "GEV requires Gaussian data whereas GPD works only on uniform data"
+      ],
+      "answer": 2,
+      "explanation": "Block Maxima keeps only one maximum per time block (e.g., 3 monthly maxima in 90 days), throwing away clusters of large exceedances. Peaks-Over-Threshold utilizes all observations above \\(u\\) (after declustering dependent bursts), dramatically improving statistical efficiency."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "For a \\(d\\)-dimensional multivariate Hawkes process with branching matrix \\(G_{ij} = \\int_0^\\infty \\phi_{ij}(s)\\,ds \\ge 0\\), what is the exact necessary and sufficient stability condition for existence of a stationary intensity vector \\(\\boldsymbol{\\Lambda} = (I - G)^{-1}\\boldsymbol{\\mu}\\)?",
+        "options": [
+          "The spectral radius satisfies \\(\\rho(G) < 1\\)",
+          "Every diagonal entry satisfies \\(G_{ii} < 1\\)",
+          "The determinant satisfies \\(\\det(G) > 0\\)",
+          "The trace of \\(G\\) satisfies \\(\\mathrm{tr}(G) < d\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In a Continuous-Time Markov Chain (CTMC) with generator matrix \\(Q\\) modeling attacker lateral movement, if state \\(i\\) has exit rate \\(q_i = -Q_{ii} > 0\\), what is the distribution of the holding time \\(T_i\\) spent in state \\(i\\) before jumping?",
+        "options": [
+          "Exponential with rate \\(q_i\\) and mean \\(1/q_i\\), independent of the destination state selected by the embedded jump chain",
+          "Deterministic constant equal to \\(1/q_i\\)",
+          "Normal with mean \\(q_i\\) and variance \\(q_i^2\\)",
+          "Deterministic and equal to 1 divided by q_i, because the generator matrix fixes the time spent in each state, and randomness enters only through the choice of the next state in the embedded jump chain"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "When applying Peaks-Over-Threshold (`POT`) to strongly clustered DDoS bursts where consecutive 1-second traffic spikes are temporally dependent, which preprocessing step is required before fitting an i.i.d. GPD maximum likelihood model?",
+        "options": [
+          "Sort the timestamps randomly so autocorrelation disappears",
+          "Replace each cluster of exceedances by its arithmetic mean and fit the GPD to those means, since averaging removes serial dependence and leaves the shape parameter unchanged in the Fréchet domain",
+          "Replace every exceedance with the sample mean of the dataset",
+          "Apply runs-based declustering (estimating the extremal index \\(\\theta\\)) and fit the GPD to independent cluster maxima above \\(u\\)"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "For a \\(\\mathrm{GPD}(\\sigma, \\xi)\\) random variable modeling financial cyber-incident losses, which range of \\(\\xi\\) produces a finite mean (\\(\\mathbb{E}[Y] < \\infty\\)) but an **infinite variance** (\\(\\mathrm{Var}(Y) = \\infty\\))?",
+        "options": [
+          "\\(0 \\le \\xi < 0.5\\)",
+          "\\(\\xi \\ge 1\\)",
+          "\\(\\xi < 0\\) with a finite right endpoint",
+          "\\(0.5 \\le \\xi < 1\\)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does an adversary performing \"threshold-poisoning\" or slow-drift baseline shifting degrade a naive rolling-mean anomaly detector more severely than a properly anchored CUSUM / GPD tail detector?",
+        "options": [
+          "A naive rolling window absorbs gradual malicious traffic increases into its running mean and variance estimates, inflating the alert threshold over time and masking subsequent surges",
+          "CUSUM detectors never raise false alarms even under non-stationary seasonal shifts",
+          "Rolling means are mathematically undefined for positive integers",
+          "A GPD tail fit uses only exceedances above a fixed high threshold and is therefore blind to slow drift of the bulk, so unlike a rolling mean it cannot be poisoned, which is why anchoring the CUSUM reference is unnecessary"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In the Hill estimator \\(\\hat{\\xi}_{\\text{Hill}}(k) = \\frac{1}{k}\\sum_{i=1}^k \\log(X_{(i)}/X_{(k+1)})\\) for heavy-tailed data, what happens if the analyst chooses \\(k\\) (the number of upper order statistics) far too large?",
+        "options": [
+          "The Hill estimator switches automatically to the Weibull domain \\(\\xi < 0\\)",
+          "The estimator diverges to \\(+\\infty\\) automatically",
+          "The estimator switches to the Weibull domain automatically, because including bulk observations makes the log-spacings negative and drives the estimated shape parameter below zero regardless of tail",
+          "Non-tail bulk observations enter the average, reducing variance but introducing severe model misspecification bias"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under Lorden's minimax optimality criterion for sequential change-point detection subject to a minimum Average Run Length to false alarm \\(\\mathrm{ARL}_0 \\ge \\gamma\\), which parametric test achieves asymptotic first-order optimality as \\(\\gamma \\to \\infty\\)?",
+        "options": [
+          "Exponentially weighted moving average with a fixed smoothing weight of 0.5, because it minimises the worst-case detection delay for every possible post-change distribution at any false-alarm rate",
+          "Page's CUSUM test driven by the exact log-likelihood ratio \\(\\log(f_1(X_n)/f_0(X_n))\\)",
+          "A single-sample Bonferroni \\(z\\)-test",
+          "Exponentially Weighted Moving Average with fixed weight \\(\\lambda = 0.5\\)"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "How do you verify empirically that a fitted Hawkes process with estimated conditional intensity \\(\\hat{\\lambda}(t)\\) accurately describes an observed sequence of attack timestamps \\(0 < t_1 < \\dots < t_N \\le T\\)?",
+        "options": [
+          "Confirm that the number of observed events equals the baseline rate \\(\\hat{\\mu}\\)",
+          "Compare the sample mean of the raw inter-arrival times with 1 divided by the fitted baseline mu, and accept the fit if the Kolmogorov-Smirnov test on the raw gaps is not rejected, since a correctly specified Hawkes process must have exponentially distributed raw inter-arrival gaps",
+          "Apply the Time-Rescaling Theorem: compute transformed increments \\(\\tau_i = \\int_{t_{i-1}}^{t_i} \\hat{\\lambda}(s)\\,ds\\) and test whether \\(\\{\\tau_i\\}\\) are i.i.d. \\(\\mathrm{Exp}(1)\\) (e.g., via KS test and lag-1 autocorrelation)",
+          "Check whether the raw inter-arrival times \\(t_i - t_{i-1}\\) are identically normally distributed"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Suppose a regulator audits an insurer's systemic cyber-catastrophe model built using a Clayton copula instead of a Gumbel or Student-\\(t\\) copula for positive loss severity variables \\(L_1, L_2\\). What directional mistake did the modeler make?",
+        "options": [
+          "The Clayton copula cannot represent positive rank correlation",
+          "The Clayton copula exhibits **lower** tail dependence (\\(\\lambda_L > 0\\)) but zero **upper** tail dependence (\\(\\lambda_U = 0\\)), failing to capture joint catastrophic upper-tail losses unless rotated (survival Clayton)",
+          "The Clayton copula is the Archimedean family whose generator forces identical upper and lower tail dependence coefficients, so a Clayton fit overstates upper-tail clustering and leads to overly conservative capital for systemic cyber-catastrophe scenarios",
+          "The Clayton copula is symmetric and models identical upper and lower tail dependence"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under EU AI Act Digital Omnibus Regulation (EU) 2026/1744, when an enterprise deploys an AI-driven tail-risk pricing model, which insurance line falls under High-Risk Annex III point 5(c) (effective 2 December 2027)?",
+        "options": [
+          "All commercial corporate cyber-insurance policies exclusively",
+          "Risk assessment and pricing in relation to natural persons for **life and health insurance** only (not general commercial cyber-insurance underwriting)",
+          "Open-source academic risk simulators used exclusively in university classrooms",
+          "Marine hull and satellite launch insurance only"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When combining a Bayesian Network for shared cloud/software supply-chain outage causes with a Student-\\(t\\) tail-dependent copula for conditional loss severities, what structural risk phenomenon does the joint model capture that independent FAIR Monte Carlo simulations miss?",
+        "options": [
+          "Both common-cause simultaneous compromise (upstream shared dependency failure) and correlated extreme severity amplification across affected tenants",
+          "It proves that patching one server reduces systemic cloud outage risk to zero",
+          "It eliminates all epistemic parameter uncertainty in historical breach data",
+          "It guarantees that total portfolio loss is always strictly bounded by the sum of medians"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A student fits \\(\\mathrm{GPD}(\\hat{\\sigma}, \\hat{\\xi})\\) via MLE to \\(N_u = 120\\) exceedances above threshold \\(u\\) out of \\(N = 3{,}000\\) daily loss observations. Why are profile-likelihood confidence intervals preferred over symmetric Wald normal intervals for the 99.9% quantile \\(x_{0.999}\\)?",
+        "options": [
+          "Profile likelihood requires fewer floating-point operations than Wald intervals",
+          "Profile likelihood always produces narrower upper bounds so capital reserves look smaller",
+          "The log-likelihood surface for extreme quantiles is strongly right-skewed; symmetric Wald intervals systematically underestimate the upper tail uncertainty bound",
+          "Wald intervals are mathematically impossible to compute for two-parameter distributions"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In an attacker-progression absorbing Markov chain, if an organization deploys micro-segmentation that cuts the lateral-movement transition probability from state `DMZ` to `DomainAdmin` in half while redirecting that probability mass to the `Detected/Contained` absorbing state, what happens to the absorption probability into `DomainAdmin`?",
+        "options": [
+          "It doubles because the chain spends fewer steps in `DMZ`",
+          "It decreases deterministically, directly computable via the closed-form absorption matrix \\(B = N R = (I - Q)^{-1} R\\)",
+          "It cannot be computed without simulating 10 million Monte Carlo trajectories",
+          "It remains unchanged because the stationary distribution is independent of absorbing states"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does an inhomogeneous Poisson process \\(\\lambda(t)\\) driven solely by deterministic diurnal time-of-day seasonality fail to explain botnet credential-stuffing bursts observed in SOC telemetry?",
+        "options": [
+          "Homogeneous Poisson processes have higher variance than Hawkes processes",
+          "An inhomogeneous Poisson process cannot produce more than one event per hour",
+          "An inhomogeneous Poisson process still has independent counts on disjoint intervals and variance equal to the mean, failing to model endogenous self-excitation and overdispersion (\\(\\mathrm{Var}(N) > \\mathbb{E}[N]\\)) captured by Hawkes processes",
+          "Diurnal seasonality is mathematically incompatible with continuous time"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "An absorbing Discrete-Time Markov Chain modeling intrusion stages has two transient states \\(\\{0, 1\\}\\) and one absorbing state (`Contained`), with transient transition submatrix \\[ Q = \\begin{pmatrix} 0.5 & 0.4 \\\\ 0 & 0.6 \\end{pmatrix}. \\] Using the fundamental matrix \\(N = (I - Q)^{-1}\\), compute the exact expected number of steps until absorption starting from state \\(0\\) (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A stationary univariate Hawkes process with exponential kernel has baseline intensity \\(\\mu = 2.0\\text{ events/min}\\), excitation jump \\(\\alpha = 1.8\\text{ min}^{-1}\\), and decay rate \\(\\beta = 3.0\\text{ min}^{-1}\\). Compute its exact steady-state mean event rate \\(\\Lambda = \\mu / (1 - \\alpha/\\beta)\\) in events/min (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Exceedances \\(Y = X - u \\mid X > u\\) above threshold \\(u\\) follow a Generalized Pareto Distribution \\(\\mathrm{GPD}(\\sigma = 12, \\xi = 0.25)\\). Compute the exact theoretical mean excess \\(\\mathbb{E}[Y] = \\sigma / (1 - \\xi)\\) (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under a Peaks-Over-Threshold model with threshold \\(u = 50\\), exceedance probability \\(\\bar{F}(u) = P(X > u) = 0.04\\), and GPD parameters \\(\\sigma = 10\\), \\(\\xi = 0.5\\), compute the exact \\(p = 0.9975\\) tail quantile \\[ x_p = u + \\frac{\\sigma}{\\xi}\\left[\\left(\\frac{\\bar{F}(u)}{1 - p}\\right)^{\\xi} - 1\\right] \\] (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Consider a portfolio of two independent cyber assets whose losses \\(L_1, L_2\\) each equal \\(100\\) (in EUR millions) with probability \\(0.008\\) and \\(0\\) otherwise. Let \\(L = L_1 + L_2\\). Compute the exact probability \\(P(L \\ge 100)\\) expressed as a **percentage** rounded to 2 decimal places (e.g., enter `2.35` for \\(2.35\\%\\))."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "For the exact same two-asset portfolio \\(L = L_1 + L_2\\) from `e19` (each asset independently loses \\(100\\) EUR millions with probability \\(0.008\\) and \\(0\\) otherwise), compute the exact coherent Expected Shortfall \\[ \\mathrm{ES}_{0.99}(L) = \\frac{1}{1 - 0.99}\\int_{0.99}^{1} \\mathrm{VaR}_q(L)\\,dq \\] in EUR millions, rounded to 2 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Correlated Cyber-Catastrophe & Extreme-Tail Detection Engine",
+    "brief": "Build, prove, stress-test, harden, and legally defend a quantitative cyber tail-risk and change-point engine inside an isolated Prometheus/Foundry Python sandbox. In Build, implement three clean, reproducible modules from first principles (permitted NumPy/SciPy linear algebra and optimization primitives only): (1) a multivariate exponential-kernel Hawkes attack-wave simulator via Ogata's thinning plus an exact \\(O(N)\\) recursive MLE estimator; (2) a Peaks-Over-Threshold (POT) Generalized Pareto tail-risk and CUSUM sequential anomaly engine with automated Mean Residual Life diagnostics, declustering, and profile-likelihood confidence intervals; and (3) a correlated systemic cyber-catastrophe model coupling a shared-dependency Bayesian Network with a Student-\\(t\\) (or survival Clayton) upper-tail-dependent copula. In Prove, submit deterministic analytic proofs and automated checks establishing multivariate Hawkes subcriticality (\\(\\rho(G) < 1\\)), GPD threshold excess invariance, time-rescaling goodness-of-fit, and VaR non-subadditivity versus Expected Shortfall coherence on heavy-tailed portfolios. In Break, run adversarial stress tests including supercritical cascade regimes, Gaussian-copula miscalibration, clustered burst dependence, and slow-drift baseline poisoning against your detector. In Defend, implement declustered POT estimation, anchored CUSUM drift defenses, and conservative profile-likelihood capital bounds. In Litigate, author a board-level model-risk and regulatory governance memorandum addressing model assumptions, extreme tail uncertainty, Solvency/DORA operational resilience stress scenarios, and EU AI Act Annex III scope boundaries.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/hawkes_engine.py",
+      "src/evt_cusum.py",
+      "src/systemic_copula.py",
+      "tests/test_stochastic_invariants.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build implementation fidelity (O(N) Hawkes MLE, POT/CUSUM & tail-dependent copula)",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove mathematical rigor (stability, GPD invariance, time-rescaling & coherence)",
+        "weight": 25
+      },
+      {
+        "criterion": "Break adversarial stress testing (cascades, clustering, copula & drift poisoning)",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend calibration hardening (declustering, anchored CUSUM & profile-likelihood CIs)",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate model-risk governance, uncertainty disclosure & regulatory precision",
+        "weight": 10
+      }
+    ]
+  }
+}

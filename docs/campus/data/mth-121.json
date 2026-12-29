@@ -1,0 +1,376 @@
+{
+  "code": "MTH-121",
+  "title": "Number Theory, Abstract Algebra & Applied Crypto Math",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "MTH",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/mth-121/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In Peter Montgomery's division-free modular reduction algorithm \\(\\mathrm{REDC}(T)\\) with \\(0 \\le T < R \\cdot N\\), \\(\\gcd(R, N) = 1\\), and \\(N' = -N^{-1} \\bmod R\\), what strict upper bound holds for the pre-subtraction value \\(t = (T + mN)/R\\)?",
+      "options": [
+        "\\(0 \\le t < N\\), so no final reduction step is ever needed",
+        "\\(0 \\le t < 2N\\), requiring at most one branchless conditional subtraction of \\(N\\)",
+        "\\(0 \\le t < R\\), so up to \\(\\lceil R/N \\rceil\\) trial subtractions of \\(N\\) are needed to restore the canonical range",
+        "\\(0 \\le t < N^2\\), requiring a second call to \\(\\mathrm{REDC}\\)"
+      ],
+      "answer": 1,
+      "explanation": "Because \\(T < R \\cdot N\\) and \\(m = ((T \\bmod R) \\cdot N') \\bmod R < R\\), we have \\(T + mN < RN + RN = 2RN\\), hence \\(0 \\le t = (T + mN)/R < 2N\\). At most one branchless constant-time subtraction of \\(N\\) maps \\(t\\) into \\([0, N-1]\\)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is \\(\\mathbb{F}_2[x]/(x^8 + x^4 + x^3 + x + 1)\\) a finite field \\(\\mathrm{GF}(2^8)\\), whereas \\(\\mathbb{F}_2[x]/(x^8 + 1)\\) is not a field?",
+      "options": [
+        "Because the AES polynomial is irreducible over \\(\\mathbb{F}_2\\), while \\((x + 1)^8 = x^8 + 1\\) gives zero divisors",
+        "Because \\(x^8 + 1\\) has even degree, and every even-degree modulus over \\(\\mathbb{F}_2\\) forces the quotient ring to split into two isomorphic subfields",
+        "Because \\(\\mathbb{F}_2[x]/(x^8 + 1)\\) has only 128 elements instead of 256",
+        "Because \\(x^8 + x^4 + x^3 + x + 1\\) has a root at \\(x = 1\\) in \\(\\mathbb{F}_2\\)"
+      ],
+      "answer": 0,
+      "explanation": "Over a field \\(F\\), the quotient ring \\(F[x]/(f(x))\\) is a field if and only if \\(f(x)\\) is irreducible over \\(F\\). In characteristic 2, \\((x+1)^8 = x^8 + 1\\), so \\(x+1\\) is a nonzero nilpotent zero divisor in \\(\\mathbb{F}_2[x]/(x^8 + 1)\\), preventing multiplicative inverses."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "For Curve25519 (\\(\\mathbb{F}_{2^{255}-19}\\)), the main group has order \\(8 \\ell\\) where \\(\\ell\\) is a large prime. What is the exact algebraic purpose of clearing the lowest three bits of the secret scalar (\\(s_0 \\leftarrow s_0 \\mathbin{\\&} \\mathrm{0xF8}\\)) in RFC 7748 scalar clamping?",
+      "options": [
+        "To make the scalar a prime number so that Fermat's Little Theorem can be used to invert it modulo the group order \\(\\ell\\)",
+        "To guarantee the scalar fits inside a single 64-bit integer register",
+        "To randomize the quadratic twist order on every handshake",
+        "To force \\(8 \\mid s\\), neutralizing small-subgroup confinement residues modulo the cofactor \\(h = 8\\)"
+      ],
+      "answer": 3,
+      "explanation": "Clearing the bottom 3 bits makes \\(s\\) a multiple of the cofactor \\(h = 8\\). Consequently, any low-order torsion point \\(Q\\) of order 2, 4, or 8 sent by an active peer satisfies \\([s]Q = \\mathcal{O}\\), preventing Lim-Lee small-subgroup key leakage modulo 8."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In a faulty RSA-CRT signature implementation (Bellcore / Boneh-DeMillo-Lipton model), a transient error corrupts the computation modulo \\(q\\) while leaving the branch modulo \\(p\\) intact, yielding a single faulted signature \\(\\tilde{s}\\) for message \\(m\\) and public exponent \\(e\\). Which single operation factors \\(N = pq\\) with overwhelming probability?",
+      "options": [
+        "\\(\\gcd(\\tilde{s} + m, N)\\)",
+        "\\(\\tilde{s}^e \\bmod (N - 1)\\)",
+        "\\(\\gcd(\\tilde{s}^e - m, N)\\)",
+        "\\(\\gcd(\\tilde{s}, e)\\)"
+      ],
+      "answer": 2,
+      "explanation": "Since \\(\\tilde{s} \\equiv m^d \\pmod p\\), we have \\(\\tilde{s}^e - m \\equiv 0 \\pmod p\\), whereas the corrupted \\(q\\)-branch gives \\(\\tilde{s}^e - m \\not\\equiv 0 \\pmod q\\). Thus \\(p\\) divides \\(\\tilde{s}^e - m\\) and \\(N\\) while \\(q\\) does not, so \\(\\gcd(\\tilde{s}^e - m, N) = p\\)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does `MTH-121`'s Curve25519 field arithmetic compute \\(a^{-1} \\bmod p\\) via a fixed addition chain for \\(a^{p-2} \\bmod p\\) rather than a textbook binary Extended Euclidean Algorithm loop?",
+      "options": [
+        "The Extended Euclidean Algorithm cannot compute inverses modulo primes",
+        "Fermat's Little Theorem yields a strictly stronger inverse than Bézout's identity, which is only defined for composite moduli and fields of characteristic 2",
+        "A fixed addition chain executes a secret-independent instruction and branch sequence, avoiding timing leaks",
+        "Hardware CPUs only support exponentiation modulo \\(2^{255}-19\\)"
+      ],
+      "answer": 2,
+      "explanation": "Standard binary EEA loops branch and iterate a secret-dependent number of steps depending on the bit structure of \\(a\\). Computing \\(a^{p-2} \\bmod p\\) with a fixed addition chain executes the exact same multiplication/squaring sequence for every nonzero input, preserving constant time."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In NIST FIPS 203 (ML-KEM), polynomial arithmetic operates in \\(R_q = \\mathbb{Z}_q[x]/(x^n + 1)\\) with \\(q = 3329\\) and \\(n = 256\\). Why does the ML-KEM Number Theoretic Transform (NTT) split \\(x^{256} + 1\\) into 128 quadratic factors rather than 256 linear factors?",
+      "options": [
+        "Because \\(256 \\mid (q - 1)\\) but \\(512 \\nmid (q - 1)\\): a primitive 256th root of unity exists, a 512th does not",
+        "Because \\(q = 3329\\) is composite, so \\(\\mathbb{Z}_q^\\times\\) has no multiplicative generator and no root of unity of any even order",
+        "Because quadratic polynomials cannot be multiplied in 64-bit registers",
+        "Because FIPS 203 forbids negacyclic convolution"
+      ],
+      "answer": 0,
+      "explanation": "Complete linear splitting of \\(x^n + 1\\) requires a primitive \\(2n\\)-th root of unity in \\(\\mathbb{Z}_q^\\times\\), i.e., \\(2n \\mid (q - 1)\\). Here \\(q - 1 = 3328 = 256 \\times 13\\), so 256 divides \\(q - 1\\) while \\(512\\) does not, yielding 128 degree-2 factors \\(\\mathbb{Z}_q[x]/(x^2 - \\zeta^{2i+1})\\)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Two distinct ECDSA messages with hashes \\(z_1 \\neq z_2\\) are signed under the same private key \\(d\\) and the exact same ephemeral nonce \\(k\\), yielding \\((r, s_1)\\) and \\((r, s_2)\\) modulo prime group order \\(n\\). Which equation directly recovers the ephemeral nonce \\(k\\)?",
+      "options": [
+        "\\(k \\equiv (s_1 - s_2)(z_1 - z_2)^{-1} \\pmod n\\)",
+        "\\(k \\equiv (z_1 - z_2)(s_1 - s_2)^{-1} \\pmod n\\)",
+        "\\(k \\equiv r(s_1 + s_2)^{-1} \\pmod n\\)",
+        "\\(k \\equiv (z_1 + z_2) r^{-1} \\pmod n\\)"
+      ],
+      "answer": 1,
+      "explanation": "Subtracting \\(k s_1 \\equiv z_1 + r d \\pmod n\\) and \\(k s_2 \\equiv z_2 + r d \\pmod n\\) cancels \\(rd\\) immediately, leaving \\(k(s_1 - s_2) \\equiv z_1 - z_2 \\pmod n\\), so \\(k \\equiv (z_1 - z_2)(s_1 - s_2)^{-1} \\pmod n\\) whenever \\(s_1 \\not\\equiv s_2 \\pmod n\\)."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What core timing hazard did the KyberSlash vulnerabilities expose in early reference implementations of Kyber / ML-KEM?",
+      "options": [
+        "Buffer overflows in X.509 certificate parsers",
+        "Use of SHA-1 instead of SHA-3 inside the Fujisaki-Okamoto transform",
+        "Missing RSA PKCS#1 v1.5 padding checks",
+        "Variable-time hardware integer division instructions operating on secret-dependent polynomial coefficients"
+      ],
+      "answer": 3,
+      "explanation": "KyberSlash demonstrated that even branch-free C/Rust source code dividing secret-derived values by \\(q = 3329\\) during compression/decapsulation can compile to variable-time CPU division instructions (`udiv`/`idiv`), leaking secret key bits via timing; constant-time multiply-shift (Barrett-style) reduction eliminates the leak."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a didactic Module-LWE encryption scheme over \\(R_q = \\mathbb{Z}_q[x]/(x^n + 1)\\) encoding bit \\(m \\in \\{0, 1\\}\\) as \\(\\lfloor q/2 \\rceil m\\), decryption computes \\(v - \\mathbf{s}^T \\mathbf{u} = \\Delta + \\lfloor q/2 \\rceil m \\pmod q\\) where \\(\\Delta = \\mathbf{e}^T \\mathbf{r} + e_2 - \\mathbf{s}^T \\mathbf{e}_1\\). What condition on the centered noise polynomial \\(\\Delta\\) guarantees zero decryption errors?",
+      "options": [
+        "\\(\\|\\Delta\\|_\\infty < \\lfloor q/4 \\rfloor\\)",
+        "\\(\\|\\Delta\\|_\\infty > q/2\\)",
+        "\\(\\|\\Delta\\|_2 = q\\)",
+        "\\(\\Delta \\equiv 0 \\pmod 2\\) for every coefficient"
+      ],
+      "answer": 0,
+      "explanation": "Decoding maps coefficients closer to \\(0\\) than to \\(\\lfloor q/2 \\rceil\\) to bit \\(0\\) and vice versa. As long as every coefficient satisfies \\(|\\Delta_i| < \\lfloor q/4 \\rfloor\\), the noise can never cross the midpoint threshold \\(q/4\\) between \\(0\\) and \\(q/2\\)."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does Ferguson, Schneier, and Kohno's cryptographic engineering doctrine warn against using standard C `memset(secret, 0, len)` at the end of a function to wipe sensitive key limbs?",
+      "options": [
+        "`memset` cannot write zero bytes to 64-bit aligned arrays",
+        "Optimizing compilers may apply dead-store elimination and delete the wipe when the buffer is never read again",
+        "`memset` leaks the key length over TCP sockets",
+        "Zeroing a key buffer invalidates the Chinese Remainder Theorem"
+      ],
+      "answer": 1,
+      "explanation": "Under the C/C++ abstract machine, writing to a local buffer right before it goes out of scope has no observable effect, so optimizing compilers legally remove the `memset` call unless volatile / explicit zeroization primitives (e.g., `explicit_bzero` or Rust `zeroize`) are used."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which statement accurately describes the ring isomorphism established by the Chinese Remainder Theorem for positive integers \\(p\\) and \\(q\\)?",
+        "options": [
+          "\\(\\mathbb{Z}/pq\\mathbb{Z} \\cong \\mathbb{Z}/p\\mathbb{Z} \\times \\mathbb{Z}/q\\mathbb{Z}\\) holds for all integers \\(p, q > 1\\), because the reduction map is always a bijection",
+          "\\(\\mathbb{Z}/pq\\mathbb{Z} \\cong \\mathbb{Z}/p\\mathbb{Z} \\times \\mathbb{Z}/q\\mathbb{Z}\\) holds if and only if \\(\\gcd(p, q) = 1\\)",
+          "\\(\\mathbb{Z}/pq\\mathbb{Z} \\cong \\mathbb{Z}/p\\mathbb{Z} \\times \\mathbb{Z}/q\\mathbb{Z}\\) holds only when \\(p = q\\)",
+          "The map \\(x \\mapsto (x \\bmod p, x \\bmod q)\\) preserves addition but never multiplication"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Garner's CRT recombination algorithm for coprime moduli \\(p, q\\) with residues \\(x_p = x \\bmod p\\) and \\(x_q = x \\bmod q\\), let \\(u = p^{-1} \\bmod q\\). Which expression recovers the unique canonical representative \\(x \\in [0, pq - 1]\\)?",
+        "options": [
+          "\\(x = x_p + p \\cdot ((x_q - x_p) \\cdot u \\bmod q)\\)",
+          "\\(x = x_q + p \\cdot (((x_p - x_q) \\cdot u) \\bmod p)\\), reusing \\(u = p^{-1} \\bmod q\\) from the other branch",
+          "\\(x = (x_p \\cdot x_q \\cdot u) \\bmod pq\\)",
+          "\\(x = x_p + q \\cdot ((x_q - x_p) \\cdot u \\bmod p)\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Suppose a constant-time 64-bit implementation needs to select `a` when `cond == 0` and `b` when `cond == 1` (`cond` is strictly `0u64` or `1u64`) without branching. Which expression is branchless and semantically correct in unsigned 64-bit modular arithmetic?",
+        "options": [
+          "`mask = cond; out = (a & mask) | (b & !mask)`",
+          "`mask = cond << 63; out = (a & mask) ^ (b & !mask)` (shifts the condition into the sign bit)",
+          "`mask = 0u64.wrapping_sub(cond); out = (a & !mask) | (b & mask)`",
+          "`if cond == 1 { b } else { a }` compiled at `-O0`"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "How does the Montgomery ladder for projective \\(XZ\\) elliptic-curve scalar multiplication prevent simple timing and power-trace differences between scalar bit `0` and scalar bit `1`?",
+        "options": [
+          "It skips point addition whenever the current scalar bit is zero",
+          "It converts every scalar bit into an affine division modulo \\(p\\)",
+          "It replaces the elliptic-curve group law with ordinary integer multiplication modulo \\(p\\), so no point operations remain to leak timing",
+          "It keeps \\(R_1 - R_0 = P\\) and does one differential addition plus one doubling per bit, using a constant-time `cswap`"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In an active Diffie-Hellman protocol over a Montgomery curve \\(E(\\mathbb{F}_p)\\) whose quadratic twist \\(E'(\\mathbb{F}_p)\\) has smooth group order, an implementation uses an \\(x\\)-coordinate-only ladder without twist-secure curve selection or point validation. What is the primary cryptanalytic risk?",
+        "options": [
+          "The shared secret automatically collapses to the public generator \\(G\\) whenever the ladder runs on the twist instead of the curve",
+          "Small-order twist points let an adversary recover scalar residues via Pohlig-Hellman and CRT",
+          "The curve's Hasse bound collapses to zero",
+          "The protocol becomes immune to Shor's algorithm"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "According to Nguyen and Shparlinski's analysis of ECDSA with partially known ephemeral nonces, leaking even a small fixed number of most-significant zero bits of \\(k\\) across many independent signatures reduces private-key recovery to which mathematical problem?",
+        "options": [
+          "The Boolean Satisfiability Problem (3-SAT)",
+          "Integer factorization via Pollard's \\(p - 1\\) method",
+          "The Hidden Number Problem (HNP), solvable via lattice basis reduction (LLL/BKZ)",
+          "The Quadratic Reciprocity Problem"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What is the exact architectural difference between Shamir's 1997 CRT fault-detection countermeasure and Yen et al.'s infective CRT computation?",
+        "options": [
+          "Shamir's check aborts when \\(S_{pr} \\not\\equiv S_{qr} \\pmod r\\); infective CRT instead propagates a branch fault so the faulty output yields no \\(\\gcd\\) factor",
+          "Shamir's check eliminates modular multiplication entirely, whereas infective CRT is restricted to 8-bit integers and therefore cannot be applied to RSA moduli of cryptographic size",
+          "Infective CRT intentionally outputs the prime factor \\(p\\) on every detected fault",
+          "They are identical algorithms published under two different names"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does lookup-table-based \\(\\mathrm{GF}(2^8)\\) multiplication (e.g., T-table AES implementations) violate constant-time engineering invariants on modern general-purpose CPUs?",
+        "options": [
+          "Lookup tables cannot represent irreducible polynomials of degree 8, because products of two field elements need more than 256 entries and spill into data-dependent carry handling",
+          "Lookup tables double the Hasse bound of the field",
+          "Lookup tables always require hardware floating-point units",
+          "Secret-indexed array loads trigger data-dependent cache-line evictions and timing differences observable by co-resident processes"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In the negacyclic quotient ring \\(R_q = \\mathbb{Z}_q[x]/(x^n + 1)\\), what is the product \\((x^{n-1}) \\cdot (x^2)\\) reduced modulo \\(x^n + 1\\)?",
+        "options": [
+          "\\(x\\)",
+          "\\(x + 1\\)",
+          "\\(-x\\) (equivalently \\((q - 1)x\\))",
+          "\\(1\\)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under NIST IR 8547 (*Transition to Post-Quantum Cryptography Standards*), what are the canonical transition milestones for quantum-vulnerable public-key algorithms such as classical RSA and ECDSA?",
+        "options": [
+          "Deprecated after 2026 and disallowed after 2028",
+          "Deprecated after 2030 and disallowed after 2035",
+          "Deprecated after 2035 and disallowed after 2050",
+          "No deprecation date is proposed because hybrid schemes are permanently disallowed"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "If an actively exploited constant-time reduction vulnerability (KyberSlash class) or CRT fault flaw is discovered in a shipped EU digital product after September 11, 2026, which EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14 reporting sequence applies?",
+        "options": [
+          "24-hour early warning, 72-hour vulnerability notification, and a final report within 14 days of a corrective measure being available",
+          "72-hour early warning followed by a 90-day final report only",
+          "4-hour initial filing with no follow-up notifications",
+          "Voluntary annual summary only until 2035"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "For an elliptic curve \\(E(\\mathbb{F}_p)\\) over a prime field \\(\\mathbb{F}_p\\), Hasse's theorem constrains the number of rational points \\(\\#E(\\mathbb{F}_p)\\) (including the point at infinity) to satisfy which inequality?",
+        "options": [
+          "\\(\\#E(\\mathbb{F}_p) = p - 1\\) identically for every prime \\(p\\)",
+          "\\(\\#E(\\mathbb{F}_p) \\le \\log_2(p)\\)",
+          "\\(\\left|\\#E(\\mathbb{F}_p) - (p + 1)\\right| \\le 2\\sqrt{p}\\)",
+          "\\(\\left|\\#E(\\mathbb{F}_p) - p^2\\right| \\le 2p\\)"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In a didactic Module-LWE key-generation sample \\(\\mathbf{t} = \\mathbf{A}\\mathbf{s} + \\mathbf{e} \\pmod q\\), suppose a Break-team subtly replaces the zero-mean centered binomial error distribution with an asymmetric noise sampler having nonzero mean \\(\\mu \\neq 0\\). What is the immediate consequence?",
+        "options": [
+          "Decryption speed improves with zero security impact",
+          "Aggregating samples exposes linear statistical bias leaking information about the secret vector \\(\\mathbf{s}\\) and shifts the centered noise budget toward failure thresholds",
+          "The ring \\(R_q\\) ceases to be associative",
+          "The scheme automatically upgrades from ML-KEM-512 to ML-KEM-1024"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "By Lagrange's theorem, if \\(G\\) is a finite cyclic group of order \\(|G| = 60\\), which of the following integers CANNOT be the order of any subgroup \\(H \\le G\\)?",
+        "options": [
+          "\\(12\\)",
+          "\\(15\\)",
+          "\\(20\\)",
+          "\\(24\\)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Compute the unique multiplicative inverse \\(17^{-1} \\bmod 97\\) as an exact integer in \\([0, 96]\\)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Using the Chinese Remainder Theorem, find the unique integer \\(x \\in [0, 384]\\) satisfying \\(x \\equiv 2 \\pmod{5}\\), \\(x \\equiv 3 \\pmod{7}\\), and \\(x \\equiv 4 \\pmod{11}\\). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute Euler's totient \\(\\varphi(391)\\), where \\(391 = 17 \\times 23\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a synthetic Bellcore CRT fault-attack exercise with RSA modulus \\(N = 10403\\), public exponent \\(e = 7\\), and message \\(m = 42\\), a faulted CRT signing oracle emits \\(\\tilde{s} = 2159\\). Compute \\(\\gcd(\\tilde{s}^e - m, N)\\) to recover the intact prime factor of \\(N\\). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a synthetic ECDSA nonce-reuse exercise modulo prime order \\(n = 101\\), two signatures share the same secret nonce \\(k\\) and yield \\(r = 37\\): message hash \\(z_1 = 15\\) gives \\(s_1 = 57\\), and message hash \\(z_2 = 41\\) gives \\(s_2 = 37\\). Recover the secret signing key \\(d \\in [1, 100]\\) using \\(s_i \\equiv k^{-1}(z_i + r d) \\pmod{101}\\). Enter the exact integer \\(d\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "For NIST FIPS 203 (ML-KEM) parameters \\(q = 3329\\) and polynomial degree \\(n = 256\\), compute the exact integer quotient \\((q - 1) / n\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Algebraic Broken-Glass Lab: Bare-Metal Modular, Curve & Didactic MLWE Verification",
+    "brief": "Implement, formally analyze, fault-diagnose, and harden the complete MTH-121 Algebraic Broken-Glass cryptographic mathematics studio in an isolated local or synthetic Tartarus environment using zero external cryptographic or arbitrary-precision big-integer libraries. First, build three algebraic engines on bare 64-bit unsigned integer limbs (Rust `no_std`, C17, or fixed-width 64-bit masked Python matching the lab spec): (1) a Montgomery `REDC` modular arithmetic and Garner CRT engine with constant-time Fermat inversion; (2) a projective `XZ`-coordinate Montgomery ladder over a synthetic prime-field curve implementing RFC 7748-style scalar clamping and constant-time conditional swap (`cswap`); and (3) a didactic Ring-/Module-LWE polynomial engine over \\(R_q = \\mathbb{Z}_{3329}[x]/(x^n + 1)\\) with negacyclic multiplication and centered binomial noise sampling. Second, prove the four core algebraic invariants (Montgomery `REDC` \\(t < 2N\\) bound, CRT uniqueness, ladder invariant \\(R_1 - R_0 = P\\), and Module-LWE decryption noise bound \\(\\|\\Delta\\|_\\infty < \\lfloor q/4 \\rfloor\\)). Third, construct a deterministic synthetic test suite reproducing all four Broken-Glass defects on toy parameters—small-subgroup confinement, ECDSA nonce reuse/bias, non-constant-time modular reduction, and Bellcore CRT recombination faulting—demonstrating exact algebraic key recovery on synthetic test keys. Fourth, engineer branchless constant-time fixes, explicit post-recombination verification (contrasting Shamir's 1997 check and Yen et al. infective CRT), explicit key zeroization against dead-store elimination, and statistical Welch's \\(t\\)-test timing verification (`|t| < 4.5`). Finally, author a concise EU CRA Art. 14 24h/72h/14d disclosure memo and NIST IR 8547 PQC migration governance brief in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/mod_crt.py",
+      "src/curve_ladder.py",
+      "src/mlwe_ring.py",
+      "tests/test_broken_glass.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: zero-dependency 64-bit Montgomery/CRT, curve ladder, and R_q MLWE engines passing all vectors",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous derivations of REDC bound (<2N), CRT/Garner isomorphism, ladder invariant, and LWE noise bound",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible algebraic recovery across all four synthetic Broken-Glass fault models",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: branchless constant-time arithmetic, clamping, fault-checked CRT, key zeroization, and Welch t-test evidence",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Art. 14 disclosure dossier, Linux Foundation CVD advisory, and NIST IR 8547 governance brief",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "code": "MTH-112",
+  "title": "Linear Algebra for Crypto, ML & Signals",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "MTH",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/mth-112/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Over \\(\\mathbb{R}^n\\), the inner product satisfies \\(v^T v = 0 \\implies v = \\mathbf{0}\\). Why does this property fail over the binary finite-field vector space \\(\\mathbb{F}_2^n\\)?",
+      "options": [
+        "Nonzero self-orthogonal vectors exist, e.g., \\(v = (1,1)^T\\) gives \\(v^T v \\equiv 0 \\pmod 2\\), so positive-definiteness fails over \\(\\mathbb{F}_2\\)",
+        "Finite fields of characteristic 2 lack an additive identity element, preventing vector spaces from admitting a zero vector",
+        "Every nonzero vector in \\(\\mathbb{F}_2^n\\) has Hamming norm strictly greater than 1 under modular inner-product reduction",
+        "Matrix-vector multiplication over \\(\\mathbb{F}_2\\) is non-associative, so quadratic forms \\(v^T v\\) are not uniquely defined for vectors of even weight"
+      ],
+      "answer": 0,
+      "explanation": "Positive-definiteness requires an ordered field such as \\(\\mathbb{R}\\) (or conjugate symmetry over \\(\\mathbb{C}\\)). Over \\(\\mathbb{F}_2\\), any vector of even Hamming weight satisfies \\(v^T v \\equiv 0 \\pmod 2\\), so classical Gram-Schmidt cannot be applied blindly over \\(\\mathbb{F}_2\\)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "For a binary linear block code \\(\\mathcal{C} = \\ker(H) \\subset \\mathbb{F}_2^n\\) defined by parity-check matrix \\(H \\in \\mathbb{F}_2^{r \\times n}\\), what necessary and sufficient condition on the columns of \\(H\\) guarantees that every single-bit error produces a unique nonzero syndrome \\(s = H e_i^T\\)?",
+      "options": [
+        "The parity-check matrix \\(H\\) must be square and full-rank (\\(r = n\\)) so that every syndrome maps bijectively onto a bit",
+        "All columns of \\(H\\) are nonzero and pairwise distinct, so each single-bit error yields a unique nonzero syndrome",
+        "Every column of \\(H\\) must have odd Hamming weight so single-bit errors flip the overall parity bit",
+        "Every row of \\(H\\) must equal the all-ones vector to ensure uniform parity coverage across all \\(n\\) positions"
+      ],
+      "answer": 1,
+      "explanation": "A single-bit error in position \\(i\\) yields syndrome \\(H(c + e_i)^T = H e_i^T = h_i\\), the \\(i\\)-th column of \\(H\\). Unique detection and correction of all single-bit errors therefore requires every column \\(h_i\\) to be nonzero and distinct from all other columns \\(h_j\\)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does solving an ill-conditioned least-squares problem via the normal equations \\(A^T A \\hat{x} = A^T b\\) lose roughly twice as many digits of floating-point accuracy as Householder or Modified Gram-Schmidt QR factorization?",
+      "options": [
+        "IEEE-754 binary64 arithmetic loses symmetry during outer-product accumulation, forcing non-orthogonal pivots",
+        "Forming \\(A^T A\\) makes every tall full-column-rank matrix strictly rank-deficient before Cholesky elimination starts",
+        "Householder QR avoids computing any dot products or matrix norms, eliminating all floating-point rounding completely",
+        "\\(\\kappa_2(A^T A) = \\kappa_2(A)^2\\), squaring the condition number before elimination"
+      ],
+      "answer": 3,
+      "explanation": "The singular values of \\(A^T A\\) are the squares \\(\\sigma_i^2\\) of the singular values of \\(A\\), so \\(\\kappa_2(A^T A) = \\sigma_{\\max}^2 / \\sigma_{\\min}^2 = \\kappa_2(A)^2\\). If \\(\\kappa_2(A) = 10^8\\), normal equations reach \\(\\kappa \\approx 10^{16}\\), wiping out double-precision accuracy completely."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "A PCA-based network anomaly detector flags feature vector \\(x \\in \\mathbb{R}^{100}\\) whenever its orthogonal residual \\(\\|(I - V_k V_k^T)x\\|_2\\) exceeds threshold \\(\\tau\\). How can an adversary construct an arbitrarily large malicious vector \\(x_{\\text{adv}}\\) that incurs identically zero residual error?",
+      "options": [
+        "By choosing \\(x_{\\text{adv}}\\) strictly orthogonal to all \\(k\\) columns of \\(V_k\\) so its projection onto the principal subspace vanishes",
+        "By left-multiplying the principal basis \\(V_k\\) with a random permutation matrix to scramble the feature indices",
+        "By normalizing \\(x_{\\text{adv}}\\) to unit \\(\\ell_1\\) norm so that its orthogonal complement cannot exceed the scalar threshold \\(\\tau\\)",
+        "By setting \\(x_{\\text{adv}} = \\alpha v_1 \\in \\operatorname{im}(V_k)\\) for arbitrarily large \\(\\alpha\\)"
+      ],
+      "answer": 3,
+      "explanation": "Because \\(V_k V_k^T v_1 = v_1\\), any vector lying inside the span of the top \\(k\\) principal components has \\((I - V_k V_k^T)x_{\\text{adv}} = \\mathbf{0}\\). Robust detectors must pair orthogonal residual checks with in-subspace Mahalanobis norm bounds."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "For an undirected network graph \\(G\\) with degree matrix \\(D\\), adjacency matrix \\(A\\), and graph Laplacian \\(L = D - A\\), what structural property equals the multiplicity of eigenvalue \\(\\lambda = 0\\)?",
+      "options": [
+        "The total number of undirected edges \\(|E|\\) minus the number of isolated vertices in \\(G\\)",
+        "The graph diameter (longest shortest-path hop count) across all reachable host pairs in \\(G\\)",
+        "The number of connected components in \\(G\\), since \\(\\ker L\\) is spanned by component indicator vectors",
+        "The chromatic number required to properly color all vertices of \\(G\\) without adjacent conflicts"
+      ],
+      "answer": 2,
+      "explanation": "Since \\(x^T L x = \\sum_{(i,j)\\in E}(x_i - x_j)^2 \\ge 0\\), a vector \\(x\\) lies in \\(\\ker(L)\\) if and only if \\(x\\) is constant on every connected component. Thus \\(\\dim(\\ker L)\\) equals the exact number of connected network segments."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "When an integer lattice basis matrix \\(B \\in \\mathbb{Z}^{n \\times n}\\) is right-multiplied by a unimodular integer matrix \\(U \\in \\mathrm{GL}_n(\\mathbb{Z})\\) with \\(\\det(U) = \\pm 1\\), what happens to the generated lattice \\(\\mathcal{L}(BU)\\) and its fundamental volume \\(|\\det(BU)|\\)?",
+      "options": [
+        "The transformed point set ceases to be an additive subgroup of \\(\\mathbb{R}^n\\) because unimodular matrices break closure",
+        "The generated point set shrinks to a strictly coarser proper sublattice of index 2 inside \\(\\mathcal{L}(B)\\)",
+        "The fundamental parallelepiped volume scales upward by the Frobenius norm \\(\\|U\\|_F\\) while preserving basis orthogonality",
+        "Both \\(\\mathcal{L}(BU) = \\mathcal{L}(B)\\) and \\(|\\det(BU)| = |\\det(B)|\\) remain strictly invariant"
+      ],
+      "answer": 3,
+      "explanation": "Because \\(U\\) and \\(U^{-1}\\) both have integer entries, every integer linear combination of columns of \\(BU\\) is an integer linear combination of columns of \\(B\\) and vice versa, and \\(|\\det(BU)| = |\\det(B)| \\cdot |\\pm 1| = |\\det(B)|\\)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does the normalized Discrete Fourier Transform matrix \\(F_n\\) preserve exact signal energy (\\(\\|F_n x\\|_2 = \\|x\\|_2\\), Parseval's identity) for every \\(x \\in \\mathbb{C}^n\\)?",
+      "options": [
+        "Every real-valued time-domain signal maps to purely real Fourier coefficients with zero imaginary energy terms",
+        "The normalized DFT matrix \\(F_n\\) is diagonal with unit-magnitude entries along the main diagonal and zeros elsewhere",
+        "\\(F_n\\) is unitary (\\(F_n^* F_n = I_n\\)), preserving inner products and \\(\\ell_2\\) norms, so \\(\\|F_n x\\|_2 = \\|x\\|_2\\) for every \\(x\\)",
+        "Circular convolution in the time domain is non-commutative, forcing spectral amplitudes to remain constant"
+      ],
+      "answer": 2,
+      "explanation": "Unitary transformations satisfy \\((F_n x)^*(F_n x) = x^* F_n^* F_n x = x^* x = \\|x\\|_2^2\\), guaranteeing exact energy conservation between time-domain and frequency-domain representations."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a linear neural classifier layer \\(y = W x\\), an attacker adds an \\(\\ell_2\\)-bounded perturbation \\(\\delta\\) satisfying \\(\\|\\delta\\|_2 \\le \\varepsilon\\). What is the exact maximum achievable output perturbation \\(\\max_{\\|\\delta\\|_2 \\le \\varepsilon} \\|W\\delta\\|_2\\)?",
+      "options": [
+        "\\(\\varepsilon \\cdot \\sigma_1(W)\\), using the largest singular value \\(\\|W\\|_2\\), attained by aligning \\(\\delta\\) with the top right singular vector",
+        "\\(\\varepsilon / \\sigma_{\\min}(W)\\), using the reciprocal of the smallest nonzero singular value of \\(W\\)",
+        "\\(\\varepsilon \\cdot |\\det(W)|\\), scaling the perturbation radius by the absolute volume determinant of \\(W\\)",
+        "\\(\\varepsilon \\cdot \\mathrm{tr}(W)\\), summing the diagonal sensitivity weights along the main diagonal of \\(W\\)"
+      ],
+      "answer": 0,
+      "explanation": "By definition of the operator 2-norm and SVD, \\(\\|W\\delta\\|_2 \\le \\sigma_1(W)\\|\\delta\\|_2\\), with equality attained when \\(\\delta = \\varepsilon v_1\\) aligns with the top right singular vector \\(v_1\\) of \\(W\\)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is a 64-bit Linear Feedback Shift Register (LFSR) stream cipher completely insecure as a standalone cryptographic keystream generator once an attacker observes \\(2L = 128\\) consecutive keystream bits?",
+      "options": [
+        "Any 64-bit shift register enters a short repeating cycle of length at most 64 bits regardless of its feedback polynomial",
+        "Linearity over \\(\\mathbb{F}_2\\) lets Gaussian elimination or Berlekamp-Massey recover all taps in polynomial time",
+        "Companion matrices over \\(\\mathbb{F}_2\\) possess no characteristic roots in extension fields, collapsing output entropy",
+        "Bit-level shift feedback cannot execute in constant time on modern hardware, exposing all taps immediately via cache timing"
+      ],
+      "answer": 1,
+      "explanation": "Each output bit after the initial state is a linear equation over \\(\\mathbb{F}_2\\) in the \\(L\\) unknown tap coefficients; \\(2L\\) consecutive bits yield an \\(L \\times L\\) linear system solved immediately by \\(\\mathbb{F}_2\\) Gaussian elimination."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does Modified Gram-Schmidt (MGS) retain substantially better floating-point orthogonality \\(\\|Q^T Q - I\\|_F\\) than Classical Gram-Schmidt (CGS) on nearly collinear columns?",
+      "options": [
+        "Classical Gram-Schmidt computes a full Singular Value Decomposition internally, introducing extra rounding during diagonalization",
+        "Modified Gram-Schmidt omits normalizing the last basis column so small singular values never amplify rounding error",
+        "MGS projects sequentially against the updated residual, curbing cancellation loss to \\(O(\\varepsilon_{\\text{mach}}\\kappa(A))\\)",
+        "Modified Gram-Schmidt performs exact integer arithmetic over finite fields \\(\\mathbb{F}_p\\) rather than IEEE-754 floats"
+      ],
+      "answer": 2,
+      "explanation": "Although algebraically identical in exact arithmetic, Classical Gram-Schmidt projects the original vector \\(a_j\\) against all prior \\(q_i\\) simultaneously, losing orthogonality at rate \\(O(\\varepsilon_{\\text{mach}}\\kappa(A)^2)\\), whereas Modified Gram-Schmidt re-projects the updated residual step by step, improving loss to \\(O(\\varepsilon_{\\text{mach}}\\kappa(A))\\)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "By the Rank-Nullity Theorem for a linear map \\(T: V \\to W\\) over any field \\(\\mathbb{F}\\) with finite-dimensional domain \\(V\\), which identity always holds?",
+        "options": [
+          "\\(\\dim(\\ker T) + \\dim(\\operatorname{im} T) = \\dim W\\)",
+          "\\(\\dim(\\ker T) \\cdot \\dim(\\operatorname{im} T) = \\dim V\\)",
+          "\\(\\dim(\\ker T) = \\dim(\\operatorname{im} T)\\)",
+          "\\(\\dim(\\ker T) + \\dim(\\operatorname{im} T) = \\dim V\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which fundamental property guarantees that every real matrix \\(A \\in \\mathbb{R}^{m \\times n}\\) admits a Singular Value Decomposition \\(A = U \\Sigma V^T\\), even when \\(A\\) is non-square or defective?",
+        "options": [
+          "Every real matrix becomes strictly upper triangular after a single row-and-column permutation preserving its eigenvalues",
+          "\\(A^T A\\) is real symmetric PSD, so the Spectral Theorem yields orthonormal \\(V\\) with eigenvalues \\(\\sigma_i^2 \\ge 0\\)",
+          "Every rectangular real matrix possesses a well-defined nonzero determinant after zero-padding to a square dimension",
+          "All real matrices have strictly distinct positive eigenvalues once scaled by their Frobenius norm"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "By the Eckart-Young-Mirsky theorem, if \\(A = \\sum_{i=1}^r \\sigma_i u_i v_i^T\\) has singular values \\(\\sigma_1 \\ge \\dots \\ge \\sigma_r > 0\\), which matrix \\(B\\) of rank at most \\(k < r\\) minimizes the Frobenius error \\(\\|A - B\\|_F\\)?",
+        "options": [
+          "The diagonal matrix retaining only the \\(k\\) largest-magnitude main-diagonal entries of \\(A\\) and zeroing all off-diagonals",
+          "The identity matrix scaled by the spectral norm \\(\\sigma_1(A)\\) projected onto the first \\(k\\) coordinate axes",
+          "The truncated SVD \\(A_k = \\sum_{i=1}^k \\sigma_i u_i v_i^T\\), with error \\(\\sqrt{\\sum_{i=k+1}^r \\sigma_i^2}\\)",
+          "The trailing singular expansion \\(\\sum_{i=k+1}^r \\sigma_i u_i v_i^T\\) containing the smallest \\(r - k\\) modes"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In an orthogonal projection matrix \\(P = Q Q^T\\) onto a subspace spanned by orthonormal columns of \\(Q\\), which pair of algebraic identities characterizes \\(P\\)?",
+        "options": [
+          "\\(P^2 = P\\) (idempotent) and \\(P^T = P\\) (symmetric)",
+          "\\(P^2 = I\\) (involutory) and \\(P^T = -P\\) (skew-symmetric)",
+          "\\(\\det(P) = 1\\) (unimodular) and \\(P^{-1} = P^T\\) (orthogonal)",
+          "\\(P^2 = 0\\) (nilpotent) and \\(\\mathrm{tr}(P) = 0\\) (traceless)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does an unregularized sample-covariance PCA anomaly detector suffer severe vulnerability to training-set poisoning?",
+        "options": [
+          "Squared \\(\\ell_2\\) distances let a few high-leverage outliers rotate top eigenvectors toward attacker directions",
+          "Sample covariance matrices computed over telemetry streams are generally non-symmetric and lack real eigenvectors",
+          "Standard PCA discards the largest-variance eigenvectors and fits the anomaly subspace strictly to the smallest modes",
+          "Because empirical sample means are invariant to high-magnitude outliers, poisoning shifts only the nullspace threshold"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "For a systematic Hamming \\([7, 4, 3]\\) linear code with generator matrix \\(G \\in \\mathbb{F}_2^{4 \\times 7}\\) and parity-check matrix \\(H \\in \\mathbb{F}_2^{3 \\times 7}\\), which matrix identity holds over \\(\\mathbb{F}_2\\)?",
+        "options": [
+          "\\(G + H = \\mathbf{0}\\)",
+          "\\(G H^T = I_4\\)",
+          "\\(H G = I_3\\)",
+          "\\(G H^T = \\mathbf{0}_{4 \\times 3}\\)"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does diagonalizing the cyclic shift matrix \\(C\\) via the unitary DFT matrix (\\(C = F^* \\Lambda F\\)) accelerate circular convolution of length-\\(n\\) vectors?",
+        "options": [
+          "Diagonalization forces all intermediate frequency coefficients to be purely real, avoiding complex arithmetic",
+          "Applying the unitary DFT doubles the effective Nyquist sampling bandwidth without increasing hardware clock rates",
+          "Fourier diagonalization turns singular convolution matrices into full-rank orthogonal projections with condition number 1",
+          "It turns circular convolution into pointwise spectral multiplication, cutting cost from \\(O(n^2)\\) to \\(O(n\\log n)\\)"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What does the Fiedler vector (the eigenvector associated with the second-smallest eigenvalue \\(\\lambda_2\\) of a connected graph's Laplacian \\(L = D - A\\)) represent in spectral network security analysis?",
+        "options": [
+          "The vertex degree sequence sorted in descending order to identify high-centrality hub routers directly",
+          "A continuous relaxation of the minimum balanced cut, partitioning host graphs into clusters",
+          "The exact maximum clique size and chromatic bound of the underlying segmented enterprise topology",
+          "The unique minimum-hop spanning tree connecting the highest-privilege domain controller to every leaf host"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In 2D Euclidean lattice geometry, why does a heavily skewed basis \\(B' = BU\\) with very small Hadamard ratio \\(\\mathcal{H}(B') \\ll 1\\) cause naive Babai coordinate rounding to fail at solving the Closest Vector Problem (CVP)?",
+        "options": [
+          "Nearly parallel basis vectors form thin parallelepipeds where coordinate rounding misses the closest lattice point",
+          "Skewed two-dimensional integer lattices lose discreteness and therefore no longer possess a shortest nonzero vector",
+          "Right-multiplying by a skewed unimodular matrix forces \\(\\det(B') = 0\\), collapsing the basis to a one-dimensional line",
+          "Applying a unimodular basis transformation maps integer lattice coordinates onto non-integer rational fractions"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which matrix property holds for every real symmetric positive-definite (SPD) matrix \\(M \\in \\mathbb{R}^{n \\times n}\\)?",
+        "options": [
+          "All eigenvalues satisfy \\(\\lambda_i > 0\\) and \\(x^T M x > 0\\) for every \\(x \\neq \\mathbf{0}\\)",
+          "Its determinant satisfies \\(\\det(M) \\le 0\\) for all even dimensions \\(n\\) due to alternating sign pairs",
+          "All eigenvalues of \\(M\\) are purely imaginary conjugate pairs lying along the vertical axis in \\(\\mathbb{C}\\)",
+          "The matrix \\(M\\) possesses a nontrivial kernel of dimension at least 1 supporting homogeneous solutions"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In bit-packed \\(\\mathbb{F}_2\\) Gaussian elimination using 64-bit unsigned integer words (`u64`), which CPU operation executes 64 field additions simultaneously in a single machine instruction?",
+        "options": [
+          "Bitwise AND (`&`)",
+          "Floating-point fused multiply-add (`fma`)",
+          "Signed integer division (`idiv`)",
+          "Bitwise XOR (`^`)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "For a real matrix \\(A \\in \\mathbb{R}^{m \\times n}\\), which pair of the Four Fundamental Subspaces are orthogonal complements inside \\(\\mathbb{R}^n\\)?",
+        "options": [
+          "\\(\\operatorname{col}(A)\\) and \\(\\operatorname{row}(A)\\)",
+          "\\(\\ker(A)\\) and \\(\\ker(A^T)\\)",
+          "\\(\\operatorname{row}(A) = \\operatorname{col}(A^T)\\) and \\(\\ker(A)\\)",
+          "\\(\\operatorname{col}(A)\\) and \\(\\ker(A)\\)"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In `MTH-112`'s Litigate brief, why does a PCA/embedding anomaly detector lacking bounded spectral-norm and poisoning robustness documentation pose a compliance risk for high-risk AI deployments in the European Union?",
+        "options": [
+          "Singular Value Decomposition is classified as a controlled cryptographic dual-use algorithm under Reg. (EU) 2021/821",
+          "EU AI Act Omnibus Reg. (EU) 2026/1744 mandates auditable adversarial robustness for Annex III systems by Dec 2, 2027",
+          "NIST FIPS 203 mandates PCA-based spectral filtering as a mandatory pre-check before ML-KEM decapsulation",
+          "The EU AI Act prohibits deploying linear-algebraic subspace projections inside any regulated network telemetry pipeline"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is the exact structural goal of 2D Gauss lattice basis reduction on input vectors \\((b_1, b_2)\\)?",
+        "options": [
+          "Dividing both basis vectors by \\(|\\det(B)|\\) to normalize the fundamental parallelepiped into a unit-area rational square",
+          "Maximizing the obtuse angle between \\(b_1\\) and \\(b_2\\) toward \\(180^\\circ\\) so their inner product becomes maximally negative",
+          "Subtracting integer multiples of the shorter vector from the longer to find a shortest nearly orthogonal basis",
+          "Eliminating \\(b_2\\) via non-integer Gram-Schmidt projection until the lattice collapses to a single basis vector"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "A binary linear code \\(\\mathcal{C} = \\ker(H) \\subset \\mathbb{F}_2^{11}\\) is defined by a full-row-rank parity-check matrix \\(H \\in \\mathbb{F}_2^{4 \\times 11}\\). Compute the exact number of valid codewords \\(|\\mathcal{C}|\\). Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A full-column-rank matrix \\(A \\in \\mathbb{R}^{50 \\times 10}\\) has largest singular value \\(\\sigma_{\\max}(A) = 300\\) and smallest singular value \\(\\sigma_{\\min}(A) = 3\\). Compute the exact 2-norm condition number \\(\\kappa_2(A^T A)\\) encountered when forming the normal equations. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the fundamental parallelepiped volume \\(|\\det(B)|\\) of the 2D integer lattice basis \\(B = \\begin{pmatrix} 7 & 3 \\\\ 2 & 5 \\end{pmatrix}\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A telemetry matrix \\(A\\) has nonzero singular values \\(\\sigma_1 = 10\\), \\(\\sigma_2 = 6\\), \\(\\sigma_3 = 4\\), and \\(\\sigma_4 = 3\\). Compute the exact minimum Frobenius approximation error \\(\\|A - A_2\\|_F\\) achieved by the optimal rank-\\(2\\) approximation \\(A_2\\). Enter the exact number."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A linear layer \\(y = Wx\\) has spectral norm \\(\\sigma_1(W) = 18\\). Under an adversarial input perturbation constrained to \\(\\|\\delta\\|_2 \\le 0.25\\), what is the exact maximum possible \\(\\ell_2\\) output shift \\(\\|W\\delta\\|_2\\)? Enter the exact decimal value."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "By Parseval's identity for the unitary Discrete Fourier Transform \\(F_4\\), compute the frequency-domain \\(\\ell_2\\) norm \\(\\|F_4 x\\|_2\\) of the signal vector \\(x = (3, -4, 12, 0)^T\\). Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Linear Cryptanalysis, Lattice Geometry & Embedding-Projection Studio",
+    "brief": "Build, prove, attack, harden, and report on the complete MTH-112 Linear Cryptanalysis, Lattice Geometry & Embedding-Projection Studio using zero black-box linear-algebra solvers (`scipy.linalg` and `sklearn` are forbidden inside your core algorithms; write directly on bare arrays or Rust slices). First, implement three interoperable linear-algebraic engines from first principles: (1) a bit-packed 64-bit \\(\\mathbb{F}_2\\) Gauss-Jordan solver paired with systematic Hamming \\([7,4,3]\\) and \\([15,11,3]\\) parity-check syndrome decoders; (2) a numerically stable Modified Gram-Schmidt QR decomposition, symmetric eigen/SVD kernel, and PCA projection/residual scorer; and (3) an exact integer 2D Gauss lattice basis reducer alongside a unitary DFT spectral detector. Second, prove four core theorems in `report.md`: Rank-Nullity single-bit syndrome uniqueness, Eckart-Young rank-\\(k\\) Frobenius optimality, Parseval's energy conservation under unitary DFT, and unimodular lattice volume invariance. Third, execute three synthetic Break attacks on isolated test fixtures: recover a toy 64-bit LFSR and 4-round affine cipher over \\(\\mathbb{F}_2\\), rotate an unregularized PCA detector's top eigenvector by over \\(45^\\circ\\) using high-leverage outliers plus craft an in-subspace zero-residual evasion vector, and show Babai rounding failure on a skewed 2D basis resolved by 2D Gauss reduction. Fourth, deploy Walsh nonlinearity diagnostics, robust trimmed-norm PCA paired with Mahalanobis in-subspace scoring, and QR conditioning guards. Finally, deliver a concise EU AI Act Annex III technical robustness and EU CRA cryptographic-linearity brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/f2_solver.py",
+      "src/qr_svd_pca.py",
+      "src/lattice_dft.py",
+      "tests/test_mth112_studio.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: zero-black-box bit-packed F_2 solver, MGS QR/SVD/PCA engine, 2D Gauss reducer, and unitary DFT",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous proofs of syndrome uniqueness, Eckart-Young optimality, Parseval energy, and unimodular volume",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible LFSR/affine key recovery, PCA poisoning/evasion demonstrations, and skewed CVP analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Walsh nonlinearity check, robust trimmed PCA with Mahalanobis guard, and MGS QR conditioning verification",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU AI Act Annex III technical robustness brief and EU CRA cryptographic-linearity governance memo",
+        "weight": 10
+      }
+    ]
+  }
+}

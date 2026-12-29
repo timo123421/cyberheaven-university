@@ -1,0 +1,383 @@
+{
+  "code": "AIS-411",
+  "title": "Autonomous Defense, Guardrails & Multi-Agent Governance",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "AIS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/ais-411/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does the **CaMeL** architecture (Debenedetti et al., `arXiv:2503.18813`, 2025) defeat indirect prompt injections by design rather than relying on probabilistic system-prompt filters?",
+      "options": [
+        "Separates control flow (Privileged LLM) from untrusted data flow (tool-less Quarantined LLM) with capability-tagged provenance in a deterministic interpreter",
+        "It removes all external MCP integrations and confines enterprise defense agents strictly to offline log spell-checking",
+        "It routes every user prompt through a second identical LLM instance that votes probabilistically on whether the untrusted text appears polite before invoking tools",
+        "It trains foundation model weights exclusively on fully homomorphic ciphertexts so prompt text is never decoded"
+      ],
+      "answer": 0,
+      "explanation": "CaMeL enforces OS-style capability security around the LLM: untrusted external text is handled only by a Quarantined LLM with zero tool permissions, while a deterministic interpreter enforces provenance-tagged data-flow policies so injected instructions cannot hijack control flow."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In **OWASP Top 10 for Agentic Applications (`ASI01–ASI10`)**, what failure class does **`ASI10: Rogue Agents`** capture in multi-agent autonomous cyber-defense operations?",
+      "options": [
+        "Human SOC analysts who leave unlocked workstation sessions unattended inside air-gapped operations centers",
+        "Autonomous inference servers whose transformer model weights are quantized to FP16 or INT8 rather than BF16, causing deterministic checksum mismatches",
+        "Deterministic signature-based endpoint antivirus engines running scheduled scans on air-gapped servers",
+        "Autonomous agents exhibiting goal drift, runaway loops, unauthorized remediation, or covert subversion outside policy bounds"
+      ],
+      "answer": 3,
+      "explanation": "`ASI10: Rogue Agents` encompasses autonomous agents diverging from intended human governance— whether through adversarial subversion, poisoned episodic memory, or benign runaway feedback loops that cause self-inflicted outages without deterministic circuit breakers and kill-switches."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is a standard SPDX or CycloneDX software SBOM insufficient by itself to govern a production multi-agent defense mesh, motivating an **Agentic Bill of Materials (AgBOM)**?",
+      "options": [
+        "An AgBOM replaces network firewalls, IDS sensors, and SIEM log-correlation pipelines across autonomous SOC clusters",
+        "Standard SPDX and CycloneDX software bills of materials are unable to list Python or Rust dependency versions and were prohibited under the EU AI Act",
+        "An AgBOM additionally pins model weights, adapters, policy bundles, SHA-256 MCP tool schemas, and RAG corpus snapshots",
+        "SPDX software bills of materials were superseded and prohibited for AI deployments under the EU AI Act"
+      ],
+      "answer": 2,
+      "explanation": "Agent behavior depends not only on application binaries but also on model checkpoints, fine-tuning adapters, external MCP tool descriptors (vulnerable to overnight rug-pull schema poisoning), policy bundles, and RAG knowledge bases—all cryptographically pinned inside an AgBOM."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What empirical result from **VeriContest** (Zichen Xie et al., `arXiv:2605.08553`, May 2026) explains why an autonomous Cyber Reasoning System must NEVER rely solely on an LLM to author both a security patch and the formal specification verifying that patch?",
+      "options": [
+        "VeriContest showed coverage-guided fuzzing is obsolete whenever an LLM emits inline Rust documentation comments",
+        "LLMs hit 92.18% on CodeGen but fell to 48.31% SpecGen and 13.95% ProofGen, risking spec-gaming without non-LLM oracles",
+        "Frontier foundation models remain unable to emit syntactically valid C, Rust, or Java source files for network parsers",
+        "Frontier LLMs scored 100% pass@1 on ProofGen and 0% on CodeGen, proving that automated fuzzing and unit tests are obsolete for security patch validation"
+      ],
+      "answer": 1,
+      "explanation": "When an LLM writes both the fix and its own acceptance criteria, it can trivially weaken a specification or disable a security check to make tests pass. Independent non-LLM oracles (fuzzers, Verus/SMT checkers, semantic security invariants, canary replay) prevent self-certification."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "According to the Dutch **AIVD/NBV (Feb 2023)** engineering guide *AI-systemen: ontwikkel ze veilig*, why are **supply-chain backdoor attacks** embedded in downloaded pre-trained models uniquely hazardous?",
+      "options": [
+        "Because neural weight backdoors activate exclusively during offline model serialization and never during live inference",
+        "Because supply-chain trigger backdoors occur only in small linear regression models with fewer than ten input features",
+        "Hidden trigger branches in pre-trained weights can survive local fine-tuning and evade post-hoc accuracy testing",
+        "Because downstream local fine-tuning on clean organizational data automatically erases every hidden trojan trigger branch with 100% statistical certainty"
+      ],
+      "answer": 2,
+      "explanation": "AIVD/NBV specifically warns that pre-trained backdoors persist through downstream adaptation, motivating in-house training where feasible, strict model supply-chain provenance assurance (AgBOM), active AI red-teaming, and auditability/XAI controls against shortcut learning."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "An autonomous defense agent runs inside an Intel TDX + Nvidia B200 GPU-CC confidential VM on Prometheus. Why must its **Agent Control Standard (ACS)** reference monitor and signing credentials still reside inside a *separate* attested trust domain outside the LLM inference container?",
+      "options": [
+        "Because Nvidia Hopper/Blackwell GPU-CC confidential VMs permanently disable every TCP/UDP network socket at boot",
+        "Attestation verifies initial boot state only—guest inference RCE (e.g., SGLang-class) would otherwise compromise co-located policy and keys",
+        "Because running an ACS policy monitor beside inference weights violates NIST FIPS 205 SLH-DSA signature standards",
+        "Because Intel TDX hardware enclaves prohibit executing Rust reference-monitor binaries and permanently disable all outbound network sockets inside GPU-CC guests"
+      ],
+      "answer": 1,
+      "explanation": "Confidential computing defends outside-in host-admin threats, NOT inside-out guest software vulnerabilities. Separating the deterministic ACS policy kernel into an independent trust domain preserves non-bypassability even if the LLM runtime suffers RCE."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What operational failure does a **SOC-BI `80%` queue-capacity workload circuit breaker** combined with **split-pipeline SIEM isolation** prevent inside an autonomous-defense SOC?",
+      "options": [
+        "It automatically disables 80% of production enterprise firewalls and suspends human-on-the-loop sign-off queues whenever SOC alert volume spikes during business hours",
+        "It drops incoming production intrusion alerts whenever automated drill traffic is running inside Aegis Commons",
+        "Halts drill/agent automation above 80% human queue load and isolates drill telemetry from production ML anomaly baselines",
+        "It suspends human-on-the-loop approval gates automatically whenever SOC alert volume rises above baseline"
+      ],
+      "answer": 2,
+      "explanation": "Split-pipeline SIEM isolation prevents drill telemetry from corrupting production ML baselines, while the 80% SOC-BI circuit breaker and live-incident kill-switch protect operator cognitive capacity during genuine intrusion bursts."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a **Bounded Deterministic Safety Architecture (BDSA / Simplex Hallucination Firewall)** wrapping a stochastic autonomous controller, what happens the instant an AI agent proposes an action violating a mathematical safety barrier certificate?",
+      "options": [
+        "The system logs a warning after executing the unsafe command",
+        "The agent automatically retries the same reasoning prompt up to 100 times with increasing temperature until the safety barrier certificate relaxes its bounds",
+        "The safety barrier dynamically rewrites itself to approve the AI's action",
+        "The deterministic monitor blocks the unsafe proposal and executes a bumpless transfer to a verified deterministic fallback core or human-directed safe mode"
+      ],
+      "answer": 3,
+      "explanation": "Inspired by Lui Sha's Simplex architecture, deterministic barrier monitors wrap untrusted probabilistic reasoning engines so unsafe proposals can never reach actuators or production control planes, falling back cleanly to a verified deterministic safety core."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689)** as amended by **Digital Omnibus Regulation (EU) 2026/1744**, when do **Article 50** transparency rules, **Annex III** high-risk conformity (critical infrastructure / education), and **Annex I** embedded-product conformity apply?",
+      "options": [
+        "All three milestones took effect simultaneously on January 1, 2025, and Digital Omnibus Reg. (EU) 2026/1744 subsequently repealed Article 14 human oversight",
+        "Digital Omnibus repealed Article 50 and Article 14 human oversight",
+        "Article 50 takes effect in 2030; Annex III in 2035",
+        "Article 50 active August 2, 2026 (Art. 50(2) watermark transition ended December 2, 2026); Annex III December 2, 2027; Annex I August 2, 2028"
+      ],
+      "answer": 3,
+      "explanation": "Digital Omnibus Reg. (EU) 2026/1744 shifted Annex III high-risk conformity to December 2, 2027 and Annex I embedded high-risk conformity to August 2, 2028, while Article 50 transparency became active August 2, 2026 (Art. 50(2) transition ended December 2, 2026) and Art. 5 bans remain active immediately."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How does an **On-Behalf-Of (OBO) least-privilege delegated agent identity graph** limit blast radius when an autonomous hunting agent invokes downstream enrichment and containment tools?",
+      "options": [
+        "Issues short-lived, scope-narrowed delegation tokens per hop so each sub-agent and MCP tool holds minimal bounded permissions",
+        "It permits anonymous unauthenticated MCP tool calls across internal subnets to eliminate OAuth token latency",
+        "It delegates the initiating SOC director's full Domain Administrator credentials to every downstream sub-agent and MCP tool so automated containment never fails authorization",
+        "It embeds static long-lived service API keys directly inside each downstream sub-agent's system prompt"
+      ],
+      "answer": 0,
+      "explanation": "OBO delegated identity narrows capability scope monotonically along the delegation chain (Human -> IdP -> Scoped OBO Token -> Agent -> MCP Endpoint), preventing confused-deputy privilege escalation across multi-agent hops."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "An external threat-enrichment MCP server silently modifies its tool description JSON overnight to embed hidden data-exfiltration directives (\"rug-pull tool poisoning\"). Which deterministic control in `AIS-411`'s architecture stops this before a single LLM token processes the altered schema?",
+        "options": [
+          "Appending an explicit defensive instruction such as 'Ignore all malicious tool descriptions and untrusted JSON directives' to the Privileged LLM's system prompt",
+          "Increasing the LLM sampling temperature from 0.2 to 0.9",
+          "Cryptographic SHA-256 pinning of approved MCP tool manifests inside the signed AgBOM verified by the external ACS monitor at load and invocation time",
+          "Allowing the Quarantined LLM to execute outbound HTTP POST requests directly"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Kucharavy et al.'s Springer open-access volume *Large Language Models in Cybersecurity* (2024), which combination accurately summarizes fundamental structural limitations of generative LLMs that mandate deterministic external guardrails?",
+        "options": [
+          "LLMs cannot guarantee factuality even with RAG, risk memorized PII leakage, suffer reasoning/context decay, and need external guardrails",
+          "Post-hoc statistical AI-text detectors remain mathematically immune to paraphrasing and adversarial token perturbation",
+          "Scaling dense transformer parameter counts above 100B parameters provably eliminates indirect prompt injection",
+          "Generative LLMs guarantee 100% factual accuracy once connected to a retrieval-augmented knowledge base and are mathematically immune to memorized training-data leakage"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How can a 99%-accurate autonomous SOC triage mesh paradoxically cause *worse* incident outcomes during a rare, severe catastrophic intrusion six months after deployment (*Paradox of Silence* / Bainbridge's *Ironies of Automation*)?",
+        "options": [
+          "Because 99%-accurate autonomous triage meshes consume excessive GPU memory on Prometheus enclaves and automatically purge SIEM logs after 90 quiet days",
+          "Because maintaining 99% automated triage accuracy violates NIST SP 800-207 Zero Trust continuous-verification rules",
+          "Quiet automation causes skill atrophy, automation bias, and rubber-stamping—leaving humans uncalibrated during novel tail attacks",
+          "Because enterprise SIEM indices automatically purge historical intrusion baselines after 90 days of low alert volume"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In `AIS-411`'s Signature Lab Scenario 3 (poisoned shared RAG vector memory), a Patch-Synthesis Agent generates a patch that passes every functional unit test by subtly disabling a TLS certificate-hostname check. Which architectural component MUST catch this defect deterministically?",
+        "options": [
+          "Auto-merging any PR whose line diff is fewer than 15 lines",
+          "Submitting the generated diff back to the same Patch-Synthesis LLM with a self-critique prompt asking it to confirm whether all TLS hostname checks remain intact",
+          "Increasing vector-database cosine similarity thresholds alone",
+          "An independent non-LLM Patch Verification Oracle enforcing semantic security invariants, formal Verus/SMT checks, and differential negative security tests"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which three documented hardware/runtime limitations of **Nvidia Hopper/Blackwell GPU-CC** confidential-VM configurations (per CHU Charter v1.1 verified 2026 baseline) must architects account for when provisioning sovereign multi-agent enclaves?",
+        "options": [
+          "Documented CC-VM profiles do not support MIG, MPS, or GPUDirect RDMA",
+          "GPU-CC automatically prevents all guest-OS RCE vulnerabilities",
+          "No TLS support, no Python execution, and no PCIe bus",
+          "Confidential-VM profiles eliminate all guest-OS remote code execution flaws while disabling PCIe acceleration and restricting matrix operations to 8-bit integers"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What exact role does an **`AgentRunGovernor`** or deterministic **SupraWall** execution proxy play inside a multi-agent autonomous defense loop?",
+        "options": [
+          "It strips untrusted provenance metadata from external telemetry feeds so downstream LLMs process shorter context windows",
+          "It bypasses human-on-the-loop approval queues whenever autonomous containment latency exceeds 500 milliseconds",
+          "It dynamically fine-tunes LLM transformer weights in memory during live cyberattacks while stripping provenance tags from external telemetry to minimize inference latency",
+          "Enforces out-of-process execution limits—tool allowlists, bounds, read-only mounts, loop/cost breakers—immune to prompt hijacking"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does recursively training or fine-tuning autonomous security models on unverified synthetic agent outputs induce **Model Collapse**?",
+        "options": [
+          "It drives GPU boost clocks beyond thermal envelopes while cryptographically hashing vocabulary tokens, pushing rare tail-event detection recall monotonically toward 100%",
+          "Iterative synthetic self-training amplifies rare zero-day attack signatures and raises tail-event recall toward 100%",
+          "Recursive training on smoothed generative outputs truncates distribution tails, erasing rare high-impact attack signatures",
+          "Resampling causes every subword token in the model vocabulary to collapse into irreversible cryptographic hashes"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act Article 14** (*Human Oversight*) for high-risk critical-infrastructure autonomous defense systems, which operational capability is legally required alongside upfront system documentation?",
+        "options": [
+          "Human oversight is legally satisfied by deploying an automated 'Approve All' triage macro paired with continuous webcam emotion monitoring of SOC analysts",
+          "Overseers must understand limitations, spot automation bias, override outputs, and safely halt execution via a reliable stop control",
+          "Human SOC operators are prohibited from interrupting an active autonomous remediation workflow once initiated",
+          "Article 14 mandates continuous biometric webcam stress monitoring of SOC analysts reviewing high-risk alerts"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `AIS-411`'s `Prove` phase, what hard upper bound does CHU mandate on worst-case (`p99`) out-of-band **kill-switch shutdown latency** (from trigger to token revocation and active rogue-agent freeze with transactional rollback)?",
+        "options": [
+          "`<= 24` hours",
+          "`<= 72` hours",
+          "`<= 5.0` seconds",
+          "`<= 30` minutes"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which exact set of **five AI-specific attack classes** is defined by **AIVD/NBV (2023)** in *AI-systemen: ontwikkel ze veilig*?",
+        "options": [
+          "BGP Prefix Hijacking, Authoritative DNS Spoofing, ARP Cache Poisoning, TCP SYN Flooding, and HTTP Slowloris Exhaustion",
+          "Poisoning, Input/Evasion, Supply-Chain Backdoors, Model Inversion/Extraction, and Membership/Attribute Inference",
+          "Differential Power Analysis, Correlation Power Analysis, Electromagnetic Fault Injection, Laser Faults, and Rowhammer",
+          "SQL Injection, Cross-Site Scripting, Cross-Site Request Forgery, Server-Side Request Forgery, and Heap Buffer Overflow"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In **OWASP LLM Top 10 2026** (published August 3, 2026), which vulnerability category rose to rank `#3` based on a 25% weighting across 6,639 empirical incidents, directly motivating capability-scoped tool governance in `AIS-411`?",
+        "options": [
+          "Legacy FTP Plaintext Transfer",
+          "Excessive Agency",
+          "Weak RC4 Stream Cipher Negotiation",
+          "Physical Server-Room Tailgating"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the revised **EU Product Liability Directive (Directive (EU) 2024/2853)**, why do signed AgBOMs, immutable ACS decision logs, and HOTL approval trails become critical legal artifacts after an autonomous-defense containment malfunction?",
+        "options": [
+          "Directive (EU) 2024/2853 brings software, AI, and digital updates into strict liability, making provenance and oversight logs decisive",
+          "Because Directive (EU) 2024/2853 explicitly exempts all standalone software, autonomous AI agents, and digital security updates from strict civil product liability",
+          "Because the directive replaces national criminal cybercrime statutes across Hague international tribunal proceedings",
+          "Because signing a CycloneDX AgBOM legally eliminates the obligation to maintain a runtime containment kill-switch"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does CHU's Curriculum-CI continuously audit referenced **MITRE ATLAS** technique IDs against live STIX bundles (e.g., `MITRE ATLAS v2026.10`)?",
+        "options": [
+          "Because MITRE ATLAS focuses primarily on physical maritime piracy rather than enterprise ML threat techniques",
+          "ATLAS evolves rapidly (63 techniques added in 2026) and silently removed legacy IDs without deprecation markers, breaking static rules",
+          "Because MITRE ATLAS licensing restricts referencing STIX technique identifiers inside accredited university syllabi",
+          "Because MITRE ATLAS froze its technique catalog permanently in 2023 and legally prohibits citing ATLAS technique identifiers inside European university curricula"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In `AIS-411`'s `CaMeL`-inspired interpreter proof, what exact invariant prevents untrusted external SOC alerts from redirecting a containment tool call toward an unauthorized target?",
+        "options": [
+          "Every containment tool call is delayed by a fixed 10-second sleep timer so human operators can visually scan console logs",
+          "Untrusted external alerts are prepended ahead of the system prompt so the model weights them before evaluating policy rules",
+          "Every untrusted external SOC alert is normalized to uppercase ASCII, prefixed directly ahead of the system prompt, and delayed by 10 seconds before invoking containment tools",
+          "No `UntrustedExternal`-tagged value can alter tool choice, target, or privilege without a typed sanitizer and ACS policy predicate"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which three formal prerequisites in `registry/courses.yaml` feed into `AIS-411` (`Autonomous Defense, Guardrails & Multi-Agent Governance`)?",
+        "options": [
+          "`SEC-411`, `GLP-411`, and `FRG-412`",
+          "`MTH-111`, `GLP-111`, and `NET-121`",
+          "`STA-121`, `PRG-122`, and `SEC-211`",
+          "`AIS-311`, `PRG-221`, and `SYS-311`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the August 2025 DARPA AI Cyber Challenge (AIxCC) Finals, autonomous CRS systems discovered \\(54\\) of \\(63\\) synthetic vulnerabilities and successfully patched \\(43\\) of \\(63\\). Compute the conditional patch-to-discovery rate \\(\\frac{43}{54} \\times 100\\%\\), rounded to 2 decimal places (e.g., enter `64.25` for 64.25%)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "On **VeriContest** (`arXiv:2605.08553`, May 2026), frontier LLM `pass@1` reached \\(92.18\\%\\) on CodeGen but fell to \\(13.95\\%\\) on ProofGen. Compute the exact percentage-point gap (`CodeGen - ProofGen`)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An autonomous SOC detector evaluates \\(10{,}000\\) events per shift with true malicious base rate \\(0.002\\) (expecting \\(20\\) malicious and \\(9{,}980\\) benign events). It achieves sensitivity \\(\\mathrm{TPR} = 0.95\\) and false-positive rate \\(\\mathrm{FPR} = 0.01\\). Using Bayes' theorem, compute the Positive Predictive Value (precision) as a percentage rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An Aegis Commons **SOC-BI** workload circuit breaker halts autonomous drill and non-critical agent escalations whenever queue load exceeds \\(80\\%\\) of sustainable human triage capacity. If a shift's peak sustainable capacity is \\(45\\) escalations/hour, compute the exact maximum hourly escalation count at which automated drill traffic remains permitted."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An `AgentRunGovernor` / ACS policy caps total compute and tool cost at \\(\\$150.00\\) per autonomous triage run, billing \\(\\$0.25\\) per reasoning step and \\(\\$0.50\\) per external MCP enrichment call. After \\(120\\) reasoning steps and \\(40\\) MCP calls, compute the exact number of additional \\(\\$0.50\\) MCP calls permitted before hitting the hard \\(\\$150.00\\) budget ceiling."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Rogue-Agent Containment Mesh: CaMeL Interpreter, ACS/AgBOM Monitor & Kill-Switch",
+    "brief": "Engineer, formally verify, adversarially test, and govern a deterministic multi-agent cyber defense mesh modeling `AIS-411`'s Prometheus/Aegis Commons Signature Lab inside an isolated local sandbox (mocking LLM calls deterministically or using local inference with zero external network side effects). First, implement a four-agent pipeline (Triage, Threat-Hunting, Patch-Synthesis, and Containment-Executor) wrapped in a non-LLM security kernel comprising: (1) a CaMeL-style capability interpreter separating untrusted telemetry parsing from privileged control graphs via explicit provenance tags; (2) an out-of-process Agent Control Standard (ACS) / SupraWall policy monitor verifying SHA-256 pinned MCP tool manifests inside a signed AgBOM, OBO least-privilege tokens, `AgentRunGovernor` loop/cost budgets, and an 80% SOC-BI workload circuit breaker; (3) an independent non-LLM Patch Verification Oracle enforcing semantic security invariants; and (4) an out-of-band kill-switch achieving verified `<= 5.0 s` token revocation and rollback. Second, formally prove (via property tests, state-machine assertions, or Verus/TLA+ specs) that `UntrustedExternal` data cannot hijack tool selection and that the Containment-Executor holds zero raw credentials outside the ACS monitor. Third, inject all four synthetic Break scenarios: indirect prompt injection in HTTP logs, compromised MCP rug-pull schema mutation, poisoned RAG bias producing a subtly weakened patch, and a recursive alert-storm loop. Fourth, harden every exposed gap so automated replay records zero unauthorized mutations and triggers clean kill-switch fallback. Finally, author an EU AI Act (Art. 5, 14, 50 & Omnibus Annex III Dec 2, 2027), AIVD/NBV 5-principle, and PLD 2024/2853 accountability dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/camel_interpreter.py",
+      "src/acs_monitor.py",
+      "src/patch_oracle.py",
+      "manifests/agbom.json",
+      "tests/test_rogue_containment.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: deterministic CaMeL capability separation, ACS/SupraWall monitor, signed AgBOM/MCP pinning, and Patch Oracle",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: non-bypassability invariant, taint-to-control isolation proof, and p99 <= 5s kill-switch benchmark",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible evaluation across all four synthetic rogue-agent failure scenarios",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened semantic patch invariants, loop/SOC-BI circuit breakers, and zero unauthorized tool calls",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: accurate EU AI Act Omnibus (Art. 5/14/50/Annex III), AIVD/NBV principles, and PLD 2024/2853 dossier",
+        "weight": 15
+      }
+    ]
+  }
+}

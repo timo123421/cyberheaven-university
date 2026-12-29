@@ -1,0 +1,383 @@
+{
+  "code": "GATE-III",
+  "title": "Qualifying Gate III: 48-Hour Full-Stack Tartarus Crisis Crucible",
+  "program": "gate",
+  "semester": 6,
+  "discipline": "GATE",
+  "track": null,
+  "ects": 0,
+  "us_ch": 0.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/gates/gate-3/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why does Gate III enforce a protected sleep rule of at least seven offline hours in every 24-hour block for each crisis pod member?",
+      "options": [
+        "Because fatigue degrades judgment and detection quality, so humane rotating shifts with audited handovers produce more reliable crisis decisions than sleepless heroics",
+        "Because the range is closed at night",
+        "To keep the exam shorter than 48 hours of active work, since the rule reduces the examined time and lets graders finish the viva before the written dossiers are submitted by the pods",
+        "Because sleeping is part of the viva"
+      ],
+      "answer": 0,
+      "explanation": "Cognitive vigilance research and humane SOC practice show that sleep deprivation raises error rates; the rule makes rotation and written handover part of the engineering discipline."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In the Gate III crisis, a SOC rule must be deployed during high background noise. What evidence is required to support the claim that its false positive rate is acceptably low?",
+      "options": [
+        "A count of rule lines and the number of Sigma fields it uses, together with a statement that the rule looked precise in a spot check by the team lead, which is sufficient evidence of the false positive rate",
+        "A statistical upper confidence bound on the false positive rate derived from the observed benign sample size, such as an exact binomial Clopper-Pearson bound",
+        "A statement that the rule looks precise",
+        "A screenshot of the dashboard"
+      ],
+      "answer": 1,
+      "explanation": "Zero observed false positives in N trials does not prove a zero rate; an exact binomial upper bound quantifies what the data actually supports."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which statement correctly describes the SLSA v1.2 attestation expected for the Gate III patch?",
+      "options": [
+        "Build track L0 to L3 and Source track L1 to L4, with Source L4 meaning two-party review, plus verification summary and Sigstore signing",
+        "An unsigned tarball",
+        "Build track L0 to L4 with no Source track, an unsigned container image, and a README that states that two-party review happened in a chat message during the crisis",
+        "Build L0 to L4 with no Source track"
+      ],
+      "answer": 0,
+      "explanation": "SLSA v1.2 has no Build L4; two-party review is the Source track L4 control."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "A DORA-regulated entity becomes aware of an incident and classifies it as major later. What is the rule for the initial notification under Delegated Regulation (EU) 2025/301 Article 4(1)(a)?",
+      "options": [
+        "72 hours after classification",
+        "Within 72 hours from classification as major, with the 24-hour limb applying only to incidents that affect more than one member state",
+        "Only after the final report",
+        "Within 4 hours from classification as major and no later than 24 hours from becoming aware"
+      ],
+      "answer": 3,
+      "explanation": "Two limbs apply and the earlier deadline governs."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act Article 14, effective 11 September 2026, which pair of early deadlines applies for an actively exploited vulnerability?",
+      "options": [
+        "7 days and 30 days",
+        "4 hours and 8 hours",
+        "A 24-hour early warning and a 72-hour notification",
+        "A 4-hour early warning and a 24-hour notification, mirroring the DORA two-limb rule"
+      ],
+      "answer": 2,
+      "explanation": "The early warning is due within 24 hours and the vulnerability notification within 72 hours of becoming aware, with a later final report."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "During the OT portion of the crisis, a team considers rebooting a controller through an IT playbook. What is the correct principle?",
+      "options": [
+        "Reboot the controller through its standard IT playbook immediately to clear the suspect configuration, because availability of the monitoring plane outweighs the risk of an uncontrolled process transition",
+        "Reboot immediately",
+        "Never apply IT reboot habits to an active physical control loop; use passive monitoring, physical safeties, and operator coordination to avoid unsafe states",
+        "Ignore the physical process"
+      ],
+      "answer": 2,
+      "explanation": "Availability and safety of the physical process govern OT response; unsafe actions can cause physical harm."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A valid C2PA manifest appears on an image injected into the crisis as evidence. How should the team treat it?",
+      "options": [
+        "As irrelevant",
+        "As evidence of signed provenance only, which still needs corroboration because provenance is not truth",
+        "As proof that the event occurred, because Content Credentials only appear in unedited images and the valid signature shows that the scene was captured as shown",
+        "As proof that the event happened"
+      ],
+      "answer": 1,
+      "explanation": "Valid signatures show integrity and signer claims, not that the depicted scene is real."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which practice best contains a hijacked AI agent during the crisis?",
+      "options": [
+        "Leaving it running",
+        "Granting more permissions",
+        "Revoking its scoped credentials, freezing tool manifests pinned in the AgBOM, enforcing deterministic policy outside the model, and reviewing audit logs",
+        "Asking it to police itself"
+      ],
+      "answer": 2,
+      "explanation": "Containment relies on deterministic controls and evidence, not on the agent self-reporting."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does Gate III treat the individual viva relative to pod work?",
+      "options": [
+        "The viva is a group chat",
+        "The 25-minute Tier 0 individual viva carries 35 percent and acts as an independent floor, so each student must defend their own commits, derivations, and AI verification logs",
+        "The viva is optional",
+        "Pod work alone decides the result"
+      ],
+      "answer": 1,
+      "explanation": "Individual accountability is enforced even though the crisis runs in pods."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is the benefit of keeping a time-stamped decision log during the 48 hours?",
+      "options": [
+        "It is required for sleep",
+        "It replaces evidence",
+        "It increases the page count",
+        "It supports reconstruction of decisions, deadline compliance, and the post-crisis defense, and demonstrates chain of custody for evidence"
+      ],
+      "answer": 3,
+      "explanation": "Records make deadlines and reasoning auditable, which is also what regulators and courts expect."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "At hour 6 of Gate III a detection rule has fired zero false alarms on 6,000 benign segments. A teammate states that the false positive rate is zero. What is the correct statement?",
+        "options": [
+          "The sample is invalid",
+          "The rule is disabled",
+          "Zero observed events supports only an upper bound on the rate, which can be computed from the sample size; the rate is not shown to be zero",
+          "The claim is proven, because six thousand clean segments is a large sample and zero false positives therefore establishes that the true false positive rate equals zero at the usual confidence"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "The crisis includes a poisoned dependency entering the cloud control plane. Which release path satisfies the Gate III attested patch requirement?",
+        "options": [
+          "A regression-tested patch built hermetically at Build L3, reviewed by two parties for Source L4, signed with Sigstore, and verified by admission policy with a VSA",
+          "Pushing a fix directly to production",
+          "Pushing a fix directly to the production branch after the pod lead approves it in the chat, with the hermetic build and signing deferred until after the crisis because speed matters most",
+          "Emailing a tarball"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A pod finds that a confidential VM attestation quote is valid, yet a guest application leaks data through an inference boundary bug. What does this illustrate?",
+        "options": [
+          "Attestation proves launch state of code and hardware but does not prove the guest software is bug-free, so boundary hardening is still required",
+          "Attestation is meaningless",
+          "The cloud provider's hardware is faulty, because a valid quote means the guest software is bug-free and a leak can only originate from a host-side memory encryption failure",
+          "Memory encryption failed"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "During the crisis an agent with email permission starts forwarding documents after reading an injected message. Which immediate control is the best?",
+        "options": [
+          "Reboot the mail server only",
+          "Ask the agent to stop and wait for its confirmation message, then review its audit log once the crisis ends, since revoking credentials mid-incident would destroy volatile evidence",
+          "Revoke the agent credentials, enforce a deterministic outbound policy, preserve logs, and review the pinned tool manifests for changes",
+          "Wait to see what happens"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A forensic artifact is collected from a pod whose clock is skewed. Which handling preserves admissibility?",
+        "options": [
+          "Ignore the offset and sort all artifacts by their reported times, because adding a correction would alter evidence and thereby break the chain of custody",
+          "Delete the artifact",
+          "Overwrite the original timestamp",
+          "Retain the raw value, record the measured offset and method, and show both raw and normalized times"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which filing sequence is correct for a CRA Article 14 vulnerability event in the crisis (after 11 September 2026)?",
+        "options": [
+          "A single filing after the incident is resolved, covering the vulnerability, the patch and the affected users, submitted within 30 days to the national CSIRT",
+          "One filing after resolution",
+          "A 24-hour early warning, a 72-hour notification, and a final report after the corrective measure",
+          "A filing every hour"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why must Gate III submissions identify which parts were produced with AI assistance (Tier 1 range work)?",
+        "options": [
+          "To reduce the final score of students who used AI assistance, because Tier 1 range work is graded on a lower scale than unaided Tier 0 work",
+          "To forbid all AI use",
+          "To reduce scoring",
+          "So the individual Tier 0 viva can verify that the student understands and can defend every AI-assisted artifact"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "An executive on a call is a convincing synthetic voice demanding the team bypass a change control. Which response reflects Gate III training?",
+        "options": [
+          "Hang up and ignore",
+          "Authenticate through an out-of-band pre-registered channel and require dual approval before any high-impact action",
+          "Post it publicly with a statement that the call is synthetic, to deter further impersonation attempts, and continue the change request once the platform removes the recording",
+          "Comply immediately"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "The NIS2 Dutch Cyberbeveiligingswet applies from 15 August 2026. Which reporting concept belongs in the Gate III filing series?",
+        "options": [
+          "No reporting is needed under NIS2 for synthetic exercises, and the Cbw only requires an annual risk register, so the filing series would contain only DORA and CRA notices",
+          "Only a final report",
+          "A yearly report",
+          "An early warning within 24 hours of awareness, followed by a notification and final report as required"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In the OT micro-substation segment, a team sees a protection setting change over the network. What should they prioritize?",
+        "options": [
+          "Verifying the physical over-limit trip remains independent, using passive evidence and coordination with the operator, and restoring a known-good configuration safely",
+          "Disabling monitoring",
+          "Turning off the grid model",
+          "Rebooting the relay through the engineering workstation to clear the modified setting, then restoring the configuration from backup once the process has returned to steady state without waiting for operator coordination"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What distinguishes a defensible attribution statement from a speculative one in the crisis report?",
+        "options": [
+          "A single indicator",
+          "Multiple independent lines of evidence, explicit confidence, and alternative hypotheses considered through ACH",
+          "A famous actor name",
+          "A confident tone"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A dual-use question arises: the crisis tooling would be handed to a partner abroad. What is the correct step?",
+        "options": [
+          "Delete the tooling",
+          "Classify against the current Annex I, screen the destination and end-user, and consult the ICP decision procedure before transfer",
+          "Ignore the question until after the crisis, since tooling that stays inside the pod needs no classification when it is handed to a partner under an informal agreement",
+          "Ship it once the partner signs a non-disclosure agreement, since a signed confidentiality agreement substitutes for classification and end-use screening"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why is the passing floor applied per component as well as overall?",
+        "options": [
+          "To prevent a strong score in one component from masking inability in a core competency",
+          "To increase difficulty arbitrarily",
+          "Because averages are illegal",
+          "To shorten the exam"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A handover between shifts lacks a written state summary. What is the likely consequence?",
+        "options": [
+          "No consequence",
+          "Better sleep",
+          "Lost context, repeated work, and missed deadlines, which is why audited handover briefs are part of the protocol",
+          "Faster response"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which statement about Gate III safety boundaries is correct?",
+        "options": [
+          "Rules are optional",
+          "All offensive emulation is confined to the isolated synthetic range under rules of engagement, and the exercise focuses on defense, evidence, and lawful reporting",
+          "Real targets may be probed",
+          "Internet scanning is encouraged"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "The annual viva programme needs \\(2 \\times 1{,}200 + 1{,}800 = 4{,}200\\) examiner-hours, shared equally by a pool of \\(67\\) examiners. Compute the annual load per examiner in hours, rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Gate III lasts \\(48\\) hours and enforces at least \\(7\\) offline sleep hours in each \\(24\\)-hour block for a student. Compute the maximum on-duty hours for that student across the full \\(48\\) hours (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A new rule produces \\(0\\) false positives on \\(N = 6{,}000\\) independent benign segments. The exact one-sided \\(95\\%\\) Clopper-Pearson upper bound on the false positive probability is \\(1 - 0.05^{1/N}\\). Express that bound per \\(10{,}000\\) segments, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "The Gate III score weights are \\(0.25\\) (forensic root-cause dossier and attested patch), \\(0.20\\) (detection rule and false positive bound), \\(0.20\\) (statutory filing series), and \\(0.35\\) (individual viva). A student scores \\(80\\), \\(76\\), \\(85\\), and \\(72\\) respectively. Compute the weighted score, rounded to 1 decimal place."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A W3C-style Bitstring Status List used for credential revocation has \\(131{,}072\\) bits. Compute its uncompressed size in bytes (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Qualifying Gate III: 48-Hour Full-Stack Crisis Dossier in Tartarus, Aegis Commons, and Moot Court",
+    "brief": "Within the isolated synthetic Tartarus range, the Aegis Commons SOC, and the Moot Court war room, your four-person pod defends a fictional regional energy and payment operator against a staged multi-domain crisis combining a poisoned dependency in the cloud control plane, hijacked agent tool use, a confidential-computing boundary flaw, and a micro-substation process disturbance with a deceptive media inject. Every action is defensive, conceptual, and confined to the synthetic range under written rules of engagement. In Build, deliver the forensic root-cause dossier with chain of custody and a regression-tested patch shipped through the Foundry pipeline with SLSA v1.2 Build L3 and Source L4 two-party review evidence and a Sigstore-signed verification summary, plus a CI-tested detection rule. In Prove, derive a statistical false positive upper bound for the rule and show the weighted evidence and reproducibility of the patch. In Break, document every failure encountered, including naive triage mistakes, skewed clocks, and the valid-provenance deception. In Defend, show containment of the hijacked agent, safe OT handling, and the post-incident hardening. In Litigate, submit the statutory filing series: DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a) two-limb notices, NIS2 and Dutch Cbw early warning, and EU CRA Article 14 24-hour and 72-hour notices, then defend them in Moot Court. Maintain the humane seven-hour sleep rule with audited handovers and prepare to defend your own work in the individual 25-minute viva.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "dossier/forensic_root_cause.md",
+      "attestation/slsa_v1_2_patch_evidence.json",
+      "detection/rule_and_fp_bound.md",
+      "filings/statutory_notice_series.md",
+      "logs/shift_handovers_and_sleep_audit.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Forensic root-cause dossier and SLSA v1.2 attested patch",
+        "weight": 25
+      },
+      {
+        "criterion": "Detection rule with statistical false positive bound proof",
+        "weight": 20
+      },
+      {
+        "criterion": "Statutory incident filing series (DORA, NIS2/Cbw, CRA)",
+        "weight": 20
+      },
+      {
+        "criterion": "Individual viva readiness and AI verification audit trail",
+        "weight": 20
+      },
+      {
+        "criterion": "Humane sleep-cycle protocol, shift handovers, and crisis leadership",
+        "weight": 15
+      }
+    ]
+  }
+}

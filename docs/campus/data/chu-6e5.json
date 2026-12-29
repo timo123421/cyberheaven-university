@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6E5",
+  "title": "SLSA v1.2 Ecosystem Hardening",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the canonical **SLSA v1.2** specification (`slsa.dev`), what is the exact structural relationship between the **Build Track** and the **Source Track**?",
+      "options": [
+        "SLSA v1.2 abolished all Source Track levels and defines only Build L1-L4",
+        "Build Track L0-L3 (no Build L4) pairs with Source Track L1-L4, where Source L4 is SCS-enforced two-party review",
+        "SLSA v1.2 merged two-party code review into Build L1 and removed cryptographic provenance from the specification entirely",
+        "SLSA v1.2 defines Build L0-L5 and omits Source Verification Summary Attestations, leaving source governance to local policy"
+      ],
+      "answer": 1,
+      "explanation": "Verified directly against `slsa.dev`, SLSA v1.2 caps the Build Track at `Build L3` (no Build L4) and separates source governance into the orthogonal Source Track `L1–L4`, explicitly retaining `Source L4 = Two-party review` enforced technically by the SCS."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In the 2024 `xz-utils` compromise, the hidden build-time backdoor script resided inside distributed release tarballs generated outside reviewed Git commits. Which combination of Foundry controls structurally closes this tarball-divergence gap?",
+      "options": [
+        "Increase the length of maintainer SSH passphrases",
+        "Disable cryptographic signing on release artifacts so reviewers can inspect tarballs faster and detect injected scripts directly",
+        "Run CI builds directly on a maintainer's personal laptop",
+        "Pair Source L4 review with hermetic Build L3 builds from pinned commits, so uploaded tarballs cannot diverge"
+      ],
+      "answer": 3,
+      "explanation": "When releases are built exclusively inside isolated `Build L3` hermetic runners directly from `Source L4`-reviewed Git commits (binding build provenance cryptographically to the exact source commit SHA and Source VSA), out-of-band tampered tarballs are rejected at verification time."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Sigstore keyless signing, a `Fulcio` short-lived X.509 code-signing certificate expires after roughly `10` minutes. How can an offline verifier cryptographically verify a binary signed two years ago without trusting the signer's local system clock?",
+      "options": [
+        "Check the Rekor inclusion proof and timestamp from the certificate validity window, anchored to a TUF root",
+        "Contact the original developer's OIDC identity provider two years later and ask it to re-issue the expired signing certificate",
+        "Disable certificate expiration checks globally in OpenSSL",
+        "Rely on X.509 certificates renewing themselves inside ELF headers"
+      ],
+      "answer": 0,
+      "explanation": "Sigstore's `Rekor` transparency log provides a verifiable, tamper-evident inclusion proof and integrated timestamp showing the artifact signature was logged while the short-lived `Fulcio` certificate was valid, enabling offline verification years later via TUF-pinned root keys."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In **The Update Framework (TUF)**, suppose an attacker compromises a package repository's online `Timestamp` and `Snapshot` signing keys, while the offline threshold `Root` keys remain secure. How does TUF enable safe recovery without breaking client trust?",
+      "options": [
+        "Offline Root key holders sign a new Root version rotating out the compromised keys, and clients reject the old ones",
+        "Clients permanently disable signature checks for 30 days, which gives the repository time to rebuild its online key infrastructure",
+        "The repository changes its domain name and tells every user to reinstall the operating system, since no key rotation is possible",
+        "Recovery is impossible because Timestamp keys can also sign new Root keys"
+      ],
+      "answer": 0,
+      "explanation": "TUF enforces strict separation of duties (`Root`, `Targets`, `Snapshot`, `Timestamp`) with offline threshold signing for `Root`. Compromised online keys cannot sign arbitrary target packages and are cleanly revoked via a signed `Root` rotation."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Even if a release factory achieves full **SLSA v1.2 `Build L3` + `Source L4`**, why does that alone NOT fully defeat Ken Thompson's \"Trusting Trust\" backdoored-compiler threat, and what complementary techniques address it?",
+      "options": [
+        "SLSA v1.2 forbids compiling Rust or C code, so a compromised compiler cannot occur in a conforming pipeline",
+        "Ken Thompson's attack applies only to JavaScript browsers, so an isolated build platform removes the threat for native code",
+        "Provenance shows how an artifact was built, not that the compiler is clean; reproducible builds and DDC expose subversion",
+        "Build L3 allows arbitrary network downloads during compilation, which is how a trojaned compiler enters an otherwise isolated build"
+      ],
+      "answer": 2,
+      "explanation": "SLSA provenance certifies *how* and from *what inputs* an artifact was built. Defeating a subverted compiler binary requires bootstrapping from minimal inspectable seeds and cross-checking bit-for-bit identical outputs across independent compiler implementations (Diverse Double-Compiling)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why does an OIDC cloud-signing trust policy granting release-signing privileges to wildcard subject `repo:org/app:*` break **SLSA v1.2 `Build L3`** isolation?",
+      "options": [
+        "The wildcard lets unreviewed branches mint release-signing identities, breaking branch-scoped isolation",
+        "OIDC tokens cannot include repository names, so the wildcard silently expands to every repository on the platform",
+        "Wildcards cause SHA-256 collisions in Rekor, so two different workflows can end up with the same transparency log entry",
+        "Nix refuses to evaluate derivations when OIDC is enabled, so builders fall back to long-lived static credentials"
+      ],
+      "answer": 0,
+      "explanation": "Least-privilege OIDC federation must bind signing credentials strictly to exact protected refs (`ref:refs/heads/main` or signed release tags) and exact pinned reusable workflow digests—never wildcards allowing arbitrary branch runs to sign production releases."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Connecting Cappelli, Moore, and Trzeciak's empirical insider-sabotage findings (*The CERT Guide to Insider Threats*, Ch. 2 *The Trust Trap*) to **SLSA v1.2 `Source L4`**, why must two-party code review be enforced **technically by the Source Control System** rather than only as a written team policy?",
+      "options": [
+        "Written policies are illegal under EU law, so only technical controls can satisfy supplier obligations under the CRA",
+        "A trusted maintainer can bypass written policy; SCS enforcement emitting Source VSAs blocks self-approval structurally",
+        "Technical enforcement makes Git commits smaller on disk, which speeds up review and therefore improves insider detection",
+        "Technical SCS rules eliminate the need for unit testing, because two reviewers already guarantee functional correctness"
+      ],
+      "answer": 1,
+      "explanation": "Empirical CERT insider-sabotage cases repeatedly show trusted individuals exploiting unconstrained solo access. SLSA v1.2 `Source L4` requires the SCS itself to enforce independent second-person review (`reviewer != author`) on protected branches before merge."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "An enterprise ingests a CycloneDX SBOM listing `400` transitive dependencies and faces `35` CVE alerts, `32` of which reside in unreachable test suites or disabled compile-time feature flags. How does **OpenVEX** solve this operational overload cleanly?",
+      "options": [
+        "Delete the 32 dependencies from the CycloneDX SBOM so they disappear from scans",
+        "Lower the CVSS score of every vulnerability to 0.0, so that scanners stop reporting items that are not reachable",
+        "Disable vulnerability scanning on production clusters",
+        "Signed not_affected OpenVEX assertions with justification sit alongside, and never replace, the truthful SBOM"
+      ],
+      "answer": 3,
+      "explanation": "SBOMs accurately declare *what is present*, while VEX (Vulnerability Exploitability eXchange) communicates *whether a specific CVE is actually exploitable* in that product build, cutting alert fatigue without falsifying component inventory."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does a **dependency-confusion** attack compromise an unhardened software build, and what Foundry controls eliminate it structurally?",
+      "options": [
+        "An attacker compromises the registry's TLS certificate and serves modified artifacts; certificate pinning eliminates it",
+        "Pin content hashes, reserve private namespaces, block public fallback, and build in hermetic sandboxes",
+        "An attacker publishes a typo-squatted package name; lockfile review alone eliminates the risk",
+        "An attacker modifies a build script in a pull request; mandatory code review eliminates it"
+      ],
+      "answer": 1,
+      "explanation": "Package managers configured to merge public and private indexes by highest version can pull attacker-controlled public packages. Hermetic, networkless builds fetching strictly content-addressed pinned digests from controlled mirrors close this vector completely."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why must every third-party GitHub Action or reusable CI workflow inside a SLSA v1.2 `Build L3` pipeline be pinned to a full **40-character commit SHA** rather than a mutable semantic tag like `@v2`?",
+      "options": [
+        "GitHub refuses to run workflows whose reference is shorter than 40 characters, so tags fail at queue time",
+        "Semantic tags disable Rekor transparency logging, so provenance for actions pinned by tag cannot be recorded",
+        "A mutable tag can be re-pointed after compromise; a commit SHA pins an immutable tree",
+        "Full commit SHAs execute CI jobs ten times faster"
+      ],
+      "answer": 2,
+      "explanation": "Mutable version tags allow silent upstream tag-repointing attacks (as seen in real-world CI action compromises). Pinning exact commit SHAs ensures workflow code cannot drift without an explicit `Source L4`-reviewed pull request."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In an OPA/Rego fail-closed admission gate enforcing **SLSA v1.2 `Build L3` + `Source L4`**, which exact combination of verified predicates MUST hold before a container image is admitted to production?",
+        "options": [
+          "An unsigned latest tag whose name matches the repository",
+          "A developer's self-signed PGP email stating that the build succeeded locally",
+          "Valid Rekor proof, Build L3 provenance, a Source L4 VSA, and an exact artifact digest match",
+          "A passing linter exit code with no attestation or digest verification"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **SLSA v1.2**, what specific assurance milestone distinguishes **`Source L3`** from **`Source L4`** on the canonical Source Track?",
+        "options": [
+          "Source L3 covers isolated build runners while Source L4 covers Dockerfiles, so the two levels address different artifact types",
+          "Source L3 requires two-party review while Source L4 eliminates version control, replacing history with signed snapshots",
+          "Source L3 and Source L4 are identical aliases in SLSA v1.2",
+          "Source L3 adds continuous technical controls enforced by the SCS, while Source L4 adds SCS-enforced two-party review"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How does **Nix** achieve hermetic, bit-for-bit reproducible builds suitable for a Foundry **SLSA v1.2 `Build L3`** pipeline?",
+        "options": [
+          "Hash-pinned inputs built in network-isolated sandboxes with normalized time and paths",
+          "Downloading floating unpinned OS packages over live HTTPS during compilation",
+          "Embedding the workstation's clock and /usr/lib paths into every binary",
+          "Compressing build outputs with lossy JPEG encoding"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In the **in-toto** attestation framework used beneath SLSA v1.2, what is the exact role of a **Verification Summary Attestation (VSA)**?",
+        "options": [
+          "A plaintext changelog that replaces the compiled binary in the repository, so consumers can read what changed",
+          "A signed verifier summary that an artifact or revision met specific SLSA levels",
+          "A firewall rule that blocks inbound SSH traffic to the builder",
+          "A store of raw unencrypted CI signing private keys in Git"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "During `CHU-6E5`'s Break phase, a compromised automation bot token attempts to approve its own pull request to bypass **SLSA v1.2 `Source L4`**. Which technical SCS invariant blocks this bypass?",
+        "options": [
+          "Disable Git commit hashes on main, so reviewers cannot reference a fixed state that a bot could later approve",
+          "Allow force-pushes whenever CI passes, since automated checks are an adequate substitute for a second reviewer",
+          "Store branch-protection settings in an unreviewed shell script inside the pull request, so owners can adjust them",
+          "Require hardware-backed signatures from two distinct human identities and exclude bot principals from the quorum"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Under **The Update Framework (TUF)**, what specific attack class does the `Snapshot` role prevent when paired with the short-lived `Timestamp` role?",
+        "options": [
+          "SQL injection in web dashboards, because the snapshot metadata is rendered in a database-backed administration page",
+          "Physical side-channel power analysis on microcontrollers",
+          "Mix-and-match attacks that serve inconsistent package versions, plus freeze and rollback attacks",
+          "Browser cross-site scripting, because snapshot files are parsed by client-side scripts in the package manager"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How do Foundry **SLSA v1.2 `Build L3` + `Source L4`** attestations and signed CycloneDX SBOMs serve simultaneously across **EU CRA (`Reg. (EU) 2024/2847`)** and **EU NIS2 (`Dir. (EU) 2022/2555`)**?",
+        "options": [
+          "They exempt manufacturers from CRA Article 14 reporting, since signed provenance replaces any notification of exploited bugs",
+          "They replace GDPR data-processing agreements completely, because supply-chain attestations cover personal data processing",
+          "Verifiable component due-diligence evidence for CRA and NIS2 Art. 21(2)(d) supplier controls",
+          "They are valid only for US federal agencies and cannot be submitted in the EU, since the formats differ by jurisdiction"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In NIST's **Mayo Clinic C-SCRM Case Study** (Boyens et al., CSWP 02042020-5, 2020) and **NIST SP 800-161 Rev. 1**, what governance principle governs auditing a supplier ecosystem with tens of thousands of vendors?",
+        "options": [
+          "Applying identical 100-page manual audits to every supplier, from office-supply vendors to core medical-device firmware providers",
+          "Auditing only suppliers that hold personal data regardless of their criticality",
+          "Risk-tiered stratification that concentrates the deepest assurance on the highest-impact critical suppliers",
+          "Auditing suppliers in rotation so that each is reviewed once every five years"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `CHU-6E5`'s Break phase (\"Forged / Stale Provenance Replay\"), an attacker pairs an older vulnerable container image digest with a detached JSON provenance blob lacking a valid `Rekor` inclusion proof. Why does a fail-closed gate reject it?",
+        "options": [
+          "JSON files larger than 1 KB are banned in Kubernetes, so the detached provenance blob is dropped on upload",
+          "The gate binds the subject digest, a Rekor inclusion proof, and active policy rejecting revoked digests",
+          "Old container images cannot run on current Linux kernels, so the stale digest fails at startup regardless of policy",
+          "OPA/Rego parses C++ compiler ASTs and notices the vulnerable code in the older image during admission"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the exact architectural difference between **SLSA v1.2 `Build L2`** and **`Build L3`**?",
+        "options": [
+          "Build L2 requires Nix while Build L3 forbids Nix, because hermetic builders conflict with the isolation requirement",
+          "Build L2 needs hosted signed provenance; Build L3 adds an isolated platform blocking tampering",
+          "Build L2 prohibits OpenVEX while Build L3 requires it, since exploitability statements are scoped to the higher level",
+          "Build L3 removes digital signatures from provenance"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "If an emergency production security hotfix must be shipped at 03:00 UTC in a **SLSA v1.2 `Source L4`** repository, how must break-glass governance be handled without permanently undermining `Source L4`?",
+        "options": [
+          "Permanently disable branch protection on main for convenience, since emergencies cannot wait for any reviewer",
+          "Let any on-call engineer force-push rewritten history silently, since the audit log can be reconstructed later",
+          "Email the compiled binary directly to production servers, bypassing Git, since attestations can be added afterwards",
+          "Use a second on-call reviewer, or an audited break-glass marker forcing post-hoc two-party review and re-release"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does **OWASP Top 10:2025 `A03:2025` (Software Supply Chain Failures)** emphasize end-to-end build, dependency, and distribution integrity rather than solely application-layer code review?",
+        "options": [
+          "Application code review no longer finds SQL injection, so attention shifts to dependencies by elimination",
+          "Attacks increasingly target dependencies, CI/CD pipelines, and registries outside the app code",
+          "A03:2025 covers only physical server-room locks and shipment tracking of hardware parts",
+          "OWASP deprecated cryptographic hashing, so supply chain integrity now relies on trust in package names"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In `CHU-6E5`'s Litigate-phase procurement blueprint, which contractual clause most effectively replaces vague \"best efforts\" supplier security questionnaires?",
+        "options": [
+          "Require verifiable Build L3 and Source L4 attestations, signed SBOM and OpenVEX, and 24h exploit notice",
+          "Require suppliers to hold an ISO 27001 certificate and accept it as proof of build integrity",
+          "Require suppliers to disclose their SBOM annually in a PDF report",
+          "Require suppliers to carry cyber insurance and to notify incidents within 30 days"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What specific supply-chain threat does **Diverse Double-Compiling (DDC)** (David A. Wheeler) detect when verifying a compiler binary `C` built from source `S_C`?",
+        "options": [
+          "It rebuilds the compiler source with an independent compiler and compares results bit for bit",
+          "It detects slow runtime garbage collection in Java by comparing pause times across two independent compilers",
+          "It finds missing TLS certificates on PyPI mirrors by compiling the registry client twice with different roots",
+          "It identifies unpinned GitHub Actions tags by recompiling the workflow definition with a second runner"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why does storing build-signing private keys inside a CI job's readable environment variables violate **SLSA v1.2 `Build L3`**?",
+        "options": [
+          "Untrusted build steps can read the key and forge provenance, breaking build and signing isolation",
+          "Environment variables cannot hold base64-encoded strings, so the key must be stored in a plain file instead",
+          "Rekor rejects signatures generated on Linux runners, which pushes teams to store keys on Windows builders",
+          "OIDC tokens require hardcoded static private keys in .env files, which are exposed to build steps by design"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Foundry package repository configures its **TUF** `Root` role with `7` offline hardware-key holders and a quorum signing threshold of `t = 4`. What is the **maximum number of compromised Root keys** the repository can tolerate without allowing an adversary to forge a valid `Root` metadata update on their own? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A local `Rekor` transparency log contains exactly \\(N = 1{,}048{,}576 = 2^{20}\\) leaf entries organized in a balanced binary SHA-256 Merkle tree (each hash digest is `32` bytes). What is the total size in **bytes** of the `20` sibling hashes required for a single Merkle inclusion proof from one leaf to the signed tree root? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A CycloneDX SBOM enumerates `400` transitive dependencies that initially trigger `40` raw CVE alerts during CI scanning. Signed `OpenVEX` `not_affected` assertions verified against static reachability prove `34` of those `40` alerts lie in unreachable test or disabled feature paths. What **percentage** of the original `40` alerts are suppressed by verified OpenVEX filtering? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under the verified canonical **SLSA v1.2** specification (`slsa.dev`), let \\(B_{\\max}\\) be the maximum defined level on the **Build Track** (`Build L0` through `Build L?`) and \\(S_{\\max}\\) be the maximum defined level on the **Source Track** (`Source L1` through `Source L?`, enforcing SCS two-party code review). Compute \\(10 \\cdot B_{\\max} + S_{\\max}\\). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An unhardened legacy CI pipeline pulls `20` unpinned mutable third-party dependencies (`@latest`), where each dependency independently faces a `0.5%` (`0.005`) probability of supply-chain tampering over a 12-month release cycle. Compute the probability (expressed as a **percentage** rounded to `2` decimal places) that **at least one** of the `20` unpinned dependencies is compromised during the year."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Foundry End-to-End SLSA v1.2 Build L3 + Source L4 Ecosystem Factory",
+    "brief": "Architect, prove, break-test, harden, and legally document a complete **SLSA v1.2 `Build L3` + `Source L4` Ecosystem Hardening Factory** inside an isolated local Foundry/container sandbox delivering a synthetic multi-component Rust + C network utility from reviewed source commit to fail-closed deployment. First (Build), engineer three core subsystems: (1) a protected Source Control System (`Source L1–L4`) enforcing signed commits, immutable history, continuous CI checks (`Source L3`), and technical two-party human review (`Source L4`) emitting Source Verification Summary Attestations (VSAs); (2) a hermetic, network-isolated Nix `Build L3` pipeline pulling pinned content-addressed inputs, producing bit-for-bit reproducible artifacts, emitting unforgeable SLSA provenance + CycloneDX SBOM + signed OpenVEX statements, and logging keyless `Fulcio`/`Cosign` signatures to a local `Rekor` transparency log anchored by a `3-of-5` TUF root; and (3) a fail-closed OPA/Rego + Cosign/in-toto admission verification gate. Second (Prove), verify offline TUF -> Rekor -> Source L4 VSA -> Build L3 provenance -> reproducible Nix rebuild parity, prove two-party non-bypassability against self-merge/bot approval/force-push attempts, and audit narrow OIDC subject/ref bindings. Third (Break), execute four supply-chain attack simulations: `xz-utils`-pattern tarball/source divergence, mutable `@v2` workflow tag drift, compromised maintainer single-party hotfix bypass, and stale provenance replay. Fourth (Defend), enforce fixed-output networkless builds, 40-char SHA workflow pinning, strict distinct-reviewer hardware signatures, and verify `100%` automated admission denial across all four break vectors. Fifth (Litigate), compile an EU CRA Art. 24(3) / NIS2 Art. 21(2)(d) compliance mapping and verifiable supplier procurement clause blueprint in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "flake.nix",
+      "policies/slsa_l3_source_l4_gate.rego",
+      "scripts/tuf_rekor_verify.py",
+      "sbom/release.cdx.json",
+      "sbom/release.openvex.json",
+      "tests/test_four_vector_break.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: Source L4 SCS + VSA emitter, hermetic Nix Build L3 runner, Sigstore/TUF chain, SBOM/OpenVEX, and OPA gate",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: offline cryptographic chain proof, two-party non-bypass tests, and strict OIDC least-privilege audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible evaluation of tarball divergence, workflow drift, single-party bypass, and provenance replay",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: networkless hermetic parity, 40-char SHA pinning, distinct-reviewer enforcement, and 100% fail-closed denial",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Art. 24(3) / NIS2 Art. 21(2)(d) dossier and verifiable supplier provenance procurement clauses",
+        "weight": 10
+      }
+    ]
+  }
+}

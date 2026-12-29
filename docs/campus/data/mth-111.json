@@ -1,0 +1,376 @@
+{
+  "code": "MTH-111",
+  "title": "Discrete Structures, Proof & Symbolic Logic",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "MTH",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/mth-111/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Compare the first-order formulas \\(\\forall s \\in S\\,\\exists k \\in K\\,\\mathrm{Auth}(s, k)\\) and \\(\\exists k \\in K\\,\\forall s \\in S\\,\\mathrm{Auth}(s, k)\\) over nonempty domains of subjects \\(S\\) and cryptographic keys \\(K\\). Which logical implication always holds?",
+      "options": [
+        "\\(\\exists k\\,\\forall s\\,\\mathrm{Auth}(s,k) \\implies \\forall s\\,\\exists k\\,\\mathrm{Auth}(s,k)\\)",
+        "The two quantified formulas are logically equivalent whenever both domains \\(S\\) and \\(K\\) are finite and nonempty",
+        "\\(\\forall s\\,\\exists k\\,\\mathrm{Auth}(s,k) \\implies \\exists k\\,\\forall s\\,\\mathrm{Auth}(s,k)\\)",
+        "Neither implication holds unless every subject in \\(S\\) is assigned strictly more than one key in \\(K\\)"
+      ],
+      "answer": 0,
+      "explanation": "If a single master key \\(k_0\\) authenticates every subject \\(s\\), then certainly each subject has at least one key (namely \\(k_0\\)). The converse fails whenever each subject holds a distinct per-user key with no shared master key."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Which logical negation is strictly equivalent to \\(\\neg(\\forall x \\in U,\\; P(x) \\to Q(x))\\)?",
+      "options": [
+        "\\(\\forall x \\in U,\\; P(x) \\land \\neg Q(x)\\)",
+        "\\(\\forall x \\in U,\\; \\neg P(x) \\to \\neg Q(x)\\)",
+        "\\(\\exists x \\in U,\\; P(x) \\land \\neg Q(x)\\)",
+        "\\(\\exists x \\in U,\\; \\neg P(x) \\lor Q(x)\\)"
+      ],
+      "answer": 2,
+      "explanation": "Since \\(P(x) \\to Q(x) \\equiv \\neg P(x) \\lor Q(x)\\), negating the universal quantifier yields an existential quantifier over the De Morgan negation \\(\\neg(\\neg P(x) \\lor Q(x)) \\equiv P(x) \\land \\neg Q(x)\\), representing a single concrete counterexample where the premise holds and the conclusion fails."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Claude Shannon's 1938 switching-circuit algebra, a hardware privilege gate is specified as \\(G = (A \\land \\neg B) \\lor (A \\land C \\land \\neg F)\\) where \\(F = 1\\) denotes an active hardware fault latch. Why does \\(G\\) violate fail-closed dominance (\\(F = 1 \\implies G = 0\\))?",
+      "options": [
+        "Setting \\(A = 1, B = 0, F = 1\\) forces \\(G = 1\\) through the first clause despite \\(F = 1\\), so the latch cannot veto the gate",
+        "Factoring \\(\\neg F\\) out of a three-variable conjunction violates distributive absorption in Boolean switching algebra",
+        "Evaluating \\(A \\land C \\land \\neg F\\) requires replacing \\(\\neg F\\) with \\(F \\lor \\neg F\\) to preserve gate timing invariants in every fault-latched cycle",
+        "The two disjunctive clauses cancel identically under De Morgan's laws, leaving \\(G = 0\\) for every input assignment"
+      ],
+      "answer": 0,
+      "explanation": "When \\(A = 1, B = 0\\), and \\(F = 1\\), the first disjunct \\(A \\land \\neg B\\) evaluates to true, overriding \\(\\neg F\\) and granting bus access while fault-latched. Factoring \\(\\neg F\\) globally as \\(A \\land \\neg F \\land (\\neg B \\lor C)\\) restores fail-closed dominance."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which singleton set of Boolean connectives is functionally complete (capable of expressing every \\(n\\)-ary Boolean function without constants)?",
+      "options": [
+        "\\(\\{\\to\\}\\) (material implication alone)",
+        "\\(\\{\\oplus\\}\\) (XOR alone)",
+        "\\(\\{\\uparrow\\}\\) (NAND alone)",
+        "\\(\\{\\land\\}\\) (AND alone)"
+      ],
+      "answer": 2,
+      "explanation": "By Post's functional completeness theorem, NAND (\\(\\uparrow\\)) fails to preserve truth, falsity, monotonicity, linearity, and self-duality; \\(\\neg P \\equiv P \\uparrow P\\) and \\(P \\land Q \\equiv (P \\uparrow Q) \\uparrow (P \\uparrow Q)\\) generate all Boolean functions."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does strong mathematical induction (assuming \\(P(m)\\) for all \\(2 \\le m \\le k\\)) succeed where weak induction (assuming only \\(P(k)\\)) gets stuck when proving that every integer \\(n \\ge 2\\) factors into primes?",
+      "options": [
+        "Weak induction is strictly less expressive than strong induction as an axiom schema in first-order Peano arithmetic",
+        "Composite \\(k+1 = ab\\) factors into \\(2 \\le a, b \\le k\\), which are usually smaller than \\(k\\), so \\(P(k)\\) alone cannot be applied",
+        "Weak induction only proves predicates grounded at \\(n = 0\\) or \\(n = 1\\) and fails whenever the base case starts at \\(n = 2\\)",
+        "Strong induction absorbs the base case directly into the inductive step so that verifying \\(P(2)\\) explicitly becomes redundant"
+      ],
+      "answer": 1,
+      "explanation": "Although weak and strong induction are logically equivalent over \\(\\mathbb{N}\\), directly proving prime factorization for composite \\(k + 1 = ab\\) invokes the inductive hypothesis on smaller factors \\(a, b < k + 1\\) rather than specifically on \\(k\\)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A student submits a flawed induction proof claiming every vertex in any \\(n\\)-node connected graph has the same privilege level by applying the inductive hypothesis to \\(\\{v_1, \\dots, v_k\\}\\) and \\(\\{v_2, \\dots, v_{k+1}\\}\\). At which exact step \\(k \\to k+1\\) does the overlap argument fail?",
+      "options": [
+        "At \\(k = 2 \\to 3\\), because triangles introduce undirected cycles that break unique vertex ordering inside the overlap",
+        "At \\(k = 1 \\to 2\\), where \\(\\{v_1\\}\\) and \\(\\{v_2\\}\\) are disjoint, breaking transitivity",
+        "The inductive overlap argument actually holds for every finite connected graph \\(n \\ge 1\\) once the base case is checked",
+        "At \\(k = 0 \\to 1\\), because a single-vertex graph contains zero edges and therefore violates connectivity by definition"
+      ],
+      "answer": 1,
+      "explanation": "For \\(k = 1\\), the subsets \\(\\{v_1\\}\\) and \\(\\{v_2\\}\\) share no common vertex, so equality within each singleton cannot link \\(v_1\\) to \\(v_2\\) by transitivity."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A protocol defines the product security poset \\((\\{L, H\\} \\times \\{U, T\\}, \\sqsubseteq)\\) combining Bell-LaPadula confidentiality (\\(L < H\\)) with Biba integrity (\\(U < T\\)) via \\((c_1, i_1) \\sqsubseteq (c_2, i_2) \\iff c_1 \\le c_2 \\land i_1 \\ge i_2\\). Which two elements are incomparable under \\(\\sqsubseteq\\)?",
+      "options": [
+        "\\((L, T)\\) and \\((H, U)\\)",
+        "\\((L, T)\\) and \\((H, T)\\)",
+        "\\((H, T)\\) and \\((H, U)\\)",
+        "\\((L, U)\\) and \\((H, T)\\)"
+      ],
+      "answer": 3,
+      "explanation": "Comparing \\((L, U)\\) and \\((H, T)\\): \\(L \\le H\\) holds in the confidentiality coordinate, whereas \\(U \\ge T\\) fails in the reversed integrity coordinate (and symmetrically in the opposite direction), so \\((L, U) \\parallel (H, T)\\)."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Before defining multiplication \\([a] \\cdot [b] = [ab]\\) on congruence classes in \\(\\mathbb{Z}/n\\mathbb{Z}\\), what property MUST be proved about the equivalence relation \\(a \\equiv b \\pmod n\\)?",
+      "options": [
+        "Well-definedness: \\(a \\equiv a'\\) and \\(b \\equiv b' \\pmod n\\) imply \\(ab \\equiv a'b' \\pmod n\\) for every choice of class representatives",
+        "Antisymmetry of congruence modulo \\(n\\) so that every pair of equivalent residues collapses to a canonical positive integer before products are taken",
+        "Existence of a unique prime representative inside every congruence class modulo \\(n\\) prior to defining multiplication",
+        "Restriction of the modulus \\(n\\) to powers of two so binary wrap-around aligns with hardware word arithmetic"
+      ],
+      "answer": 0,
+      "explanation": "Operations on quotient sets select arbitrary class representatives. Well-definedness proves that choosing different representatives \\(a' = a + k_1 n\\) and \\(b' = b + k_2 n\\) yields the exact same output equivalence class \\([ab]\\)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "A finite directed trust-delegation graph \\(G = (V, E)\\) admits a strict topological ranking \\(r: V \\to \\mathbb{N}\\) with \\((u, v) \\in E \\implies r(u) < r(v)\\). What structural security property does this guarantee?",
+      "options": [
+        "Every vertex in the trust-delegation graph has in-degree at least 1, preventing unauthenticated root accounts",
+        "The trust-delegation graph admits a closed Eulerian circuit visiting every delegation edge exactly once",
+        "The trust-delegation graph forms a complete bipartite graph separating subjects cleanly from target objects",
+        "\\(G\\) is acyclic (a DAG), preventing directed privilege-delegation cycles"
+      ],
+      "answer": 3,
+      "explanation": "If a directed cycle \\(v_1 \\to v_2 \\to \\dots \\to v_k \\to v_1\\) existed, strict monotonicity would force \\(r(v_1) < r(v_2) < \\dots < r(v_k) < r(v_1)\\), a contradiction. Hence a topological ranking exists if and only if \\(G\\) is acyclic."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What empirical finding from VeriContest (May 2026) directly motivates `MTH-111`'s Tier 0 unassisted formal proof training in Lean 4 and Rocq 9.3.0?",
+      "options": [
+        "Machine-checked specifications automatically eliminate physical clock-glitch and electromagnetic fault-injection attacks in hardware",
+        "Frontier LLMs scored 92.18% on CodeGen, 48.31% on SpecGen, and only 13.95% on ProofGen (VeriContest, May 2026), exposing a proof bottleneck",
+        "Frontier LLMs achieved near-perfect pass@1 accuracy on ProofGen while struggling primarily on routine imperative code synthesis",
+        "Lean 4 and Rocq 9.3.0 can verify infinite mathematical structures but lack decidable tactics for finite-state access-control machines in practice"
+      ],
+      "answer": 1,
+      "explanation": "VeriContest (May 2026) revealed a sharp specification-and-proof bottleneck: while LLMs easily synthesize plausible code, they fail over half of formal specifications and 86% of single-shot proofs, making human formal-reasoning fluency decisive."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which propositional formula is a tautology in classical and intuitionistic natural deduction?",
+        "options": [
+          "\\(((P \\to Q) \\land (Q \\to R)) \\to (\\neg R \\to \\neg P)\\)",
+          "\\(\\neg(P \\land Q) \\to (\\neg P \\land \\neg Q)\\)",
+          "\\((P \\lor Q) \\to (P \\land Q)\\)",
+          "\\(((P \\to Q) \\land Q) \\to P\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Boolean Algebraic Normal Form (ANF) over \\(\\mathbb{F}_2\\), what is the canonical ANF representation of \\(x \\lor y\\)?",
+        "options": [
+          "\\(x \\oplus y \\oplus xy\\)",
+          "\\(x \\oplus y\\)",
+          "\\(1 \\oplus xy\\)",
+          "\\(xy\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Two firewall policy rules assert \\((E \\to G)\\) (\"emergency override grants bus access\") and \\((F \\to \\neg G)\\) (\"fault latch denies bus access\"). Which clause is logically entailed by conjunction of both rules?",
+        "options": [
+          "The two policy rules remain logically independent and can never produce an inconsistency for any assignment",
+          "The conjunction \\(E \\land F\\) is logically entailed whenever emergency override and fault monitoring are both active",
+          "Bus access \\(G\\) remains guaranteed true regardless of whether the emergency override \\(E\\) or fault latch \\(F\\) fires",
+          "\\(\\neg(E \\land F)\\): simultaneous emergency override and fault latch is unsatisfiable"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which three axioms define a partial order \\((P, \\sqsubseteq)\\)?",
+        "options": [
+          "Reflexivity, symmetry, and transitivity across all pairs in \\(P\\)",
+          "Irreflexivity, symmetry, and total linear comparability over \\(P\\)",
+          "Reflexivity, antisymmetry, and transitivity",
+          "Associativity, commutativity, and existence of two-sided inverses"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Let \\(f: A \\to B\\) and \\(g: B \\to C\\) be functions such that \\(g \\circ f\\) is injective. Which conclusion MUST hold?",
+        "options": [
+          "\\(g\\) must be injective on all of \\(B\\), whereas \\(f\\) may map distinct elements of \\(A\\) to the same element of \\(B\\)",
+          "\\(f\\) must be surjective onto \\(B\\) so that every point in \\(B\\) is constrained by the injectivity of \\(g \\circ f\\)",
+          "Both \\(f\\) and \\(g\\) must be full bijections whenever their composition \\(g \\circ f\\) is injective",
+          "\\(f\\) must be injective, while \\(g\\) need not be injective, since \\(g\\) only sees the image of \\(f\\)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In a finite lattice \\((\\mathcal{L}, \\sqsubseteq)\\) modeling information-flow labels, every pair of elements \\(a, b \\in \\mathcal{L}\\) must possess which objects?",
+        "options": [
+          "A unique multiplicative inverse \\(a^{-1}\\) and additive identity \\(0\\) forming a commutative division ring",
+          "Equal subset cardinalities \\(|a| = |b|\\) whenever both security labels sit at the same height in the Hasse diagram",
+          "A unique join \\(a \\sqcup b\\) (LUB) and unique meet \\(a \\sqcap b\\) (GLB)",
+          "A total linear comparability ordering guaranteeing either \\(a \\sqsubseteq b\\) or \\(b \\sqsubseteq a\\) for all pairs"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under the Curry-Howard correspondence realized in Lean 4 and Rocq 9.3.0, what corresponds to a formal proof of an implication \\(P \\to Q\\)?",
+        "options": [
+          "A bounded runtime monitor that searches for counterexamples across finite test vectors during execution",
+          "A Boolean truth-table oracle that evaluates \\(P \\to Q\\) to `true` across every sampled variable assignment",
+          "A total function transforming any term of type \\(P\\) into type \\(Q\\)",
+          "A randomized property-based test harness achieving zero failures over 10,000 independent trials"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When proving that a finite-state access-control transition system preserves confidentiality across arbitrary execution traces \\(s_0 \\to^* s_n\\), why is structural induction on trace length \\(n\\) preferred over testing 1,000,000 random traces?",
+        "options": [
+          "Structural induction automatically detects physical electromagnetic and power side-channel leakage in target silicon",
+          "Induction proves invariance for every finite trace length \\(n \\in \\mathbb{N}\\) under the modeled transition axioms",
+          "Randomized trace exploration cannot be expressed or compiled inside interactive proof assistants such as Lean 4",
+          "Structural induction removes the obligation to check the initial state \\(s_0\\) once the inductive step is discharged"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Consider the recurrence \\(T(n) = 2T(n/2) + n\\) with \\(T(1) = 1\\). Which tight asymptotic bound describes \\(T(n)\\)?",
+        "options": [
+          "\\(\\Theta(\\log n)\\)",
+          "\\(\\Theta(n^2)\\)",
+          "\\(\\Theta(n \\log n)\\)",
+          "\\(\\Theta(n)\\)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which statement about an undirected graph \\(G = (V, E)\\) is guaranteed to hold by the Handshaking Lemma \\(\\sum_{v \\in V} \\deg(v) = 2|E|\\)?",
+        "options": [
+          "\\(G\\) contains at least one spanning tree even when its vertex set splits into multiple disconnected components",
+          "The number of odd-degree vertices in \\(G\\) is always even, because each edge contributes degree 2 to the sum",
+          "The maximum vertex degree \\(\\Delta(G)\\) can never exceed half the total edge count \\(|E|/2\\)",
+          "Every connected undirected graph must contain an even total number of vertices \\(|V|\\)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does CyberHeaven University's `MTH-111` Litigate phase mandate an explicit Trusted Assumptions Disclosure alongside kernel-checked Lean 4 and Rocq 9.3.0 proofs?",
+        "options": [
+          "Machine-checked proofs hold strictly relative to stated axioms and cannot verify unmodeled physical assumptions",
+          "Lean 4's type-checking kernel relies on randomized SAT heuristics that carry a non-zero residual soundness failure probability",
+          "Rocq 9.3.0 was formally deprecated in favor of unverified model checkers under EUCC Common Criteria guidance",
+          "EUCC High assurance prohibits formal state-machine verification unless accompanied by unverified penetration-test scores"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What distinguishes a valid countermodel refuting \\(\\forall x \\in D,\\, P(x) \\to Q(x)\\) from an invalid counterexample?",
+        "options": [
+          "Setting \\(D = \\emptyset\\) so that no witness in the domain can satisfy \\(Q(x)\\), falsifying the universal implication",
+          "Exhibiting a concrete \\(d \\in D\\) with \\(P(d) = \\mathrm{true}\\) and \\(Q(d) = \\mathrm{false}\\)",
+          "Finding a witness \\(d \\in D\\) where both \\(P(d) = \\mathrm{false}\\) and \\(Q(d) = \\mathrm{false}\\), breaking vacuous truth",
+          "Demonstrating that \\(Q(d) = \\mathrm{true}\\) for all \\(d \\in D\\) while leaving the truth value of \\(P(d)\\) unconstrained"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In propositional resolution refutation over CNF clauses, deriving the empty clause \\(\\square\\) from \\(\\Gamma \\cup \\{\\neg \\varphi\\}\\) establishes what exact conclusion?",
+        "options": [
+          "At least one premise clause in \\(\\Gamma\\) was dropped during Tseitin CNF conversion, invalidating the derivation",
+          "\\(\\Gamma \\cup \\{\\neg \\varphi\\}\\) is unsatisfiable, proving \\(\\Gamma \\models \\varphi\\)",
+          "The goal formula \\(\\varphi\\) is logically independent of the premise set \\(\\Gamma\\) and neither provable nor refutable",
+          "The premise set \\(\\Gamma\\) is satisfiable while the negated goal \\(\\neg \\varphi\\) holds in every model of \\(\\Gamma\\)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under the Bell-LaPadula mandatory access-control model over a security lattice, what exact rule does the \\(\\star\\)-property (Star Property) enforce to prevent Trojan-horse data leaks?",
+        "options": [
+          "No subject may read an object whose security classification strictly dominates the subject's current clearance level (no read up)",
+          "High-integrity subjects may directly ingest unvalidated lower-integrity network payloads provided confidentiality labels match",
+          "Subjects may downgrade classified data to lower compartments whenever multi-factor password authentication succeeds",
+          "No subject may write to a strictly lower or incomparable clearance level (no write down), blocking Trojan-horse leaks"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Compute the exact total number of distinct Boolean functions \\(f: \\{0,1\\}^3 \\to \\{0,1\\}\\) on 3 Boolean variables. Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A legacy packet-tagging scheme truncates a hash digest to \\(b = 10\\) bits. By the Pigeonhole Principle, what is the minimum number of distinct inputs required to guarantee a hash collision with probability \\(1\\)? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In an access-control audit, role set \\(A\\) contains \\(45\\) users, role set \\(B\\) contains \\(38\\) users, and \\(14\\) users hold both roles (\\(|A \\cap B| = 14\\)). By inclusion-exclusion, compute \\(|A \\cup B|\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A symmetric peer-to-peer mesh network is modeled as an undirected 5-regular graph on \\(12\\) vertices (every vertex has degree \\(5\\)). By the Handshaking Lemma, how many undirected edges \\(|E|\\) does the network contain? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A capability mask represents subsets of \\(7\\) distinct POSIX permissions. Compute the exact cardinality of the power set \\(|\\mathcal{P}(U)|\\) for \\(|U| = 7\\). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A connected network topology contains \\(47\\) switches. How many edges does any spanning tree of this graph contain? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Formal Access-Control & Switching-Gate Verification Crucible",
+    "brief": "Execute the complete MTH-111 Five-Phase Signature Lab inside a local reproducible Foundry environment using Lean 4 (with a companion Rocq 9.3.0 lattice-axiom module) and strictly zero unproven proof placeholders. First, translate a 5-signal hardware privilege-gate specification (`ring_priv`, `debug_lock`, `dma_req`, `iommu_valid`, `fault_latch`) into canonical CNF/DNF and Algebraic Normal Form, minimize it into a hazard-free `NAND`-only circuit, and encode both the switching circuit and a product security lattice combining Bell-LaPadula confidentiality and Biba integrity with a state-transition relation `Step` in Lean 4. Second, deliver complete kernel-checked proofs establishing four invariants: (1) full 32-valuation equivalence between the minimized `NAND` circuit and canonical specification plus fail-closed dominance (`fault_latch = true -> bus_grant = false`), (2) partial-order and join/meet lattice axioms in both Lean 4 and Rocq 9.3.0, (3) inductive confidentiality preservation across arbitrary finite trace lengths, and (4) acyclicity of any directed delegation graph admitting a strict topological ranking. Third, analyze three synthetic adversarial specification defects—a quantifier-swap flaw, a broken induction proof, and a CNF policy conflict—by constructing minimal finite countermodels. Fourth, patch the transition guards and add formal negative theorems proving the exposed bad states are unreachable. Finally, write a concise assurance memo in `report.md` disclosing all unmodeled trusted assumptions and mapping the verified model to EUCC High assurance and EU CRA Annex I security-by-design expectations.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/PrivilegeGate.lean",
+      "src/SecurityLattice.lean",
+      "src/LatticeAxioms.v",
+      "tests/countermodels.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: accurate 5-signal NAND privilege gate and Bell-LaPadula/Biba state-machine formalization",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: zero-stub kernel-checked Lean 4 and Rocq 9.3.0 proofs across all four required theorems",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: minimal finite countermodels exposing quantifier swap, flawed induction, and policy conflict",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened state-transition guards and formal negative non-reachability regression theorems",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: explicit trusted-assumption boundary disclosure mapped to EUCC High and EU CRA Annex I",
+        "weight": 10
+      }
+    ]
+  }
+}

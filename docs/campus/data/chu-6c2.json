@@ -1,0 +1,381 @@
+{
+  "code": "CHU-6C2",
+  "title": "CHERI/CHERIoT Pure-Capability OS Porting",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-c/chu-6c2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What architectural invariant guarantees that an unprivileged CHERI or CHERIoT program cannot forge a valid pointer out of an arbitrary integer address?",
+      "options": [
+        "A 64-bit cryptographic Pointer Authentication Code (PAC) signed inside upper virtual-address bits before memory loads",
+        "A 4-bit randomized hardware allocation tag checked probabilistically on every 16-byte heap granule access",
+        "Monotonic hardware provenance enforced by an out-of-band 1-bit valid tag in registers and memory",
+        "Fine-grained kernel ASLR paired with 4 KiB page-table W^X protection bits across user virtual memory"
+      ],
+      "answer": 2,
+      "explanation": "Every CHERI/CHERIoT memory capability carries an unforgeable out-of-band hardware tag bit. Unprivileged instructions may only monotonically narrow bounds or permissions from an existing valid capability; overwriting any byte with non-capability data or forging from an integer clears the tag automatically."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In pure-capability C (`CheriABI`), why does casting a pointer to `size_t` or `long` and back to a pointer cause a runtime capability trap, whereas using `uintptr_t` succeeds?",
+      "options": [
+        "Casting a pointer to `long` invokes a hardware revocation barrier that clears adjacent stack capability tags",
+        "`size_t` defaults to a signed 64-bit type on CHERI-RISC-V, causing sign-extension errors during address arithmetic",
+        "`uintptr_t` holds a tagged capability (`__uintcap_t`), whereas `size_t`/`long` strips the tag",
+        "`CheriABI` restricts pointer arithmetic to 256-bit aligned types and traps whenever any 64-bit offset is added"
+      ],
+      "answer": 2,
+      "explanation": "In `CheriABI`, `uintptr_t` carries the full tagged capability metadata, whereas integer types such as `size_t`, `long`, and `ptraddr_t` hold only address bits without the valid tag or bounds. Casting an untagged address back to a pointer yields an invalid (tag-cleared) capability."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why do CHERI heap allocators invoke `CRRL` (Capability Round Representable Length) and `CRAM` (Capability Representable Alignment Mask) before calling `CSetBounds` on large allocations?",
+      "options": [
+        "To align every heap allocation strictly to 4 KiB MMU page boundaries so sealed capabilities never cross pages",
+        "To reserve trailing shadow-bitmap metadata headers required by the Cornucopia temporal revocation engine",
+        "Because CHERI hardware supports only power-of-two allocation sizes and traps on any odd byte length above 64 B",
+        "Because CHERI Concentrate compresses bounds via exponent/mantissa; unaligned large objects would round outward and overlap neighbors"
+      ],
+      "answer": 3,
+      "explanation": "CHERI Concentrate trades exact byte-granularity bounds on very large objects for compact 128-bit/64-bit encoding. Aligning bases with `CRAM` and rounding lengths with `CRRL` ensures exact non-overlapping bounds so adjacent heap chunks never share accessible bytes."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why must a temporal-safety allocator on CHERI (Cornucopia) or CHERIoT place freed memory in quarantine before reallocating it to new objects?",
+      "options": [
+        "To wait for hardware L1 tag-cache writeback buffers to drain before the MMU updates virtual page permissions",
+        "Quarantine blocks memory reuse until capability-sweeping revocation clears all dangling tags",
+        "To allow legacy C compartments to finish pending in-flight reads while `CSetBounds` narrows active pointers",
+        "Because CHERI hardware enforces a fixed cooldown period before reusing any virtual address with `Store` rights"
+      ],
+      "answer": 1,
+      "explanation": "Spatial bounds alone do not stop use-after-free aliasing if freed memory is immediately reused while a dangling valid capability exists. Quarantine defers reuse until shadow-bitmap revocation clears the valid tag on every dangling capability targeting that address range."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In `CHERIoT Rust` (`riscv32cheriot-unknown-cheriotrtos`), why does pairing Rust's compile-time borrow checker with hardware-enforced CHERIoT compartments deliver strictly stronger security than safe Rust alone?",
+      "options": [
+        "CHERIoT removes compile-time borrow checking completely, letting all Rust code operate as raw `unsafe` pointers",
+        "Hardware compartments bound `unsafe` blocks, C/FFI code, and logic/concurrency bugs (`CVE-2025-68260`)",
+        "Rust cannot emit valid 32-bit RISC-V `no_std` binaries without CHERIoT linker compartmentalization attributes",
+        "CHERIoT hardware enforces automatic formal termination proofs and deadlock freedom across all Rust threads"
+      ],
+      "answer": 1,
+      "explanation": "Rust's borrow checker cannot verify `unsafe` blocks, FFI C codecs, compiler codegen bugs, or higher-level concurrency races (`CVE-2025-68260` in `rust_binder`). CHERIoT hardware compartments enforce deterministic isolation boundaries around every subsystem regardless of language."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is the role of a **sealed sentry (sealed entry) capability** in CHERI and CHERIoT cross-compartment calls?",
+      "options": [
+        "It revokes the caller's stack capability permanently while transferring heap ownership into the target compartment",
+        "It grants callers bounded read-only visibility into the callee's global variables prior to invoking the trampoline",
+        "It signs return program-counter values using a per-compartment hardware MAC before storing them on the thread stack",
+        "An opaque, immutable entry capability invocable only through the trusted compartment switcher"
+      ],
+      "answer": 3,
+      "explanation": "Sealing prevents dereferencing or modifying a capability's address or permissions. A sentry capability authorizes control transfer exclusively to a designated compartment entry point through the trusted switcher trampoline."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "When an untrusted legacy C parser compartment triggers a `BoundsViolation` trap inside CHERIoT RTOS, how does the trusted cross-compartment switcher preserve system availability?",
+      "options": [
+        "The switcher traps, unwinds or invokes the error handler, scrubs callee state, and returns an error",
+        "It triggers an unrecoverable watchdog reset that halts the entire microcontroller until external power cycling",
+        "It clamps the out-of-bounds address silently to the capability upper bound and resumes at the next instruction",
+        "It transfers full MMIO bus authority to the faulting parser compartment so it can reset its peripheral ring"
+      ],
+      "answer": 0,
+      "explanation": "CHERIoT RTOS (SOSP 2025) treats compartment traps as recoverable faults: the trusted switcher cleanly unwinds the faulting compartment, scrubs leaked stack/register residue, and returns control safely to unaffected compartments."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why is stack-frame zeroization on cross-compartment exit essential in CHERIoT even though hardware spatial bounds prevent any out-of-bounds stack reads?",
+      "options": [
+        "Because the LLVM CHERIoT backend requires zero-initialized stack slots to emit valid tail-call optimizations",
+        "A later call reusing the thread stack could validly read in-bounds stale secrets from prior frames",
+        "Because CHERIoT microcontrollers lack a dedicated hardware stack-pointer register and store frames in global RAM",
+        "Because leaving non-zero bytes on a freed stack frame automatically clears the valid tag on the program counter"
+      ],
+      "answer": 1,
+      "explanation": "Spatial memory safety guarantees every access stays within the caller/callee's granted stack bounds, not that reused stack bytes are scrubbed of prior secrets. Zeroing callee stack frames on exit eliminates cross-compartment residual data disclosure."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a pure-capability compartmentalized gateway, why must a privileged Key-Vault compartment execute `check_pointer` (verifying permissions, bounds, and non-overlap) on every capability argument passed by an untrusted caller?",
+      "options": [
+        "To defeat confused-deputy bugs where a caller passes a mis-scoped, non-writable, or aliased capability to corrupt unintended memory",
+        "Because `cheriot-audit` forbids passing any slice capabilities between compartments without sealing them first",
+        "To strip provenance tags and convert incoming capabilities into raw 32-bit integers before dereferencing",
+        "Because CHERIoT hardware checks spatial bounds on global capabilities only and skips checks on stack slices"
+      ],
+      "answer": 0,
+      "explanation": "Even though an untrusted caller cannot forge pointers to private Key-Vault globals, a callee that fails to validate incoming argument permissions (e.g., `Store`, non-`Global`, exact length, non-overlap) can be tricked into confused-deputy corruption or TOCTOU races."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How does CHERI/CHERIoT fundamentally differ from probabilistic hardware mitigations such as ARM Memory Tagging Extension (MTE, 4-bit tags) and Return-Oriented Programming defenses like W^X/DEP + ASLR?",
+      "options": [
+        "W^X/DEP combined with 64-bit ASLR deterministically eliminates all Return-Oriented Programming without hardware tags",
+        "CHERI enforces isolation exclusively via 4 KiB MMU pages, requiring a full page table walk per C struct allocation",
+        "CHERI/CHERIoT enforces deterministic bounds and provenance rather than secret ASLR or 4-bit MTE tags",
+        "ARM MTE enforces exact byte-level 128-bit spatial bounds in registers while CHERI relies on 4-bit random tags"
+      ],
+      "answer": 2,
+      "explanation": "W^X/DEP fails against code-reuse (Shacham 2007), ASLR fails under memory-disclosure leaks, and 4-bit MTE carries a \\(1/16\\) probabilistic tag collision per guess. CHERI/CHERIoT enforces deterministic hardware bounds and provenance on every pointer dereference."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the CHERI architectural capability lattice, if capability \\(c_1\\) has bounds \\([b_1, t_1)\\) and permissions \\(P_1\\), which derived capability \\(c_2 = ([b_2, t_2), P_2)\\) is permitted by hardware monotonicity?",
+        "options": [
+          "\\([b_2, t_2) \\supseteq [b_1, t_1)\\) provided \\(c_1\\) is sealed",
+          "\\([b_2, t_2) \\subseteq [b_1, t_1)\\) and \\(P_2 \\subseteq P_1\\)",
+          "\\([b_2, t_2) \\subseteq [0, 2^{64})\\) whenever the program runs in user mode",
+          "\\(P_2 = P_1 \\cup \\{\\text{Store}\\}\\) whenever \\(b_2 = b_1\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "When porting a legacy C networking library to `CheriABI`, a developer hashes pointer values into a non-dereferenceable integer table key and wants to ensure provenance is intentionally stripped. Which C type should hold that address value?",
+        "options": [
+          "`intcap_t`",
+          "`ptraddr_t`",
+          "`void * __capability`",
+          "`uintptr_t`"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How does a cross-compartment **Time-of-Check to Time-of-Use (TOCTOU)** race still arise in a pure-capability CHERIoT system despite perfect spatial memory safety?",
+        "options": [
+          "A caller sharing a writable buffer across threads can mutate bytes between the callee's check and use",
+          "CHERIoT disables hardware tag enforcement on shared heap allocations whenever more than one thread runs",
+          "Hardware bounds traps execute asynchronously after several clock cycles, letting stale stores commit first",
+          "Sealed sentry capabilities permit callers to patch callee instructions concurrently during switcher entry"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is the exact security consequence of accidentally granting the `LoadGlobal` permission on a transient stack-allocated capability passed into an untrusted CHERIoT compartment?",
+        "options": [
+          "The callee can store the transient stack capability into global memory, outliving the call frame",
+          "The untrusted compartment loses `Load` permission across its own stack frame during nested function calls",
+          "The hardware revocation engine immediately detags and frees the callee's executable code segment on entry",
+          "The RISC-V Ibex core widens its capability format from 64-bit compressed bounds to 128-bit addressing"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In CHERIoT Rust (`CHERIoT-Platform/cheri-rust`), what are the respective roles of the `cheri_compartment`, `cheriot_mmio`, and `cheriot_sealed` attributes?",
+        "options": [
+          "`cheri_compartment` enables dynamic JIT sandboxing, `cheriot_mmio` allocates shared heap pools, and `cheriot_sealed` disables tag checks",
+          "`cheri_compartment` defines hardware isolation boundaries, `cheriot_mmio` scopes peripheral register capabilities, and `cheriot_sealed` declares opaque statically sealed compartment objects",
+          "`cheri_compartment` translates Rust into Isabelle/HOL theories, `cheriot_mmio` maps virtual pages, and `cheriot_sealed` signs ELF hashes",
+          "`cheri_compartment` configures Linux `seccomp-bpf` rules, `cheriot_mmio` exposes raw global RAM, and `cheriot_sealed` marks mutable arrays"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What happens inside a CHERI-RISC-V CPU if a program adds a large offset to a valid capability pointer that moves its address outside the capability's CHERI Concentrate **representable region**?",
+        "options": [
+          "The CPU wraps the cursor address modulo the capability length back to the base without clearing the valid tag",
+          "The runtime triggers a synchronous Cornucopia revocation sweep before clamping the pointer to its upper bound",
+          "Hardware clears the valid tag bit to `0`, detagging it so any dereference traps",
+          "The CPU automatically widens the capability's exponent field so the compressed bounds cover the new cursor"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How does CHERIoT's hardware temporal-revocation engine avoid stop-the-world real-time pauses on MMU-less embedded microcontrollers?",
+        "options": [
+          "By executing synchronous stop-the-world MMU page-table invalidations whenever a compartment calls `free()`",
+          "A shadow revocation bitmap plus a hardware load barrier/background sweeper clears stale tags lazily",
+          "By replacing dynamic heap allocation with static arena pools that are never freed during device uptime",
+          "By tagging every pointer with a rotating 4-bit software version counter checked inside allocator wrappers"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What empirical overhead range has the CHERI Alliance reported for CHERIoT embedded compartmentalization on microcontroller targets?",
+        "options": [
+          "Roughly 12%–18% execution slowdown from tag-check pipeline stalls",
+          "Roughly 25%–35% execution slowdown on embedded control loops",
+          "Less than 3% (`<3%`) overhead",
+          "Zero hardware area and zero cycle overhead across all workloads"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In a pure-capability ELF binary (`CheriABI`), what is the role of the `__cap_relocs` section processed by the dynamic linker / runtime startup?",
+        "options": [
+          "It directs startup/dynamic linking to derive tagged, bounded capabilities for global pointers",
+          "It stores unsealed raw integer addresses that disable hardware W^X checks across `.text` segments",
+          "It contains cryptographic provenance digests verified by the bootloader before enforcing CRA compliance",
+          "It records temporary compiler debug relocation entries that are stripped prior to firmware flashing"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What static assurance check does `cheriot-audit` perform on a compiled CHERIoT RTOS firmware image before deployment?",
+        "options": [
+          "It captures oscilloscope electromagnetic traces during secure boot to measure hardware tag-check timing",
+          "It runs a 24-hour dynamic mutation fuzzing harness over JTAG to discover stack overflows in legacy C parsers",
+          "It automatically transpiles unsafe C compartments into safe Rust MIR prior to linking the firmware image",
+          "It analyzes the linker capability manifest to verify reachability graphs, MMIO permissions, heap quotas, and absence of illicit paths"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6C2` require **per-compartment heap quotas** alongside hardware spatial and temporal safety in a Four-Compartment Cyber-Physical Protocol Gateway?",
+        "options": [
+          "They stop a compromised parser from exhausting the shared heap and starving safety actuators",
+          "Because `cheriot_mmio` dynamically allocates peripheral register windows out of the shared C heap at runtime",
+          "To eliminate the need for sealed sentry capabilities when transferring control to watchdog compartments",
+          "Because CHERIoT compressed capabilities cannot address buffers larger than 256 bytes without heap quotas"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why did the December 2025 disclosure of `CVE-2025-68260` (a concurrency race in mainline Linux kernel `rust_binder`) become a pivotal case study in `CHU-6C2`?",
+        "options": [
+          "It demonstrated that the Rust compiler cannot emit memory-safe machine code on 32-bit RISC-V targets",
+          "It caused mainline Linux maintainers to revoke Rust support and revert kernel drivers back to pure C99",
+          "It exposed a mathematical rounding defect inside CHERI Concentrate representable alignment mask logic",
+          "It showed borrow checking does not stop `unsafe`-boundary concurrency races, reinforcing hardware isolation"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When shipping a hardened CHERIoT firmware image from CyberHeaven's Foundry targeting canonical **SLSA v1.2** maximum provenance and review rigor, which pair of track levels applies?",
+        "options": [
+          "SLSA v1.2 Build L3 (hermetic build) and Source L3 (maximum review tier after L4 retirement)",
+          "SLSA v1.2 Build L4 (two-party hermetic build) and Source L2 (version-controlled history)",
+          "SLSA v1.2 Build L3 (isolated build + provenance) and Source L4 (two-party review)",
+          "SLSA v1.2 Build L2 (hosted build service) and Source L3 (mandatory two-party review)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How does hardware-enforced CHERIoT compartmentalization support EU Cyber Resilience Act (Reg. (EU) 2024/2847) Annex I essential security-by-design conformity (active December 11, 2027), and what statutory duty still remains?",
+        "options": [
+          "It satisfies CRA CE marking only if the entire firmware image is written in assembly and audited via EUCC High",
+          "It proves complete absence of software defects and legally exempts the vendor from CRA Art. 14 notifications",
+          "It defers CRA conformity obligations until 2030 because hardware-tagged controllers are excluded from Annex I",
+          "It delivers auditable blast-radius containment and deterministic memory safety (`cheriot-audit`), while non-memory logic/crypto flaws still require CRA Art. 14 handling"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In a pure-capability kernel handling a user-space `ioctl` request, why must the kernel dereference user-supplied pointers strictly using the caller's bounded capability rather than re-deriving an ambient kernel capability from the raw integer address?",
+        "options": [
+          "User-space capabilities carry higher architectural privilege bits than kernel capabilities during `ioctl` traps",
+          "Kernel root capabilities cannot address virtual memory ranges below `0x80000000` without triggering tag traps",
+          "Re-deriving an ambient kernel capability causes `cheriot-audit` to reject the ELF binary as unlinked code",
+          "Ambient kernel derivation ignores caller bounds/permissions, reintroducing confused-deputy R/W"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A 64-bit CHERI system uses 128-bit (16-byte) architectural capabilities with 1 out-of-band hardware tag bit per 16-byte capability granule (a \\(1/128\\) metadata ratio). Compute the exact tag-memory capacity in KiB required to cover \\(64\\text{ MiB}\\) of protected DRAM (\\(64 \\times 1024\\text{ KiB}\\)). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under CHERI Concentrate compressed bounds encoding, an object allocation with exponent \\(E = 6\\) requires an alignment granule of \\(2^6 = 64\\text{ bytes}\\). If an application requests a heap buffer of \\(65550\\text{ bytes}\\), compute the exact smallest representable aligned length (in bytes) obtained by rounding \\(65550\\) up to a multiple of \\(64\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A 32-bit CHERIoT Ibex microcontroller stores 1 hardware tag bit for every 64-bit (8-byte) aligned capability granule (a \\(1/64\\) metadata ratio). Compute the exact tag-SRAM size in KiB required to protect \\(256\\text{ KiB}\\) of embedded SRAM. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "ARM Memory Tagging Extension (MTE) assigns 4-bit random tags (\\(16\\) equally likely tag values) to memory granules. Compute the exact probability (in percent, e.g. `12.5` for 12.5%) that a single blind heap-overflow guess matches a target allocation's 4-bit tag."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A CHERIoT compartment holds \\(L = 48\\text{ KiB}\\) of live allocated heap memory and triggers a hardware revocation sweep whenever quarantined freed memory \\(Q\\) reaches exactly \\(25\\%\\) of total occupied heap memory (\\(Q / (L + Q) = 0.25\\)). Compute the exact quarantine size \\(Q\\) in KiB at the sweep trigger. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Pure-Capability Four-Compartment Cyber-Physical Protocol Gateway (CHERIoT / CheriABI)",
+    "brief": "Architect, port, audit, and adversarially harden a Four-Compartment Cyber-Physical Protocol Gateway modeling CHERIoT RTOS (`riscv32cheriot-unknown-cheriotrtos` / CHERIoT simulator or verified Python/Rust capability-machine emulator plus `CheriABI` porting benchmarks) inside an isolated Foundry workspace. First, build four strictly isolated compartments mixing legacy C and safe Rust semantics: (1) an Untrusted Wire-Parser Compartment decoding synthetic TLV/frame payloads with zero MMIO authority and a strict heap quota; (2) a Key-Vault Compartment holding sealed signing keys (`cheriot_sealed` model) never addressable by callers; (3) a Safety-Actuator Compartment granted least-privilege `cheriot_mmio` peripheral bounds and deterministic safety envelope checks; and (4) a Watchdog Supervisor handling deterministic switcher unwind, stack zeroization, and telemetry logging on `TagViolation`/`BoundsViolation` traps. Second, emit a static capability-reachability audit manifest (`audit/reachability.json`, modeled on `cheriot-audit`) proving no transitive path connects the parser to sealed keys or MMIO, prove CHERI Concentrate `CRAM`/`CRRL` non-overlapping alignment for message buffers, and bound quarantine revocation liveness under burst frame rates. Third, execute a synthetic Break test suite probing spatial overflow, dangling-pointer UAF, confused-deputy argument aliasing, cross-compartment TOCTOU mutation, and allocator-quota starvation. Fourth, harden every compartment entry gate with `check_pointer` validation, deep-copy/immutable-slice enforcement, stack scrubbing, and per-compartment quotas, producing SLSA v1.2 Build L3 / Source L4 review artifacts. Finally, author an EU CRA Annex I secure-by-design and IEC 62443 / ISO 26262 freedom-from-interference technical brief in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/gateway_compartments/",
+      "audit/reachability.json",
+      "tests/test_compartment_isolation.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: clean four-compartment legacy-C/Rust gateway with switcher fault unwind, sealed vault, and scoped MMIO",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: static capability-reachability graph proof, CRAM/CRRL alignment derivation, and quarantine liveness bound",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic stress suite covering overflow, UAF, confused-deputy, TOCTOU, and quota starvation",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: strict check_pointer entry gates, deep-copy anti-TOCTOU, stack zeroization, and SLSA v1.2 Build L3 / Source L4 hygiene",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Annex I essential-requirements mapping and residual concurrency/logic risk analysis",
+        "weight": 10
+      }
+    ]
+  }
+}

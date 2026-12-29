@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D6",
+  "title": "Rocq 9.3 Metaprogramming",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What is the key advantage of proof by reflection over a term-building tactic for a large firewall-policy goal?",
+      "options": [
+        "Prove a boolean checker sound once; each instance needs one theorem apply + conversion (tiny term)",
+        "Reflection bypasses the Rocq proof-checking kernel entirely so large policies skip type checking",
+        "Reflection applies exclusively to small goals with fewer than ten hypotheses before reverting to Ltac2",
+        "Reflection replaces `Qed` with unchecked runtime boolean evaluation outside Rocq"
+      ],
+      "answer": 0,
+      "explanation": "A reflective procedure checks `check ast = true` by computation and applies a once-proved soundness lemma, instead of emitting a proof term that grows with the instance."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What extra component enters the trusted computing base when a proof uses `vm_compute` rather than the kernel's standard conversion?",
+      "options": [
+        "No extra component enters the TCB; `vm_compute` executes the exact same reducer as standard `cbv`",
+        "The Ltac2 tactic interpreter and Dune incremental build cache join the foundational kernel TCB",
+        "The bytecode virtual machine used for evaluation (and for `native_compute`, the OCaml compiler)",
+        "The external SMT solver invoked automatically whenever reflection terms exceed depth 64"
+      ],
+      "answer": 2,
+      "explanation": "`vm_compute` evaluates using Rocq's bytecode VM and `native_compute` uses compiled OCaml code, so each enlarges the TCB relative to pure kernel reduction."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why can a theorem like `check_cert_sound`, closed under the global context with `Print Assumptions`, still be unsound as shipped after standard extraction to OCaml?",
+      "options": [
+        "Because Rocq proofs are only checked heuristically and cannot verify recursive boolean decision trees",
+        "Because `Print Assumptions` reports compiler warnings only and hides custom `Axiom` declarations",
+        "Because Ltac2 metaprogramming forbids extracting certified modules into OCaml code",
+        "Unsafe `Extract Constant` can map unbounded `Z` onto wrapping 63-bit OCaml `int`, breaking soundness"
+      ],
+      "answer": 3,
+      "explanation": "Extraction directives are outside the kernel proof. Mapping `Z` onto native `int` without range guards allows overflow behavior that the Rocq theorem never allowed."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does MetaRocq's verified erasure and type-checking change the trust story compared with standard OCaml extraction?",
+      "options": [
+        "It eliminates every foundational assumption including consistency of Rocq's underlying type theory",
+        "It proves proof erasure preserves computation and type checking is sound, shifting trust to a Trusted Theory Base (consistency)",
+        "It translates Rocq theories automatically into Lean 4 so MetaRocq proofs bypass PCUIC elaboration",
+        "It validates arbitrary user `Axiom` declarations automatically so inconsistent axioms cannot prove False"
+      ],
+      "answer": 1,
+      "explanation": "Goedel's second incompleteness theorem prevents eliminating all assumptions: MetaRocq's guarantees rest on strong normalization or consistency of the underlying theory."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Which task is best assigned to Rocq-Elpi rather than Ltac2 or MetaRocq?",
+      "options": [
+        "Fast imperative goal-directed proof-state automation inside an individual interactive Rocq theorem",
+        "Formalizing and verifying the PCUIC metatheory and type-checking soundness of the Rocq kernel itself",
+        "Deriving decidable equality, induction schemes, and custom commands over inductive types with binders via HOAS and unification",
+        "Synthesizing cycle-accurate SystemVerilog hardware netlists directly from Coq/Rocq inductive terms"
+      ],
+      "answer": 2,
+      "explanation": "Elpi's lambda-Prolog setting makes binder-safe generic derivation natural; Ltac2 targets proof-time automation and MetaRocq targets verified manipulation of PCUIC terms."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What distinguishes a safe quotation `constr:(...)` from `Constr.Unsafe.make` in Ltac2?",
+      "options": [
+        "Both `constr:(...)` and `Constr.Unsafe.make` elaborate and type-check every term identically at run time",
+        "`Constr.Unsafe.make` bypasses `Qed` kernel validation permanently, letting ill-typed tactics prove `False`",
+        "Safe quotations `constr:(...)` skip kernel checking whereas `Constr.Unsafe` validates types",
+        "Quotations type-check early; `Constr.Unsafe` builds raw terms rejected at `Qed` if ill-typed"
+      ],
+      "answer": 3,
+      "explanation": "Tactics never extend the trusted base: the kernel re-checks final proof terms, so unsafe term construction can fail but cannot prove false statements."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does Rocq maintain a stratified universe hierarchy instead of `Type : Type`?",
+      "options": [
+        "To reduce host RAM allocation by capping nested inductive constructors to fixed 64-bit pointer widths",
+        "`Type : Type` is inconsistent (Girard/Hurkens paradox); universe levels prevent proving `False`",
+        "Because Dune `rocq.theory` stanzas require explicit numeric universe tags to resolve cyclic imports",
+        "Because Ltac2 quotation macros cannot elaborate polymorphic inductive definitions safely"
+      ],
+      "answer": 1,
+      "explanation": "A type of all types yields a paradox. Universe constraints are checked globally, which is why monomorphic libraries may clash only when composed."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What did the Rocq 9.0 split into Corelib and Stdlib achieve?",
+      "options": [
+        "It splits a lean core prelude from the larger standard library for explicit, modular dependencies",
+        "It removed the foundational OCaml proof-checking kernel in favor of an external SMT validity oracle",
+        "It merged legacy Ltac1 backtracking semantics directly into the core PCUIC conversion checker",
+        "It forced all Rocq 9 ecosystem libraries to abandon universe polymorphism globally"
+      ],
+      "answer": 0,
+      "explanation": "A smaller core prelude supports reproducible dependency graphs, for example through Dune `rocq.theory` stanzas."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is an untrusted certificate producer paired with a small verified checker often better than verifying a full heuristic solver?",
+      "options": [
+        "Because heuristic proof-search solvers are mathematically guaranteed to emit invalid witnesses always",
+        "Because external solver certificates bypass Rocq's conversion checker without needing a soundness proof",
+        "It separates search from checking so only the small checker needs a soundness proof (de Bruijn)",
+        "Because certificate checkers eliminate the need for any type-checking proof kernel"
+      ],
+      "answer": 2,
+      "explanation": "The solver can be arbitrarily clever and unverified; acceptance depends only on the proved checker."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A multi-branch Ltac2 tactic placed inside `repeat` causes exponential CI time. What is the likely cause and remedy?",
+      "options": [
+        "Excessive Dune parallel worker scheduling causing lock contention; reduce build parallelism to one core",
+        "Backtracking over branches every iteration; commit choices using `once` or `lazy_match!`",
+        "Universe-polymorphic tactic instantiation exploding constraint graphs; switch modules to monomorphic",
+        "Kernel conversion cache thrashing; disable `Qed` checks inside iterative loops"
+      ],
+      "answer": 1,
+      "explanation": "Each retained alternative multiplies the search; committing to the first successful branch prevents exponential blowup."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a reflective decision procedure, which statement is the correct shape of the soundness theorem?",
+        "options": [
+          "`forall ast cert, check_cert ast cert = true -> denote ast`",
+          "`forall ast, denote ast -> exists cert, check_cert ast cert = false`",
+          "`forall ast cert, denote ast -> check_cert ast cert = true`",
+          "`exists ast cert, check_cert ast cert = true`"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which Dune stanza organizes a Rocq library in a hermetic build?",
+        "options": [
+          "`(executable ...)` with implicit global standard-library paths",
+          "`(rocq.theory ...)` with explicit package dependencies",
+          "`(rule (copy ...))` invoking `coqc` without dependency graphs",
+          "`(env ...)` overriding global OCaml compiler flags"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which Rocq 9.3.0 Ltac2 syntax features are highlighted in `CHU-6D6` for pipelines?",
+        "options": [
+          "Legacy Ltac1 `;` sequencing combined with untyped string macros",
+          "Significant Python-style whitespace indentation for tactic blocks",
+          "The `@@` and `|>` operators for composing tactic pipelines",
+          "Unchecked Lisp `defmacro` syntax over raw S-expressions"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What does `Print Assumptions check_cert_sound` printing \"Closed under the global context\" guarantee?",
+        "options": [
+          "That the extracted OCaml binary is bug-free and matches unbounded integer semantics under all directives",
+          "That the Rocq kernel implementation and bytecode VM contain zero software bugs across all OCaml modules",
+          "That neither `vm_compute` nor `native_compute` was invoked anywhere during interactive tactic proof",
+          "That the theorem uses no axioms or parameters; it says nothing about extraction directives or the evaluator used in checking"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In MetaRocq, what is PCUIC?",
+        "options": [
+          "A hermetic OCaml and Rocq package manager replacing opam and Dune lockfiles inside Foundry workspaces",
+          "Predicative Calculus of Cumulative Inductive Constructions—the core calculus MetaRocq formalizes",
+          "A verified optimizing C99-to-RISC-V compiler backend built inside Isabelle/HOL for separation kernels",
+          "A CUDA/ROCm GPU acceleration backend for parallelizing `vm_compute` reflection checks"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which risk is specific to `native_compute` compared with `vm_compute`?",
+        "options": [
+          "It relies on the OCaml compiler and native runtime to compile/run terms, expanding the TCB",
+          "It cannot evaluate fixed-width `Uint63` integers or recursive boolean checkers during `Qed` checks",
+          "It disables universe-level consistency checking globally whenever polymorphic modules are compiled",
+          "It requires delegating kernel proof-term verification to an external Lean 4 binary"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A reifier drops a negation flag when translating a policy expression into the reflective AST. What is the consequence?",
+        "options": [
+          "The kernel catches the reifier bug automatically and rewrites the reflective AST to restore the missing negation",
+          "The proved soundness theorem `check_cert_sound` itself becomes logically false inside the global Rocq context",
+          "Nothing changes because Rocq trusts user-written Ltac2 reifiers directly as kernel axioms without checking `Qed`",
+          "The tactic proves the wrong goal's reflection or fails conversion at `Qed` (failing closed, not unsound), so reflective tests are vital"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When is a hidden classical axiom combination in a helper library a concern for `CHU-6D6`?",
+        "options": [
+          "Hidden classical axioms are never a soundness concern because Rocq permits any combination of axioms",
+          "Only when classical axioms prevent Dune `rocq.theory` stanzas from compiling in parallel build mode",
+          "When omitted from the audited axiom set, as inconsistent classical axioms can silently prove `False`",
+          "Only when the helper library is written in legacy Ltac1 rather than typed Ltac2"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which sentence best describes proof-carrying code as built in the capstone?",
+        "options": [
+          "The code consumer trusts the producer's optimizing compiler blindly without checking proof artifacts",
+          "The producer ships code plus a certificate validated by a small, verified consumer checker",
+          "The code consumer runs an unbounded LLM theorem prover to re-prove every incoming binary from scratch",
+          "The producer ships uncompiled source text only and relies on dynamic runtime fuzzing"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Ltac2, which combinators control backtracking?",
+        "options": [
+          "`Control.plus`, `Control.zero`, `Control.enter`, and committing via `once`",
+          "`Module.open`, `Module.close`, `Std.eval`, and unchecked `Constr.Unsafe.make`",
+          "`Dune.build`, `Dune.parallel`, `Corelib.split`, and `Extract Constant` hooks",
+          "`Print Universes`, `Print Assumptions`, `Check`, and `About` queries"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the date of the CRA conformity (CE, Art. 24(3)) milestone and the date of Art. 14 reporting start used in `CHU-6D6`'s litigation phase?",
+        "options": [
+          "Art. 14 reporting on 11 Dec 2027; CE conformity on 11 Sep 2026",
+          "Art. 14 on 2 August 2026; CE conformity on 2 August 2028",
+          "Art. 14 on 11 September 2026; CE on 11 December 2027",
+          "Both Art. 14 and CE conformity on 15 August 2026"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the Art. 14 reporting regime for an actively exploited vulnerability, which sequence applies?",
+        "options": [
+          "72-hour initial early warning followed by a single 90-day post-remediation technical report",
+          "24-hour early warning, 72-hour vulnerability notification, and final report within 14 days after a corrective measure",
+          "Immediate public zero-day disclosure on open issue trackers with no CSIRT or ENISA notification",
+          "A single consolidated annual vulnerability summary submitted to ENISA at calendar year end"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which canonical SLSA v1.2 policy fits a rule requiring dual reviewers for any file containing `Axiom`, `Parameter`, `Extract`, or `Constr.Unsafe`?",
+        "options": [
+          "SLSA v1.2 Build L4 (Two-party build review)",
+          "SLSA v1.2 Source L4 (Two-party review)",
+          "SLSA v1.2 Source L3 (Two-party review)",
+          "SLSA v1.2 Build L2 (Hosted build)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which tool categories do the four pillars of `CHU-6D6` metaprogramming correspond to?",
+        "options": [
+          "Ltac2, proof by reflection, MetaRocq, and Rocq-Elpi",
+          "Make, CMake, Bazel, and Nix hermetic workspace builders",
+          "Isabelle/HOL, HOL4, PVS, and ACL2 external provers",
+          "Verus, Kani, Miri, and Loom Rust audit tools"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why is `Uint63`/`Sint63` with explicit overflow semantics preferred over an unchecked `Extract Constant` for arithmetic in extracted PCC checkers?",
+        "options": [
+          "It shortens inductive proof scripts automatically by treating 63-bit integers as unbounded reals",
+          "It eliminates unit testing and `Print Assumptions` audits across the entire extracted OCaml codebase",
+          "It allows compiling verified Rocq theories without Dune `rocq.theory` build files",
+          "Its Rocq semantics matches fixed-width machine wraparound, keeping extracted code faithful"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An unsafe extraction maps Rocq integers to OCaml's 63-bit signed `int`, whose range is \\([-2^{62}, 2^{62}-1]\\) with wraparound arithmetic modulo \\(2^{63}\\). A synthetic certificate computes \\((2^{62} - 5) + 12\\). The wrapped result equals \\(-2^{62} + k\\). Compute \\(k\\). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A term-building tactic produces a proof term whose size is \\(12n^2 + 80n\\) nodes for a policy with \\(n\\) rules, while a reflective procedure produces a proof term of \\(3n + 200\\) nodes. For \\(n = 100\\), compute the ratio of the term-building size to the reflective size, rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A reifier translates the closed function body `fun a b c d => (a + c) - b` into de Bruijn form with 1-based indices (the innermost binder `d` has index 1, `c` has index 2, `b` has index 3, and `a` has index 4). Compute the sum of the indices of the variable occurrences `a`, `c`, and `b` in the body. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A badly written Ltac2 tactic has 3 alternative branches that all succeed at each of 5 sequential `repeat` iterations, and backtracking explores every combination before failing. Compute the number of distinct branch combinations. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An extracted PCC checker spends 0.7 ms of fixed overhead per bundle plus 0.015 ms for each of 120 certificate steps. Compute its sustained throughput in bundles per second, rounded to 1 decimal place."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Rocq 9.3 Reflective Security-Policy Solver & Proof-Carrying Code Crucible",
+    "brief": "Architect, prove, fault-audit, harden, and document a modular Rocq 9.3.0 metaprogramming library and proof-carrying code verification stack inside an isolated HeavenForge Foundry sandbox built with Dune rocq.theory stanzas pinned through Nix. During Build, formalize a security-critical policy language such as capability-attenuation firewall rules, implement a fast certified decision procedure check_cert that takes a policy syntax tree and a certificate, and write a statically typed Ltac2 reifier and certificate synthesizer using the Rocq 9.3.0 pipeline operators, split cleanly across Corelib and Stdlib. Add a Rocq-Elpi command that derives decidable equality, canonical serialization codecs, and well-formedness lemmas for finite inductive policy syntax trees, and extract the verified checker with MetaRocq certified erasure into a standalone gate that validates untrusted certificates. During Prove, machine-check the reflective soundness theorem showing that acceptance by the boolean checker implies the denotation, benchmark the reflective path against non-reflective term building on over one thousand synthetic obligations, and audit Print Assumptions so that the soundness theorem depends on no unapproved axioms, with zero unproved proof holes. During Break, expose three injected defects in the synthetic repository: an unsound Extract Constant mapping to wrapping 63-bit integers, a reifier or Constr.Unsafe desynchronization, and a hidden axiom with a native_compute trust leak. During Defend, replace the unsafe extraction with Uint63 or certified erasure, add fail-closed reflective tests, and add a mandatory Print Assumptions gate in Foundry CI. During Litigate, produce a TCB versus Trusted Theory Base dossier for an EUCC High evaluator with an EU CRA Art. 14 disclosure analysis and a SLSA v1.2 Build L3 plus Source L4 (Two-party review) policy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "theories/PolicyReflection.v",
+      "theories/PolicyReify.v",
+      "theories/PolicyDeriver.elpi",
+      "extraction/MetaRocqErasure.v",
+      "dune-project",
+      "ci/print_assumptions_gate.sh"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Dune rocq.theory workspace with reflective solver, typed Ltac2 reifier, Rocq-Elpi deriver, and MetaRocq erasure",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: reflective soundness theorem, reification benchmarks, and clean Print Assumptions audit with zero unproved holes",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: reproducible false-accept on mis-extracted binary and kernel or axiom diagnostics for all three defects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Uint63 or certified erasure, fail-closed Ltac2 tests, and automated Print Assumptions CI gate",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: TCB versus TTB dossier with EU CRA Art. 14 analysis and SLSA v1.2 Build L3 / Source L4 policy",
+        "weight": 10
+      }
+    ]
+  }
+}

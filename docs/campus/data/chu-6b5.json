@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B5",
+  "title": "Differential Privacy for LLMs",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why does replacing **add/remove** dataset adjacency with **swap** (replace-one) adjacency alter the \\(L_2\\) sensitivity of a clipped minibatch gradient sum \\(\\sum_{i \\in B} \\mathrm{clip}_C(g_i)\\) inside DP-SGD?",
+      "options": [
+        "Swap adjacency cancels out per-example gradient outliers so Gaussian noise injection can be omitted completely",
+        "Swapping one record reduces \\(L_2\\) sensitivity to zero because the overall training corpus cardinality \\(N\\) stays fixed",
+        "Swapping removes one norm-\\(C\\) vector and adds another, doubling worst-case \\(L_2\\) sensitivity from \\(C\\) to \\(2C\\)",
+        "Add/remove dataset adjacency doubles worst-case gradient \\(L_2\\) sensitivity relative to replace-one swap adjacency"
+      ],
+      "answer": 2,
+      "explanation": "Under add/remove adjacency, neighboring datasets differ by a single clipped gradient vector (\\(\\Delta_2 = C\\)). Under swap adjacency, replacing record \\(x\\) with \\(x'\\) can flip the gradient direction completely (\\(\\|g(x') - g(x)\\|_2 \\le 2C\\))."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does numerical **Privacy Loss Distribution (`PLD` / `PRV`)** FFT convolution (Sommer et al. 2019; Koskela et al. 2020; Gopi, Lee, and Wutschitz, NeurIPS 2021) yield strictly tighter \\((\\varepsilon, \\delta)\\)-DP budgets for DP-SGD than Rényi Differential Privacy (`RDP`) conversion?",
+      "options": [
+        "PLD numerically convolves the exact privacy loss random variable directly with provable truncation bounds, avoiding the lossy conversion slack incurred when mapping composed RDP back to \\((\\varepsilon, \\delta)\\)",
+        "Rényi Differential Privacy accounting ignores the Gaussian noise multiplier \\(\\sigma\\) and subsampling rate \\(q\\) completely",
+        "Numerical PLD convolution assumes zero Poisson subsampling amplification across minibatch stochastic gradient steps",
+        "Rényi Differential Privacy applies strictly to discrete Laplace mechanisms and cannot bound Gaussian DP-SGD steps"
+      ],
+      "answer": 0,
+      "explanation": "RDP composes cleanly via linear addition of divergences \\(D_\\alpha\\), but projecting the resulting family of moments back to \\((\\varepsilon, \\delta)\\)-DP loses tightness. Exact PLD convolution (running in \\(\\tilde{O}(\\sqrt{k})\\) time via Gopi et al.) tracks the tightest provable upper bound."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does **ghost clipping** (Li, Tramèr, Liang, and Hashimoto, ICLR 2022) enable DP-SGD and DP-LoRA fine-tuning on multi-billion-parameter Transformers without exploding GPU VRAM?",
+      "options": [
+        "By quantizing all Transformer linear-layer weights down to 1-bit signed integers prior to gradient norm computation in every forward pass",
+        "By constraining DP-SGD fine-tuning strictly to physical batch size \\(B = 1\\) with zero Gaussian noise variance",
+        "By bypassing per-example gradient norm clipping on attention and feed-forward linear projection matrices altogether",
+        "Computing norms via \\(L\\times L\\) Gram traces \\(\\mathrm{Tr}((A_i A_i^T)(G_i G_i^T))\\) without storing per-example gradients"
+      ],
+      "answer": 3,
+      "explanation": "Storing per-example weight gradients for batch size \\(B\\) multiplies linear-layer memory by \\(B\\times\\). Ghost clipping computes exact per-example norms in a first lightweight pass via \\(L \\times L\\) Gram matrices and re-weights the backward pass to accumulate already-clipped gradients directly."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does inserting a single **Batch Normalization** layer inside an LLM classification head silently invalidate the mathematical sensitivity guarantee of DP-SGD even when every weight gradient is clipped to norm \\(C\\)?",
+      "options": [
+        "Batch Normalization forces every backward gradient tensor in the classification head identically to zero during training",
+        "Batch Normalization kernels lack cuDNN floating-point support on sovereign Nvidia H200 and B200 Tensor Core GPUs",
+        "Shared batch means and variances couple every record's activations and gradients across the batch, breaking sensitivity",
+        "Evaluating shared minibatch variance statistics inside PyTorch violates Rust `no_std` compile-time memory safety"
+      ],
+      "answer": 2,
+      "explanation": "DP-SGD's per-example sensitivity proof requires each example's gradient to depend strictly on that single example. LayerNorm and RMSNorm normalize per example and remain DP-safe, whereas BatchNorm leaks cross-example batch statistics."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How did **Steinke, Nasr, and Jagielski** (*Privacy Auditing with One (1) Training Run*, NeurIPS 2023 Outstanding Paper) make statistically valid empirical DP auditing practical for large language models?",
+      "options": [
+        "Injecting \\(m\\) independent half-probability canaries in one run turns guess accuracy into a valid \\(\\hat{\\varepsilon}_{\\text{emp}}\\)",
+        "By retraining ten thousand independent 7B-parameter language models from scratch and averaging their validation perplexity on shuffled corpus partitions",
+        "By statically parsing the DP-SGD accountant YAML configuration file without running gradient updates on the dataset",
+        "By replacing formal DP-SGD gradient perturbation with heuristic regular-expression PII scrubbing before tokenization"
+      ],
+      "answer": 0,
+      "explanation": "Traditional membership-inference auditing required hundreds or thousands of retraining runs to get tight confidence intervals. Parallel randomized canaries extract statistically valid lower bounds \\(\\hat{\\varepsilon}_{\\text{emp}}\\) from ONE training run, making CI-gated bug detection feasible at LLM scale."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What did **Ilya Mironov** (ACM CCS 2012) discover regarding textbook floating-point implementations of the Laplace differential privacy mechanism, and what is the **snapping mechanism**?",
+      "options": [
+        "Mironov proved IEEE-754 rounding halves privacy loss; the snapping mechanism disables hardware floating-point units",
+        "Irregular float discretization leaks exact values via LSBs (breaking \\(\\varepsilon\\)-DP); snapping clamps/rounds to a grid",
+        "The snapping mechanism is a cache-timing side-channel exploit targeting AES-NI round-key schedules on x86-64 CPUs",
+        "Mironov proved continuous Laplace noise distribution tails are mathematically identical to Poisson minibatch subsampling for bounded queries"
+      ],
+      "answer": 1,
+      "explanation": "Naive floating-point sampling leaves disjoint representable bit patterns achievable from database \\(D\\) but impossible from neighbor \\(D'\\), yielding infinite privacy loss; Mironov's snapping mechanism (or discrete Gaussian sampling over integers) eliminates the floating-point support mismatch."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a multi-GPU Distributed Data Parallel (`DDP`) DP-SGD trainer, what severe privacy bug occurs if every GPU rank initializes its Gaussian noise generator with the exact same fixed public seed (`seed = 42`)?",
+      "options": [
+        "Per-example gradient clipping thresholds automatically shrink by a factor of four across every distributed worker rank",
+        "Peak GPU VRAM allocation doubles across ranks while the provable \\((\\varepsilon, \\delta)\\)-DP guarantee stays intact",
+        "PyTorch DistributedDataParallel silently falls back from low-rank DP-LoRA adapters to full unclipped pre-training",
+        "Noise tensors become correlated across ranks and reconstructable from the public seed (while distorting independent-rank variance scaling), breaking the DP guarantee"
+      ],
+      "answer": 3,
+      "explanation": "Differential privacy relies on unpredictable, cryptographically independent noise draws calibrated to the exact global aggregation formula. A fixed public seed identical across ranks makes the noise predictable and invalidates independent per-rank noise assumptions."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why can an LLM fine-tuned inside a hardware-attested Confidential GPU enclave (Intel TDX + Nvidia H200/B200 GPU-CC on Prometheus) still expose sensitive training records if trained without Differential Privacy?",
+      "options": [
+        "Nvidia H200/B200 GPU Confidential Computing transmits unencrypted VRAM pages in plaintext across host PCIe lanes",
+        "TEEs protect execution from untrusted hosts, whereas DP protects released weights/outputs against extraction by API users",
+        "Enabling Intel TDX guest memory encryption automatically disables TLS 1.3 transport encryption on external sockets",
+        "Hardware Confidential Computing enclaves protect symmetric AES-GCM execution exclusively and cannot run Transformer math on Hopper-class GPUs"
+      ],
+      "answer": 1,
+      "explanation": "TEEs and DP defend orthogonal trust boundaries: a TEE stops the cloud host from inspecting training memory, but an attacker querying the final non-private model can still extract memorized PII verbatim unless DP bounds output-level information leakage."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under the **EU AI Act (`Reg. (EU) 2024/1689`)** as amended by the **Digital Omnibus on AI (`Reg. (EU) 2026/1744`)**, what are the canonical enforcement dates for Art. 50 transparency, Art. 50(2) watermarking transition end, Annex III high-risk conformity, and Annex I embedded products?",
+      "options": [
+        "All EU AI Act transparency and high-risk conformity deadlines were deferred indefinitely until the 2035 NIST milestone",
+        "Art. 50: 2 Aug 2026; Art. 50(2) end: 2 Dec 2026; Annex III: 2 Dec 2027; Annex I: 2 Aug 2028",
+        "Annex III high-risk conformity took effect on 11 Sep 2026, while Annex I embedded products begin on 11 Dec 2027",
+        "Art. 50 began on 1 Jan 2025, Annex III conformity began on 2 Aug 2026, and Annex I products follow on 2 Dec 2026"
+      ],
+      "answer": 1,
+      "explanation": "The Digital Omnibus Regulation (EU) 2026/1744 shifted high-risk conformity deadlines to December 2, 2027 (Annex III, including education and critical infrastructure) and August 2, 2028 (Annex I), while Art. 50 transparency (August 2, 2026) and Art. 50(2) watermarking (December 2, 2026) remain active."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does Stahl, Schroeder, and Rodrigues's AI privacy ethics scholarship (Springer Nature, 2023) argue for coupling statutory GDPR Data Protection Impact Assessments (DPIAs) with layered AI Impact Assessments (AI-IAs) alongside technical PETs like DP-SGD?",
+      "options": [
+        "Individual-record DPIAs miss emergent model inversion, relational spillover, contextual integrity, and group-level harms",
+        "Deploying formal \\((\\varepsilon, \\delta)\\)-DP renders statutory GDPR Data Protection Impact Assessments legally invalid under EU data-protection law",
+        "Conventional GDPR DPIAs already capture every group-level stigmatization and multi-subject relational spillover risk",
+        "Completing an institutional AI Impact Assessment fully replaces GDPR lawful-basis and purpose-limitation requirements"
+      ],
+      "answer": 0,
+      "explanation": "Drawing on Finn et al.'s seven dimensions of privacy and Nissenbaum's contextual integrity, Stahl et al. demonstrate that AI creates relational and collective risks requiring layered DPIA + AI-IA governance paired with formal technical privacy safeguards."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which formal inequality defines \\((\\varepsilon, \\delta)\\)-Differential Privacy for a randomized mechanism \\(\\mathcal{M}\\) across all neighboring datasets \\(D \\sim D'\\) and all measurable output subsets \\(S\\)?",
+        "options": [
+          "\\(\\Pr[\\mathcal{M}(D) \\in S] = \\varepsilon \\cdot \\Pr[\\mathcal{M}(D') \\in S] \\cdot \\delta\\)",
+          "\\(\\Pr[\\mathcal{M}(D) \\in S] \\le e^\\varepsilon \\Pr[\\mathcal{M}(D') \\in S] + \\delta\\)",
+          "\\(|\\Pr[\\mathcal{M}(D) \\in S] - \\Pr[\\mathcal{M}(D') \\in S]| \\le 1 / (\\varepsilon + \\delta)\\)",
+          "\\(\\Pr[\\mathcal{M}(D) \\in S] \\ge e^\\varepsilon \\Pr[\\mathcal{M}(D') \\in S] - \\delta\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What fundamental closure property of \\((\\varepsilon, \\delta)\\)-DP guarantees that releasing a differentially private LLM checkpoint allows arbitrary downstream prompting, quantization, or fine-tuning on strictly public data without increasing \\((\\varepsilon, \\delta)\\)?",
+        "options": [
+          "Group-privacy amplification scaling the worst-case likelihood ratio sublinearly across correlated user corpora in every training epoch",
+          "Subsampling linearity guaranteeing constant privacy cost whenever epochs shuffle records without replacement",
+          "Zero-knowledge soundness ensuring downstream prompts cannot query private weights without an interactive proof",
+          "Post-processing invariance: any data-independent mapping \\(f(\\mathcal{M}(D))\\) stays \\((\\varepsilon, \\delta)\\)-DP"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Suppose a DP-SGD training loop uses standard fixed-size epoch shuffling (`DataLoader(shuffle=True, drop_last=True)`) with gradient accumulation across \\(k = 4\\) micro-batches of size \\(b\\), yet passes the micro-batch rate \\(b/N\\) instead of the logical batch rate \\(4b/N\\) into a Poisson-subsampling PLD accountant. What are the two compounding flaws?",
+        "options": [
+          "Neither flaw alters the reported \\(\\varepsilon\\) because `drop_last=True` restores exact independent Poisson sampling",
+          "The configuration breaks LayerNorm per-example independence without altering the PLD subsampling amplification curve",
+          "Passing \\(b/N\\) slows GPU throughput fourfold while strictly over-reporting worst-case privacy loss conservatively",
+          "Fixed-size shuffling breaks independent Poisson subsampling, and passing \\(b/N\\) instead of \\(4b/N\\) understates true \\(q\\) by \\(4\\times\\), severely under-reporting privacy loss"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **Nasr et al.'s** *Tight Auditing of Differentially Private Machine Learning* (USENIX Security 2023 Distinguished Paper), why does a black-box final-checkpoint membership audit typically produce a much smaller empirical lower bound \\(\\hat{\\varepsilon}_{\\text{emp}}\\) than a white-box intermediate-gradient canary audit?",
+        "options": [
+          "White-box intermediate-gradient auditing violates the post-processing invariance theorem of \\((\\varepsilon, \\delta)\\)-DP",
+          "Obtaining a small black-box empirical bound proves that the training codebase contains zero clipping or seeding bugs",
+          "Black-box final-iterate auditing computes an analytical upper bound on \\(\\varepsilon\\) rather than an empirical lower bound for the same checkpoint",
+          "DP-SGD accounting assumes a white-box adversary seeing every step, whereas black-box final-loss auditing is strictly weaker"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "If a white-box or single-run canary privacy audit measures a statistically significant empirical lower bound \\(\\hat{\\varepsilon}_{\\text{emp}} = 5.4\\) (at 95% confidence) on a trainer claiming \\((\\varepsilon = 2.0, \\delta = 10^{-6})\\), what is the exact scientific conclusion?",
+        "options": [
+          "The implementation is falsified: a bug (unclipped tensor, wrong \\(q\\), BatchNorm, or broken PRNG) violates \\(\\varepsilon=2.0\\)",
+          "The empirical canary audit should be discarded because analytical PLD accounting proofs always override empirical tests on held-out data",
+          "The PLD privacy accountant should be replaced with naive basic composition to raise the reported theoretical budget",
+          "Exceeding the claimed budget empirically confirms that the fine-tuned model achieved strict user-level differential privacy"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **Li et al.** and **Yu et al.** (ICLR 2022), why did differentially private Parameter-Efficient Fine-Tuning (**DP-LoRA** / adapters) paired with large logical batch sizes dramatically outperform earlier DP-SGD NLP baselines?",
+        "options": [
+          "DP-LoRA inserts Batch Normalization inside every multi-head attention block to absorb Gaussian gradient variance",
+          "Restricting updates to low-rank adapter matrices allows disabling Gaussian noise injection completely during DP-SGD on public pre-training data",
+          "Public pre-training plus low-rank subspaces cut dimension noise \\(\\sqrt{d}\\), while large batches improve signal-to-noise",
+          "Low-rank adapter updates replace finite prime-field arithmetic with shortened binary error-correcting codewords"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does tuning learning rates, clipping norm \\(C\\), and adapter rank \\(r\\) repeatedly on a private dataset without accounting for selection still leak privacy even if each individual run uses valid DP-SGD?",
+        "options": [
+          "Selecting the best checkpoint across \\(K\\) private runs depends on private data and consumes extra privacy budget (Papernot-Steinke) unless tuned on public proxies or accounted",
+          "Running iterative hyperparameter grid searches inside PyTorch automatically resets the CSPRNG noise seed between trials",
+          "Repeatedly tuning clipping norm \\(C\\) disables Nvidia Tensor Core matrix engines and inflates floating-point rounding",
+          "Standard DP-LoRA sensitivity theorems require setting the adapter rank \\(r\\) strictly equal to the tokenizer vocabulary size"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does **user-level** differential privacy require clipping the aggregate update across all documents contributed by a single user (or bounding per-user record contributions) rather than merely applying example-level DP-SGD?",
+        "options": [
+          "When one user contributes \\(k\\) records, example-level DP degrades to \\((k\\varepsilon, k e^{(k-1)\\varepsilon}\\delta)\\)",
+          "Example-level per-record gradient clipping prevents Transformer models from converging on multi-sentence dialogue corpora",
+          "User-level differential privacy reduces the effective \\(\\varepsilon\\) linearly in the number of documents per user",
+          "European GDPR data-minimization provisions explicitly prohibit subword BPE tokenization at the single-example level"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In **Carlini et al.'s** *The Secret Sharer* (USENIX Security 2019), what does the **exposure** metric quantify for an injected random canary string inside a neural language model?",
+        "options": [
+          "Negative log2 normalized perplexity rank of the canary among same-format strings, quantifying exact memorization",
+          "Total Prometheus GPU cluster electricity consumption in kilowatt-hours accumulated across all DP-LoRA training epochs",
+          "Fraction of multi-head Transformer attention matrices pruned to zero sparsity following private fine-tuning convergence",
+          "The optimal finite Rényi divergence moment order \\(\\alpha^*\\) minimizing the converted \\((\\varepsilon, \\delta)\\)-DP bound"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How do **Apon, Cho, Eldefrawy, and Katz** (CSCML 2017, LNCS 10332) LWE reusable fuzzy extractors complement Differential Privacy inside a holistic Privacy-Enhancing Technologies (PETs) stack?",
+        "options": [
+          "LWE reusable fuzzy extractors mathematically eliminate stylometric authorship de-anonymization across public text corpora",
+          "LWE reusable fuzzy extractors replace DP-SGD noise injection when privately pre-training 70B-parameter language models",
+          "They protect noisy biometric/PUF key enrollments across reuse via LWE, whereas DP bounds ML corpus output leakage",
+          "LWE reusable fuzzy extractors eliminate all physical sensor measurement noise during biometric template enrollment"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In cross-silo federated LLM fine-tuning (Kucharavy et al., Springer 2024, Ch. 21), why must differential privacy be combined with **Byzantine-robust aggregation** (such as trimmed mean, Krum, or coordinate median) rather than plain unweighted FedAvg?",
+        "options": [
+          "Adding per-client Gaussian DP noise automatically identifies and permanently evicts Byzantine federated participants",
+          "Plain unweighted FedAvg cannot serialize 32-bit floating-point gradient vectors across mutual-TLS 1.3 network sockets",
+          "A single malicious federated client can submit poisoned gradients that hijack the global model or amplify memorization leakage unless the aggregator bounds outlier client updates",
+          "Byzantine-robust coordinate-median aggregation eliminates both gradient clipping and DP Gaussian noise injection"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does **approximate machine unlearning** (e.g., gradient ascent on a forgotten record without formal indistinguishability proofs) NOT provide a mathematical guarantee equivalent to retraining from scratch or \\((\\varepsilon, \\delta)\\)-DP?",
+        "options": [
+          "Full model retraining from scratch always incurs infinite worst-case privacy loss compared to gradient-ascent unlearning",
+          "Heuristic unlearning leaves residual traces vulnerable to adaptive MIA/onion extraction without provable indistinguishability",
+          "Negative gradient ascent cannot be numerically differentiated across Transformer self-attention and MLP projection weights in mixed precision",
+          "Certified machine unlearning mandates deploying hardware FPGA Boolean masking around every GPU floating-point multiplier"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "An enterprise fine-tunes a clinical triage LLM with example-level \\((\\varepsilon = 12, \\delta = 10^{-5})\\) and asserts this alone achieves full GDPR anonymization and EU AI Act Annex III compliance. Which critique identifies all core flaws?",
+        "options": [
+          "Clinical triage language models fall exclusively under EU AI Act Annex III 5(c) life-and-health insurance pricing rules",
+          "\\(e^{12}\\approx 162{,}754\\) is weak, example-level DP misses multi-record patients, and DP omits Annex III safety/oversight (Dec 2, 2027)",
+          "A privacy budget of \\(\\varepsilon = 12\\) is strictly stronger than \\(\\varepsilon = 1\\), so only the Art. 50 disclosure is missing for the clinical deployment",
+          "European GDPR anonymization guidance mandates setting \\(\\varepsilon \\ge 20\\) for clinical diagnostic language models"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is a core architectural advantage of correlated-noise matrix-factorization mechanisms (`DP-MF` / `DP-FTRL`) tracked in `CHU-6B5`'s Living Syllabus Frontier Layer over classic Poisson-subsampled DP-SGD?",
+        "options": [
+          "Matrix-factorization mechanisms remove privacy budgets completely, achieving \\(\\varepsilon = 0\\) with zero added noise",
+          "Correlated-noise mechanisms require training strictly on public cloud APIs rather than sovereign Prometheus GPU clusters",
+          "They give streaming DP without Poisson subsampling, correlating noise across steps so prior-step errors partly cancel",
+          "Matrix factorization restores mathematical DP safety to Batch Normalization layers across arbitrary distributed minibatches"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When an open-source ML privacy framework ships a silent DDP noise-seeding or clipping bug that destroys claimed DP guarantees in deployed European enterprise products, which EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) milestones govern vulnerability reporting vs. full CE / open-source steward compliance?",
+        "options": [
+          "Both Article 14 vulnerability notifications and full CE conformity commence together on December 11, 2027 across Europe",
+          "Art. 14 vulnerability notification clocks (24h/72h/14d) have been active since September 11, 2026, while full CE conformity and Art. 24(3) open-source steward duties take effect December 11, 2027",
+          "EU Cyber Resilience Act obligations apply strictly to physical smartcard hardware and exclude machine-learning software",
+          "Open-source privacy libraries are statutorily exempt from vulnerability disclosure under Linux Foundation CVD charters"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "For a Gaussian mechanism with \\(L_2\\) sensitivity \\(\\Delta = 2\\) and noise standard deviation \\(\\sigma = 5\\), compute the exact Rényi Differential Privacy divergence \\(D_\\alpha(\\mathcal{N}(0, \\sigma^2 I) \\| \\mathcal{N}(\\mu, \\sigma^2 I)) = \\frac{\\alpha \\Delta^2}{2 \\sigma^2}\\) at order \\(\\alpha = 10\\). Enter the exact decimal value."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A Transformer linear projection matrix has dimensions \\(4096 \\times 4096\\) stored in 32-bit floating point (`4` bytes per parameter). Without ghost clipping, naively materializing per-example weight gradients for a minibatch of size \\(B = 512\\) requires \\(512 \\times 4096 \\times 4096 \\times 4\\) bytes. Compute this exact memory footprint in gibibytes (`GiB`, where \\(1\\text{ GiB} = 2^{30}\\text{ bytes}\\)) as an exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A training pipeline satisfies \\((\\alpha, \\rho)\\)-Rényi Differential Privacy with \\(\\alpha = 11\\) and \\(\\rho = 1.5\\). Using the standard conversion formula \\(\\varepsilon = \\rho + \\frac{\\ln(1/\\delta)}{\\alpha - 1}\\) with \\(\\delta = 10^{-5}\\) (natural logarithm), compute \\(\\varepsilon\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Suppose a fine-tuned model satisfies pure \\((\\varepsilon, 0)\\)-Differential Privacy at the example level with \\(\\varepsilon = 0.4\\), and a single user contributes \\(k = 15\\) distinct documents to the corpus. Under the group-privacy theorem, compute the exact worst-case user-level privacy budget \\(\\varepsilon_{\\text{user}} = k \\cdot \\varepsilon\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A synthetic multi-user corpus contains \\(N = 100{,}000\\) training examples fine-tuned with logical batch size \\(B = 2{,}000\\) across \\(T = 500\\) DP-SGD optimizer steps. Compute the exact expected number of epochs \\(E = (B \\cdot T) / N\\) traversed during fine-tuning."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sovereign DP-LLM Fine-Tuning, Exact PLD Accounting & Single-Run Canary Auditing Crucible",
+    "brief": "Build, mathematically prove, empirically audit, and harden a sovereign differentially private LLM fine-tuning pipeline inside isolated Prometheus (or local GPU/CPU synthetic) sandboxes using 100% synthetically generated multi-user text corpora and benign canary strings (zero real human PII). First (`Build`), implement: (1) a clean-room dual-engine privacy accountant computing both analytical Rényi DP (`Mironov 2017`) and exact FFT Privacy Loss Distribution (`PLD`/`PRV`, `Koskela 2020` / `Gopi 2021`) curves with provable truncation bounds; (2) a ghost-clipped **DP-LoRA** fine-tuning harness (`Li et al.` / `Yu et al.`, ICLR 2022) using LayerNorm-only blocks, true Poisson subsampling, virtual batching, and per-rank CSPRNG noise targeting \\(\\varepsilon \\in \\{1.0, 3.0, 8.0\\}\\) at \\(\\delta = 10^{-6}\\); and (3) a **single-run parallel canary privacy auditor** (`Steinke, Nasr & Jagielski`, NeurIPS 2023) injecting \\(m \\ge 1{,}000\\) independent randomized synthetic canaries to estimate 95%-confidence \\(\\hat{\\varepsilon}_{\\text{emp}}\\). Second (`Prove`), derive Gaussian RDP composition and conversion bounds, the exact ghost-clipping Gram-matrix identity \\(\\|\\nabla_W \\ell_i\\|_F^2 = \\mathrm{Tr}((A_i A_i^T)(G_i G_i^T))\\), single-run auditing statistical validity, and user-level group-privacy sensitivity adjustments. Third (`Break`), reproduce and falsify four broken synthetic \"claimed \\(\\varepsilon = 2.0\\)\" trainers via canary auditing (\\(\\hat{\\varepsilon}_{\\text{emp}} > 2.0\\)): unclipped trainable bias tensors, micro-batch vs. logical-batch subsampling mismatch, BatchNorm cross-example leakage, and fixed identical DDP PRNG seeding. Fourth (`Defend`), enforce automated 100% trainable-tensor clipping hooks, true Poisson + per-rank CSPRNG noise, CI-gated canary auditing, and canonical SLSA v1.2 Build L3 / Source L4 (two-party review). Finally (`Litigate`), deliver an EU AI Act Omnibus (`Reg. (EU) 2026/1744`) Annex III technical dossier, layered GDPR DPIA + AI-IA (`Stahl et al. 2023`) and `Privacy Balanced Scorecard` (`Tang 2023`), and an EU CRA Art. 14 disclosure advisory in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/pld_rdp_accountant.py",
+      "src/dp_lora_ghost.py",
+      "src/single_run_canary_audit.py",
+      "tests/test_dp_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean-room RDP/PLD FFT accountant, ghost-clipped DP-LoRA trainer, and single-run canary auditor",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: RDP conversion, ghost-clipping trace identity, single-run validity bound, and user-level sensitivity",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: empirical canary falsification (eps_emp > 2.0) of all four silent synthetic DP trainer bugs",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: 100% tensor-hook audit, per-rank CSPRNG + Poisson fixes, CI canary gate, and SLSA v1.2 Build L3 / Src L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EU AI Act Reg. (EU) 2026/1744 Annex III dossier, GDPR DPIA+AI-IA scorecard, and CRA Art. 14 memo",
+        "weight": 10
+      }
+    ]
+  }
+}

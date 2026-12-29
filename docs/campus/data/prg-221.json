@@ -1,0 +1,382 @@
+{
+  "code": "PRG-221",
+  "title": "Formal Verification: Theorem Provers & Verified Rust",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "PRG",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-2/prg-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the Curry-Howard correspondence implemented in dependent type theories such as Rocq 9.3.0 and Lean 4, what do propositions and their proofs correspond to respectively?",
+      "options": [
+        "Propositions are SMT clauses",
+        "Propositions are types and proofs are inhabiting programs",
+        "Propositions are Boolean expressions and proofs are dynamic runtime assertions evaluated at startup",
+        "Propositions are mutable heap objects and proofs are garbage-collection roots kept alive by the runtime"
+      ],
+      "answer": 1,
+      "explanation": "In intuitionistic type theory, a logical proposition is represented as a type and a constructive proof of that proposition is an inhabitant (program/term) that type-checks against that type."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What does the de Bruijn criterion guarantee in an interactive theorem prover like Rocq or Lean 4?",
+      "options": [
+        "A small trusted kernel re-checks every proof, however it was produced",
+        "All Rust unsafe blocks are statically eliminated without any user-written specification or proof obligations",
+        "Every SMT solver query terminates in polynomial time, so proof search can never hang the checker",
+        "Compiled machine code becomes immune to hardware Rowhammer bit flips once the proof term type-checks"
+      ],
+      "answer": 0,
+      "explanation": "The de Bruijn criterion isolates soundness to a minimal trusted kernel; buggy tactics, heuristic solvers, or hallucinating LLMs cannot forge an invalid theorem so long as the kernel checks the resulting proof term with zero unverified axioms."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Verus for Rust verification, what is the role of the three function modes `spec`, `proof`, and `exec`?",
+      "options": [
+        "exec code is unverified while spec code runs inside an isolated WebAssembly sandbox at runtime",
+        "All three modes compile into runtime machine instructions with additional bounds checks on every call",
+        "spec replaces Cargo tests, proof runs at link time",
+        "spec is erased ghost math, proof holds ghost lemmas, exec is compiled verified Rust"
+      ],
+      "answer": 3,
+      "explanation": "Verus strictly separates erased ghost specifications (`spec`), ghost proof steps (`proof`), and compiled Rust implementation code (`exec`), giving zero runtime overhead while proving functional correctness and panic-freedom statically."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does Kani bounded model checking differ fundamentally from deductive verification in Verus or Rocq?",
+      "options": [
+        "Kani proves universal properties over arbitrarily large inputs",
+        "Kani operates only on Python bytecode rather than Rust MIR, so it cannot analyze compiled crates",
+        "Kani checks all paths up to a finite bound; deductive proofs cover unbounded inputs",
+        "Deductive provers cannot verify memory safety whereas Kani verifies every infinite state space exhaustively"
+      ],
+      "answer": 2,
+      "explanation": "Bounded model checking (CBMC/Kani) gives automated bit-level verification up to explicit loop and buffer bounds, whereas deductive provers use inductive invariants to establish universal correctness across all input sizes."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In the VeriContest empirical benchmark (`arXiv:2605.08553`), what critical bottleneck was revealed when evaluating frontier LLMs (such as GPT-5.5) on end-to-end formally verified coding?",
+      "options": [
+        "Formal specifications were unnecessary because unit tests eliminated every edge-case bug in generated code",
+        "ProofGen outperformed CodeGen by more than 40 percentage points on the hardest benchmark tier of tasks",
+        "CodeGen 92.18% but SpecGen 48.31% and ProofGen 13.95%: proof and spec are the bottleneck",
+        "Models solved 100% of ProofGen tasks but failed to compile ordinary Rust syntax in the CodeGen setting"
+      ],
+      "answer": 2,
+      "explanation": "VeriContest quantified the dramatic chasm between plausible code generation (92.18%), faithful formal specification authoring (48.31%), and machine-checked proof completion (13.95%), motivating human-led specification discipline and zero-trust proof checking."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is a vacuous specification (such as a `requires false` precondition or an unsatisfiable system invariant) one of the most dangerous failure modes in formal verification?",
+      "options": [
+        "It prevents the theorem prover from invoking Z3 because the SMT query becomes trivially satisfiable",
+        "false implies every postcondition, so a green build can hide broken code",
+        "It causes the Rust compiler to reject otherwise safe arithmetic expressions in the verified function body",
+        "It doubles the compiled binary size in release builds because proof terms are embedded in the output"
+      ],
+      "answer": 1,
+      "explanation": "Under classical and intuitionistic logic (ex falso quodlibet), a contradictory assumption proves every conclusion; auditing specifications for satisfiability and semantic fidelity is therefore essential alongside kernel proof checking."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In Verus or Dafny, why must every `while` loop or recursive function carry a valid `decreases` clause when proving total correctness?",
+      "options": [
+        "To reduce stack memory consumption below 4 KiB by forcing the compiler to convert recursion into loops",
+        "A well-founded decreases measure proves termination and blocks circular proofs",
+        "To disable integer overflow checking inside loop bodies",
+        "To force the compiler to unroll the loop at compile time so the SMT solver sees a finite trace"
+      ],
+      "answer": 1,
+      "explanation": "A well-founded `decreases` measure proves termination so that loops cannot diverge and recursive lemmas cannot create circular (unsound) proofs by infinite descent."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How does Rust's ownership and affine borrow checker simplify formal verification of heap-manipulating programs compared to verifying raw C pointers?",
+      "options": [
+        "Exclusive mutable references (`&mut T`) statically eliminate aliasing, dramatically shrinking the separation-logic framing obligations required to reason about mutation",
+        "Rust compiles directly to Rocq Gallina terms without a compiler backend",
+        "Rust guarantees every program is free of logic bugs and protocol flaws without writing specifications",
+        "Rust removes all pointers from memory and stores all data in immutable global registers"
+      ],
+      "answer": 0,
+      "explanation": "By statically enforcing XOR aliasing (shared immutable OR exclusive mutable references), Rust provides built-in framing guarantees akin to separation logic, allowing verifiers like Verus and Aeneas to encode mutable code as much cleaner functional/SMT transitions."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What architectural boundary remains outside the mathematical proof when verifying a safe Rust library that calls into a C hardware driver through an `unsafe` FFI block?",
+      "options": [
+        "FFI calls are guaranteed memory-safe whenever the Rust caller compiles without warnings",
+        "Safe Rust automatically sandboxes every `unsafe` FFI call in a separate virtual address space",
+        "The Rocq kernel automatically verifies the compiled C object file at link time",
+        "The `unsafe` FFI boundary and C driver semantics become trusted assumptions (Trusted Computing Base); a mismatch between the assumed FFI contract and actual C behavior can violate proven invariants"
+      ],
+      "answer": 3,
+      "explanation": "Deductive verification holds strictly relative to its Trusted Computing Base (TCB): every unverified `unsafe` block, external FFI contract, compiler backend, and hardware ISA specification remains an explicit assumption that must be minimized and audited."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In TLA+ protocol modeling, what is the formal distinction between a safety property and a liveness property?",
+      "options": [
+        "Safety asserts that \"something bad never happens\" (falsifiable by a finite trace prefix), whereas liveness asserts that \"something good eventually happens\" (falsifiable only by an infinite trace)",
+        "Safety properties hold only under weak fairness, while liveness properties require no fairness assumptions",
+        "Liveness properties can always be verified by checking a single initial state",
+        "Safety applies exclusively to Rust code while liveness applies exclusively to Rocq proofs"
+      ],
+      "answer": 0,
+      "explanation": "Lamport's classical classification separates safety (invariant preservation violated by a finite counterexample) from liveness (eventual progress requiring fairness assumptions and violated only by an infinite execution that fails to make progress)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "When using an LLM or automated prover (such as approaches benchmarked in Rust-Prover, `arXiv:2610.03994`) to assist with Verus or Lean 4 proofs, which engineering discipline preserves assurance integrity?",
+        "options": [
+          "Let the LLM freely rewrite both the specification and the code until the prover exits with status zero and CI passes green",
+          "Replace the theorem prover kernel with an LLM judge that scores proof plausibility on a calibrated rubric",
+          "Audited human specs plus kernel checking that rejects axioms, assume escapes, and weakened postconditions",
+          "Accept partial proofs that leave unresolved placeholders in lemmas the team labels as non-critical for release"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Hoare logic, what does the triple \\(\\{P\\}\\, C \\,\\{Q\\}\\) assert under partial correctness?",
+        "options": [
+          "C is guaranteed to terminate for every input state satisfying precondition P within a bounded number of steps",
+          "Postcondition Q implies precondition P",
+          "C executes in constant time independent of its inputs whenever the precondition P holds on entry",
+          "If C starts in a state satisfying P and terminates, the final state satisfies Q"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "To prove a Hoare-logic invariant \\(I\\) for a loop `while B do C`, which three proof obligations must hold (for partial correctness)?",
+        "options": [
+          "That B is always true, C modifies no variables, and the postcondition implies the precondition of the loop",
+          "Only that I holds before the loop begins and after the loop terminates, with no obligation on iterations",
+          "That the loop executes at least once, terminates in O(n) steps, and contains no nested recursion",
+          "Initiation, preservation \\(\\{I \\land B\\}\\,C\\,\\{I\\}\\), and exit entailment \\(I \\land \\neg B \\implies Q\\)"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Rocq 9.3.0 (formerly Coq), what is the practical risk of carelessly declaring an extra `Axiom` to bypass a difficult lemma in a security proof?",
+        "options": [
+          "It slows down proof compilation by an exponential factor because the kernel must re-check every axiom use",
+          "It prevents extraction to OCaml or Haskell because axioms have no computational content in the target",
+          "A false axiom silently makes every later theorem derivable, with no kernel error",
+          "It forces the user to switch from dependent types"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does Verus support nonlinear/bitvector arithmetic hints and trigger annotations for quantifiers when dispatching proof obligations to Z3?",
+        "options": [
+          "Z3 only supports Boolean satisfiability and cannot parse integer or bitvector sorts",
+          "Rust integers have arbitrary unbounded precision at runtime, so the solver needs overflow hints from the user",
+          "Quantifiers with nonlinear arithmetic are undecidable, so triggers and lemmas steer Z3",
+          "Triggers disable soundness checking inside the SMT solver to speed up quantifier instantiation"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In separation logic, what does the separating conjunction \\(P * Q\\) assert about heap state?",
+        "options": [
+          "Predicates \\(P\\) and \\(Q\\) hold on the exact same overlapping memory addresses at the same time",
+          "The heap splits into disjoint parts, with \\(P\\) on one part and \\(Q\\) on the other",
+          "Either \\(P\\) holds or \\(Q\\) holds on the whole heap, but never both simultaneously",
+          "The heap is read-only and cannot be deallocated while either predicate is still being assumed"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When verifying a network packet parser in Rust using Verus, why is proving parser totality and panic-freedom (`no out-of-bounds slice indexing`, `no integer overflow`) crucial for security?",
+        "options": [
+          "Malformed packets trigger integer wrap-around, over-reads, or panic-based denial of service",
+          "Cargo refuses to compile parsers that contain slice indexing unless every access is proven in range",
+          "Rust panics automatically trigger remote kernel privilege escalation on the hosting operating system",
+          "Panic-freedom guarantees end-to-end cryptographic confidentiality of every parsed payload field"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is a key limitation of translating a Rocq/Lean model into production Rust via manual re-implementation instead of verified extraction or direct Rust verification (e.g., Verus/Aeneas)?",
+        "options": [
+          "A refinement gap lets bugs enter the manual port without failing the proof",
+          "Rocq cannot express finite state machines or packet headers, so the model never matches real formats",
+          "Manual re-implementation always executes slower than extracted OCaml code, defeating the purpose of Rust",
+          "Rust does not support algebraic data types"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In Kani verification of a Rust function parsing a fixed-header protocol frame, what does `kani::any()` paired with `kani::assume(...)` model?",
+        "options": [
+          "A single pseudorandom test vector generated from system entropy and replayed deterministically in CI",
+          "An unproven theorem axiom accepted without checking, equivalent to an assume escape in Verus",
+          "Symbolic inputs constrained by the assumption, so CBMC explores every satisfying bit pattern",
+          "A runtime assertion that panics only in debug builds and is compiled out of release binaries"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `PRG-221` require inspecting the dependency tree of verified theorems (e.g., `Print Assumptions` in Rocq or `#print axioms` in Lean 4) as a mandatory CI gate?",
+        "options": [
+          "To automatically generate CycloneDX SBOM files",
+          "To measure line-coverage percentage of unit tests",
+          "To optimize LLVM register allocation during release builds",
+          "To verify that no hidden unverified axioms, trust escapes, or incomplete proof placeholders remain in the final theorem's transitive proof dependency graph"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In Common Criteria high-assurance certification (such as EAL7 for separation kernels and verified security monitors), what role do formal methods play?",
+        "options": [
+          "They provide formal security policy models, formally verified design-to-implementation correspondence, and machine-checked assurance evidence for the critical security enforcement boundary",
+          "They are prohibited because regulators accept only manual penetration test reports",
+          "They waive EU Cyber Resilience Act vulnerability-reporting obligations under Article 14",
+          "They replace physical security testing of hardware enclosures"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What subtle bug occurs when a formally verified capability check enforces `offset + len <= buf.len()` using wrapping 32-bit unsigned arithmetic (`u32`)?",
+        "options": [
+          "The borrow checker rejects immutable slice reads",
+          "If `offset + len` wraps around modulo \\(2^{32}\\) to a small value, the check can falsely pass while indexing out of bounds; formal verification over mathematical integers (`int`) catches this overflow immediately",
+          "The expression triggers a compile-time type mismatch in Verus `spec` mode",
+          "The check rejects all zero-length slices"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "How does ghost state in Verus enable proving protocol state-machine invariants (such as a capability token being revoked at most once) without altering the runtime binary?",
+        "options": [
+          "Ghost tokens and linear proof permissions exist only during verification to enforce ownership/state transitions and are completely erased before code generation",
+          "Ghost state disables the Rust drop checker to keep revoked tokens alive",
+          "Ghost variables are stored in CPU debug registers during execution",
+          "Ghost state is serialized into a hidden heap allocator checked at runtime"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does a bounded model check passing in Kani with `#[kani::unwind(16)]` NOT constitute a universal proof for arbitrary-length network streams?",
+        "options": [
+          "Because CBMC tests only one concrete input per function",
+          "Because counterexamples requiring more than 15 loop iterations lie outside the explored finite bound, so unbounded guarantees require an inductive invariant in a deductive verifier",
+          "Because unwinding bounds apply only to recursive functions, not loops",
+          "Because Kani ignores `unsafe` blocks entirely"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "In the VeriContest empirical evaluation (`arXiv:2605.08553`), GPT-5.5 achieved a pass@1 score of `92.18%` on CodeGen versus `13.95%` on ProofGen. Compute the CodeGen-minus-ProofGen gap in percentage points."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the VeriContest benchmark (`arXiv:2605.08553`), what pass@1 percentage did GPT-5.5 achieve on the intermediate SpecGen (formal specification generation) task? Enter the percentage value to two decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A Kani verification harness exhaustively verifies a bounded Rust header parser over every input buffer length from `0` bytes through `64` bytes inclusive. How many distinct buffer lengths does this bounded check cover?"
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A verified Verus loop initializes `i = 0`, checks `while i < n`, increments `i = i + 1` on each step, and proves termination with `decreases n - i`. For `n = 128`, how many exact loop iterations execute before termination?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A verified Rust binary-protocol parser decodes a big-endian 16-bit length field from the two input bytes `0x12` and `0x34` using `((0x12 as u16) << 8) | (0x34 as u16)`. Compute the exact decoded unsigned decimal value."
+      },
+      {
+        "id": "e20",
+        "type": "mcq",
+        "prompt": "Under EU product-liability and Cyber Resilience Act (CRA) assurance expectations, why does pairing formal verification of a critical parser with an explicit TCB boundary statement strengthen legal defensibility?",
+        "options": [
+          "It grants automatic legal immunity against all data-protection fines",
+          "It documents both what failure classes are mathematically ruled out (e.g., memory corruption, bounds overflows) and which residual external assumptions (hardware, FFI, configuration) remain controlled by operational mitigations",
+          "It eliminates the need to maintain SBOMs or issue security updates",
+          "It proves that no zero-day vulnerability can exist anywhere in the wider enterprise network"
+        ]
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Verified Binary Protocol Parser & Capability Monitor: Rocq/Lean Model, Verus Proof & Kani Harness",
+    "brief": "In this Open Campus assignment, you will construct and formally verify a memory-safe, panic-free binary telemetry-frame parser and capability-access monitor in Rust, demonstrating end-to-end assurance across the specification-proof-code trust boundary. First (Build), implement a clean, `no_std`-compatible Rust frame parser and capability-table checker for an isolated synthetic telemetry protocol (header magic, big-endian length, payload slice, and monotone capability bitmask). Second (Prove), specify formal preconditions, postconditions, loop invariants, and termination measures in Verus (plus a companion abstract state-machine invariant in Rocq 9.3.0 or Lean 4) proving panic-freedom, no integer overflow, deterministic round-trip parsing, and monotone capability attenuation with zero unverified axioms (`Print Assumptions` / `#print axioms` audit clean). Third (Break), deliberately inject two controlled defects in an isolated branch — a wrapping integer-length bug and a vacuous specification precondition — and demonstrate how Kani bounded model checking produces a concrete counterexample for the overflow while specification satisfiability testing catches the vacuous contract. Fourth (Defend), remediate both defects, eliminate all `unsafe` blocks outside a minimal documented FFI boundary, and record a zero-trust CI verification pipeline log. Fifth (Litigate), write an assurance-evidence dossier mapping your verified invariants and explicit Trusted Computing Base (TCB) assumptions to Common Criteria high-assurance principles, the VeriContest SpecGen/ProofGen gap, and EU CRA secure-by-design technical documentation duties.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "parser_verified.rs",
+      "proof_invariants.v",
+      "kani_harness.rs",
+      "tcb_audit.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Clean Rust frame parser and capability monitor with explicit typed contracts",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Machine-checked Verus and Rocq/Lean invariants with zero unverified axioms or proof escapes",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: Reproducible Kani counterexample on wrapping overflow and vacuous-spec detection test",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Remediated panic-free code, minimal TCB boundary, and reproducible zero-trust proof CI trace",
+        "weight": 15
+      },
+      {
+        "criterion": "Litigate: Rigorous assurance dossier connecting TCB assumptions, VeriContest gap, and EU CRA duties",
+        "weight": 15
+      }
+    ]
+  }
+}

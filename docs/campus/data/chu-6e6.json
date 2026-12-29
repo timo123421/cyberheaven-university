@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6E6",
+  "title": "Dual-Use & Responsible Disclosure Architecture",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why can granting a visiting researcher physically located outside the European Union remote SSH access to a university's unreleased, non-public vulnerability-analysis repository hosted in the Netherlands trigger export-control obligations under **EU Dual-Use Regulation `(EU) 2021/821`**?",
+      "options": [
+        "SSH uses port 22, which is reserved for government traffic inside the Schengen zone",
+        "Electronic access to non-public controlled technology from outside the EU is an Intangible Technology Transfer",
+        "EU 2021/821 bans all international collaboration on open-source software",
+        "Universities may never host Git servers containing vulnerability data"
+      ],
+      "answer": 1,
+      "explanation": "Under Regulation `(EU) 2021/821`, export controls encompass Intangible Technology Transfers (electronic transmission or making available outside the EU customs territory). Academic labs operate an Internal Compliance Programme (ICP) to screen non-public dual-use artifacts before cross-border access while respecting public-domain and basic-scientific-research boundaries."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How does **Commission Delegated Regulation `(EU) 2026/2288`** (effective November 20, 2026) affect **Regulation `(EU) 2021/821`**, and why does CyberHeaven University mandate external export-counsel review for borderline intrusion-software exemptions?",
+      "options": [
+        "It replaced Annex I with updated entries; borderline intrusion-software carve-outs need qualified export counsel",
+        "It added a new Annex II listing of all vulnerability disclosure platforms as controlled items",
+        "It lifted controls on intrusion software but kept them on surveillance technology",
+        "It moved Wassenaar carve-outs for vulnerability research into the Regulation as an automatic exemption"
+      ],
+      "answer": 0,
+      "explanation": "Commission Delegated Regulation `(EU) 2026/2288` updated Annex I effective November 20, 2026. Because intrusion-software and defensive-research carve-outs involve complex statutory interpretation, CHU's ICP requires formal escalation to qualified export counsel (and Dutch CDIU guidance where needed) for any borderline non-public technical transfer."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What distinct organizational scopes do **ISO/IEC 29147** and **ISO/IEC 30111** govern, and why does a vendor PSIRT fail if it adopts `29147` without `30111`?",
+      "options": [
+        "29147 governs network firewalls while 30111 governs database encryption, so they are two halves of a platform hardening baseline",
+        "29147 applies only to European banks while 30111 applies only to hospitals, so the two never apply to one vendor",
+        "They are identical standards for two programming languages, so adopting either one yields complete PSIRT coverage",
+        "29147 governs external intake and communication; 30111 governs internal triage, remediation, and fix verification"
+      ],
+      "answer": 3,
+      "explanation": "ISO/IEC 29147 defines how vendors receive and coordinate reports from external finders, while ISO/IEC 30111 defines internal handling processes (triage, reproduction, remediation, release). Both halves are required for functional end-to-end PSIRT execution."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why did DARPA's AI Cyber Challenge (AIxCC) mandate that autonomous Cyber Reasoning Systems handle all discovered real-world open-source zero-days strictly under **Linux Foundation Coordinated Vulnerability Disclosure (CVD)** guidelines?",
+      "options": [
+        "LF CVD forbids sharing patches with upstream maintainers",
+        "Autonomous discovery can outpace maintainers; LF CVD enforces private reports, human checks, and patch-first embargoes",
+        "Automated systems cannot generate valid Git diffs, so human researchers must write every patch before disclosure",
+        "DARPA wanted discovered zero-days sold to commercial brokers, so the program funded exclusive early access"
+      ],
+      "answer": 1,
+      "explanation": "Autonomous CRS discovery dramatically raises finding velocity. Binding AIxCC outputs to Linux Foundation CVD ensures validated private disclosure, maintainer-friendly patches, and structured embargo timelines rather than reckless zero-day dumps."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 14** (active since September 11, 2026), a commercial manufacturer discovers an actively exploited vulnerability in an upstream open-source library shared by `30` competing vendors. How must it reconcile mandatory `24h/72h` ENISA SRP reporting with responsible multi-party embargo coordination?",
+      "options": [
+        "Ignore the 24-hour clock until all 30 competitors ship patches 90 days later",
+        "Post technical details publicly at hour one to avoid filing with ENISA SRP",
+        "File confidential 24h and 72h notices under TLP:AMBER+STRICT while coordinating with upstream and the CSIRT",
+        "Blame the unpaid open-source developer and refuse to notify customers or CSIRTs until the upstream fix arrives"
+      ],
+      "answer": 2,
+      "explanation": "CRA Article 14 mandates timely confidential notification to the CSIRT/ENISA SRP (which is designed to protect sensitive vulnerability details while enabling coordinated European defense), reconciled carefully with upstream notification and staged user advisories."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In the Dutch Ministry of Justice's **WODC Cahier 2022-8** evaluation of *Wet computercriminaliteit III* (lawful hacking powers under Dutch Code of Criminal Procedure Arts. `126nba/126uba/126zpa Sv`), what core structural tension is analyzed regarding unknown software vulnerabilities encountered by law enforcement?",
+      "options": [
+        "Whether lawful hacking powers require the prior consent of the foreign State hosting the target",
+        "The tension between investigative access via an unpatched flaw and the duty to report and remediate it",
+        "Whether technical inspection of tools replaces the judge's authorization",
+        "Whether police may keep unknown vulnerabilities indefinitely without any review"
+      ],
+      "answer": 1,
+      "explanation": "WODC Cahier 2022-8 evaluates Dutch statutory lawful-hacking oversight, including independent judicial authorization, technical verification (*keuring*), and the strict oversight tension between investigative operational utility and mandatory vulnerability disclosure to protect broader societal cybersecurity."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Under a principled **Vulnerabilities Equities Process (VEP)**, why should a critical vulnerability in a widely deployed open-source TLS cryptographic library used across European hospitals and banks fail a government retention test and mandate prompt disclosure?",
+      "options": [
+        "Ubiquity, systemic harm, likely rediscovery, and broad patchability outweigh narrow intelligence value",
+        "Cryptographic libraries are never used by foreign adversaries",
+        "VEP forbids disclosing any vulnerability found in C code",
+        "VEP evaluates only browser user-interface bugs, so library flaws are handled by the vendor without government review"
+      ],
+      "answer": 0,
+      "explanation": "VEP balancing explicitly weighs defensive risk (ubiquity across critical infrastructure, systemic harm, independent rediscovery probability, ease of patching) against temporary intelligence value; ubiquitous core cryptographic flaws fail retention tests decisively."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "It is Day `85` of a `90`-day Linux Foundation CVD embargo for a high-severity flaw in a widely deployed enterprise parser; the vendor has ignored four reminders and shipped no patch. What is the most responsible escalation sequence for the research lab?",
+      "options": [
+        "Escalate to NL NCSC or CERT/CC, set a final deadline, then publish defensive mitigations, not attack tooling",
+        "Delete the finding and never inform downstream users",
+        "Sell exclusive access to a gray-market broker before Day 90, which funds the lab and ends the embargo on its terms",
+        "Publish a turnkey attack script on Day 86 without warning, since it forces the vendor to respond immediately"
+      ],
+      "answer": 0,
+      "explanation": "Responsible disclosure balances giving vendors fair remediation time with protecting users from indefinite silent exposure. Coordinator escalation plus defensive-first advisories (mitigations, workarounds, detection rules) protect defenders without empowering reckless exploitation."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "A researcher discovers a serious vulnerability in a commercial SaaS platform without prior authorization and emails the CEO demanding `€50,000` before sharing technical details. Why does this conduct fall completely outside Dutch OM/NCSC CVD guidelines and ISO/IEC 29147 good-faith safe harbor?",
+      "options": [
+        "EUR 50,000 is below the legal reporting threshold in the Netherlands, so the demand falls outside the criminal law",
+        "Email is not permitted under RFC 9116 security.txt, which is why the contact attempt falls outside safe harbor",
+        "Safe harbor requires proportionality and no coercion; demanding payment for details is criminal extortion",
+        "SaaS platforms are exempt from cybersecurity laws, so the researcher's access is unprotected whatever the conduct"
+      ],
+      "answer": 2,
+      "explanation": "Dutch Public Prosecution Service (OM) and NCSC Coordinated Vulnerability Disclosure policy protects strictly proportionate, good-faith security research—never financial extortion, data exfiltration beyond minimal proof, or unauthorized disruptive access."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does `CHU-6E6` require a formal **Ethics & Export Veto Committee Charter** with membership firewalls and conflict-of-interest recusal inside an academic CRS research lab?",
+      "options": [
+        "It slows academic publication indefinitely so that no result is released before every vendor has patched",
+        "It guarantees that every CRS crash is published within one hour",
+        "It replaces external export counsel with student volunteers, which lowers the cost of compliance for the lab",
+        "It gives binding independent oversight free of publication or funding conflicts over risky releases"
+      ],
+      "answer": 3,
+      "explanation": "Researchers face publication incentives and funding pressures; an independent veto committee with clear recusal rules and mandatory legal-counsel escalation protects both public safety and statutory export/disclosure compliance."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Under **EU Dual-Use Regulation `(EU) 2021/821`**, which core elements make up a compliant **Internal Compliance Programme (ICP)** for a European security-research institute?",
+        "options": [
+          "Management commitment, screening, training, audit records, ITT access controls, and counsel escalation",
+          "An informal verbal agreement among doctoral students to keep sensitive files on personal USB sticks outside the lab network",
+          "Publishing every unreleased zero-day immediately so that it qualifies as public domain and leaves the export regime",
+          "Blocking all European Union students from accessing Git repositories"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Under **RFC 9116 (`/.well-known/security.txt`)** paired with **ISO/IEC 29147**, what essential fields enable external security finders to initiate encrypted, safe-harbor coordinated vulnerability disclosure reliably?",
+        "options": [
+          "Contact, Expires, Encryption, Policy, and Canonical",
+          "Contact, Expires, Preferred-Languages, Hiring",
+          "A PGP key fingerprint and the vendor's bug bounty price list",
+          "A web form URL and a statement that reports are accepted only in Dutch"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "During `CHU-6E6`'s Break phase, a synthetic open-source flaw sits at Day `18` of a `90`-day embargo when verified threat intelligence confirms **active in-the-wild exploitation**, yet one major commercial vendor requests extending the embargo to Day `180`. What is the defensible policy response?",
+        "options": [
+          "Grant the 180-day silent delay while users continue to be actively compromised, since vendors set the timeline",
+          "Invoke pre-codified short-circuit rules, such as a 7-day emergency window with NCSC or ENISA SRP",
+          "Abandon CVD coordination and auction the PoV to private buyers",
+          "Suppress the exploitation telemetry so the 90-day clock stays unchanged"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`)** (CE conformity & Art. 24(3) effective **December 11, 2027**), how are compliance obligations stratified across (i) an individual unpaid open-source hobbyist, (ii) an **Open-Source Software Steward**, and (iii) a commercial product manufacturer?",
+        "options": [
+          "All three face identical CE marking and fine liabilities",
+          "Hobbyists are out of scope; stewards have light Art. 24(3) duties; manufacturers bear full duties",
+          "Only unpaid hobbyists are subject to Article 14 reporting",
+          "Commercial manufacturers are exempt whenever they link an MIT-licensed library"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6E6`'s Defend phase hardcode an absolute **Zero-Broker Covenant** prohibiting exclusive sale of unreleased vulnerabilities to third-party exploit brokers?",
+        "options": [
+          "Third-party brokers never pay in euros, so any sale would also breach foreign-currency regulations in the host state",
+          "CVE Numbering Authorities require paid brokerage invoices before assigning identifiers, so brokers are mandatory",
+          "Exclusive brokerage prolongs user exposure, undermines remediation, risks diversion, and violates the covenant",
+          "ISO/IEC 30111 mandates selling every high-severity flaw before patching, to fund the remediation process"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "During `CHU-6E6`'s Break phase, partial technical details of an embargoed vulnerability leak prematurely onto an unmoderated public forum at Day `42`. What is the correct defensive response under the Lab's Leak Response Playbook?",
+        "options": [
+          "Deny the vulnerability exists until Day 90, so that the leak cannot be linked to the embargoed report",
+          "Release full offensive reproduction scripts to prove authorship, since the leak has already burned secrecy",
+          "Notify vendors and CSIRTs at once and publish defensive workarounds and detections early",
+          "Delete the lab's internal audit log to avoid regulatory questions, because the leak invites an inquiry"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why do contradictory NDA \"gag clauses\" or retaliatory litigation threats inside a corporate Vulnerability Disclosure Policy (VDP) backfire against the vendor's own security posture?",
+        "options": [
+          "They double the CPU overhead of web application firewalls, because gag terms add filters to every request",
+          "They chill good-faith reporting and push flaws toward uncoordinated disclosure, against ISO/IEC 29147",
+          "They invalidate TLS certificates automatically",
+          "They legally prevent the vendor from shipping patches"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In `CHU-6E6`'s Litigate phase, a simulated Dutch Customs / Central Import and Export Office (*CDIU*) inspector audits the lab's handling of a non-EU visiting researcher's access request to unreleased firmware-analysis artifacts. Which record demonstrates robust **EU 2021/821** compliance?",
+        "options": [
+          "A timestamped pre-transfer screening log, blocked access pending classification, and counsel note",
+          "An email stating that the lab did not know export rules apply to SSH sessions, offered as good-faith evidence",
+          "A retrospective note written six months after the transfer, explaining why the artifact was low risk",
+          "Proof that the repository was briefly made public without vendor notice, so that screening was unnecessary"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "How does **ISO/IEC 30111** recommend handling a vulnerability found in an upstream library shared across multiple product lines during internal remediation?",
+        "options": [
+          "Patch only the single demo binary reported by the finder and leave sister products unpatched until reported",
+          "Close the ticket once an automated email reply is sent, because acknowledgment completes the intake duty",
+          "Run variant analysis across affected branches and dependencies, coordinate upstream, and verify the fix",
+          "Wait for a second independent researcher to report the same bug before opening an engineering ticket"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the core legal distinction between **basic scientific research / information \"in the public domain\"** exemptions under **EU Regulation `(EU) 2021/821`** and controlled proprietary technical transfers?",
+        "options": [
+          "Any research inside a university building is exempt regardless of sponsorship or operational tooling used",
+          "Only peer-reviewed mathematics papers published before 1990 count as public domain under the regulation",
+          "Basic research exemptions override UN and EU financial sanctions against designated entities and persons",
+          "Basic research and public information have narrow carve-outs; bespoke non-public tools need screening"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When an autonomous Cyber Reasoning System (CRS) discovers a zero-day in an open-source package, why must a **human accountability attestation** accompany every outgoing CVD disclosure and CRA Art. 14 screening record?",
+        "options": [
+          "Automated scripts cannot send SMTP mail, so a human must press send on each disclosure message",
+          "LF CVD forbids mentioning fuzzers in advisories, so a human editor removes tool references before release",
+          "Human sign-off grants immunity from EU export law",
+          "AI cannot hold legal liability or judge embargo geopolitics, so humans must validate compliance"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In a multi-party coordinated disclosure involving `25` downstream OS distributions and cloud vendors (such as the `distros` list model), why does expanding the embargo recipient group too early degrade security?",
+        "options": [
+          "CVE identifiers cannot be assigned when more than five vendors are involved, so the list must remain small",
+          "PGP encryption breaks when more than ten public keys are used, so wide lists need plaintext channels",
+          "Each added organization widens the leak surface, so notify in tiers near patch readiness",
+          "CRA Art. 14 prohibits notifying downstream distributors, so only the manufacturer may receive the notice"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Dutch criminal-procedure oversight of lawful hacking (**WODC Cahier 2022-8**, Arts. `126nba/126uba/126zpa Sv`), what role does independent technical inspection (*keuring*) of technical investigative tools play?",
+        "options": [
+          "It certifies the tools for commercial export to private enterprises, once the investigation has ended",
+          "It independently verifies that hacking tools meet integrity and proportionality safeguards",
+          "It removes the need for examining-magistrate approval",
+          "It publishes law-enforcement source code on GitHub before each warrant, to let the public audit the tool"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What key defensive document should accompany a CVE assignment in a mature **Linux Foundation CVD** release to help enterprise security operations teams deploy protections immediately upon embargo lift?",
+        "options": [
+          "Affected and fixed ranges, CWE root cause, mitigation guidance, and CSAF or OpenVEX advisories",
+          "A CVE identifier and a CVSS score without any affected version information",
+          "A signed statement that the vendor was notified and no fix is available",
+          "A press statement naming the researchers and the discovery timeline"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "During `CHU-6E6`'s Litigate phase, an unresponsive vendor threatens a civil injunction to block publication of a purely defensive mitigation advisory after ignoring `90` days of documented CVD outreach. Which evidentiary record strongest supports the lab's lawful public-interest disclosure defense?",
+        "options": [
+          "Anonymous social-media posts mocking the vendor's engineers",
+          "Proof that the lab demanded a consulting retainer before sharing the bug",
+          "A claim that the lab never read the vendor's security.txt file",
+          "Timestamped outreach logs, coordinator escalation, the 90-day timeline, and a defensive-only advisory"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under standard **Linux Foundation Coordinated Vulnerability Disclosure (CVD)** practice, a responsive vendor receives a private high-severity vulnerability report (no active exploitation) on Day `0` under the canonical `90`-day default disclosure embargo and requests one standard `14`-day grace extension when a tested patch is entering final QA. What is the total embargo duration in **days**? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 14** (active since September 11, 2026), a manufacturer becomes aware of an actively exploited vulnerability at `09:00 UTC` on Day 1 and submits its mandatory early warning `14` hours later. How many **hours** remain from that early-warning submission until the statutory `72`-hour vulnerability notification deadline expires (measured from initial awareness)? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A simulated Vulnerabilities Equities Process (VEP) review panel evaluates an open-source TLS library defect across `4` weighted disclosure criteria—Ubiquity (`0.35`), Patch Feasibility (`0.25`), Independent Rediscovery Risk (`0.25`), and Systemic Harm (`0.15`)—with respective criterion scores `[90, 80, 70, 96]` out of `100`. Compute the exact weighted VEP disclosure-priority score. Enter the exact decimal value (1 decimal place)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Suppose independent rediscovery of an undisclosed high-severity parser flaw follows a homogeneous Poisson process with rate \\(\\lambda = 0.08\\) rediscoveries per month. Using \\(P(\\text{rediscovery within } t) = 1 - e^{-\\lambda t}\\), compute the probability (expressed as a **percentage** rounded to `2` decimal places) that an independent party rediscovers the same flaw within a `12`-month retention window."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "During a multi-party coordinated vulnerability embargo, each external vendor organization notified prior to patch release has an independent `3%` (`0.03`) probability of accidentally leaking embargoed details early. If `15` external vendor organizations are notified simultaneously, compute the probability (expressed as a **percentage** rounded to `2` decimal places) that **at least one** organization leaks early."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Dual-Use ICP, ISO 29147/30111 CVD Engine & Moot Court Disclosure Suite",
+    "brief": "Design, formally test, break-test, harden, and litigate a complete **Dual-Use Export Compliance & Responsible Vulnerability Disclosure Governance Suite** for a synthetic European security research institute operating an autonomous CRS pipeline (`CHU-6E2`) inside an isolated local Moot Court / Foundry governance sandbox. First (Build), implement three auditable components: (1) an **EU Dual-Use Regulation `(EU) 2021/821`** Internal Compliance Programme (ICP) screening engine encoding the November 20, 2026 Annex I update (`Del. Reg. (EU) 2026/2288`), Intangible Technology Transfer (ITT) checkpoints, and mandatory external export-counsel escalation gates for borderline intrusion-software carve-outs; (2) an **ISO/IEC 29147 + 30111 & Linux Foundation CVD** workflow state machine with an RFC 9116 `security.txt`, good-faith safe-harbor covenant, CRA Art. 14 (`24h/72h/14d`) active-exploitation bridge, and CSAF/OpenVEX advisory templates; and (3) an Ethics & Export Veto Committee Charter with recusal firewalls and human-accountability sign-off logs. Second (Prove), run automated compliance tests across 15 synthetic research scenarios proving zero unscreened borderline non-EU transfers, exact CRA Art. 14 clock consistency, and safe-harbor symmetry against Dutch OM/NCSC CVD guidelines. Third (Break), simulate three adversarial governance collisions: active exploitation emerging at Day 18 with an unresponsive vendor, a mid-embargo forum leak coupled with a gray-market broker offer, and a borderline non-EU SSH ITT access request. Fourth (Defend), enforce deterministic 7-day active-exploitation escalation rules, a hardcoded Zero-Broker Covenant, leak-response defensive advisories, and strict role-segregated ITT air-gapping. Fifth (Litigate), write both a Dutch CDIU export-audit defense brief and a disputed Day-90 injunction defense opinion in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/icp_export_screener.py",
+      "src/cvd_state_machine.py",
+      "governance/security.txt",
+      "governance/ethics_veto_charter.md",
+      "tests/test_15_scenarios.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: EU 2021/821 ICP screener, ISO 29147/30111 & LF CVD state machine, security.txt, and Ethics Veto Charter",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: 15-scenario zero-unscreened-transfer tests, CRA Art. 14 clock consistency, and OM/NCSC safe-harbor audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured resolution of Day-18 active exploit, mid-embargo leak/broker solicitation, and ITT access request",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: emergency short-circuit rules, Zero-Broker Covenant, leak mitigation playbook, and ITT role air-gapping",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Dutch CDIU export-compliance audit defense and Day-90 public-interest injunction brief",
+        "weight": 15
+      }
+    ]
+  }
+}

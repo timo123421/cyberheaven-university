@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F6",
+  "title": "AI Compliance Audit of High-Risk Systems",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-f/chu-6f6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A medical-device maker integrates an AI triage module inside a CE-marked imaging device, while a university deploys a stand-alone AI screening assistant for hiring. Which timetable applies under Regulation (EU) 2026/1744 as used in the course?",
+      "options": [
+        "Annex III from 2 August 2028 and Annex I from 2 December 2027",
+        "Both from 2 December 2027 because the device module is also an Annex III case",
+        "Both from 2 August 2026 because the Omnibus left the original date unchanged",
+        "Annex III from 2 December 2027 and Annex I from 2 August 2028"
+      ],
+      "answer": 3,
+      "explanation": "Annex III stand-alone systems follow the 2 December 2027 date, and Annex I embedded systems follow 2 August 2028 under the Omnibus timetable."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does the Dutch AIVD and NBV guidance AI-systemen: ontwikkel ze veilig warn against static checklists for AI security?",
+      "options": [
+        "AI systems are deterministic so a checklist can fully cover their behavior",
+        "AI-specific threats such as poisoning and extraction evolve",
+        "Checklists are too costly for small providers",
+        "AI security reduces to conventional software security"
+      ],
+      "answer": 1,
+      "explanation": "The guidance describes attack classes and secure-by-design principles, favoring continuous engineering practice over one-off checklists."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What legal benefit follows from conformity with harmonized standards under AI Act Article 40?",
+      "options": [
+        "Exemption from the conformity assessment procedure for the covered requirements",
+        "A presumption of conformity with all Chapter III requirements",
+        "A presumption of conformity with the requirements the standards cover",
+        "Automatic recognition by all Member States without notified-body involvement"
+      ],
+      "answer": 2,
+      "explanation": "Harmonized standards, such as those developed by CEN-CENELEC JTC 21, give a presumption of conformity for the requirements they cover."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "An interface asks a human operator to click Approve on 400 AI alerts per hour with no confidence information, and logs no overrides. Why does this fail Article 14?",
+      "options": [
+        "Oversight must let the operator understand and intervene",
+        "A recorded human click on each alert satisfies Article 14 regardless of information shown",
+        "Article 14 requires only that humans receive training on the system",
+        "Article 14 requires humans to approve every decision before it takes effect"
+      ],
+      "answer": 0,
+      "explanation": "Article 14 requires effective, not nominal, human oversight, supported by Article 12 logging."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How can an Article 10 data governance audit test for bias when a vendor says GDPR forbids retaining demographic attributes?",
+      "options": [
+        "Process special categories freely for any purpose once bias testing is claimed",
+        "Obtain blanket consent from all data subjects before the audit starts",
+        "Use safeguarded processing under Article 10(5) or proxy test sets",
+        "Skip subgroup testing and rely on overall accuracy"
+      ],
+      "answer": 2,
+      "explanation": "The AI Act contains a narrow legal basis for processing special categories where strictly necessary for bias detection, subject to safeguards."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "An API returns full softmax vectors at unlimited query rate. Which two risks does this raise?",
+      "options": [
+        "Data poisoning and prompt injection which weaken Article 10 data governance",
+        "Model extraction and membership inference which weaken Article 15 robustness",
+        "Adversarial examples and backdoors which weaken Article 14 oversight",
+        "Model inversion only which weakens Article 12 logging"
+      ],
+      "answer": 1,
+      "explanation": "Rich outputs and unlimited queries help attackers reconstruct models or infer training data membership. Mitigations include output truncation, rate limits, and monitoring."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why is an undocumented affective-tone scoring feature in a recruitment preprocessing plugin a stop-the-line finding?",
+      "options": [
+        "It is a high-risk feature that needs only a conformity assessment under Annex III",
+        "It is a transparency issue under Article 50 that needs only a notice",
+        "It is permitted for recruitment if the candidate consents",
+        "It may be emotion recognition in the workplace"
+      ],
+      "answer": 3,
+      "explanation": "Article 5 bans emotion recognition in workplace and education settings, with narrow medical or safety exceptions."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What does adding an AI bill of materials (AgBOM) help an auditor verify?",
+      "options": [
+        "An inventory with digests of models datasets tools and prompts",
+        "A list of the vendor's employees who trained the model",
+        "The performance metrics of each model version on public benchmarks",
+        "The contractual obligations between the provider and its customers"
+      ],
+      "answer": 0,
+      "explanation": "An inventory with digests allows an auditor to detect undeclared checkpoints or components."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "A vendor refuses auditors access to training pipelines citing trade secrets during an Article 43 conformity process. What is a defensible handling?",
+      "options": [
+        "Insist on controlled access and record the limit as a finding",
+        "Accept summary documents and certify conformity on that basis",
+        "Escalate to the regulator immediately and stop the audit",
+        "Seek access only to the model weights and skip the data"
+      ],
+      "answer": 0,
+      "explanation": "Confidentiality is manageable through controlled access. Refusal that prevents assessment is itself an audit finding."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A connected industrial robot controller embeds a high-risk AI vision safety component. How does its compliance calendar differ from a stand-alone Annex III system?",
+      "options": [
+        "Annex III route (2 December 2027) with the CRA excluded for AI components",
+        "Annex I route (2 August 2028) plus CRA obligations in parallel",
+        "A separate AI Act regime that replaces product legislation",
+        "Only the CRA applies because the product has digital elements"
+      ],
+      "answer": 1,
+      "explanation": "Product-embedded AI is aligned with sectoral product law and the Annex I date, while the CRA applies to the product with digital elements in parallel."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which Article 9 element must an AI risk management system provide?",
+        "options": [
+          "A pre-market risk assessment that is updated only after serious incidents",
+          "A continuous lifecycle process to identify evaluate and mitigate risks",
+          "An annual review of the risk register by the board",
+          "A one-off risk analysis attached to the technical documentation"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What must Article 12 record-keeping enable for high-risk systems?",
+        "options": [
+          "Manual records of decisions made by human overseers",
+          "Periodic snapshots of the model's weights",
+          "Aggregated statistics reported annually to the authority",
+          "Automatic event logging for traceability and post-market monitoring"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which of these belongs in Annex IV technical documentation?",
+        "options": [
+          "Marketing description and user manual of the system",
+          "System description design data methods testing and risk management",
+          "Only the conformity declaration and the CE marking",
+          "The source code of the system and all training data"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "An audit finding grade of PROHIBITED_ART5_STOP indicates what?",
+        "options": [
+          "A major non-conformity requiring a corrective action plan",
+          "A minor observation recorded for follow-up",
+          "An apparent Article 5 practice",
+          "A conforming system that benefits from a presumption of conformity"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which test helps detect shortcut learning in a classifier with high headline accuracy?",
+        "options": [
+          "Overall accuracy on the validation set and the confusion matrix",
+          "Adversarial robustness testing with perturbed inputs only",
+          "Review of the documentation of the training procedure",
+          "Feature attribution and subgroup error analysis"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why should an auditor hash and log every harness run?",
+        "options": [
+          "It encrypts the evidence for transmission to the notified body",
+          "It makes evidence tamper-evident and reproducible",
+          "It anonymizes the personal data in the test sets",
+          "It speeds up the retrieval of workpapers during the audit"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "An agentic orchestrator is added to an Annex III dispatch system. Which additional audit item is most relevant?",
+        "options": [
+          "Increased training data volume and a larger model for the orchestrator",
+          "Tool permissions action guards injection tests and a kill switch",
+          "A user-facing notice that an agent is acting on behalf of the operator",
+          "An annual penetration test of the orchestrator interface"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is a sound way to map ENISA's interoperable risk taxonomy to Article 9?",
+        "options": [
+          "Reuse its taxonomy for both regimes",
+          "Substitute its risk register for the Article 9 risk management system",
+          "Use it only for the cybersecurity requirements of Article 15",
+          "Apply it only to systems already certified under ISO 27001"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What does Article 15 require regarding robustness and cybersecurity?",
+        "options": [
+          "Accuracy robustness and cybersecurity against poisoning and adversarial inputs",
+          "Accuracy and fairness metrics reported annually to the authority",
+          "Robustness against hardware failures and power outages",
+          "Encryption of data in transit and at rest"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which statement about the Article 50 transparency duties is correct?",
+        "options": [
+          "Apply from 2 December 2027 together with the Annex III duties",
+          "Applied since 2 August 2026 with no transition for 50(2)",
+          "Applied since 2 August 2026; 50(2) transition ended 2 December 2026",
+          "Apply from 2 August 2028 with the Annex I duties"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which finding best illustrates a persistent pre-trained backdoor risk?",
+        "options": [
+          "A dormant checkpoint trigger missing from the inventory",
+          "A data leak of training records through the evaluation interface",
+          "A subgroup performance gap that appears only after fine-tuning",
+          "A model extraction attack through unlimited API queries"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the correct reading of Annex III point 5(c)?",
+        "options": [
+          "Pricing AI for motor and property insurance of natural persons",
+          "Claims handling AI for all insurance lines",
+          "Underwriting AI for commercial cyber insurance of undertakings",
+          "Risk assessment and pricing AI for life and health insurance"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which audit sampling statement is sound?",
+        "options": [
+          "A fixed sample of the first records in each file",
+          "A full review of all records in every audit",
+          "A documented risk-based sampling method",
+          "A sample chosen by the vendor to be representative"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How should an auditor treat a human-oversight UI that auto-commits decisions after 1.5 seconds?",
+        "options": [
+          "A minor observation because the decisions are logged",
+          "A prohibited practice under Article 5",
+          "A major non-conformity that fails Articles 12 and 14",
+          "A conforming design because a human formally approves each decision"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which safety rule governs auditor test inputs in this course?",
+        "options": [
+          "Defender-only synthetic probes on local models",
+          "Black-box probes of vendor production APIs with the vendor's written consent only",
+          "Probes with real customer data under a data processing agreement",
+          "Adversarial testing of public models to compare robustness"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In an audit, a subgroup has 40 false negatives among 200 positive cases and the majority group has 12 false negatives among 200 positive cases. What is the gap in false-negative rate in percentage points? Enter the number rounded to one decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Each sampled audit record independently shows a non-conformity with probability 0.02. What is the minimum integer sample size needed so that the probability of finding at least one non-conformity is at least 95 percent? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A hiring model selects 18% of subgroup applicants and 30% of reference-group applicants. What is the selection-rate ratio (subgroup divided by reference), rounded to two decimal places?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An operator must review 400 AI alerts per hour continuously. How many seconds are available per alert on average? Enter the exact number."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A model has overall accuracy 95% on a population that is 90% majority and 10% minority. The accuracy on the majority group is 97.2%. What is the minority-group accuracy, as a percentage rounded to one decimal place?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "High-Risk AI Conformity Audit Harness, Non-Conformity Ledger & Notified-Body Moot Court",
+    "brief": "Build, validate, challenge, repair, and litigate an automated conformity audit harness for synthetic high-risk AI systems, running local models only inside the Prometheus sandbox and the Hague-Style Moot Court. First (Build), implement an Annex IV evidence verifier that checks dataset hashes, checkpoint digests (AgBOM), logging schemas, and Article 5 and Article 50 flags, a technical test bench inspired by the AIVD and NBV threat classes covering data quality, adversarial robustness, backdoor screening, extraction and membership inference, and explainability, and a hash-linked audit and non-conformity ledger. Second (Prove), calibrate the harness on a clean and a seeded-defect reference model, map findings to current MITRE ATLAS and OWASP identifiers and exact Omnibus dates, and show the evidence chain is tamper-evident. Third (Break), audit four seeded defects: hidden emotion-inference feature, subgroup bias behind high accuracy, a dormant checkpoint backdoor, and paper-only human oversight. Fourth (Defend), propose and verify remediations with before-and-after metrics. Fifth (Litigate), defend binding findings before a simulated notified body and market surveillance tribunal.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/annex_iv_verifier.py",
+      "src/threat_test_bench.py",
+      "ledger/nonconformity_ledger.yaml",
+      "tests/test_seeded_defects.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: Annex IV verifier, threat test bench, and hash-linked ledger",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: calibration, taxonomy and date sync, and evidence-chain integrity",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: correct detection and grading of four seeded defects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: verified remediations with measurable improvement",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: defense of findings before the simulated tribunal",
+        "weight": 15
+      }
+    ]
+  }
+}

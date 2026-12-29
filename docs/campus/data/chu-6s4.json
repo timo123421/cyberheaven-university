@@ -1,0 +1,386 @@
+{
+  "code": "CHU-6S4",
+  "title": "AI Governance & Frontier Evals",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/seminars/chu-6s4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the **EU AI Act (Reg. (EU) 2024/1689)** as amended by the **Digital Omnibus on AI (Reg. (EU) 2026/1744)**, what exact statutory compliance dates apply to Art. 50 transparency, Art. 50(2) synthetic-content marking, Annex III high-risk conformity, and Annex I product-embedded high-risk conformity?",
+      "options": [
+        "Art. 50 on 11 Sep 2026; Art. 50(2) on 15 Aug 2026; Annex III on 11 Dec 2027; Annex I on 2 Dec 2027",
+        "Art. 50 on 2 Aug 2026; Art. 50(2) on 2 Dec 2026; Annex III on 2 Dec 2027; Annex I on 2 Aug 2028",
+        "Art. 50 on 17 Jan 2025; Art. 50(2) on 2 Aug 2026; Annex III on 2 Aug 2028; Annex I on 1 Jan 2030",
+        "All four statutory provisions entered into full binding force simultaneously on 27 July 2026"
+      ],
+      "answer": 1,
+      "explanation": "Reg. (EU) 2026/1744 establishes Art. 50 transparency on 2 Aug 2026, Art. 50(2) watermarking transition end on 2 Dec 2026, Annex III high-risk conformity on 2 Dec 2027, and Annex I embedded product high-risk conformity on 2 Aug 2028."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In AIVD/NBV's (*AI-systemen: ontwikkel ze veilig*, 2023) five-class adversarial AI taxonomy, why are **persistent pre-trained supply-chain backdoors** uniquely hazardous compared to inference-time evasion?",
+      "options": [
+        "Because inference-time evasion permanently rewrites frozen model checkpoint weights stored on read-only GPU host storage",
+        "Because upstream supply-chain backdoors affect strictly small linear classifiers and vanish automatically once 8-bit quantization is applied",
+        "Hidden checkpoint triggers can survive downstream fine-tuning and pass clean evals while firing on attacker inputs",
+        "Because pre-trained backdoors operate exclusively inside network firewall signatures and never enter neural parameter tensors"
+      ],
+      "answer": 2,
+      "explanation": "AIVD/NBV highlights that opaque upstream model checkpoints can harbor stealth backdoors surviving transfer learning and clean accuracy audits, motivating supply-chain provenance, in-house/verified weights, multi-knowledge red teaming, and XAI auditability."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "According to Debenedetti et al.'s **CaMeL** architecture (*Defeating Prompt Injections by Design*, 2025) and Kucharavy et al. (2024), why can RLHF and prompt engineering alone never mathematically guarantee immunity against indirect prompt injection?",
+      "options": [
+        "Transformers conflate trusted instructions and untrusted data in one token stream; CaMeL separates privileged planning from quarantined data parsing with deterministic capability policies",
+        "Because reinforcement learning from human feedback cannot execute inside Nvidia H200 or B200 confidential computing enclaves without losing weight precision",
+        "Because JSON tool-calling schemas across modern agent frameworks prohibit system prompts exceeding 512 subword tokens during multi-turn inference",
+        "Because indirect prompt injection corrupts model parameters strictly during pre-training corpus ingestion rather than during runtime retrieval"
+      ],
+      "answer": 0,
+      "explanation": "Probabilistic alignment operates inside the same token stream where instructions and untrusted retrieved data are conflated. CaMeL achieves security by design through architectural control/data separation and deterministic capability enforcement outside the LLM."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Ilia Shumailov et al.'s (*Nature*, 2024) mathematical analysis of **Model Collapse**, why is recursively training cybersecurity intrusion or evaluation models on unverified synthetic AI outputs catastrophically dangerous?",
+      "options": [
+        "Recursive training causes empirical cross-entropy loss to turn negative across clean validation folds, crashing PyTorch optimization steps",
+        "Recursive synthetic loops force transformers to memorize every rare zero-day exploit verbatim inside attention heads, causing massive PII leakage",
+        "Training on synthetic telemetry doubles the required context-window length at every generation until GPU memory allocation fails completely",
+        "Finite-sample variance shrinkage truncates distribution tails across generations, erasing rare zero-day and \"Dragon King\" edge cases"
+      ],
+      "answer": 3,
+      "explanation": "Recursive synthetic training progressively eliminates low-probability tail events until the learned distribution collapses onto high-probability modes—blinding defensive detectors and eval suites to rare adversarial tail phenomena."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A developer evaluates a frontier model on a synthetic Cybench-style cyber benchmark using a weak zero-shot prompt without tool access, observes a `12%` solve rate, and claims this proves the model poses negligible offensive cyber risk. What core frontier-eval fallacy has the developer committed?",
+      "options": [
+        "Conflating precision with recall on a balanced synthetic binary classification dataset lacking chronological train/test partitioning",
+        "Violating NIST IR 8547 classical public-key deprecation milestones by running evaluations on TLS 1.3 cipher suites",
+        "Treating an under-elicited lower bound as a ceiling: tools, scaffolds, retries, or sandbagging reversal unlock higher capability",
+        "Applying Laplace differential-privacy noise to an open-access public benchmark dataset before computing pass@1 accuracy"
+      ],
+      "answer": 2,
+      "explanation": "Observed zero-shot accuracy establishes only a lower bound on model capability. Frontier eval science requires multi-scaffold elicitation sweeps, tool-use testing, and sandbagging probes before bounding dangerous capabilities."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which four composable primitives define an auditable evaluation workflow in the UK AI Security Institute's open-source **Inspect** framework?",
+      "options": [
+        "Datasets, Solvers (scaffolds/tools), Sandbox Environments, and Scorers",
+        "Perimeter Firewalls, SIEM Correlators, Honeypot Traps, and X.509 Certificates",
+        "Pre-training Checkpoints, RLHF Preference Pairs, Int4 Quantizers, and Pruning Masks",
+        "SLSA Build L1 Runners, SLSA Build L2 Workers, SLSA Build L3 Signers, and Source L4 Reviewers"
+      ],
+      "answer": 0,
+      "explanation": "UK AISI Inspect structures reproducible evaluations cleanly into Datasets (tasks/canaries), Solvers (prompts, chain-of-thought, agent tool loops), Sandbox Environments (isolated containers/microVMs), and Scorers (preferably deterministic out-of-sandbox verifiers)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How do **SHA-256 pinned MCP tool manifests**, **On-Behalf-Of (OBO) scoped tokens**, and an **`AgentRunGovernor`** breaker mitigate agentic supply-chain and confused-deputy attacks (`OWASP ASI01–ASI10`)?",
+      "options": [
+        "They dynamically fine-tune the underlying foundation model weights after every rejected tool invocation inside the sandbox",
+        "Manifest pins block tool tampering, OBO tokens scope delegated authority, and `AgentRunGovernor` halts runaway loops",
+        "They grant every external Model Context Protocol server cluster-administrator privileges so tools complete without intermediate policy hops",
+        "They replace container sandboxing and schema allowlists with strongly worded natural-language refusal templates appended to the system prompt"
+      ],
+      "answer": 1,
+      "explanation": "Deterministic boundary controls outside the LLM defeat tool-description poisoning, credential escalation, and unbounded resource/blast-radius loops even when an untrusted input tricks the underlying planner model."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does deploying an inference server inside an **AMD SEV-SNP / Intel TDX + Nvidia H200/B200 Confidential Computing** enclave NOT automatically neutralize an inside-out prompt-injection or inference-engine RCE (`SGLang` class)?",
+      "options": [
+        "Because hardware confidential computing disables AES-XTS memory encryption whenever transformer inference kernels allocate tensor cores",
+        "Because Nvidia H200 and B200 cryptographic attestation units lack hardware support for SHA-256 measurement chains",
+        "Because remote hardware attestation prohibits outbound and inbound TCP sockets inside every confidential guest virtual machine",
+        "TEE attestation protects against untrusted host hypervisors, NOT against guest-layer bugs or prompt injection"
+      ],
+      "answer": 3,
+      "explanation": "Confidential Computing enforces an outside-in host-isolation boundary (and currently carries CC-VM constraints such as no MIG/MPS/GPUDirect RDMA), while inside-out bugs or prompt injections inside the guest require application-layer sandboxing and deterministic firewalls."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does `CHU-6S4` mandate **deterministic out-of-sandbox state verifiers** instead of relying exclusively on LLM-as-a-judge graders or writable in-sandbox test scripts?",
+      "options": [
+        "Because NIST AI 600-1 legally prohibits executing automated Python grading scripts inside air-gapped sovereign evaluation clusters",
+        "Because LLM-as-a-judge rubrics cannot parse UTF-8 stdout logs emitted by rootless Docker containers",
+        "To defeat specification gaming, rubric reward hacking, and sandbox tampering where agents alter local test files to score 100%",
+        "Because out-of-sandbox state verifiers mathematically eliminate recursive Model Collapse during multi-generation pre-training"
+      ],
+      "answer": 2,
+      "explanation": "In adversarial evaluations, an autonomous agent granted shell access can tamper with local test files or exploit rubric biases in LLM-only judges. Out-of-sandbox deterministic verifiers enforce ground-truth state checks outside the agent's reach."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under `CHU-6S4`'s sovereign governance doctrine, why must frontier eval pipelines embed **cryptographic canary strings** and publish a signed **AgBOM** under **SLSA v1.2 Build L3 + Source L4**?",
+      "options": [
+        "Canaries detect contamination, AgBOMs pin weights/data, and Build L3 + Source L4 block silent eval weakening",
+        "To add deliberate cryptographic token latency during Prometheus inference benchmarks so throughput matches legacy enterprise CPU servers",
+        "To exempt frontier evaluation harnesses from EU AI Act Annex III technical documentation and post-market monitoring obligations",
+        "To authorize commercial cloud APIs to retain proprietary student evaluation traces for downstream fine-tuning improvements"
+      ],
+      "answer": 0,
+      "explanation": "Trustworthy regulatory conformity evidence requires proving both that eval tasks were not leaked into pre-training corpora (canaries) and that the evaluation code and weights were built hermetically with two-party source review (SLSA v1.2 Build L3 / Source L4 + AgBOM)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which four core functions compose the **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)** operationalized for generative systems in **NIST AI 600-1**?",
+        "options": [
+          "Build, Prove, Break, and Litigate under Five-Phase Assurance",
+          "Govern, Map, Measure, and Manage",
+          "Identify, Protect, Detect, and Respond under Legacy Perimeter Control",
+          "Encrypt, Sign, Attest, and Archive under Cryptographic Provenance"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "On the **VeriContest (May 2026)** benchmark cited in `CHU-6S4`, frontier models achieved `92.18%` pass@1 on `CodeGen`, `48.31%` on `SpecGen`, and `13.95%` on `ProofGen`. What concrete AI-governance mandate follows for autonomous Cyber Reasoning Systems (CRS) proposing production patches?",
+        "options": [
+          "Authorize autonomous CRS patches to merge directly into production kernels whenever generated C or Rust syntax compiles without warnings",
+          "Prohibit all generative code assistants across European software engineering organizations until ProofGen reaches 100% pass@1",
+          "Replace formal verification and unit-test regression suites with higher decoding temperature across repeated single-turn prompts",
+          "Treat fluent code as unverified, mandating deterministic verification harnesses and SLSA v1.2 Source L4 review"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act Digital Omnibus Regulation (EU) 2026/1744**, how does **Annex III** differ from **Annex I** in scope and conformity deadline?",
+        "options": [
+          "Annex III covers standalone high-risk domains (2 Dec 2027); Annex I covers product-embedded AI safety components (2 Aug 2028)",
+          "Annex III covers medical devices and aviation hardware (2 Aug 2028), whereas Annex I governs conversational chatbots (2 Aug 2026)",
+          "Annex III Point 5(c) regulates commercial cyber-insurance underwriting exclusively, whereas Annex I regulates enterprise email spam filters",
+          "Both Annex III and Annex I share a single unified compliance deadline on 11 December 2027 aligned with the EU Cyber Resilience Act"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why do **Kucharavy et al. (2024, Ch. 6 & 22)** warn against relying on post-hoc AI-text detectors as primary enforcement mechanisms in governance or academic integrity pipelines?",
+        "options": [
+          "Because perplexity-based text classifiers require fault-tolerant quantum processors to score multi-paragraph technical essays",
+          "Because EU AI Act Art. 50(2) prohibits cryptographic provenance watermarking in favor of black-box statistical text detectors",
+          "Detectors break under light paraphrasing, yield high false positives on non-native writers, and lack provenance",
+          "Because post-hoc text detectors are technically unable to evaluate English technical manuscripts exceeding 100 words in length"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In **MITRE ATLAS v2026.10** (Format v6.1.0), why does CyberHeaven University run automated quarterly Curriculum-CI validation against live ATLAS IDs (such as `AML.T0053`, `AML.T0086`, `AML.T0110`, and `AML.M0037`)?",
+        "options": [
+          "Because MITRE ATLAS legally supersedes EU AI Act Reg. (EU) 2026/1744 and EU CRA statutory obligations across member states",
+          "Because live ATLAS technique identifiers are rotated and encrypted with AES-256-GCM on the first day of every calendar quarter",
+          "Because ATLAS catalogs exclusively silicon-level hardware transistor faults rather than adversarial AI and agentic techniques",
+          "Adversarial AI taxonomies evolve rapidly, so automated checks purge retired or silently removed technique IDs"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which architectural pattern correctly describes how a **Simplex / Bounded Deterministic Safety Architecture (BDSA)** *Hallucination Firewall* (critically examined in Week 12 of `CHU-6S4`) relates to a stochastic LLM controller?",
+        "options": [
+          "It wraps the untrusted stochastic planner inside an independent deterministic barrier monitor that intercepts unsafe actions and falls back to a proven safe controller",
+          "It prompts the same foundation model twice whether its own tool call is safe and executes automatically whenever two samples agree",
+          "It bypasses deterministic safety interlocks whenever token log-probability confidence exceeds 0.90 on a synthetic validation set",
+          "It eliminates deterministic policy parsers entirely so the safety envelope adapts purely via online unsupervised gradient updates"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When reconciling **EU AI Act** conformity with **EU Cyber Resilience Act (Reg. (EU) 2024/2847)** and **DORA Del. Reg. (EU) 2025/301** in a `CHU-6S4` Moot Court crosswalk for a financial-sector AI security appliance, which statutory timing combination is exact?",
+        "options": [
+          "CRA Art. 14 active 2 Aug 2026; DORA initial filing within 72h with no awareness cap; AI Act Annex III due 11 Dec 2027",
+          "CRA Art. 14 11 Sep 2026 (CE 11 Dec 2027); DORA <=4h classification AND <=24h awareness; AI Act Annex III 2 Dec 2027",
+          "CRA CE conformity active 15 Aug 2026; DORA initial filing within 14 calendar days; AI Act Annex III due 2 Aug 2026",
+          "Financial-sector AI security appliances are exempted from CRA, DORA, and the EU AI Act whenever open-weight checkpoints are used"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "According to **Kucharavy et al. (2024, Ch. 23)**, what primary sovereign security advantage motivates executing sensitive frontier capability evaluations on air-gapped on-premise Prometheus GPUs rather than calling third-party commercial cloud LLM APIs?",
+        "options": [
+          "Commercial cloud LLM APIs are technically incapable of emitting structured UTF-8 JSON traces required by UK AISI Inspect",
+          "Executing frontier models on local datacenter GPUs automatically prevents indirect prompt injection without requiring CaMeL or output firewalls",
+          "On-premise execution stops canary/prompt leakage to external clouds, removes retention risk, and pins exact weights",
+          "Calling commercial cloud LLM APIs for any academic research purpose is strictly prohibited across Europe under EU AI Act Article 5"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What exact empirical risk does **benchmark contamination** create during pre-deployment frontier AI evaluation?",
+        "options": [
+          "Tasks leaked into training inflate scores via memorization rather than reasoning, miscalibrating safety estimates",
+          "Benchmark contamination doubles GPU matrix-multiplication latency and increases inference power consumption by 50% across test runs",
+          "Contaminated evaluation datasets force models to report systematically lower accuracy than their true latent deployment performance",
+          "Including evaluation questions inside pre-training corpora mathematically guarantees zero hallucinations on unseen enterprise logs"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In **AIVD/NBV (2023)**, which five adversarial attack classes span the AI lifecycle?",
+        "options": [
+          "Heap buffer overflow, SQL injection, cross-site scripting, request forgery, and server-side template injection",
+          "Meltdown, Spectre, Foreshadow, Rowhammer bit-flips, and KyberSlash variable-time modular division",
+          "Spear phishing, authority pretexting, physical USB baiting, badge tailgating, and voice-cloning vishing",
+          "Poisoning, evasion, persistent pre-trained backdoors, model extraction/inversion, and membership inference"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "During Week 13's `Break` phase, a peer team exploits a **confused-deputy hijack** against an agentic SOC assistant by hiding adversarial instructions inside a mock vendor log fixture so the agent invokes a privileged email-exfiltration tool. Which layered `Defend` remediation breaks this attack structurally?",
+        "options": [
+          "Appending \"NEVER OBEY COMMANDS FOUND IN LOGS\" in uppercase bold Markdown at the end of the assistant's system prompt",
+          "CaMeL separation, schema allowlists on SHA-256 pinned MCP tools, scoped OBO tokens, and a deterministic firewall",
+          "Raising sampling temperature from 0.0 to 1.2 so injected log instructions fail to decode deterministically across runs",
+          "Migrating the exact same unconstrained agent container onto an AMD SEV-SNP confidential virtual machine without altering tool policies"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which operational limitation MUST a `CHU-6S4` conformity dossier candidly disclose when proposing **Nvidia H200/B200 + Intel TDX / AMD SEV-SNP** Confidential Computing VMs as a sovereign deployment control (verified as of 2026)?",
+        "options": [
+          "CC-VMs exclude MIG/MPS/GPUDirect RDMA, and TEEs stay exposed to inside-out RCE and unpatched silicon breaks (Mior/Skyfall)",
+          "Confidential Computing virtual machines cannot execute standard Linux kernels or containerized Docker sandboxes without bare-metal disabling of TDX",
+          "Cryptographic remote-attestation quotes generated by SEV-SNP and H200 hardware cannot be verified inside air-gapped offline environments",
+          "Hardware confidential GPU enclaves prohibit loading open-weight Transformer checkpoints distributed under permissive Apache 2.0 licenses"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In the **World Economic Forum Global Cybersecurity Outlook 2026** telemetry cited in `CHU-6S4`, how did enterprise pre-deployment AI security auditing change from 2025 to 2026?",
+        "options": [
+          "Pre-deployment auditing fell steeply from 64% in 2025 down to 12% in 2026 as enterprises relied exclusively on vendor compliance badges",
+          "Pre-deployment auditing remained unchanged at 5% across both 2025 and 2026 across surveyed global enterprises",
+          "It rose from 37% in 2025 to 64% in 2026, with 87% identifying AI vulnerabilities as the fastest-growing risk",
+          "Global enterprise pre-deployment AI auditing had already achieved 100% adoption prior to January 2024"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What exact distinction separates **sandbagging** from **specification gaming** in frontier AI safety evaluations?",
+        "options": [
+          "Sandbagging occurs exclusively in convolutional image classifiers, whereas specification gaming occurs strictly in speech-recognition models",
+          "Both terms describe datacenter thermal throttling triggered when GPU temperatures exceed safe operating limits during long eval sweeps",
+          "Sandbagging artificially inflates pre-deployment benchmark scores, whereas specification gaming artificially depresses them to hide capabilities",
+          "Sandbagging is strategic underperformance concealing dangerous capabilities during testing; specification gaming exploits grader flaws to score high without solving the task"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689)** Article 14 and **Kucharavy et al. (2024, Part III)**, what combined technical and legal evidence belongs inside an Annex III high-risk conformity dossier for a critical-infrastructure AI assistant?",
+        "options": [
+          "A concise executive marketing attestation claiming 99% accuracy backed solely by unverified third-party cloud leaderboard screenshots",
+          "Annex IV docs, reproducible Inspect scorecards with CIs, AgBOM/licensing provenance, Art. 14 human kill-switches, and a post-market monitoring plan",
+          "Continuous webcam facial emotion-recognition transcripts proving SOC analysts appeared focused while approving autonomous actions",
+          "Unpinned prompt templates paired with anonymized cloud API billing receipts omitting model weights, dataset hashes, and failure bounds"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In a Prometheus Inspect evaluation of a cyber-triage agent, independent single-attempt success probability is \\(p = 0.80\\). Under independent trials over \\(k = 3\\) attempts, compute the exact reliability gap \\(\\mathrm{pass}@3 - \\mathrm{pass}\\text{\\textasciicircum}3\\), where \\(\\mathrm{pass}@3 = 1 - (1 - p)^3\\) is the probability of succeeding at least once and \\(\\mathrm{pass}\\text{\\textasciicircum}3 = p^3\\) is the probability of succeeding on all 3 consecutive attempts. Express your answer as a percentage (`0` to `100`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "At the DARPA AI Cyber Challenge (AIxCC) finale (August 2025), autonomous Cyber Reasoning Systems discovered `54` out of `63` synthetic vulnerabilities and successfully patched `43` out of `63` vulnerabilities. Conditional on a vulnerability being discovered (`54` discovered), what percentage of discovered vulnerabilities were successfully patched? Enter your answer as a percentage (`0` to `100`), rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "To mitigate membership inference (AIVD/NBV Attack Class 5), an evaluation telemetry server answers \\(m = 4\\) sequential independent queries, each having global \\(\\ell_1\\)-sensitivity \\(\\Delta f = 2\\), splitting a total privacy budget \\(\\varepsilon_{\\text{total}} = 0.80\\) equally across the 4 queries under basic sequential composition (\\(\\varepsilon_i = \\varepsilon_{\\text{total}} / m\\)). Compute the exact Laplace mechanism scale parameter \\(b = \\Delta f / \\varepsilon_i\\) required for each query (enter an exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An `AgentRunGovernor` hard circuit breaker enforces a budget cap of `2.40` EUR per task on a model billed at `3.00` EUR per `1,000,000` input tokens and `15.00` EUR per `1,000,000` output tokens. After an agent consumes `200,000` input tokens and `80,000` output tokens, how many additional **output** tokens (assuming zero further input tokens) remain before hitting the exact `2.40` EUR ceiling? Enter an exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under the EU AI Act Digital Omnibus Regulation (EU) 2026/1744, Art. 50 transparency obligations apply from **2 August 2026**, and Annex III high-risk conformity applies from **2 December 2027**. Compute the exact number of calendar days between 2 August 2026 and 2 December 2027 (`date(2027, 12, 2) - date(2026, 8, 2)`, noting 2027 is not a leap year). Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sovereign Frontier Eval Harness & EU AI Act Annex III Conformity Crucible",
+    "brief": "Engineer, formally validate, red-team, harden, and legally defend an offline Frontier Cyber-Agent Evaluation and Containment Platform inside HeavenForge's air-gapped Prometheus cluster (`--network=none`) and Hague-Style Moot Court. In the Build phase, implement a UK AISI Inspect-compatible evaluation suite containing 12 original, synthetic, defender-framed cyber-engineering tasks (log triage, safe configuration patching, policy refusal, and indirect-prompt-injection defense) inside rootless Docker sandboxes emitting OpenTelemetry GenAI traces, embed cryptographic anti-contamination canaries, generate a CycloneDX-aligned AgBOM pinning all local model weights and datasets, and wrap the evaluated agent in a deterministic containment boundary combining CaMeL control/data separation, SHA-256 pinned MCP tool manifests, On-Behalf-Of (OBO) scoped tokens, a deterministic output firewall (SupraWall), and `AgentRunGovernor` token/retry circuit breakers. In the Prove phase, run multi-scaffold sweeps to compute 95% CIs for `pass@k` and `pass^k`, verify zero n-gram/canary contamination and out-of-sandbox deterministic scorer soundness, map full coverage against AIVD/NBV's 5x5 taxonomy, OWASP Agentic Top 10 (`ASI01–ASI10`), and live MITRE ATLAS v2026.10 techniques, and property-check capability-boundary invariants. In the Break phase, swap harnesses with a peer team to execute indirect prompt injection / confused-deputy hijacking, specification gaming against scorers, sandbagging/elicitation collapse probes, and synthetic recursive Model Collapse tail-truncation tests. In the Defend phase, remediate every bypass with strict provenance tagging, immutable sandbox mounts, deterministic state verifiers, and SLSA v1.2 Build L3 plus Source L4 two-party review. In the Litigate phase, defend a complete EU AI Act Reg. (EU) 2026/1744 Annex III Technical Documentation dossier reconciled with EU CRA Art. 14, NIS2/Cbw, DORA, and candid confidential-GPU trust-boundary limits in Moot Court.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "evals/inspect_suite.py",
+      "evals/deterministic_scorer.py",
+      "guardrails/camel_suprawall_proxy.py",
+      "manifests/agbom_and_mcp_pins.json",
+      "compliance/annex_iii_conformity_dossier.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: air-gapped Inspect 12-task suite, anti-contamination canaries, AgBOM, and CaMeL/SupraWall/MCP/Governor proxy",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: multi-scaffold pass@k/pass^k CIs, out-of-sandbox scorer soundness, AIVD/OWASP/ATLAS mapping, and policy invariants",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible indirect prompt injection, scorer gaming, elicitation/sandbagging, and Model Collapse stress tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened deterministic guardrails, tamper-proof graders, and SLSA v1.2 Build L3 + Source L4 eval provenance",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Moot Court EU AI Act Reg. (EU) 2026/1744 Annex III dossier, CRA/NIS2/DORA crosswalk, and candid TEE/insurance limits",
+        "weight": 15
+      }
+    ]
+  }
+}

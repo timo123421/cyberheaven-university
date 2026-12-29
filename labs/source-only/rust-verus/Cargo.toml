@@ -1,0 +1,18 @@
+# STATUS: Source-only — NOT compiled or mechanically checked on this machine (toolchain not installed)
+# Course: PRG-122 / PRG-221 (Memory-Safe Systems Programming in Rust & Verified Rust with Verus)
+
+[package]
+name = "chu-prg221-verus-packet"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "CHU Edition v1.1 memory-safe telemetry packet parser with Verus specifications and audited FFI shim."
+
+[features]
+default = []
+verus = []
+
+[lib]
+name = "chu_prg221_verus_packet"
+path = "src/lib.rs"
+crate-type = ["rlib", "staticlib"]

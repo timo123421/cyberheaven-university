@@ -1,0 +1,169 @@
+# STATUS: Source-only — NOT compiled or mechanically checked on this machine (toolchain not installed)
+# Course: SYS-221 (Distributed Systems, Cloud Control Planes & Zero-Trust)
+# Scope: Air-gapped Tartarus-Lite Kubernetes namespace with Restricted Pod Security,
+#        SPIFFE/SPIRE cryptographic workload identity, and default-deny NetworkPolicy.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tartarus-lite
+  labels:
+    chu.edu/range: "tartarus-lite"
+    chu.edu/scope: "synthetic-air-gapped"
+    pod-security.kubernetes.io/enforce: "restricted"
+    pod-security.kubernetes.io/audit: "restricted"
+    pod-security.kubernetes.io/warn: "restricted"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: synthetic-service-sa
+  namespace: tartarus-lite
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: telemetry-collector-sa
+  namespace: tartarus-lite
+automountServiceAccountToken: false
+---
+# SPIFFE/SPIRE Zero-Trust Workload Identity Registration (mTLS X.509-SVID issuance)
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: tartarus-lite-synthetic-service
+spec:
+  className: "spire-system"
+  spiffeIDTemplate: "spiffe://tartarus-lite.chu.internal/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
+  namespaceSelector:
+    matchLabels:
+      chu.edu/range: "tartarus-lite"
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: "tartarus-lite"
+  dnsNameTemplates:
+    - "{{ .PodMeta.Name }}.tartarus-lite.svc.cluster.local"
+---
+# Constitutional Default-Deny NetworkPolicy: blocks all ingress and egress by default
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: tartarus-lite
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# Explicit Zero-Trust Allowlist: synthetic service may emit signed telemetry ONLY to collector
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-synthetic-to-telemetry
+  namespace: tartarus-lite
+spec:
+  podSelector:
+    matchLabels:
+      app: synthetic-service
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: telemetry-collector
+      ports:
+        - protocol: TCP
+          port: 4317
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-telemetry-ingress
+  namespace: tartarus-lite
+spec:
+  podSelector:
+    matchLabels:
+      app: telemetry-collector
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: synthetic-service
+      ports:
+        - protocol: TCP
+          port: 4317
+---
+# Hardened Synthetic Target Workload (non-root, read-only rootfs, zero capabilities, SPIRE socket)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synthetic-service
+  namespace: tartarus-lite
+  labels:
+    app: synthetic-service
+    app.kubernetes.io/part-of: "tartarus-lite"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: synthetic-service
+  template:
+    metadata:
+      labels:
+        app: synthetic-service
+        app.kubernetes.io/part-of: "tartarus-lite"
+    spec:
+      serviceAccountName: synthetic-service-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: synthetic-service
+          image: registry.tartarus.internal/chu/synthetic-echo:v1.1-immutable
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8443
+              name: mtls
+          env:
+            - name: SPIFFE_ENDPOINT_SOCKET
+              value: "unix:///run/spire/sockets/agent.sock"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "https://telemetry-collector.tartarus-lite.svc.cluster.local:4317"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: spire-agent-socket
+              mountPath: /run/spire/sockets
+              readOnly: true
+            - name: tmp-ephemeral
+              mountPath: /tmp
+      volumes:
+        - name: spire-agent-socket
+          csi:
+            driver: "csi.spiffe.io"
+            readOnly: true
+        - name: tmp-ephemeral
+          emptyDir:
+            medium: Memory
+            sizeLimit: 32Mi

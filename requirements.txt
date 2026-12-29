@@ -1,0 +1,13 @@
+mkdocs-material
+pymdown-extensions
+pyyaml
+jsonschema
+matplotlib
+numpy
+scipy
+networkx
+pytest
+cryptography
+pillow
+imageio-ffmpeg
+qrcode

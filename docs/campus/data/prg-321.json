@@ -1,0 +1,382 @@
+{
+  "code": "PRG-321",
+  "title": "Verified Compilers, Sandboxing & WebAssembly Runtimes",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "PRG",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/prg-321/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What does a semantic-preservation theorem for a verified compiler pass state?",
+      "options": [
+        "Every source program compiles in under one second",
+        "The compiled program is smaller than the source program",
+        "Every observable behavior of the target program is a behavior permitted by the source program, so verified passes preserve the meaning of correct source code",
+        "The compiled program runs faster than the source on every input, and the proof certifies that the compiler never inserts bounds checks, so semantic preservation also covers performance and absence of side channels"
+      ],
+      "answer": 2,
+      "explanation": "A forward or backward simulation proof shows that observable traces (inputs, outputs, and termination) of the compiled code refine those of the source, which rules out miscompilation for that pass."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does translation validation complement a one-time proof of a compiler pass?",
+      "options": [
+        "It proves all future compilers correct",
+        "It removes the need for any tests",
+        "It replaces the soundness proof entirely, since a checker that validates each compilation is strictly stronger and removes any need to trust the proof assistant, the SMT solver, or the encoding of the language semantics",
+        "It checks, for each individual compilation, that the output matches the input using an independent checker such as an SMT-based validator, so the checker rather than the optimizer must be trusted"
+      ],
+      "answer": 3,
+      "explanation": "Translation validation certifies each run via a smaller trusted checker, which is practical for optimizing passes whose full proof would be costly."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does WebAssembly software fault isolation (SFI) confine a guest linear memory access in a 64-bit host such as Wasmtime?",
+      "options": [
+        "It reserves a large virtual address region with guard pages so a 32-bit guest address plus offset cannot reach beyond the sandbox, and out-of-bounds accesses fault",
+        "It trusts guest pointers entirely",
+        "It rewrites every guest load and store into a bounds-checked function call that consults a table of allocated regions in the host process, so no hardware support or address reservation is needed on 64-bit hosts",
+        "It copies all memory to disk on each access"
+      ],
+      "answer": 0,
+      "explanation": "Reserving a virtual region of at least \\(2^{33}\\) bytes for a base plus zero-extended 32-bit index plus 32-bit offset, with guard pages, makes most bounds checks free through hardware faults."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is a capability-based WASI host interface safer than giving a Wasm module ambient access to the host file system?",
+      "options": [
+        "Ambient access is faster so it is always preferred",
+        "Capabilities make the module run in a separate kernel namespace by default, so ambient access to the host file system is blocked at the operating-system level and the Wasm runtime need not check any path",
+        "WASI automatically encrypts all files",
+        "A module can only use handles it was explicitly granted, for example a preopened directory, so path traversal and unauthorized access are limited by what the host delegated"
+      ],
+      "answer": 3,
+      "explanation": "WASI follows least authority: file descriptors for preopened directories are explicit capabilities, and operations outside them are rejected by the host."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What does Firecracker contribute as the outer layer of a defense-in-depth sandbox?",
+      "options": [
+        "A minimal virtual machine monitor that runs each workload in a lightweight microVM with a small device model and hardware virtualization isolation",
+        "A JavaScript just-in-time compiler",
+        "A just-in-time compiler that translates guest bytecode to native code with bounds checks, replacing the need for a separate hypervisor boundary around the host process",
+        "A replacement for the Linux kernel"
+      ],
+      "answer": 0,
+      "explanation": "Firecracker uses KVM with a deliberately small device model to reduce attack surface while keeping fast startup and low memory overhead."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is the purpose of a seccomp-bpf default-deny filter around a sandbox host process?",
+      "options": [
+        "To translate system calls issued by the sandbox into portable WASI calls, so that the same filter works on every operating system and the kernel never needs a dedicated allow-list of its own",
+        "To speed up system calls",
+        "To restrict the process to an allow-list of system calls so that a compromised runtime has a reduced kernel attack surface",
+        "To compile BPF programs"
+      ],
+      "answer": 2,
+      "explanation": "A default-deny filter limits which syscalls the process can issue, which reduces the kernel surface reachable after a runtime bug."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A Wasm engine bounds a module with a maximum memory of 64 MiB. Given that a Wasm page is 64 KiB, what does this limit control?",
+      "options": [
+        "The number of threads",
+        "The maximum number of linear-memory pages the module can grow to, which bounds its memory use",
+        "The speed of the network",
+        "The size of the code section in bytes, so a larger limit lets the module include more functions, while linear memory growth remains unbounded until the host runs out of RAM"
+      ],
+      "answer": 1,
+      "explanation": "The page limit caps `memory.grow`, giving a hard resource bound and preventing the host from being exhausted by a single guest."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why can Spectre-style speculative execution undermine software fault isolation, and what mitigation family applies?",
+      "options": [
+        "Speculation is prevented by larger heaps",
+        "A mispredicted bounds branch can transiently access out-of-sandbox data; mitigations use branchless masking, index clamping, or process isolation so no secret-dependent transient access remains",
+        "Speculation never accesses memory",
+        "Speculation only affects GPUs"
+      ],
+      "answer": 1,
+      "explanation": "Branchless clamping makes the address in range regardless of branch prediction, and process or microVM separation adds a boundary speculation cannot cross."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "An offline SFI auditor inspects compiled machine code for a Wasm module. Which property is it designed to check?",
+      "options": [
+        "That all memory accesses are derived from the sandbox base plus a bounded index and that no instruction escapes the sandbox",
+        "That the code uses only floating point",
+        "That the code has comments",
+        "That the code is short"
+      ],
+      "answer": 0,
+      "explanation": "Tools in the VeriWasm family check that compiled code obeys the sandbox invariants, so an engine bug cannot silently break isolation."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which statement about the EU Cyber Resilience Act matters for a sandbox runtime shipped as a product with digital elements?",
+      "options": [
+        "It has no effect on runtimes",
+        "It applies only to hardware",
+        "Full conformity and CE obligations apply from 11 December 2027 and Article 14 reporting from 11 September 2026",
+        "Reporting is due only after a year"
+      ],
+      "answer": 2,
+      "explanation": "Article 14 reporting begins 11 September 2026 and full obligations begin 11 December 2027, so a runtime vendor needs vulnerability handling and reporting processes."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A compiler pass replaces `x * 2` with `x << 1` for a signed 32-bit integer. Under which condition is the transformation semantics-preserving in a language with defined wrap-around?",
+        "options": [
+          "Only when x is provably non-negative, since shifting a negative two's-complement integer left changes its sign bit and would not equal multiplication by two",
+          "Only on big-endian machines",
+          "Always, because both expressions compute the same value modulo \\(2^{32}\\)",
+          "Only if x is positive"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A buggy bounds computation adds a 32-bit offset to a 32-bit index in 32-bit arithmetic before widening. Why is this an isolation flaw?",
+        "options": [
+          "It only affects floating point values",
+          "The sum is computed exactly in 32 bits whenever both operands fit, so the isolation flaw arises only if the index is negative, which cannot occur because Wasm addresses are unsigned",
+          "The sum can wrap modulo \\(2^{32}\\) and produce a small in-range value that differs from the intended address, bypassing the check",
+          "Wrap-around makes the address larger than the heap"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which design best reduces the trusted computing base of a sandbox for untrusted plugins?",
+        "options": [
+          "Run the plugins in the host process but compile them with stack protectors and control-flow integrity, since in-process isolation has lower overhead and shares one trusted code base with the host",
+          "Run plugins inside the host process with full privileges",
+          "Rely on code review of the plugins only",
+          "Combine a memory-safe engine, capability-limited host calls, a syscall filter, and a microVM boundary so that a single bug does not grant host compromise"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "During translation validation, the SMT solver returns a counterexample for an optimized function. What is the correct reaction?",
+        "options": [
+          "Ignore it because solvers are unreliable",
+          "Increase the solver timeout and accept the result",
+          "Treat it as a potential miscompilation or a specification gap, reproduce it, and fix the pass or the checker's model before shipping",
+          "Increase the solver timeout until it returns unsat, because counterexamples from SMT solvers on optimised code are usually spurious artefacts of floating-point approximation in the encoding"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A WASI module tries to open `../../etc/passwd` relative to a preopened directory. What should a correct capability-based host do?",
+        "options": [
+          "Resolve it against the host root only if the file is world-readable, because capabilities restrict write access but not reads of files accessible to the host process",
+          "Resolve the path against the host root",
+          "Allow it if the file exists",
+          "Deny the operation because resolution must remain beneath the granted directory handle"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What is the purpose of guard pages placed after a Wasm linear memory reservation?",
+        "options": [
+          "To trigger a hardware fault on out-of-bounds accesses that exceed the committed memory, converting escape attempts into traps",
+          "To store the module code",
+          "To hold the stack of the host runtime adjacent to guest memory so that stack overflows in the host are caught before they corrupt the linear memory of the module",
+          "To hold the stack of the host"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A microVM host runs many tenants. Which resource control prevents one tenant from starving the others?",
+        "options": [
+          "Running all tenants as root",
+          "Per-VM memory, CPU, and I/O limits enforced by cgroups and the VMM configuration",
+          "A larger shared page cache so tenants benefit from each other's file reads, with fairness handled by the guest kernel scheduler inside each microVM",
+          "Disabling the scheduler"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which claim about verified compilers is accurate?",
+        "options": [
+          "They eliminate the need for testing hardware",
+          "They guarantee that source programs are bug-free",
+          "They guarantee that the compiled program preserves the behavior of a correct source program, but do not fix source-level bugs or guarantee side-channel freedom",
+          "They guarantee that every compiled program is free of undefined behaviour in the source language, which removes the need for sanitizers and fuzzing during development"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A reviewer finds that a Wasm engine JIT bug lets a guest forge a pointer outside its reservation. Which outer layer limits the damage?",
+        "options": [
+          "The guest's own bounds checks, because a forged pointer is rejected by the module's compiled code before reaching the engine's memory manager",
+          "Nothing, because the JIT is trusted",
+          "The guest's own code comments",
+          "A syscall filter and a microVM boundary that confine what the compromised host process can do"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why do production engines often prefer a 2^33-byte virtual reservation over inserting an explicit bounds check at every access?",
+        "options": [
+          "Virtual reservation plus guard regions lets the hardware catch violations at near zero per-access cost",
+          "Checks are required by the specification only on 32-bit hosts",
+          "Reservations use less virtual memory",
+          "Explicit checks cannot detect negative offsets, whereas a large reservation catches them automatically through the memory management unit before the access completes"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What does a linear-memory `memory.grow` limit protect against?",
+        "options": [
+          "Unbounded host memory consumption by a single guest",
+          "Certificate expiry",
+          "Speculative execution",
+          "Integer overflow in the guest"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A team proves a toy optimization pass in Lean or Rocq. Which artifact shows the proof is complete rather than assumed?",
+        "options": [
+          "A README claiming correctness",
+          "A proof script with no unproved placeholders, checked by the proof assistant kernel",
+          "A longer commit message",
+          "A screenshot of the proof"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which technique makes a sandbox more resilient to speculative out-of-bounds reads?",
+        "options": [
+          "Turning off the CPU fan",
+          "Using a bigger cache",
+          "Adding more comments",
+          "Applying a branchless index mask so the computed address is always within the sandbox region"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why should an SFI auditor operate on the final machine code rather than only on the compiler's intermediate representation?",
+        "options": [
+          "Later compiler stages, register allocation, or a JIT bug can break invariants that held in the intermediate form, so the emitted code must be checked",
+          "Intermediate forms do not exist",
+          "Machine code is easier to read",
+          "It is faster to ignore the output"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "A Firecracker microVM exposes only a few virtual devices. What is the security rationale?",
+        "options": [
+          "It hides the host name",
+          "Fewer devices means fewer emulated parsers and less attack surface in the VMM",
+          "Devices are not needed by guests",
+          "It makes the guest kernel faster"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Wasm engine computes the effective address as `base + zero_extend(idx32) + offset32` where `idx32` and `offset32` are unsigned 32-bit values. Compute the minimum virtual address reservation, in **GiB**, so that every possible address stays inside the reservation (exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A flawed sandbox adds a 32-bit index and offset in 32-bit unsigned arithmetic. For `idx = 0xFFFFFFF0` and `offset = 0x20`, compute the decimal result of \\((0\\text{xFFFFFFF0} + 0\\text{x20}) \\bmod 2^{32}\\) (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A branchless SFI clamp confines an index to a region of size \\(64\\text{ KiB}\\) (a power of two) using `idx & mask`. Compute the decimal value of `mask` (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Wasm page is \\(64\\text{ KiB}\\). A policy caps a module linear memory at \\(64\\text{ MiB}\\). Compute the maximum number of pages (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A host has \\(64\\text{ GiB}\\) (\\(65{,}536\\text{ MiB}\\)) of RAM and reserves \\(4\\text{ GiB}\\) (\\(4{,}096\\text{ MiB}\\)) for the host OS and VMM. Each Firecracker microVM is allocated \\(120\\text{ MiB}\\). Compute the maximum number of microVMs that fit (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Layered Multi-Tenant WebAssembly and MicroVM Execution Sandbox",
+    "brief": "Engineer, prove, stress-test, harden, and defend a three-tier sandbox runtime in Rust inside an isolated Foundry environment using only synthetic guest modules. In Build, implement a Wasmtime-based execution layer with a hardened capability-based WASI host, an offline native SFI auditor that checks AOT-compiled guest code for sandbox invariants, and an outer shell that wraps the runner in a default-deny seccomp filter and a Firecracker microVM with strict memory, CPU, and I/O limits. In Prove, deliver a machine-checked proof in Rocq or Lean of a toy compiler pass with no unproved placeholders and an SMT translation-validation harness, demonstrate that the auditor accepts valid modules and rejects crafted invariant violations, and pass property-based tests of WASI path traversal and resource bounds. In Break, run synthetic fault scenarios covering 32-bit wrap-around in address computation, oversized memory growth, malformed modules, and speculative out-of-bounds patterns, documenting root causes. In Defend, add branchless index masking, page caps, tighter syscall allow-lists, and per-tenant limits, then rerun the tests to show the mitigations hold. In Litigate, write a short product-security dossier mapping your runtime release process to the EU Cyber Resilience Act Article 14 reporting and Article 24(3) steward duties and to your coordinated disclosure policy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/runtime/",
+      "auditor/sfi_auditor.rs",
+      "proofs/pass_correctness",
+      "tests/isolation_properties.rs"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build layered runtime, auditor, and microVM shell engineering",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove machine-checked pass proof, validation, and invariant tests",
+        "weight": 25
+      },
+      {
+        "criterion": "Break synthetic fault and speculative-pattern analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend masking, limits, filters, and verified regression",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate CRA mapping and coordinated disclosure dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

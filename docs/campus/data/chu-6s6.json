@@ -1,0 +1,387 @@
+{
+  "code": "CHU-6S6",
+  "title": "Cryptographic Standardization Practicum",
+  "program": "msc",
+  "semester": [
+    2,
+    3
+  ],
+  "discipline": "MSC-SEM",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/seminars/chu-6s6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What exact mathematical trapdoor analyzed by Checkoway et al. (USENIX Security 2014) enabled practical decryption of live TLS sessions using NIST's former **Dual_EC_DRBG** standard, leading to its removal in **NIST SP 800-90A Rev. 1** (2015)?",
+      "options": [
+        "An unauthenticated CBC padding oracle inside the DRBG reseed counter allowing adaptive chosen-ciphertext recovery of session keys",
+        "A stack-based buffer overflow in ASN.1 object-identifier parsers across legacy OpenSSL TLS handshake negotiation code",
+        "Knowing the discrete log \\(e\\) in \\(P = eQ\\) lets an attacker invert raw output to recover state and predict bytes",
+        "Substitution of truncated SHA-1 digests instead of SHA-3 sponge permutations inside the mandatory HMAC personalization string"
+      ],
+      "answer": 2,
+      "explanation": "Dual_EC_DRBG specified two unexplained curve points \\(P\\) and \\(Q\\). Anyone knowing the secret scalar \\(e\\) with \\(P = eQ\\) (equivalently \\(Q = e^{-1}P\\)) can invert one raw output block to reconstruct the generator's internal state—motivating verifiable nothing-up-my-sleeve constants derived from public hashes."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A vendor asserts that its proprietary CSPRNG is cryptographically secure solely because its output passes `100%` of the NIST SP 800-22 and Dieharder statistical randomness suites. Which concise counterexample (Aumasson, *Serious Cryptography*) immediately refutes that claim?",
+      "options": [
+        "AES-CTR with a hardcoded all-zero key (or fixed-seed SHA-256 counter): passes every statistical test yet is 100% predictable",
+        "A thermal ring-oscillator entropy source running at 1 GHz conditioned continuously through an unkeyed SHAKE256 sponge extractor",
+        "Radioactive-decay arrival timestamps whitened via Von Neumann debiasing and reseeded into a hardware ChaCha20 DRBG",
+        "Freshly generated FIPS 203 ML-KEM-768 encapsulation keys serialized with verified 12-bit canonical coefficient packing"
+      ],
+      "answer": 0,
+      "explanation": "Statistical test batteries detect only simple biases, never cryptographic predictability. AES-CTR with a fixed known key passes every statistical test while providing zero secrecy."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "As verified in December 2026, which statement accurately summarizes the NIST Post-Quantum Cryptography standardization pipeline across **FIPS 203**, **FIPS 204**, **FIPS 205**, **HQC (`NIST IR 8545`)**, and **FIPS 206 (`FN-DSA`)**?",
+      "options": [
+        "Only FIPS 203 (ML-KEM) reached final approval, while FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) were withdrawn during Round 4 review",
+        "FIPS 203/204/205 finalized 13 Aug 2024; HQC selected 11 Mar 2025 (NIST IR 8545); FIPS 206 in draft mid-2026",
+        "All five standards including code-based HQC and floating-point FN-DSA were finalized simultaneously on 13 August 2024",
+        "Code-based HQC formally replaced ML-KEM in 2025 after Euclidean lattice problems were broken in polynomial time on classical servers"
+      ],
+      "answer": 1,
+      "explanation": "NIST finalized ML-KEM, ML-DSA, and SLH-DSA on August 13, 2024, then selected code-based HQC on March 11, 2025 for mathematical diversity beyond Euclidean lattices while FN-DSA continued through draft standardization."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In IETF PQUIP **RFC 9794** and hybrid KEM design (e.g., `X25519 + ML-KEM-768`), why does combining two KEM shared secrets simply as \\(K = k_1 \\oplus k_2\\) without hashing both ciphertexts, public keys, and a domain label fail **IND-CCA2** security?",
+      "options": [
+        "Bitwise XOR is non-commutative across 32-byte little-endian arrays whenever classical and lattice shared secrets differ in byte alignment",
+        "Computing bitwise XOR across two 32-byte keys doubles the wire bandwidth of the TLS 1.3 ClientHello key-share extension beyond Ethernet MTU",
+        "IETF PQUIP RFC 9794 explicitly prohibits pairing traditional Curve25519 key exchanges with module-lattice KEMs inside any composite combiner",
+        "Altering broken \\(ct_1^* \\neq ct_1\\) with fixed \\(ct_2\\) yields a valid CCA query returning \\(k_1^* \\oplus k_2\\), leaking \\(k_2\\)"
+      ],
+      "answer": 3,
+      "explanation": "Raw XOR leaks \\(k_2\\) through a ciphertext-malleability CCA query whenever one constituent KEM is compromised. A secure combiner binds both shared secrets AND ciphertexts/public keys/domain labels inside a KDF: \\(K = \\mathrm{KDF}(k_1 \\| k_2 \\| ct_1 \\| ct_2 \\| pk_1 \\| pk_2 \\| \\text{label})\\)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does NIST **FIPS 203 (ML-KEM)** normatively require strict encapsulation-key input validation verifying every decoded 12-bit coefficient satisfies \\(c_i < 3329\\) rather than allowing implementers to silently reduce \\(c_i \\bmod 3329\\)?",
+      "options": [
+        "To enforce canonical encodings and prevent cross-implementation interop divergence, malleable public keys, and validation oracles",
+        "Because unsigned 12-bit integers are arithmetically incapable of representing decimal values strictly greater than 3328 in memory",
+        "Because silently reducing polynomial coefficients modulo 3329 alters the negacyclic NTT polynomial degree from \\(n = 256\\) to \\(n = 512\\)",
+        "To maintain backward wire compatibility with legacy RSA PKCS#1 v1.5 encryption padding blocks inside TLS 1.2 middleboxes"
+      ],
+      "answer": 0,
+      "explanation": "If Implementation A rejects \\(c_i \\ge 3329\\) while Implementation B silently reduces modulo \\(3329\\), identical wire bytes produce incompatible shared secrets, malleable keys, and fingerprinting oracles—violating strict RFC/FIPS interoperability invariants."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What subtle compiler-to-silicon vulnerability did **KyberSlash** uncover in early reference Kyber / ML-KEM implementations, even when source code contained zero secret-dependent `if` branches?",
+      "options": [
+        "Heap buffer overflows triggered during ASN.1 X.509 subject-alternative-name parsing inside post-quantum TLS certificate chains",
+        "Secret-dependent division compiled to variable-time CPU `udiv`/`idiv` instructions, leaking secret key bits via timing",
+        "Predictable boot-time entropy starvation inside `/dev/urandom` causing identical ephemeral ML-KEM encapsulation seeds across cloud VMs",
+        "Omission of ephemeral forward secrecy inside RFC 7748 X25519 handshakes whenever hybrid TLS extensions were negotiated"
+      ],
+      "answer": 1,
+      "explanation": "Even branch-free C/Rust division by \\(q = 3329\\) can compile into variable-latency hardware division instructions whose cycle count depends on secret operand magnitudes; constant-time Barrett multiply-shift arithmetic and automated `objdump`/Welch-\\(t\\) audits eliminate it."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does Roger Grimes (*Cryptography Apocalypse*, 2020) alongside modern NIST/ETSI guidance conclude that **Quantum Key Distribution (QKD)** hardware links cannot replace software **Post-Quantum Cryptography (FIPS 203–205)** across the global internet?",
+      "options": [
+        "Because QKD photons propagate strictly slower than acoustic signals in commercial single-mode fiber, breaking TCP congestion timeouts",
+        "Because QKD already provides unforgeable digital signatures for code signing without requiring classical public-key infrastructure",
+        "QKD still needs authenticated channels (PQC signatures), faces strict distance/trusted-repeater limits, and cannot sign software or internet PKI",
+        "Because FIPS 203 ML-KEM requires dedicated satellite optical transceivers rather than classical modular polynomial arithmetic"
+      ],
+      "answer": 2,
+      "explanation": "QKD is a specialized physical-layer key-distribution link that cannot provide digital signatures, code-signing roots, or end-to-end routed internet security without PQC authentication and trusted relays."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How did the **SHA-3 (Keccak) sponge construction** eliminate classic **length-extension attacks** inherent to unkeyed Merkle-Damgård hashes like SHA-256?",
+      "options": [
+        "By truncating every input message block strictly to 64 bytes and disallowing multi-block message streaming inside FIPS 202",
+        "By performing elliptic-curve scalar multiplications over \\(\\mathbb{F}_{2^{255}-19}\\) between every pair of absorption rounds",
+        "By prepending and appending the symmetric authentication key twice in little-endian byte order prior to applying final bit padding",
+        "Hidden capacity \\(c\\) is never squeezed out, stopping attackers from reconstructing internal state to extend hashes"
+      ],
+      "answer": 3,
+      "explanation": "In Merkle-Damgård (`SHA-256`), the output digest equals the entire internal chaining state, allowing attackers to compute \\(H(\\text{key} \\| m \\| \\text{pad} \\| m')\\) without knowing the key. Keccak's hidden capacity \\(c\\) withholds internal state bits, structurally preventing length extension."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under **NIST IR 8547** (*Transition to Post-Quantum Cryptography Standards*), what are the proposed transition dates for deprecating and disallowing quantum-vulnerable classical public-key algorithms (e.g., RSA, ECDSA, ECDH)?",
+      "options": [
+        "Deprecated after 2026 and disallowed across all federal systems after 2028",
+        "Deprecated after 2030 and disallowed after 2035",
+        "Deprecated after 2035 and disallowed after 2045 following full QKD deployment",
+        "Deprecated immediately on 13 August 2024 and disallowed on 11 March 2025"
+      ],
+      "answer": 1,
+      "explanation": "NIST IR 8547 proposes deprecating 112-bit / quantum-vulnerable classical public-key cryptography after 2030 and disallowing it after 2035, driving immediate CBOM inventory and hybrid migration planning."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In **RFC 2119** and **RFC 8174**, why must normative cryptographic requirements use ALL-CAPS keywords (`MUST`, `MUST NOT`, `SHOULD`) cleanly separated from lowercase prose?",
+      "options": [
+        "Because the `xml2rfc` and `kramdown-rfc` toolchains raise fatal XML validation errors whenever lowercase modal verbs appear in draft prose",
+        "Because Rust `no_std` parsers automatically synthesize executable wire-validation asserts directly from uppercase ASCII words in RFC text",
+        "RFC 8174 makes only ALL-CAPS keywords normatively binding, cleanly separating mandatory invariants from prose",
+        "Because IETF BCP 79 patent disclosure duties under Note Well apply strictly to requirements written in lowercase English prose"
+      ],
+      "answer": 2,
+      "explanation": "RFC 8174 updated RFC 2119 so that only ALL-CAPS terms carry strict normative compliance meaning, preventing hostile or accidental alternative readings by independent implementers."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In **RFC 8446 (TLS 1.3)**, what exact protocol mechanism prevents an active network man-in-the-middle from silently downgrading two TLS 1.3-capable endpoints to TLS 1.2?",
+        "options": [
+          "TLS 1.3 removes `ServerHello.random` completely and requires every server to authenticate handshakes with an ML-DSA-65 signature",
+          "A TLS 1.3 server negotiating TLS 1.2 writes a signed 8-byte sentinel in `ServerHello.random`, caught by TLS 1.3 clients",
+          "Compliant TLS 1.3 servers encrypt their X.509 certificate chain using RC4-128 whenever a client advertises TLS 1.2 fallback support",
+          "TLS 1.3 clients unconditionally reject all ECDSA server certificates during handshake negotiation unless DNSSEC TLSA records match"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **RFC 9180 (HPKE)**, how do `LabeledExtract` and `LabeledExpand` prevent cross-protocol and cross-ciphersuite key-schedule confusion when multiple protocols share the same underlying KEM and KDF primitives?",
+        "options": [
+          "By reusing a single constant zero-byte salt across every protocol version so derived keys remain deterministic across cipher suites",
+          "By prohibiting AEAD associated data and forcing senders to open two independent TCP connections per encapsulated message",
+          "By binding explicit version and `suite_id` ASCII labels into every KDF input so different modes/suites occupy disjoint key domains",
+          "By encrypting each HKDF output twice with independent 256-bit RSA public keys negotiated out of band"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why did NIST select **HQC** (Hamming Quasi-Cyclic, `NIST IR 8545`, March 11, 2025) as a post-quantum backup KEM despite having already finalized **FIPS 203 (ML-KEM)** in August 2024?",
+        "options": [
+          "To hedge against structured lattice cryptanalysis with an independent code-based hardness assumption (quasi-cyclic codes)",
+          "Because FIPS 203 ML-KEM failed NIST Known Answer Test verification during 2025 hardware interoperability trials",
+          "Because HQC produces strictly smaller public keys and ciphertexts than traditional 32-byte X25519 key exchanges",
+          "Because the EU Cyber Resilience Act prohibits deploying Euclidean lattice primitives inside European critical infrastructure"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **RFC 7748 (X25519/X448)**, why do security-critical protocols require checking whether the derived Diffie-Hellman shared secret is the **all-zero byte string** (`0x00...00`)?",
+        "options": [
+          "Because passing an all-zero 32-byte input into SHA-256 or HKDF triggers a hardware divide-by-zero exception inside modern CPUs",
+          "Because the all-zero byte string is reserved as the server's static long-term Curve25519 private signing scalar",
+          "Because TLS 1.3 framing parsers reject any handshake transcript containing more than four consecutive zero bytes",
+          "Clamping forces \\(8 \\mid s\\), mapping low-order torsion points to all-zero (flagging non-contributory peer shares)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What specific implementation and standardization complexity distinguishes **FIPS 206 (FN-DSA / FALCON)** from **FIPS 204 (ML-DSA)** and **FIPS 205 (SLH-DSA)**?",
+        "options": [
+          "FN-DSA relies exclusively on stateless SHA-256 Merkle hash trees yielding signatures larger than 17 kilobytes per message",
+          "FN-DSA produces strictly larger public keys and signatures than SLH-DSA-256s in exchange for single-cycle signing latency",
+          "Compact NTRU keys/signatures require intricate constant-time discrete Gaussian sampling over floating-point arithmetic",
+          "FN-DSA combines 4096-bit RSA moduli with ChaCha20-Poly1305 tags, making it vulnerable to Shor's factoring algorithm"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **RFC 9794** (*Terminology for Post-Quantum Traditional Hybrid Schemes*, June 2025), why did the IETF PQUIP working group standardize explicit definitions distinguishing **PQ/T Hybrid** schemes, **Composite** vs. **Non-Composite** combinations, and **Combiners**?",
+        "options": [
+          "To eliminate confusion where \"hybrid\" conflated KEM+DEM encryption (HPKE) with PQ + traditional combinations",
+          "To mandate immediate global deprecation of traditional elliptic-curve algorithms prior to January 2026 across all IETF protocols",
+          "To replace RFC 2119 and RFC 8174 uppercase normative keywords with automated JSON Schema validation annotations",
+          "To require every post-quantum X.509 certificate profile to omit explicit algorithm Object Identifiers (OIDs) for bandwidth savings"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does deploying hybrid `X25519MLKEM768` key shares in **TLS 1.3** (`ClientHello` crossing typical `1500`-byte Ethernet MTU boundaries) create real-world **middlebox interoperability hazards** studied in `CHU-6S6`?",
+        "options": [
+          "Because 32-byte X25519 public keys cannot be fragmented or retransmitted over standard IPv4 TCP streams",
+          "A 1216-byte share splits ClientHello across TCP segments, breaking legacy DPI/firewalls expecting one packet",
+          "Because FIPS 203 ML-KEM-768 mandates encapsulating TLS handshakes exclusively over UDP port 53 DNS payloads",
+          "Because RFC 8446 strictly forbids TLS 1.3 ClientHello handshake records exceeding 512 bytes on Ethernet links"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a `CHU-6S6` `Break`-phase specification-ambiguity audit, what defines a **hostile conformant implementation** attack against a peer's Internet-Draft?",
+        "options": [
+          "Pushing unauthorized backdoor commits directly into the peer team's protected Git branch prior to Working Group Last Call",
+          "Executing high-rate credential-stuffing and timing probes against a public production HTTPS server outside Foundry",
+          "Deliberately ignoring every normative `MUST` requirement in the Internet-Draft and emitting random bytes to fail interoperability",
+          "A second implementation obeying every normative `MUST` yet diverging or weakening security via prose ambiguity"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When a European research team publishes a novel post-quantum Internet-Draft and open-source Rust reference implementation to IETF/IRTF CFRG, how does **EU Dual-Use Regulation (EU) 2021/821** (Category 5 Part 2 Information Security; Annex I replaced 20 November 2026) govern their publication?",
+        "options": [
+          "Category 5 Part 2 controls crypto exports and non-public ITT, while Public Domain / General Software Note and Basic Scientific Research exclusions protect properly screened open standards",
+          "EU Dual-Use Regulation (EU) 2021/821 prohibits European universities from contributing cryptographic specifications to IETF or NIST working groups",
+          "Category 5 Part 2 classifies all unkeyed SHA-256 and SHA-3 hash functions as controlled military munitions requiring export licenses",
+          "Even publicly published RFC prose requires an individual physical-goods export license for every foreign download"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What concrete cryptographic role does a **CycloneDX Cryptography Bill of Materials (CBOM)** serve during an enterprise PQC migration aligned with **NIST IR 8547** and **EU CRA**?",
+        "options": [
+          "It replaces X.509 certificate revocation lists and OCSP stapling during live TLS 1.3 server handshakes",
+          "It inventories crypto assets, keys, protocols, and libraries in machine-readable form for HNDL migration",
+          "It formally proves that compiled Rust binaries contain zero KyberSlash variable-time hardware division instructions",
+          "It automatically rewrites legacy RSA-2048 hardware HSM firmware into FIPS 203 ML-KEM-768 modules at runtime"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In **RFC 9380 (Hashing to Elliptic Curves)**, why is naive \"try-and-increment\" hashing to a curve point prohibited whenever the hashed input message is secret (e.g., in PAKEs or oblivious PRFs)?",
+        "options": [
+          "Because try-and-increment loops diverge infinitely over prime fields \\(\\mathbb{F}_p\\) whenever \\(p \\equiv 3 \\pmod 4\\)",
+          "Because try-and-increment produces affine coordinates lying outside the prime field \\(\\mathbb{F}_p\\) and its quadratic twist",
+          "Loop iteration count to hit a valid curve \\(x\\)-coordinate depends on the secret input, leaking secret data via timing",
+          "Because RFC 9380 restricts hash-to-group operations strictly to symmetric AES-256 block permutations"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6S6` require **Wycheproof-style negative Known Answer Test (KAT)** vectors alongside standard positive KAT vectors inside every Internet-Draft interop release?",
+        "options": [
+          "Because positive Known Answer Test inputs cannot be encoded cleanly inside deterministic JSON or CBOR schemas",
+          "Because bundling negative test vectors accelerates elliptic-curve scalar multiplication by skipping validation branches",
+          "Because NIST FIPS 203 explicitly forbids publishing positive encapsulation test vectors in public Internet-Draft appendices",
+          "Positive KATs test only happy-path parity, whereas negative KATs catch missing canonical checks, invalid lengths, low-order points, and error oracles"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In **IETF RFC 2026** and the **IETF Note Well** governance framework, what obligation applies when an engineer participates in Working Group Last Call (WGLC) discussions on a cryptographic Internet-Draft knowing their employer holds a relevant patent application?",
+        "options": [
+          "File a timely BCP 79 IPR disclosure so the working group can evaluate unencumbered or royalty-free alternatives",
+          "Wait silently until the RFC achieves global deployment before notifying working-group chairs of the pending patent claims",
+          "Remain silent on patent status while continuing to steer normative `MUST` clauses exclusively toward patented parameter choices",
+          "Automatically assign legal ownership of the employer's patent application directly to NIST prior to sending mailing-list comments"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What exact architectural reason motivates **implicit rejection** inside FIPS 203 (ML-KEM) `ML-KEM.Decaps` when Fujisaki-Okamoto re-encryption detects a malformed or modified ciphertext?",
+        "options": [
+          "Implicit rejection logs the remote peer's IPv4 address directly inside the 32-byte derived session key for SIEM correlation",
+          "Returning a deterministic pseudorandom fallback key from secret seed \\(z\\) and ciphertext hash preserves constant time and eliminates failure oracles",
+          "Implicit rejection shrinks the on-the-wire ML-KEM-768 ciphertext byte length by exactly 50% during TLS 1.3 negotiation",
+          "Implicit rejection allows decapsulation implementations to skip inverse Number Theoretic Transforms completely"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6S6` seal its finalized Internet-Draft, dual clean-room implementations, negative KAT suite, and CycloneDX CBOM inside Foundry under **SLSA v1.2 Build L3** and **Source L4**?",
+        "options": [
+          "Because SLSA v1.2 Build L3 automatically synthesizes interpreted Python specification models into verified constant-time hardware ASICs",
+          "Because sealing reference code under Source L4 exempts the Rust crate from `objdump` division scans and Welch t-test timing audits",
+          "Build L3 proves isolated builds over exact commits, while Source L4 enforces two-party review against KAT/parameter tampering",
+          "Because IETF RFC 2026 requires every informational Internet-Draft to pass SLSA v1.2 Source L2 and manual offline signing"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In NIST FIPS 203 (ML-KEM), polynomial arithmetic uses prime modulus \\(q = 3329\\) and base NTT root \\(\\zeta = 17 \\in \\mathbb{Z}_{3329}^\\times\\), which is a primitive \\(256\\)-th root of unity modulo \\(3329\\). Compute the exact integer residue \\(\\zeta^{128} \\bmod 3329\\) in \\([0, 3328]\\). Enter an exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In NIST FIPS 203, an ML-KEM encapsulation key packs \\(k\\) degree-\\(256\\) polynomials at `12` bits per coefficient (`384` bytes per polynomial) concatenated with a `32`-byte seed \\(\\rho\\). For an IETF hybrid `X25519MLKEM768` (`k = 3`) TLS 1.3 client key share concatenating the `32`-byte X25519 public key and the ML-KEM-768 encapsulation key, compute the exact total byte length of the combined client key share. Enter an exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "FIPS 203 mandates strict encapsulation-key modulus validation checking that every decoded 12-bit unsigned integer coefficient \\(c \\in [0, 4095]\\) satisfies \\(c < q = 3329\\). How many distinct non-canonical 12-bit values in \\([0, 4095]\\) MUST a compliant implementation reject per coefficient? Enter an exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under Michele Mosca's Harvest-Now-Decrypt-Later (HNDL) inequality \\(x + y > z\\), suppose diplomatic telemetry requires \\(x = 12\\) years of post-capture secrecy and an enterprise's full PQC migration requires \\(y = 4\\) years. Treating NIST IR 8547's proposed `2035` classical disallowance milestone as a conservative planning horizon (\\(z = 9\\) years from `2026`), by how many years does \\(x + y\\) exceed \\(z\\) (compute \\((x + y) - z\\))? Enter an exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "To replace a KyberSlash-vulnerable variable-time division \\(\\lfloor x / 3329 \\rfloor\\) for \\(0 \\le x < 2^{20}\\) with a constant-time Barrett multiply-shift \\(\\lfloor (x \\cdot m) / 2^{32} \\rfloor\\) using shift exponent \\(k = 32\\), compute the exact integer multiplier \\(m = \\lceil 2^{32} / 3329 \\rceil\\). Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "IETF Internet-Draft, Dual Clean-Room Interop & Specification-Ambiguity Crucible",
+    "brief": "Author, formally prove, adversarially break, harden, and publicly defend a publication-grade Cryptographic Specification and Interoperability Package entirely inside HeavenForge's air-gapped **Foundry** environment. In the Build phase, target a realistic 2027–2031 standardization profile—such as a Post-Quantum Traditional Hybrid HPKE Combiner (`X25519 + ML-KEM-768` or `X25519 + HQC-128` aligned with RFC 9180 and RFC 9794) or a domain-separated hybrid attestation signature envelope (`Ed25519 + ML-DSA-65` / `SLH-DSA`)—and deliver: (1) a normative IETF Internet-Draft (`xml2rfc` / `kramdown-rfc`) with RFC 2119/8174 requirements, formal wire grammar, KDF domain separation, mandatory input-validation rules, IANA Considerations, Security Considerations, and Test Vectors; (2) two independent clean-room reference implementations (specification-clarity Python model + constant-time Rust `no_std` crate) sharing zero code; and (3) deterministic positive and Wycheproof-style negative JSON/CBOR Known Answer Tests (KATs). In the Prove phase, submit a game-hopping IND-CCA2 or EUF-CMA hybrid combiner proof establishing security whenever at least one primitive holds, a reproducible nothing-up-my-sleeve constant derivation script, 100% Python-vs-Rust bit-for-bit KAT parity, zero `div`/`idiv` instructions in Rust `objdump` disassembly (defeating KyberSlash), and Welch's \\(t\\)-test timing verification (`|t| < 4.5` across 100k Foundry traces). In the Break phase, audit a peer Internet-Draft via a hostile conformant implementation exploiting prose ambiguity, malformed non-canonical inputs (`c >= 3329`, low-order points), downgrade/stripping probes, and compiler timing audits. In the Defend phase, issue RFC 2119/8174 normative errata, expand negative KATs to 100% parity, emit a CycloneDX CBOM, and seal the release under SLSA v1.2 Build L3 plus Source L4 two-party review. In the Litigate phase, defend I-D v1.0 at a simulated IETF WGLC / NIST Public Comment hearing addressing IPR Note Well, EU CRA CE alignment, NIS2 baselines, and EU Dual-Use Reg. (EU) 2021/821 Category 5 Part 2 screening.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "draft/draft-chu-pqc-hybrid-01.md",
+      "impl_py/reference_model.py",
+      "impl_rs/src/lib.rs",
+      "vectors/kat_pos_neg.json",
+      "cbom/cyclonedx_cbom.json",
+      "wglc/public_comment_hearing_dossier.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: normative RFC 2119/8174 I-D, independent Python + Rust no_std implementations, and positive/negative KATs",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: hybrid combiner reduction, nothing-up-my-sleeve script, 100% interop parity, zero div/idiv objdump, |t|<4.5",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: hostile conformant divergence proof, non-canonical/oracle injection, downgrade probe, and timing audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: normative errata, expanded negative KATs, CycloneDX CBOM, and SLSA v1.2 Build L3 + Source L4 provenance",
+        "weight": 15
+      },
+      {
+        "criterion": "Litigate: simulated WGLC/NIST public-comment defense, IETF Note Well IPR, EU CRA/NIS2, and EU 2021/821 screening",
+        "weight": 15
+      }
+    ]
+  }
+}

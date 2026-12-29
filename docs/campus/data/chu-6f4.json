@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F4",
+  "title": "Epistemic Warfare & C2PA Provenance",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-f/chu-6f4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A crisis video carries a cryptographically valid C2PA manifest issued by a certified device. Which of the following is a reason it may still be misleading?",
+      "options": [
+        "A valid manifest proves the scene was captured live and has not been staged",
+        "C2PA proves signer and integrity not that the scene is true",
+        "A valid manifest proves the capture time and location are accurate to the metadata",
+        "The issuer's signature vouches for the caption and the accompanying report"
+      ],
+      "answer": 1,
+      "explanation": "Provenance is not truth. A valid manifest establishes origin and integrity of the signed claim, while context, staging, and captions require independent corroboration."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why are soft-binding resolution mechanisms (introduced in C2PA 2.2) needed in addition to hard cryptographic hash bindings?",
+      "options": [
+        "Soft bindings are cryptographically stronger than hard bindings and replace them",
+        "Soft bindings recover the manifest after re-encoding at the cost of false-match risk",
+        "Soft bindings are needed only for audio since images always keep their metadata",
+        "Soft bindings prevent any asset from being edited after it has been signed"
+      ],
+      "answer": 1,
+      "explanation": "A hash binding breaks as soon as pixels change. Soft bindings recover a pointer to the manifest after common transformations but must be evaluated for false-match rates."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "An adversary plays an AI-generated voice that carries a compliant watermark through a loudspeaker and re-records it with a phone to order an emergency routing change. What is the right defense?",
+      "options": [
+        "Add a second AI detector for voice clones to every conference line",
+        "Ask the caller to repeat a passphrase that all executives know",
+        "Require out-of-band cryptographically authenticated confirmation for high-impact directives",
+        "Record every call with a visible watermark so recordings can be traced"
+      ],
+      "answer": 2,
+      "explanation": "The analog hole defeats embedded marks. Authentication must not depend on how a voice sounds."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "A policy states: reject any citizen video lacking a valid C2PA signature as a likely deepfake. How can an adversary exploit this?",
+      "options": [
+        "By signing forged material with stolen keys to pass the policy check",
+        "By flooding the channel with signed material",
+        "By requesting platform takedowns of unsigned citizen videos on privacy grounds",
+        "By declaring genuine unsigned evidence fake"
+      ],
+      "answer": 3,
+      "explanation": "Absence of provenance is not evidence of fabrication. Unsigned authentic material must be handled through multi-source corroboration rather than automatic rejection."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A deepfake detector claims 99% sensitivity and 99% specificity. It scans 100,000 authentic calls plus 10 attacks. Why will most alerts still be false?",
+      "options": [
+        "The base rate dominates: about 1,000 false positives accompany about 10 true positives",
+        "Detectors with 99 percent specificity produce about 10 false positives per 100,000 calls",
+        "Sensitivity of 99 percent means that 99 percent of alerts are true attacks",
+        "False positives and true positives balance each other when both rates are 99 percent"
+      ],
+      "answer": 0,
+      "explanation": "Positive predictive value depends on prevalence. Even a strong classifier floods analysts when the event is rare, which motivates layered, context-aware workflows."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What changed for synthetic content marking under AI Act Article 50(2) after 2 December 2026?",
+      "options": [
+        "Marking is required only for deepfakes of real persons and not for other outputs",
+        "The transition ended so providers must mark generated outputs",
+        "Marking is required only for providers established outside the Union",
+        "The transition ended but marking is voluntary until the Annex III date"
+      ],
+      "answer": 1,
+      "explanation": "Article 50 transparency duties have applied since 2 August 2026, with the Article 50(2) marking transition ending on 2 December 2026 under the Omnibus timetable."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What is model collapse, as described by Shumailov and colleagues in Nature (2024)?",
+      "options": [
+        "Degradation of models trained recursively on model-generated data",
+        "Forgetting of earlier tasks when a model is fine-tuned on a new narrow dataset",
+        "Loss of accuracy when a model is quantized to lower numeric precision",
+        "Divergence of training when the learning rate is set too high"
+      ],
+      "answer": 0,
+      "explanation": "Recursive training on unverified synthetic data narrows the learned distribution. Provenance gating of corpora is a defensive measure."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How do Bainbridge's Ironies of Automation (1983) relate to analyst vigilance in AI-assisted verification?",
+      "options": [
+        "Automation increases workload so analysts need fewer but longer alerts",
+        "Automation makes humans over-trust only when error rates are high",
+        "Automation removes the need for supervision once accuracy exceeds 99 percent",
+        "Reliable automation erodes skill and attention so unpredictable verification drills keep analysts alert"
+      ],
+      "answer": 3,
+      "explanation": "Highly reliable automation can erode skills and attention. Synthetic drills keep analysts alert."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is a hack-and-leak with 90% genuine stolen emails and 10% subtly altered documents harder to debunk than a fully fabricated dump?",
+      "options": [
+        "Genuine material lends credibility to altered items",
+        "Altered items are always inconsistent with the genuine ones and easy to detect",
+        "Defenders can rely on metadata of the leaked files to identify every alteration",
+        "Recipients verify each item independently"
+      ],
+      "answer": 0,
+      "explanation": "Mixing authentic and doctored content exploits the credibility of verifiable items. Defenders need hash-based originals and item-level comparison."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Opposing counsel moves to exclude automated media-authentication output because it came from an undocumented script. Which practice best supports admissibility?",
+      "options": [
+        "Rely on the vendor's statement that the tool is accurate and keep the code confidential",
+        "Present only the final authenticity score",
+        "Document tools and error rates and hash inputs and outputs",
+        "Use the tool once and delete the intermediate files to protect the evidence"
+      ],
+      "answer": 2,
+      "explanation": "Courts look at reliability and reproducibility. Documented validation and chain of custody help."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "What is the correct label for a C2PA-valid exhibit before independent corroboration?",
+        "options": [
+          "Authentic content because the signature binds the asset to a trusted device",
+          "Provisionally true until a fact-checker disputes it",
+          "Cryptographic custody only, pending semantic verification",
+          "Inadmissible until the manufacturer testifies to its provenance"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which validation behavior must a C2PA verifier have for a revoked signing certificate?",
+        "options": [
+          "Treat any revoked certificate as invalidating every asset it ever signed",
+          "Ignore timestamps because validity depends only on the certificate chain today",
+          "Accept revoked signers if the asset hash still matches the manifest",
+          "Check revocation status and trusted timestamps"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which of the six Berkeley Protocol stages comes immediately after preliminary assessment?",
+        "options": [
+          "Verification, in which the authenticity of sources is established",
+          "Preservation, in which collected material is stored with its integrity protected",
+          "Investigative analysis, in which verified material is synthesized into findings",
+          "Collection, in which sources are acquired and recorded"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which RAG control best prevents poisoning from a spoofed vendor advisory?",
+        "options": [
+          "Ranking sources by popularity so that widely cited advisories are indexed first",
+          "Cryptographic source pinning with an allowlist and a verification gate before ingestion",
+          "Summarizing every document with a second model to filter out injected instructions",
+          "Indexing all vendor pages and flagging contradictory advisories for review later"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which behavior shows good handling of a stripped-metadata eyewitness video of a real outage?",
+        "options": [
+          "Label it unverified and exclude it from decisions until a signature is added",
+          "Ask the sender to resend it through a platform that preserves metadata",
+          "Run a deepfake detector and use its score as the verification result",
+          "Preserve and hash it then corroborate by geolocation and sensors before labeling"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What does the Paradox of Silence refer to in the context of automation bias?",
+        "options": [
+          "Vigilance decays when a detector rarely alerts",
+          "Analysts become overloaded by frequent alerts and ignore the system",
+          "Detectors drift when they rarely alert so thresholds must be retuned weekly",
+          "Rare alerts reduce trust in provenance so signatures are checked less often"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which of the following is a limitation of passive deepfake detection used alone?",
+        "options": [
+          "It cannot detect images so it is only useful for audio",
+          "It degrades on new generators and base rates produce many false positives",
+          "It requires the original file to compare against which defenders rarely hold",
+          "It is accurate only for generators that were released before the detector"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "How should the soft-binding false-match rate be reported?",
+        "options": [
+          "With recovery rate tested across compression resizing and stripping",
+          "As a single accuracy value measured on unmodified originals only",
+          "As the number of manifests stored in the resolution service",
+          "As the signature verification time for each recovered manifest"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which statement describes the relationship between C2PA and the AI Act Article 50?",
+        "options": [
+          "C2PA conformance automatically satisfies Article 50(2) for every provider",
+          "Article 50 requires C2PA manifests on every image generated in the Union",
+          "C2PA is a technical standard that can support marking",
+          "Article 50 covers only visible labels and excludes machine-readable marking"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "A trusted-list based verification chain fails because the signer certificate chains to an unknown root. What is the safe handling?",
+        "options": [
+          "Reject the asset as forged because only trusted roots can sign genuine assets",
+          "Accept it provisionally because the manifest is intact",
+          "Treat it as untrusted provenance and verify otherwise",
+          "Re-sign the asset with the institution's own key to restore the chain"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which design principle limits automation bias in an executive crisis dashboard?",
+        "options": [
+          "Combine both statuses into a single trust score for faster decisions",
+          "Show cryptographic and semantic status separately",
+          "Show the semantic status only since cryptographic status is a technical detail",
+          "Show a green indicator whenever a detector reports no manipulation"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is a defensive reason to filter model training corpora by provenance?",
+        "options": [
+          "To increase the share of synthetic data that improves model diversity",
+          "To reduce contamination by synthetic or poisoned data",
+          "To comply with Article 50 marking duties for training data",
+          "To remove all web data and train only on licensed archives"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does the course describe epistemic warfare as targeting decision processes rather than only systems?",
+        "options": [
+          "It degrades beliefs and decisions so verification workflows are the defended asset",
+          "It targets confidentiality of intelligence so encryption is the defended asset",
+          "It targets availability of media platforms so redundancy is the defended asset",
+          "It targets personnel so training alone is the defended asset"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which factor most improves the weight of a geolocation claim in a verification ledger?",
+        "options": [
+          "A single distinctive landmark confirmed by the uploader",
+          "A match between the caption and the platform timestamp",
+          "Several independent cues with reproducible steps",
+          "A high confidence score from an automated geolocation tool"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which output best satisfies a requirement to explain a verification result to a court?",
+        "options": [
+          "A report with method tools versions hashes and limitations",
+          "A summary of the final verdict with the tool's confidence score",
+          "The raw output of the tool with the timestamps removed",
+          "A statement from the lead analyst on the reliability of the tool"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A deepfake detector has 99% sensitivity and 99% specificity. It scans 99,990 authentic calls and 10 attacks. What is its precision (positive predictive value), expressed as a percentage rounded to two decimal places?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A soft-binding resolver recovers the correct manifest with probability 0.95 on each of 10 independent re-encodings. What is the probability that all 10 are recovered, expressed as a percentage rounded to two decimal places?"
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Out of 64 synthetic media variants, a soft-binding resolver recovers the correct manifest for 57. What is the true recovery rate as a percentage rounded to two decimal places?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Of 25 exhibits with valid C2PA signatures, analysts later confirm semantic accuracy for 21 after independent corroboration. What percentage of valid-signature exhibits were semantically verified? Enter the number rounded to one decimal place."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Counting whole months, how long was the interval from the start of AI Act Article 50 application (2 August 2026) to the end of the Article 50(2) marking transition (2 December 2026)? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Crisis-Room Epistemic Verification Architecture: C2PA, Provenance-Gated RAG & Berkeley Ledger",
+    "brief": "Engineer, test, break, harden, and defend a three-layer verification architecture for a synthetic hybrid crisis, using only synthetic media and documents inside the Prometheus and Aegis Commons sandboxes. First (Build), deliver a C2PA provenance engine that signs institutional advisories and validates incoming assets with a simulated trust list, a provenance-gated retrieval pipeline that rejects unsigned or uncorroborated documents, and a Berkeley-Protocol verification ledger with a cognitive-inoculation dashboard that keeps cryptographic status separate from semantic verification. Second (Prove), demonstrate rejection of altered assets, untrusted roots, and revoked signers, quantify the soft-binding false-match rate on 500 variants, and show that no signed exhibit can trigger executive action without human corroboration. Third (Break), face a valid-but-staged photo, an analog-hole voice clone, a liar's-dividend scenario, and a poisoned advisory. Fourth (Defend), bind context, require out-of-band authentication, preserve stripped authentic exhibits, and allowlist retrieval sources. Fifth (Litigate), cross-examine expert witnesses and review an Article 50(2) marking implementation.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/provenance_engine.py",
+      "src/gated_retrieval.py",
+      "src/verification_ledger.py",
+      "tests/test_provenance_not_truth.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: provenance engine, gated retrieval, and verification ledger",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: integrity, revocation, soft-binding, and epistemic-separation tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured diagnosis of staged media, voice fraud, liar's dividend, and poisoning",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: context binding, out-of-band authentication, preservation, and allowlisting",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: expert cross-examination and Article 50(2) compliance opinion",
+        "weight": 15
+      }
+    ]
+  }
+}

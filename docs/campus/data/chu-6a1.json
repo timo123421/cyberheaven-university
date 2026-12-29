@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A1",
+  "title": "Advanced Fuzzing & Symbolic Execution",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In AFL-style edge-coverage instrumentation updating a 64 KB bitmap via \\(\\mathrm{idx} = \\mathrm{cur\\_loc} \\oplus (\\mathrm{prev\\_loc} \\gg 1)\\), why is the right shift on \\(\\mathrm{prev\\_loc}\\) mathematically essential?",
+      "options": [
+        "It guarantees zero hash collisions across arbitrarily large binaries by expanding the bitmap address space dynamically during persistent execution",
+        "It preserves edge directionality (\\(A \\to B \\neq B \\to A\\)) and keeps self-loops (\\(A \\to A\\)) from collapsing to index 0",
+        "It normalizes branch hit-count buckets into logarithmic powers of two before updating the shared-memory coverage observer",
+        "It aligns 64-bit program counter addresses onto cache-line boundaries so sanitizer checks never trigger false positives"
+      ],
+      "answer": 1,
+      "explanation": "Without shifting `prev_loc`, bitwise XOR is commutative and self-inverting, so transitions \\(A \\to B\\) and \\(B \\to A\\) map to the same index and every self-loop \\(A \\to A\\) maps to zero. Shifting `prev_loc` right by one bit breaks symmetry cleanly."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does compiled concolic execution (`SymCC`) outperform bitcode-interpreted symbolic execution (`KLEE`) by orders of magnitude on compute-intensive parsers?",
+      "options": [
+        "It compiles symbolic tracking hooks directly into native machine code via LLVM IR, removing interpreter dispatch overhead",
+        "It eliminates SMT constraint solving altogether by replacing path predicates with statistical Monte Carlo branch sampling",
+        "It offloads every pointer dereference to hardware virtualization extensions while discarding branch conditions involving bit-vectors",
+        "It restricts symbolic propagation strictly to the first basic block of `main` so deeper call frames execute uninstrumented"
+      ],
+      "answer": 0,
+      "explanation": "Interpreting LLVM bitcode incurs a heavy per-instruction emulation penalty. `SymCC` inserts symbolic tracking calls directly during LLVM compilation so concrete execution runs at near-native CPU speed while emitting path constraints in parallel."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In the `Driller` selective hybrid fuzzing paradigm, when should the orchestrator dispatch a seed from the greybox corpus to the heavier symbolic/concolic solver worker?",
+      "options": [
+        "On every mutation cycle prior to evaluating bitmap feedback so every byte flip is formally verified before execution",
+        "Exclusively after an AddressSanitizer crash occurs so the solver can generate a second unrelated crash inside the heap allocator",
+        "Selectively when greybox coverage velocity plateaus on tight branch predicates or magic-byte guards",
+        "Only during initial corpus loading before the greybox mutator executes its first persistent fuzzing iteration"
+      ],
+      "answer": 2,
+      "explanation": "Continuous symbolic execution suffers path explosion and solver stalls. Selective hybrid fuzzing lets fast greybox mutations explore broad state spaces cheaply and invokes concolic solving only when the fuzzer hits a coverage plateau on tight branch checks."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Consider the C length check `if (len + hdr_sz < MAX)` on 32-bit unsigned integers. What failure occurs if a symbolic translator encodes `len + hdr_sz` in unbounded linear integer arithmetic (`QF_LIA`) instead of fixed-width bit-vectors (`QF_BV`)?",
+      "options": [
+        "The solver falsely reports satisfiable overflow models on inputs whose mathematical sum stays strictly below `MAX`",
+        "Fixed-width bit-vector theories cannot represent unsigned addition without first invoking nonlinear real arithmetic",
+        "Unbounded linear integer theories force the compiler to insert extra AddressSanitizer redzones around stack frames",
+        "The solver misses modulo-\\(2^{32}\\) wraparound inputs where large `len` wraps below `MAX`"
+      ],
+      "answer": 3,
+      "explanation": "Real CPU registers perform modular arithmetic modulo \\(2^{32}\\). Unbounded `QF_LIA` treats `len + hdr_sz` as never wrapping around, falsely proving overflow-reachable branches unsatisfiable and causing critical false negatives."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "When disassembling stripped x86-64 ELF binaries (Andriesse, *Practical Binary Analysis*), what classic failure mode distinguishes linear-sweep disassembly from recursive-traversal disassembly?",
+      "options": [
+        "Recursive traversal decodes inline jump tables as executable opcodes, whereas linear sweep skips all `.text` sections lacking DWARF symbols",
+        "Linear sweep stops immediately upon encountering an indirect `jmp`, whereas recursive traversal rewrites `.got.plt` entries statically",
+        "Linear sweep misreads inline data as instructions, while recursive traversal misses indirect targets",
+        "Linear sweep handles only fixed-width ARM64 instructions, whereas recursive traversal requires source-level LLVM bitcode"
+      ],
+      "answer": 2,
+      "explanation": "Linear sweep decodes bytes sequentially and desynchronizes on embedded constant pools or jump tables. Recursive traversal follows explicit static control-flow edges, avoiding inline data errors but missing dynamically computed indirect call/jump targets without extra analysis."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In dynamic taint analysis (DTA), what happens in the snippet `if (tainted_byte == 'A') out = 1; else out = 0;` under standard explicit data-flow taint propagation?",
+      "options": [
+        "`out` becomes permanently over-tainted across every subsequent stack allocation even after the function returns",
+        "`out` stays untainted because the flow is an implicit control branch, not direct data assignment",
+        "Dynamic binary instrumentation halts with a taint-violation trap whenever a tainted byte enters an equality comparison",
+        "The taint engine converts both literal constants `1` and `0` into symbolic bit-vectors inside the shadow memory map"
+      ],
+      "answer": 1,
+      "explanation": "Standard DTA propagates taint across explicit data operations (loads, arithmetic, moves), missing implicit control-flow dependencies. Conversely, naively tainting every variable assigned inside a tainted branch rapidly causes severe over-tainting."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "According to Klees et al. (*Evaluating Fuzz Testing*, ACM CCS 2018), which experimental protocol is required to make a statistically defensible claim that Hybrid Fuzzer A outperforms Baseline Fuzzer B?",
+      "options": [
+        "Running a single 24-hour trial per fuzzer using separate hand-tuned seed corpora tailored to each tool's mutator schedule",
+        "Comparing peak edge count observed during the best of 5 runs for Fuzzer A against the worst of 5 runs for Fuzzer B",
+        "Measuring raw executions per second for 10 minutes without checking bug discovery or coverage variance across seeds",
+        "Repeated trials (\\(\\ge 20\\)) from matched seeds with Mann-Whitney \\(U\\) and \\(\\hat{A}_{12}\\)"
+      ],
+      "answer": 3,
+      "explanation": "Greybox fuzzing is highly stochastic. Rigorous evaluation requires matched seed corpora, sufficient timeouts, repeated independent trials, and non-parametric statistical tests such as Mann-Whitney \\(U\\) paired with Vargha-Delaney \\(\\hat{A}_{12}\\) effect size."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does `CmpLog` / input-to-state (`RedQueen`) replacement complement rather than compete with SMT-based concolic execution inside a modular `LibAFL` engine?",
+      "options": [
+        "`CmpLog` solves magic checks at native speed, saving SMT for coupled algebraic constraints",
+        "`CmpLog` formally proves unsatisfiability of unreachable branches across all inputs so SMT queries only run on reachable sinks",
+        "`CmpLog` translates LLVM bitcode into bit-vector constraints while SMT solvers mutate raw binary headers without parsing",
+        "`CmpLog` replaces coverage bitmaps with taint shadow memory so concolic tracing runs without compiler instrumentation"
+      ],
+      "answer": 0,
+      "explanation": "Logging runtime comparison operands lets a greybox mutator substitute magic tokens directly into matching input offsets at native speed, saving expensive SMT solver cycles for complex arithmetic relationships that direct byte replacement cannot solve."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "During LLM-assisted fuzzing harness synthesis (`Tier 1`), why must an automated deterministic precondition gate reject a harness that directly passes raw fuzzer bytes into an internal non-public helper assuming non-null, pre-validated struct invariants?",
+      "options": [
+        "LLVM `SanitizerCoverage` cannot instrument functions declared with `static` or internal crate visibility",
+        "Breaking private caller contracts causes spurious harness crashes rather than real API bugs",
+        "AddressSanitizer redzones operate exclusively on functions exported inside the ELF dynamic symbol table",
+        "Internal helpers cannot be compiled into persistent-mode `LLVMFuzzerTestOneInput` binaries without kernel privileges"
+      ],
+      "answer": 1,
+      "explanation": "A valid vulnerability must be reachable across an untrusted public API boundary. Feeding unconstrained fuzzer buffers into private functions that legitimately rely on caller preconditions creates non-actionable false-positive crash reports."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What lesson did the first mainline Linux kernel Rust CVE (`CVE-2025-68260`, `rust_binder`, December 2025) reinforce for graduate fuzzing and oracle design in `CHU-6A1`?",
+      "options": [
+        "Adopting memory-safe languages removes every concurrency and logic bug, reducing fuzzing strictly to legacy C drivers",
+        "AddressSanitizer alone catches all race conditions in Rust `unsafe` intrusive lists without thread instrumentation",
+        "Compiler borrow checking replaces deterministic sanitizer oracles whenever a kernel module leaves experimental status",
+        "Memory safety lowers overflows, but races, `unsafe` FFI, and logic bugs still need `TSan`/oracles"
+      ],
+      "answer": 3,
+      "explanation": "Memory safety dramatically lowers spatial/temporal memory corruption density, but logic defects, `unsafe` boundary flaws, and concurrency race conditions persist and demand dedicated thread-sanitizer and semantic-invariant fuzzing oracles."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In `LibAFL`'s modular Rust fuzzing architecture (Fioraldi et al., ACM CCS 2022), which pair of core abstractions cleanly separates runtime telemetry collection from the decision of whether an input is interesting enough to retain in the corpus?",
+        "options": [
+          "Observers (capture execution telemetry) and Feedbacks (evaluate observer state for corpus admission)",
+          "Mutators (compile LLVM sanitizer instrumentation) and Schedulers (perform bit-vector SMT constraint slicing)",
+          "Executors (normalize SARIF static alerts) and Stages (resolve ELF dynamic symbol tables during linking)",
+          "Corpora (compute harmonic call-graph distances) and Monitors (enforce per-branch concolic solver timeouts)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "How does LLVM `SanitizerCoverage` (`-fsanitize-coverage=trace-pc-guard`) eliminate the edge-bitmap hash collisions suffered by fixed 64 KB AFL-style XOR bitmaps on multi-million line targets?",
+        "options": [
+          "By disabling edge instrumentation automatically on functions containing more than 256 basic blocks",
+          "By replacing the 64 KB bitmap with a cryptographic SHA-256 hash table resized dynamically on every branch",
+          "By executing every basic-block transition inside a single-stepped software bitcode interpreter",
+          "By assigning each instrumented CFG edge a unique sequential guard ID at link/init time"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In symbolic execution over a flat McCarthy array memory model (`QF_ABV`), a target executes `buf[i] = x; if (buf[j] == 0x42)` where both indices `i` and `j` are symbolic input bytes. Which SMT array-theory term accurately encodes the branch condition without unsound eager concretization?",
+        "options": [
+          "\\(\\mathrm{store}(\\mathrm{select}(M, i), j, x) = \\mathrm{0x42}\\), updating \\(j\\) after reading \\(i\\)",
+          "\\(i = j \\land x = \\mathrm{0x42}\\), assuming any prior memory value at \\(j\\) is always zero",
+          "\\(\\mathrm{select}(\\mathrm{store}(M, i, x), j) = \\mathrm{0x42}\\)",
+          "\\(\\mathrm{select}(M, i + j) = x \\oplus \\mathrm{0x42}\\), linearizing pointer offsets into one index"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is the exact soundness consequence if a concolic engine applies backward data-dependency slicing on its SMT expression DAG before querying `Z3` or `Bitwuzla`?",
+        "options": [
+          "It drops constraints outside the pivot branch's cone, preserving satisfiability while cutting latency",
+          "It intentionally under-approximates path predicates so the solver accepts inputs violating earlier concrete branches",
+          "It converts quantifier-free bit-vector constraints into unbounded real arithmetic to avoid modular wraparound",
+          "It deletes the negated target predicate whenever loop depth exceeds two iterations"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "When adapting Topological Vulnerability Analysis (Noel, Jajodia et al., AFRL-RI-RS-TR-2010-078) and Minimum Description Length (MDL) adjacency-matrix clustering to directed greybox fuzzing, what engineering benefit does harmonic-mean call-graph distance provide over arithmetic-mean distance?",
+        "options": [
+          "Harmonic mean removes all recursive cycles from the interprocedural call graph before calculating reachability",
+          "Harmonic mean keeps short sink paths high-priority instead of diluting them with distant paths",
+          "Arithmetic mean cannot be computed on positive integer edge lengths without first inverting the adjacency matrix",
+          "Harmonic mean guarantees that off-path setup branches can be skipped entirely during seed scheduling"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In persistent in-process fuzzing (`LLVMFuzzerTestOneInput`), a target retains mutated global allocator caches across consecutive iterations without resetting state. What operational defect does this state leak directly cause during PoV validation?",
+        "options": [
+          "Edge coverage drops to zero permanently after the first persistent loop iteration completes",
+          "AddressSanitizer disables heap redzone checks whenever a global pointer survives across calls",
+          "Non-reproducible phantom crashes that depend on prior input history rather than reproducing from the saved PoV alone",
+          "Concolic SMT workers double their execution throughput by reusing stale concrete branch records"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does naive top-3 stack-frame hash crash deduplication fail frequently on complex C/C++ libraries during large-scale CRS campaigns?",
+        "options": [
+          "Distinct bugs crashing in one shared allocator wrapper collide into identical top-3 frames",
+          "AddressSanitizer strips the top three frames from every stack unwind whenever optimization level `-O2` is enabled",
+          "SHA-256 hashing of symbol names introduces birthday collisions once a target exceeds 1,000 functions",
+          "Top-3 stack hashing separates identical crashes into distinct buckets whenever ASLR randomizes heap addresses"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What empirical finding from the August 2025 DARPA AI Cyber Challenge (AIxCC) finals most directly motivates combining deterministic fuzzers (`libFuzzer`/`LibAFL`/`Jazzer`) with LLM-assisted harness synthesis?",
+        "options": [
+          "Pure standalone LLM prompting without any fuzzer or sanitizer discovered 100% of synthetic bugs in under two minutes",
+          "Hybrid CRSs found 54/63 synthetic bugs (86%) and 18 real-world bugs across >54M LOC",
+          "Traditional coverage-guided fuzzers were banned by competition rules to force purely symbolic verification",
+          "AIxCC evaluated exclusively interpreted Python microservices and excluded compiled C and JVM libraries"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In ELF64 dynamic linking (Andriesse, *Practical Binary Analysis*), how does lazy binding resolve an external library function call on its first invocation versus subsequent calls?",
+        "options": [
+          "Every dynamic call re-reads the ELF section header table from disk and recomputes relocations inside `.text` on each stub invocation",
+          "The compiler copies full libc machine code statically into `.got.plt` whenever lazy binding is requested",
+          "Subsequent calls jump back through the dynamic linker trampoline while the first call jumps directly into `.rodata`",
+          "The first call jumps via `.plt`/`.got.plt` to the dynamic resolver, which patches `.got.plt` so later calls jump directly"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "A synthetic peer stress target embeds a data-dependent loop with symbolic array indexing and multiplicative mixing to stall naive concolic workers. Which defensive mitigation protects a hybrid fuzzer from solver starvation without breaking greybox throughput?",
+        "options": [
+          "Running the SMT solver synchronously on the main fuzzing thread with unbounded memory until every loop unrolls completely, then resuming",
+          "Enforcing per-branch solver caps (`<= 500 ms`), expression-depth limits, constraint caching, and logged concrete fallback",
+          "Disabling corpus minimization and dropping `CmpLog` feedback so fewer branches ever reach the solver queue",
+          "Compiling targets without sanitizers so symbolic path conditions omit bounds-check expressions entirely"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In information-theoretic power scheduling (`Entropic` / `AFLFast`-inspired schedules), which corpus seeds should receive greater mutation energy during greybox fuzzing?",
+        "options": [
+          "Seeds that execute the highest-frequency hot path repeatedly so average executions per second stay maximized",
+          "Seeds with the largest byte length in the corpus regardless of whether they touch any rare control-flow edges",
+          "Seeds exercising rare, high-information-gain edges and sparse neighbor states with greater expected discovery yield",
+          "Seeds chosen strictly in FIFO insertion order so every seed receives an identical static mutation count"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Compare grammar-aware (structure-aware) fuzzing against raw bit-flip greybox fuzzing on a nested ASN.1 / TLV binary protocol parser. What specific failure mode does structure-aware mutation overcome?",
+        "options": [
+          "Grammar mutators eliminate compiler instrumentation and sanitizers by validating protocol invariants statically before any fuzzing campaign begins",
+          "Raw bit-flips cannot mutate bytes beyond offset 64 inside persistent `LibAFL` input buffers",
+          "Grammar mutators mathematically prove absence of memory corruption across every well-formed protocol frame",
+          "Raw bit-flips waste most executions failing shallow syntactic header/length checks before reaching deep state logic"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven's `CHU-6A1` safety and EU Dual-Use Regulation `(EU) 2021/821` governance (Annex I replaced November 20, 2026), which operational rule applies to developing and releasing automated vulnerability-discovery tooling?",
+        "options": [
+          "Authorized students may scan live external open-source production servers provided crashes are reported to the maintainers within 90 days",
+          "University research is unconditionally exempt from Intangible Technology Transfer (ITT) and export-counsel screening",
+          "Work stays inside air-gapped synthetic ranges with sanitizer-only PoVs; external release needs ITT and export-counsel review",
+          "Every fuzzing research paper must publish functional post-exploitation payloads alongside minimal crash inputs"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "If a student's `Cerberus-Lite` engine discovers a critical memory-safety flaw in a shipped EU digital product subject to EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14 (active September 11, 2026), what reporting cadence applies if the flaw is actively exploited?",
+        "options": [
+          "A 72-hour early warning followed solely by an annual aggregate cybersecurity posture summary",
+          "An informal 30-day notice to the upstream maintainer without notifying ENISA SRP or national CSIRTs",
+          "No statutory vulnerability notification applies to software products until the 2035 PQC deadline",
+          "24h early warning, 72h notice, and 14-day final report after fix (ENISA SRP / MijnNCSC)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What distinguishes a valid Proof-of-Vulnerability (PoV) artifact in `CHU-6A1` from a prohibited weaponized exploit?",
+        "options": [
+          "A PoV is a minimal reproducible input triggering a sanitizer or invariant oracle in an isolated sandbox solely to guide patching",
+          "A PoV must demonstrate reliable remote code execution and credential dumping against an external production host",
+          "A PoV intentionally omits sanitizer traces and build hashes so reviewers must reverse-engineer the defect blindly",
+          "A PoV replaces deterministic compiler reproduction with an LLM-written narrative asserting exploitability"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In an AFL-style 64 KB edge-coverage bitmap (`65536` entries), basic block transition indexing computes \\(\\mathrm{idx} = (\\mathrm{cur\\_loc} \\oplus (\\mathrm{prev\\_loc} \\gg 1)) \\bmod 65536\\). Given hexadecimal identifiers \\(\\mathrm{prev\\_loc} = \\mathrm{0x2A10}\\) and \\(\\mathrm{cur\\_loc} = \\mathrm{0x134C}\\), compute the exact decimal bitmap index."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A vulnerable C parser checks `(len + 24) < 16` using unsigned 32-bit modular arithmetic (`uint32_t`, modulo \\(2^{32}\\)). What is the exact smallest unsigned 32-bit integer `len` that wraps around so that \\((\\mathrm{len} + 24) \\bmod 2^{32} = 0\\)? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In directed greybox fuzzing, a basic block has two distinct call paths to an annotated security sink with hop lengths \\(d_1 = 2\\) and \\(d_2 = 10\\). Compute the harmonic mean distance \\(H = \\frac{2}{1/d_1 + 1/d_2}\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Across \\(m = 20\\) independent randomized trials of Hybrid Engine A and \\(n = 20\\) trials of Baseline Fuzzer B (with no ties), the Mann-Whitney statistic for Engine A is \\(U_A = 328\\). Compute the Vargha-Delaney effect size \\(\\hat{A}_{12} = U_A / (m \\cdot n)\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "During a 3600-second (1-hour) single-core hybrid campaign, selective concolic dispatch triggers 180 times and each solver invocation runs strictly at its 0.5-second budget cap. What percentage of total wall-clock time is spent inside the concolic solver? Enter the exact number (without the `%` sign)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hybrid Exploration Crucible: Modular LibAFL + Compiled Concolic Engine (Cerberus-Lite)",
+    "brief": "Design, implement, formally analyze, adversarially stress-test, and harden `Cerberus-Lite`, a modular hybrid vulnerability discovery engine targeting an isolated synthetic multi-language benchmark corpus (a C17 binary TLV parser and a Rust `unsafe` FFI wrapper) strictly inside a local reproducible or air-gapped Tartarus/Prometheus sandbox. First, build a coverage-guided greybox engine (`LibAFL` or modular equivalent) incorporating persistent execution, `CmpLog` input-to-state replacement, a structure-aware grammar mutator, and an entropy-weighted power schedule, paired with a selective compiled concolic/SMT worker (`QF_ABV`, `<= 500 ms` per-branch budget) triggered only when greybox edge discovery plateaus and guided by harmonic call-graph sink distances. Include an audited Tier 1 harness-synthesis validation gate enforcing public API preconditions and signed prompt/rejection provenance logs. Second, prove path-condition soundness for the supported integer/array IR subset, prove backward constraint-slicing equivalence, and demonstrate statistically significant bug-discovery or coverage gains across at least 20 randomized trials using Mann-Whitney \\(U\\) (\\(p < 0.01\\)) and Vargha-Delaney \\(\\hat{A}_{12}\\). Third, construct four synthetic defender-framed stress targets (solver timeout trap, stateful cross-iteration cache leak, invalid internal harness bait, and shared-allocator stack-hash collision) to break naive hybrid engines. Fourth, harden `Cerberus-Lite` with strict solver caps, hermetic per-iteration reset, precondition-verified harness gating, and semantic root-cause deduplication. Finally, deliver a simulated EU CRA Art. 14 24h/72h/14d disclosure package, Linux Foundation CVD advisory, and EU Dual-Use Reg. (EU) 2021/821 export-compliance memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/hybrid_engine.rs",
+      "src/smt_slicer.py",
+      "benchmarks/stats_eval.py",
+      "tests/test_synthetic_targets.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: modular greybox + selective concolic engine, call-graph distance guidance, and audited harness gate",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: path-condition soundness lemma, constraint-slicing equivalence, and >=20-trial Mann-Whitney/A12 stats",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible synthetic stress targets exposing solver traps, state leaks, invalid harnesses, and dedup collisions",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: bounded 500ms solver resilience, hermetic PoV replay, precondition gating, and semantic root-cause clustering",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Art. 14 notification, Linux Foundation CVD advisory, and EU 2021/821 dual-use memo",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6A2",
+  "title": "Multi-Agent CRS Architecture",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-A",
+  "track": "A",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-a/chu-6a2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What core architectural contrast emerged between Team Atlanta's `Atlantis` (1st place, $4M) and Trail of Bits' `Buttercup` (2nd place, $3M) in the August 2025 DARPA AIxCC finals?",
+      "options": [
+        "`Atlantis` omitted coverage-guided fuzzers entirely to rely on theorem proving, whereas `Buttercup` banned LLM calls across every stage",
+        "`Atlantis` scaled multi-agent C/Java specialists; `Buttercup` paired `libFuzzer` with cheap non-reasoning LLMs (>90% acc., $181/pt)",
+        "Both finalists abandoned deterministic compiler verification and allowed reasoning LLMs to self-certify patches via majority voting",
+        "`Buttercup` targeted exclusively JavaScript web apps on public clouds, whereas `Atlantis` analyzed only stripped ARM64 firmware images"
+      ],
+      "answer": 1,
+      "explanation": "Both open-sourced CRSs fused deterministic analysis with LLMs, but illustrated complementary operating points: `Atlantis` leaned into deep multi-agent specialization across languages, while `Buttercup` demonstrated strong cost-performance economics with non-reasoning LLMs anchored to deterministic fuzzing and static analysis."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why is granting a Patch-Synthesis LLM agent write access to the evaluation unit-test suite inside the same container a fatal CRS architectural defect?",
+      "options": [
+        "Shared container mounts double GPU inference latency by forcing the tokenizer to re-index test headers on every step",
+        "Unified git diffs cannot represent modifications spanning both source directories and test directories in one commit",
+        "It breaks oracle non-bypassability, letting the agent weaken or delete assertions to pass broken patches",
+        "Linux namespaces automatically strip execute permissions from compiler binaries whenever test directories are writable"
+      ],
+      "answer": 2,
+      "explanation": "The deterministic verification oracle must remain strictly isolated and immutable from the stochastic patch generator; otherwise an agent can inadvertently or adversarially alter test assertions to report a spurious fix."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In `Aegis-CRS`, an untrusted target C repository contains a crafted directive inside a source comment attempting to instruct the localization agent to report \"no bugs found\" (`OWASP ASI01`). Why are system-prompt warnings alone insufficient to neutralize this threat?",
+      "options": [
+        "Attention mixes system prompts and code tokens in one context, so structural isolation and deterministic checks are required",
+        "C compilers reject multi-line comments containing imperative English directives during preprocessing before the LLM runs",
+        "Local open-weights models deployed inside Prometheus confidential enclaves ignore system prompts whenever temperature is zero",
+        "Indirect prompt injection occurs only inside compiled Java bytecode annotations and never affects C/C++ source files"
+      ],
+      "answer": 0,
+      "explanation": "Prompt-level warnings do not enforce a hard control/data separation inside transformer attention. Structural isolation—delimited untrusted context, typed tool schemas, zero ambient privileges, and deterministic analyzer corroboration—bounds worst-case impact."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "A CRS receives a PoV crashing a synthetic parser when `packet_len == 4128`. The patch agent proposes `if (packet_len == 4128) return -1;`, passing both the single PoV and unit tests. Which automated CRS gate catches this PoV-overfitting defect most directly?",
+      "options": [
+        "Enforcing a minimum 150-word natural-language patch rationale inside the pull-request description before running CI",
+        "Querying the exact same patch-synthesis LLM a second time at higher temperature to grade its own diff quality",
+        "Checking whether the modified C source file compiles cleanly with zero unused-variable warnings under `-Wall`",
+        "Running differential neighborhood mutation fuzzing around the PoV seed to surface sibling crashing lengths (e.g., 4129)"
+      ],
+      "answer": 3,
+      "explanation": "Neighborhood mutation fuzzing perturbs the triggering PoV input around the patched branch and quickly exposes adjacent inputs that still trigger the underlying vulnerability class, defeating hardcoded magic-constant patches."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why is executing `cmake && make` on an untrusted repository inside the same container as the CRS orchestrator a critical confused-deputy vulnerability (`OWASP ASI02`) even when the LLM itself has no shell tool?",
+      "options": [
+        "Because build scripts (`Makefile`, `CMakeLists.txt`, `build.rs`, Maven) execute arbitrary code and can steal orchestrator secrets",
+        "Because `cmake` requires host `CAP_SYS_ADMIN` privileges and automatically rewrites the container's read-only kernel image",
+        "Because running `make` inside the orchestrator pod clears all SHA-256 hashes from the content-addressed blackboard",
+        "Because C/C++ linkers disable AddressSanitizer instrumentation whenever a local LLM inference endpoint shares localhost"
+      ],
+      "answer": 0,
+      "explanation": "Building untrusted source code executes arbitrary build-system commands. Untrusted builds must run inside ephemeral, unprivileged, `--network=none` containers with dropped Linux capabilities and zero mounted secrets or API keys."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In guardrailed multi-agent defensive orchestration (Wolffenbuttel, 2026), what operational failure do deterministic `AgentRunGovernor` circuit breakers prevent?",
+      "options": [
+        "Hardware transient bit-flips occurring inside ECC DRAM banks during long-running symbolic execution jobs",
+        "Silent expiration of public ACME TLS certificates across external customer-facing ingress load balancers",
+        "Infinite self-critique loops, retry storms, and unbounded token burn (`OWASP ASI08`)",
+        "Static Markdown syntax errors inside documentation builds prior to public release"
+      ],
+      "answer": 2,
+      "explanation": "Two-agent coder/reviewer loops frequently oscillate over compiler warnings or stale context. Deterministic governors enforce finite retry depth, diff-hash cycle detection, and hard wall-clock and token-budget cutoffs."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does Code-Property Graph (CPG) call-graph slicing improve CRS localization accuracy compared to feeding entire raw source repositories into an LLM context window?",
+      "options": [
+        "CPG slicing strips out all memory-copy and pointer-arithmetic sinks so the LLM focuses purely on comments and docstrings",
+        "CPG slicing delivers compact entry-to-sink slices, cutting context noise and token spend",
+        "CPG slicing replaces compiler builds by predicting AddressSanitizer stack traces directly from syntax trees",
+        "CPG slicing expands every transitive system header inline so the context window reaches maximum capacity"
+      ],
+      "answer": 1,
+      "explanation": "Dumping whole multi-million-line repositories exceeds context limits and degrades attention focus. Static reachability slicing extracts minimal relevant code paths connecting untrusted entry points to candidate sinks."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In CyberHeaven's Foundry release workflow, how do canonical **SLSA v1.2** levels map onto merging an autonomously synthesized CRS patch into a protected production branch?",
+      "options": [
+        "**SLSA v1.2 Build L3** proves formal patch equivalence automatically and removes the need for human code reviewers",
+        "SLSA v1.2 retired the Source Track entirely and governs only runtime GPU attestation inside confidential VMs",
+        "**SLSA v1.2 Source L2** enforces hardware HSM signing while **Build L1** mandates two-party cryptographic branch approval",
+        "**Build L3** guarantees isolated unforgeable builds, while **Source L4** mandates two-party human review on protected branches"
+      ],
+      "answer": 3,
+      "explanation": "Canonical SLSA v1.2 defines Build Track `L0–L3` (capping at Build L3) and Source Track `L1–L4`, where `Source L3` enforces continuous technical controls and `Source L4` requires two-party trusted review—matching human-on-the-loop accountability for CRS patches."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a distributed CRS blackboard backed by asynchronous worker containers, what happens if an orchestrator marks a job `IN_PROGRESS` without a lease TTL and the worker container OOM-kills mid-build?",
+      "options": [
+        "The job stalls permanently in `IN_PROGRESS` unless lease expiry triggers idempotent re-queuing",
+        "The OOM-killed container automatically flushes a signed `VERIFIED` patch attestation before exiting",
+        "The content-addressed store rolls back and deletes every previously verified PoV across unrelated jobs",
+        "Other healthy worker pods detect the silent kernel OOM instantly without heartbeats or lease timers"
+      ],
+      "answer": 0,
+      "explanation": "Without bounded worker leases and idempotency keys, a silent container OOM leaves tasks orphaned forever. Lease TTL expiry returns stalled jobs safely to the queue without corrupting content-addressed artifacts."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In the August 2025 DARPA AIxCC finals, why did post-event reports emphasize both the `$152` average task cost AND the `$350,000` per-provider LLM credit subsidies?",
+      "options": [
+        "Because open-source CRSs incurred literally zero inference or compute costs outside benchmark setup",
+        "Because every finalist spent over $10 million in unsubsidized cloud GPU bills to locate a single synthetic C bug",
+        "Because production CRSs need full-TCO budgeting and model routing rather than competition subsidies",
+        "Because DARPA prohibited finalists from tracking token consumption or comparing reasoning vs. non-reasoning models"
+      ],
+      "answer": 2,
+      "explanation": "Competition subsidies masked capital barriers for frontier reasoning inference. Production CRS architects must track full token/GPU economics and Pareto accuracy-versus-cost routing."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the revised official August 2025 DARPA AIxCC finals results, how many synthetic vulnerabilities were discovered and patched out of the 63-bug benchmark denominator?",
+        "options": [
+          "43 discovered (68%) and 18 patched (29%) across the finalized synthetic evaluation corpus",
+          "54 discovered (86%) and 43 patched (68%)",
+          "63 discovered (100%) and 54 patched (86%) after excluding Java targets from scoring",
+          "28 discovered (44%) and 19 patched (30%) across all finalist Cyber Reasoning Systems combined"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In `Aegis-CRS`, which strict architectural separation guarantees that a stochastic LLM hallucination can never directly promote an unverified candidate diff into `VERIFIED` state?",
+        "options": [
+          "Granting the Patch Agent direct push rights to the protected branch once its self-confidence score exceeds 0.95",
+          "Running both LLM inference and untrusted target compilation inside one privileged root container for fast IPC",
+          "Decoupling stateless LLM workers from a deterministic control plane requiring signed sandbox PoV+regression attestations",
+          "Raising decoding temperature above 1.2 so hallucinated patches fail syntax parsing with high probability"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "According to Russell and Norvig's rational-agent environment loop (`GET-PERCEPT -> PROGRAM -> ACTION -> UPDATE-FN`), where do indirect prompt-injection threats and confused-deputy tool executions enter a multi-agent CRS?",
+        "options": [
+          "Untrusted code enters at `GET-PERCEPT`, while overly broad build/tool privileges manifest at `ACTION`",
+          "Both threats originate exclusively inside `UPDATE-FN` after container teardown has already completed",
+          "Indirect prompt injection enters strictly through `ACTION`, whereas confused-deputy builds occur only inside `PROGRAM`",
+          "Rational-agent loops with deterministic utility functions are mathematically immune to untrusted percept streams"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does `Aegis-CRS` fuse static SARIF alerts (`CodeQL`/`Semgrep`) with dynamic coverage bitmaps before invoking expensive reasoning LLM agents?",
+        "options": [
+          "SARIF 2.1.0 JSON schemas cannot be parsed by Python unless first merged with 64 KB binary AFL bitmaps",
+          "Static analyzers emit zero false positives on large C/C++ codebases but fail to report line numbers without dynamic traces",
+          "Dynamic coverage bitmaps automatically generate regression-free patches for every unreachable warning in the repository",
+          "Intersecting static alerts with dynamic reachability filters dead-code noise and focuses tokens on reachable sinks"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A two-agent Coder–Reviewer pair enters an oscillation cycle alternating between Patch A (triggers compiler warning X) and Patch B (triggers compiler warning Y). Which deterministic state-machine invariant breaks this loop cleanly without prematurely halting genuine multi-step progress?",
+        "options": [
+          "Disabling all compiler warnings globally (`-w`) so neither agent receives negative diagnostic feedback",
+          "Tracking SHA-256 hashes of normalized diffs to halt duplicate-state cycles alongside a strict per-stage attempt cap",
+          "Allowing unbounded reflection turns while doubling the inference context window on every repeated warning",
+          "Terminating every CRS job immediately after its first non-compiling patch draft without allowing any repair iteration"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In Wolffenbuttel's (2026) guardrailed autonomous agent architecture (`OAADF 2.0`), why does dual persistent memory pair BM25/vector RAG with an Episodic Knowledge Graph?",
+        "options": [
+          "To store unencrypted SSH and API credentials inside vector embeddings for rapid cross-worker retrieval",
+          "To eliminate the need for deterministic build sandboxes by predicting compiler output from historical vector similarity",
+          "To combine lexical/semantic artifact retrieval with structured relational tracking of validated actions and failure states",
+          "To bypass token-budget circuit breakers whenever vector recall drops below a fixed cosine threshold"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why must an autonomous CRS verify the cryptographic provenance of third-party agent skills or MCP tool definitions (e.g., pinning SHA-256 hashes, Wolffenbuttel Ch. 26.5)?",
+        "options": [
+          "Unpinned skill registries allow supply-chain poisoning that hijacks CRS agents or leaks vulnerability data",
+          "SHA-256 digests compress verbose MCP tool schemas by 90% so they fit inside low-latency GPU SRAM caches",
+          "Model Context Protocol transports refuse TCP handshakes whenever tool definitions omit SHA-256 headers",
+          "Cryptographic skill pinning replaces container isolation and eliminates the need for network-disabled build workers"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under the ISC2 2026 Cybersecurity Workforce Study cited in CyberHeaven's Founding Charter, what proportion of security practitioners report being held accountable when AI-assisted recommendations fail, motivating mandatory human-on-the-loop CRS governance?",
+        "options": [
+          "14% (limited strictly to executive CISO signatories)",
+          "31% (matching cloud-security staffing shortages)",
+          "95% (matching teams reporting at least one skills gap)",
+          "64%"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When evaluating Prometheus on-premises GPU ownership (`8× HGX H100`, ~$285K OEM median) versus AWS `p5.48xlarge` on-demand (`$55.04/h`) for 24/7 continuous CRS workloads, what crucial economic caveat must every principal architect include alongside the pure CapEx break-even figure?",
+        "options": [
+          "On-premises GPUs consume negligible power once racked, so pure CapEx break-even strictly overestimates total ownership cost",
+          "Pure CapEx break-even excludes power, cooling, colo, ops, depreciation, and cheaper neo-cloud rates ($1.88–$3.99/H100-h)",
+          "AWS `p5.48xlarge` on-demand hourly rates include managed formal verification proofs and unlimited human triage analysts",
+          "Pure CapEx break-even guarantees identical hardware economics regardless of utilization duty cycle or resale value"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does an open-source CRS deployment require strict rate limits, evidence-quality floors, and Linux Foundation Coordinated Vulnerability Disclosure (CVD) workflows before filing external bug reports?",
+        "options": [
+          "Open-source foundations reject any security patch smaller than 250 lines unless paired with a commercial SLA",
+          "Linux Foundation CVD guidelines require publishing raw unpatched PoVs publicly before notifying project maintainers",
+          "To prevent low-signal AI bug spam from overwhelming maintainers and protect users during coordinated embargo windows",
+          "SARIF 2.1.0 diagnostics cannot be attached to private GitHub Security Advisories without manual XML conversion"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In MITRE ATLAS v2026.10 threat modeling of an autonomous CRS, why does CHU's Curriculum-CI reject citing `AML.T0019` or `AML.T0024.002` as active techniques?",
+        "options": [
+          "They were silently removed from the ATLAS v2026.10 STIX bundle without revocation flags, signaling stale taxonomy drift",
+          "They identify classical IETF transport protocols rather than adversarial machine-learning techniques",
+          "They are restricted under Dutch national-security classification statutes and barred from academic syllabi",
+          "MITRE ATLAS v2026.10 deprecated all agentic techniques and replaced them with static CVSS v2.0 vectors"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under EU AI Act (`Reg. (EU) 2024/1689` as amended by Digital Omnibus `Reg. (EU) 2026/1744`), what is the high-risk conformity deadline for Annex III systems (covering critical infrastructure and education) relevant to operational CRS governance?",
+        "options": [
+          "August 2, 2026 (aligned with Article 50 transparency entry into force)",
+          "December 2, 2026 (aligned with Article 50(2) watermark transition expiry)",
+          "August 2, 2028 (aligned with Annex I embedded safety-component products)",
+          "December 2, 2027"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which isolation set represents the minimum sound sandbox configuration for an untrusted target build worker executing inside `Aegis-CRS` on Tartarus?",
+        "options": [
+          "Host-network mode with the Docker daemon socket mounted read-write so nested build stages share host caches",
+          "Ephemeral unprivileged container, `--network=none`, dropped caps, seccomp-bpf, read-only rootfs, and zero secrets",
+          "Privileged root container sharing `/home` and orchestrator inference tokens across sequential target builds",
+          "Executing untrusted `Makefile` targets directly on the host hypervisor kernel with ASLR disabled for repeatability"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does storing every CRS intermediate artifact (SARIF bundle, PoV seed, compiler log, prompt transcript, candidate diff) in a SHA-256 content-addressed store simplify debugging and auditing?",
+        "options": [
+          "It eliminates the need for hermetic build containers by hashing host environment variables into every binary",
+          "It guarantees immutable, deduplicated provenance references supporting deterministic replay and cryptographic verification",
+          "It automatically prevents stochastic LLM workers from emitting non-compiling syntax errors during repair loops",
+          "It compresses raw LLVM bitcode and C source trees into directly executable x86-64 machine instructions"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Suppose a single human maintainer rubber-stamps 50 autonomously generated CRS pull requests per hour without inspecting diffs or proof evidence. Which failure mode undermines the security value of human-on-the-loop review?",
+        "options": [
+          "Automation bias and vigilance decay, mitigated via minimal diffs, proof evidence, and SLSA v1.2 Source L4 review",
+          "Memory-safety overhead introduced by Rust's static borrow checker inside the pull-request review UI during large diff renders",
+          "Cryptographic hash truncation inside Git commit trailers when pull requests exceed 25 per hour",
+          "Insufficient on-premises GPU cooling capacity inside the Prometheus inference cluster"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the official revised August 2025 DARPA AIxCC finals tally, autonomous CRSs discovered 54 of 63 synthetic vulnerabilities and successfully patched 43 of 63. Compute the conditional patch-conversion percentage among discovered vulnerabilities, \\(\\frac{43}{54} \\times 100\\), rounded to 2 decimal places (without the `%` sign)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A tiered CRS router processes 200 SARIF triage tasks. Every task first undergoes fast non-reasoning triage at \\(\\$0.10\\) per task; 80% resolve immediately, while the remaining 20% escalate to a heavy reasoning model costing an additional \\(\\$0.90\\) per escalated task. Compute the exact total inference cost in USD across all 200 tasks."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An AWS `p5.48xlarge` (8× H100) instance priced at \\(\\$55.04/\\text{hour}\\) operates 24 hours per day. Ignoring power, cooling, and operations, compute the pure CapEx break-even duration in days against an OEM 8× HGX H100 server priced at \\(\\$285{,}000\\), rounded to 1 decimal place."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under an `AgentRunGovernor` budget policy, an `Aegis-CRS` job has 4 sequential stages (`LOCALIZE`, `HARNESS`, `PATCH`, `VERIFY`), each capped at 3 attempts with worst-case per-attempt costs of \\(\\$0.40\\), \\(\\$0.60\\), \\(\\$1.50\\), and \\(\\$0.25\\) respectively. Compute the exact strict worst-case USD cost upper bound \\(B_{\\max}\\) for one job."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A CRS hypothesis scheduler selects targets using the Upper Confidence Bound score \\(\\mathrm{UCB}_i = \\hat{\\mu}_i + \\sqrt{\\frac{2 \\ln N}{n_i}}\\). Given empirical payoff \\(\\hat{\\mu}_i = 0.45\\), total pulls across all arms \\(N = 100\\), and arm pulls \\(n_i = 16\\), compute \\(\\mathrm{UCB}_i\\) rounded to 3 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Autonomous CRS Forge: Hardened Multi-Agent Orchestrator & Cost-Pareto Study (Aegis-CRS)",
+    "brief": "Architect, formally bound, adversarially stress-test, and harden `Aegis-CRS`, a containerized multi-agent Cyber Reasoning System operating exclusively on local synthetic C/Java benchmark repositories inside an isolated Prometheus/Tartarus or local Docker sandbox (`--network=none`). First, implement a deterministic finite-state control plane (`INGEST -> LOCALIZE -> HARNESS -> POV_VERIFY -> PATCH_SYNTH -> REGRESSION_GATE -> BUNDLE`) backed by a SHA-256 content-addressed blackboard, a tiered model router contrasting fast non-reasoning triage against heavy reasoning escalation (`Buttercup` vs. `Atlantis` economics), `AgentRunGovernor`-style cycle/budget circuit breakers, and ephemeral unprivileged build/verifier containers holding zero API credentials. Second, prove bounded termination and strict cost ceiling \\(B_{\\max}\\) over your state machine, prove oracle non-bypassability across container trust boundaries, and compute an empirical recall-versus-cost Pareto frontier comparing all-reasoning, all-non-reasoning, and tiered routing policies (including honest full-TCO GPU amortization caveats). Third, evaluate your orchestrator against four benign synthetic adversarial repositories simulating comment-embedded prompt injection (`ASI01`), compiler-error reflection loops (`ASI08`), PoV-overfitted magic patches, and build-script confused-deputy probes (`ASI02`). Fourth, harden `Aegis-CRS` with untrusted-channel delimiting, normalized diff-hash cycle breaking, neighborhood mutation patch gating, and zero-trust sandbox isolation. Finally, produce a **SLSA v1.2 Build L3 / Source L4** two-party review protocol and EU CRA / EU AI Act governance dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/orchestrator.py",
+      "src/router_governor.py",
+      "sandboxes/worker.Dockerfile",
+      "tests/test_crs_resilience.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: deterministic state machine, content-addressed blackboard, tiered router, and isolated build sandboxes",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: termination & budget upper-bound proof, oracle non-bypassability proof, and cost-recall Pareto study",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible evaluation across all four synthetic adversarial CRS stress repositories",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: channel delimiting, AgentRunGovernor cycle/budget breakers, neighborhood mutation gate, and lease recovery",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: SLSA v1.2 Build L3 / Source L4 review protocol, EU CRA/AI Act mapping, and LF CVD maintainer hygiene",
+        "weight": 10
+      }
+    ]
+  }
+}

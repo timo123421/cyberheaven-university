@@ -1,0 +1,382 @@
+{
+  "code": "CHU-504",
+  "title": "Research Methods, Ethics & Dual-Use Governance",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-CORE",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/core/chu-504/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In Claude E. Shannon's classic 1956 editorial *\"The Bandwagon\"* (*IRE Transactions on Information Theory*), what scientific failure did Shannon warn researchers against?",
+      "options": [
+        "Publishing concise theoretical papers shorter than ten pages without appending multi-terabyte empirical simulation logs",
+        "Applying classical Neyman-Pearson statistical hypothesis testing to noisy discrete channel-capacity measurements",
+        "Releasing reference simulation code and replication scripts alongside formal information-theoretic theorems",
+        "Inflating hype and transferring formal prestige into domains whose model assumptions remain unverified"
+      ],
+      "answer": 3,
+      "explanation": "Shannon cautioned that borrowing formal prestige without proving that mathematical assumptions actually hold in the target domain breeds superficial bandwagon science—a direct antidote to unverified AI-security benchmark hype."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under Vern Paxson's *Strategies for Sound Internet Measurement* (ACM IMC 2004), why should a researcher NEVER silently delete a sudden \\(10\\times\\) packet-drop spike at minute 42 as \"irrelevant noise\"?",
+      "options": [
+        "Because extreme packet-drop outliers mathematically increase statistical power by widening the denominator of two-sample t-tests",
+        "Because trimming any single measurement from a network trace violates IEEE-754 floating-point reproducibility standards",
+        "Anomalies often act as diagnostic clues exposing instrumentation bugs, capture drops, or regime shifts",
+        "Because Paxson's measurement methodology prohibits computing arithmetic means or standard deviations on network latency traces"
+      ],
+      "answer": 2,
+      "explanation": "Paxson emphasizes investigating outliers, running internal self-consistency checks, archiving comprehensive metadata, and inspecting subsets rather than blindly trimming inconvenient measurements."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Christian Rossow et al.'s *Prudent Practices for Designing Malware Experiments* (IEEE S&P 2012), what four methodological pillars were established after auditing 36 academic papers where `71%` omitted documented safety precautions and `25%` used flawed dataset assumptions?",
+      "options": [
+        "Confidentiality, Availability, Portability, and Cross-Cloud Scalability",
+        "Deterministic Compression, Post-Quantum Encryption, Hardware Virtualization, and Static Compilation",
+        "Throughput Speed, Offensive Stealth, Commercial Monetization, and Public Disclosure",
+        "Transparency, Realism, Correctness, and Safety"
+      ],
+      "answer": 3,
+      "explanation": "Rossow et al. institutionalized Transparency (reproducible setup/limitations), Realism (non-stale representative behaviors), Correctness (sound technical assumptions), and Safety (strict containment preventing collateral third-party harm)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which fourth ethical principle did the **Menlo Report** (Dittrich, Kenneally et al., DHS 2012) add beyond the classic three biomedical **Belmont Report** principles (*Respect for Persons*, *Beneficence*, *Justice*) specifically for ICT security research?",
+      "options": [
+        "Maximum Commercial Velocity and Patentability",
+        "Unrestricted Public Scraping of Open Ports",
+        "Respect for Law and Public Interest",
+        "Automatic Sovereign Immunity for University Researchers"
+      ],
+      "answer": 2,
+      "explanation": "Because ICT experiments interact across distributed legal jurisdictions and indirect infrastructure stakeholders, the Menlo Report added *Respect for Law and Public Interest* to require legal due diligence, transparency, and accountability."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Under the **Berkeley Protocol on Digital Open Source Investigations** (UN OHCHR & UC Berkeley HRC, 2020, `HR/PUB/20/2`), does the fact that user data was posted publicly on the open internet extinguish privacy and data-protection obligations for researchers?",
+      "options": [
+        "Only when investigators fail to route public data collection through an authenticated institutional VPN tunnel",
+        "No—Ch. III.E affirms public access does not extinguish privacy or data-minimization duties",
+        "Yes—provided collected social-media records are serialized into schema-validated JSON rather than flat CSV spreadsheets",
+        "Yes—under international open-source investigation norms, publicly reachable online posts are exempt from privacy proportionality"
+      ],
+      "answer": 1,
+      "explanation": "The Berkeley Protocol mandates privacy proportionality, data minimization, strict non-intermingling compartmentalization across cases (Ch. IV.B), Annex V tool validation, and researcher psychosocial resilience planning (Ch. V.D)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In **ACM Artifact Review and Badging v1.1 (August 2020)**, what is the exact distinction between **Reproducibility (*Results Reproduced*)** and **Replicability (*Results Replicated*)**?",
+      "options": [
+        "Reproducibility applies exclusively to experimental hardware benchmarks, whereas Replicability applies only to formal cryptographic proofs",
+        "Reproducibility evaluates claims from prose descriptions alone without accessing source code, whereas Replicability requires container images",
+        "Under ACM Artifact Review and Badging v1.1, both terms denote identical clean-room execution of the original authors' Docker image",
+        "Reproducibility re-executes the original authors' artifact (same code/setup, independent team), whereas Replicability independently re-implements or gathers fresh experimental data using a different team and setup"
+      ],
+      "answer": 3,
+      "explanation": "ACM v1.1 harmonized terminology with NASEM: a deterministic container can faithfully *reproduce* a flawed author script, whereas independent *replication* validates the underlying scientific claim across independent implementations or data."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Under **EU Dual-Use Regulation (EU) 2021/821** (whose Annex I control list was replaced on November 20, 2026), when can emailing unpublished dual-use vulnerability-automation code or controlled technical assistance to a non-EU collaborator trigger export-control licensing?",
+      "options": [
+        "When non-public controlled tech/software crosses EU borders electronically as an ITT outside basic-research/public-domain exclusions",
+        "Only when controlled cryptographic or vulnerability-analysis code is shipped on physical storage hardware weighing above fifty kilograms",
+        "Never—Regulation (EU) 2021/821 governs solely physical customs freight and exempts all electronic Git pushes and email attachments",
+        "Only if the email transmission lacks end-to-end OpenPGP encryption or omits a signed institutional affiliation disclaimer"
+      ],
+      "answer": 0,
+      "explanation": "Reg. (EU) 2021/821 explicitly covers Intangible Technology Transfers (cloud Git pushes, email, remote repository access) to non-EU recipients; basic scientific research and public-domain exclusions do not automatically shield private pre-publication dual-use weaponization/assistance transfers, and ambiguous Wassenaar \"intrusion software\" boundaries require dedicated export-control counsel."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How do **ISO/IEC 29147** and **ISO/IEC 30111** complement each other inside **Linux Foundation / OpenSSF Coordinated Vulnerability Disclosure (CVD)** workflows?",
+      "options": [
+        "ISO/IEC 30111 establishes legal safe harbors that let vendors issue public security advisories instead of shipping remediated software patches",
+        "ISO/IEC 29147 covers external disclosure (intake/advisories); ISO/IEC 30111 covers internal handling (triage/remediation)",
+        "ISO/IEC 29147 defines automated fuzzing coverage criteria for C libraries, while ISO/IEC 30111 specifies BGP inter-domain incident signaling",
+        "Both ISO standards prohibit independent university researchers from contacting upstream open-source maintainers prior to national CSIRT clearance"
+      ],
+      "answer": 1,
+      "explanation": "Together, ISO/IEC 29147 (external communication/advisories) and ISO/IEC 30111 (internal remediation workflow) form the international backbone operationalized by the Linux Foundation / OpenSSF CVD Guide."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "During an authorized 90-day CVD embargo on a critical open-source library flaw, credible evidence arrives on Day 12 that attackers are actively exploiting the flaw against shipped EU digital products. How does **EU Cyber Resilience Act (CRA) Article 14** interact with the embargo?",
+      "options": [
+        "Affected EU manufacturers face binding Art. 14 reporting deadlines (24h early warning, 72h notification via ENISA SRP / MijnNCSC, 14d post-remediation report) active since September 11, 2026 (with OSS stewards covered under Art. 24(3) from December 11, 2027), requiring coordinated defensive acceleration",
+        "The private 90-day CVD embargo agreement contractually overrides EU CRA Article 14 reporting obligations until the vendor completes regression testing",
+        "CRA Article 14 applies solely to physical consumer routers and excludes open-source libraries embedded inside commercial European digital products",
+        "Active exploitation legally requires the academic discoverer to release full exploit code publicly within one hour of Day 12 detection"
+      ],
+      "answer": 0,
+      "explanation": "Active in-the-wild exploitation triggers binding CRA Art. 14 regulatory reporting clocks, shortening passive silence while still requiring responsible non-weaponized defensive coordination with maintainers and CSIRTs."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under the **Berkeley Protocol (Ch. IV.B)**, what does the mandatory **non-intermingling compartmentalization rule** require of digital security and OSINT investigators?",
+      "options": [
+        "Separating personal vs. investigative devices and isolating per-case workspaces, storage, and identities",
+        "Publishing raw unhashed forensic screenshots on open social-media channels immediately so crowd verification substitutes for chain-of-custody logs",
+        "Archiving all captured open-source intelligence files inside a synchronized personal smartphone cloud album to preserve original GPS EXIF tags",
+        "Consolidating multiple concurrent investigations inside one shared browser profile and virtual identity so cookie telemetry stays uniform across cases"
+      ],
+      "answer": 0,
+      "explanation": "Intermingling personal devices or multiple investigations exposes investigators and sources to deanonymization and undermines judicial admissibility of digital evidence."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact three principle categories structure the **Berkeley Protocol on Digital Open Source Investigations** (`UN Publication HR/PUB/20/2`, Chapter II)?",
+        "options": [
+          "Commercial Principles, Offensive Attribution Principles, and Cross-Border Marketing Principles",
+          "Professional, Methodological, and Ethical Principles (incl. investigator psychosocial security)",
+          "Judicial Admissibility Principles alone, intentionally delegating researcher ethics and mental health to domestic bar associations",
+          "Cryptographic Provenance Principles, Hardware Isolation Principles, and Reproducible Compilation Principles"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does **Berkeley Protocol Annex V** mandate a **New Tool Validation Checklist** before relying on forensic or OSINT scripts in academic or judicial investigations?",
+        "options": [
+          "To seal proprietary forensic tool source code under bilateral vendor non-disclosure agreements before sharing screenshots with legal counsel",
+          "To verify accuracy, metadata preservation, reproducibility, and failure modes before outputs enter evidentiary chains",
+          "To ensure every open-source collection script executes identically on legacy 32-bit operating systems lacking modern TLS libraries",
+          "To restrict judicial open-source investigations solely to commercial proprietary platforms certified by national law-enforcement labs"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In Carissa Véliz's *The Ethics of Privacy and Surveillance* (Oxford University Press, 2024), how is privacy philosophically framed relative to algorithmic surveillance and power?",
+        "options": [
+          "As a narrowly technical cryptographic key-length parameter that can be satisfied purely through transport-layer encryption without governance rules",
+          "As an optional individual consumer preference that rational users can freely trade away for algorithmic personalization without collective harm",
+          "As a pre-digital legal norm rendered structurally obsolete by modern machine-learning inference and distributed telemetry collection",
+          "As a fundamental human and democratic necessity shielding people from institutional domination via data and AI"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does **Horizon Europe Ethics Appraisal** require an upfront **Ethics Self-Assessment** before funding or initiating security research involving AI, personal data, or dual-use artifacts?",
+        "options": [
+          "To substitute administrative compliance forms for technical peer review of statistical validity and formal-verification soundness",
+          "To impose an automatic multi-year publication freeze on all European grant-funded security manuscripts regardless of dual-use classification",
+          "To grant consortium partners an automatic statutory waiver from EU Dual-Use Regulation (EU) 2021/821 licensing obligations across non-EU transfers",
+          "To surface ethics, GDPR, AI, and dual-use risks early so independent review and binding safeguards precede execution"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In **Heuer (1999, Ch. 13)**, how does **hindsight bias** corrupt post-incident security research and breach accountability unless pre-registered protocols and original ACH records are preserved?",
+        "options": [
+          "Observers overestimate how obvious warning signs looked beforehand, distorting causality and blaming operators",
+          "Analysts systematically forget core forensic timestamps within 24 hours of containment unless logs are stored in immutable append-only ledgers",
+          "Post-incident hindsight bias affects solely theoretical cryptographic parameter choices while leaving operational SOC triage unaffected",
+          "Hindsight bias inflates statistical p-values strictly toward `1.0`, masking genuine security regressions inside post-breach evaluations"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A corporate sponsor offers EUR 150,000 to fund an M.Sc. thesis on condition of a **24-month publication ban** and exclusive private retention of all discovered open-source vulnerabilities. Under `CHU-504` governance rules, why MUST CHU reject these terms?",
+        "options": [
+          "Because CyberHeaven University charter rules prohibit accepting any external industry research sponsorship exceeding EUR 10,000 per student",
+          "Because standard OSI open-source licenses legally prohibit universities from performing sponsored vulnerability analysis on public repositories",
+          "Because 24-month vulnerability hoarding violates CHU's open-science integrity, Linux Foundation CVD norms, Examination Board embargo caps (`<= 12 months`), and threatens basic-research / public-domain exclusions under Reg. (EU) 2021/821",
+          "Because European NVAO higher-education accreditation restricts M.Sc. thesis artifacts to synthetic toy repositories rather than open-source software"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What explicit legal-counsel caveat applies inside CHU's **EU Dual-Use Regulation (EU) 2021/821** Internal Compliance Programme regarding **Wassenaar Arrangement \"intrusion software\"** exemptions following the December 2025 29th Plenary?",
+        "options": [
+          "Post-Dec 2025 Wassenaar 'intrusion software' exemption wording requires external export-counsel sign-off",
+          "Graduate researchers may self-certify cross-border vulnerability-tooling transfers under Wassenaar exemptions without external export-control review",
+          "Wassenaar Arrangement Category 4 and Category 5 controls apply exclusively to physical maritime hardware shipments and exclude electronic code",
+          "The December 2025 29th Wassenaar Plenary formally abolished all dual-use export controls governing cyber vulnerability research and tooling"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why can an artifact earn **ACM *Results Reproduced*** cleanly inside Foundry yet still fail scientific validity during a `CHU-504` hostile methodology audit?",
+        "options": [
+          "Because Nix flakes and OCI containers cannot pin deterministic Python library hashes or random seeds across Linux kernel upgrades",
+          "Because ACM Artifact Review and Badging v1.1 prohibits fixing pseudo-random seeds when evaluating stochastic security classifiers",
+          "Because deterministic container virtualization introduces up to fifty-percent floating-point variance across different x86-64 microarchitectures",
+          "Deterministic packaging faithfully reproduces flawed scripts (data leakage, p-hacking, weak baselines)"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Under **CHU's Dual Shadow Transcript** architecture, why does CHU issue BOTH an **ELM / European Digital Credentials (EDC)** envelope AND a **1EdTech Open Badges 3.0 / CLR 2.0** credential built on **W3C VCDM 2.0**?",
+        "options": [
+          "Because Open Badges 3.0 alone lacks built-in European Learning Model (ELM) statutory fields (EQF level, ECTS, NVAO QA metadata) and eIDAS 2.0 QEAA status, whereas OB3/CLR 2.0 provides rich employer skill verification with `BitstringStatusListEntry` revocation",
+          "Because W3C Verifiable Credentials Data Model 2.0 prohibits Ed25519 cryptographic signatures unless wrapped inside an ELM XML container",
+          "Because Dutch WHW higher-education law mandates issuing physical embossed diplomas only alongside non-revocable Open Badges 2.0 PNG files",
+          "Because European Digital Credentials restrict degree titles to non-English national languages, requiring OB3 for English employer transcripts"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, what exact obligations took effect on **August 2, 2026** and **December 2, 2026** respectively?",
+        "options": [
+          "Mandatory automated emotion-recognition monitoring inside European university exam halls beginning August 2, 2026 and full biometric grading on December 2, 2026",
+          "**Art. 50** AI transparency took effect Aug 2, 2026; **Art. 50(2)** watermarking transition ended Dec 2, 2026",
+          "Annex I product-embedded high-risk conformity took effect August 2, 2026, while Article 5 prohibited AI practices were repealed on December 2, 2026",
+          "Full statutory suspension of the EU AI Act took effect August 2, 2026, followed by Annex III high-risk conformity enforcement on December 2, 2026"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the primary scientific purpose of **experimental pre-registration** prior to running security evaluation benchmarks in Tartarus or Prometheus?",
+        "options": [
+          "To optimize hyperparameter sweeps prior to publication so that every evaluated security hypothesis achieves statistical significance at \\(p < 0.05\\)",
+          "To place negative or inconclusive benchmark outcomes under a confidential institutional embargo so peer reviewers see only successful runs",
+          "To lock hypotheses, metrics, baselines, sample sizes, and tests beforehand—preventing HARKing and cherry-picking",
+          "To bind research teams to legacy C/Python implementations before data collection so toolchain upgrades cannot improve execution latency"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CHU-504`'s **Menlo Report** analysis, how does the principle of **Beneficence** constrain unsolicited active vulnerability scanning of live third-party servers on the public internet?",
+        "options": [
+          "Maximize benefits and minimize harms; unsolicited scanning risks disruption, requiring authorization or Tartarus",
+          "Beneficence is a biomedical Belmont principle restricted to clinical hospital trials and imposes no technical constraints on internet-scale port scanning",
+          "Beneficence encourages unsolicited active vulnerability probing across public IPv4 space whenever the researcher intends to send a helpful advisory later",
+          "Beneficence authorizes live unconsented exploitation of third-party production servers provided the researcher logs timestamps and avoids data deletion"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What exact role does **linkage evidence** play in Chapter III.D of the **Berkeley Protocol**?",
+        "options": [
+          "It resolves dynamic ELF shared-library symbol dependencies inside captured malware binaries during static reverse-engineering workflows",
+          "It applies cryptographic keyed-hash anonymization to link subscriber IPv6 prefixes across ISP logs without exposing customer identities",
+          "It verifies that external URL hyperlinks inside a Markdown investigation dossier resolve to archived Wayback Machine snapshots",
+          "It establishes effective control, superior knowledge, or command responsibility linking leaders to violations"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which **SLSA v1.2** controls protect a reproducible Foundry research repository against both tampered build environments and silent unilateral manipulation of analysis scripts?",
+        "options": [
+          "SLSA v1.2 Build L2 on shared developer runners paired with Source L1 basic version-control history",
+          "SLSA v1.2 **Build L3** (isolated ephemeral build platform with unforgeable provenance) paired with **Source L3** (continuous technical controls) and **Source L4** (two-party review on protected branches)",
+          "SLSA v1.2 Build L1 provenance generation alone without isolated builders or protected-branch review rules",
+          "Squashing and stripping Git commit history prior to archiving the replication container to minimize artifact size"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under `CHU-504`'s Tier 0/1 AI Policy, what consequence follows if a student submits an AI-drafted legal or ethical brief containing fabricated case law or hallucinated academic citations?",
+        "options": [
+          "A minor one-point bibliographic formatting deduction, provided the overall legal conclusion aligns with the course syllabus",
+          "Full grading credit if the student attached a signed Tier 1 AI prompt log proving the hallucination originated from the model",
+          "Automatic academic-integrity sanctions; students hold non-delegable verification duty for every citation",
+          "Formal liability transfer to the upstream LLM vendor under the EU AI Act Article 50 transparency provisions"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A security evaluation simultaneously tests \\(m = 20\\) independent benchmark hypotheses while targeting a family-wise error rate of \\(\\alpha = 0.05\\). Under the Bonferroni correction \\(\\alpha' = \\alpha / m\\), compute the exact per-test significance threshold \\(\\alpha'\\) as a decimal number (to 4 decimal places)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "At CyberHeaven University's steady state (`800` students = `600` B.Sc. + `200` M.Sc.; `67` examiners), regular vivas require `1,200` examiner-hours/semester across `2` semesters (`2,400 h/yr`) plus `1,800` examiner-hours/year for two-examiner B.Sc. Qualifying Gate panels. Compute the exact annual steady-state load per examiner (`(2400 + 1800) / 67`) in **examiner-hours/year**, rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14**, following the initial 24-hour early warning for an actively exploited vulnerability, within how many **hours** of becoming aware must the manufacturer submit the formal vulnerability notification via ENISA SRP / MijnNCSC? Enter an exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Two synthetic intrusion-detection harnesses yield mean triage latencies of \\(\\mu_1 = 48.0\\text{ ms}\\) and \\(\\mu_2 = 42.0\\text{ ms}\\) with pooled standard deviation \\(s_p = 4.0\\text{ ms}\\). Compute the standardized effect size Cohen's \\(d = (\\mu_1 - \\mu_2) / s_p\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under CyberHeaven University's **18% Living Syllabus Rule**, what is the minimum percentage of every course that MUST remain part of the NVAO-locked stable academic core? Enter an exact integer percentage."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Full-Lifecycle Research Integrity, Artifact Evaluation & Dual-Use Governance Crucible",
+    "brief": "Construct, verify, adversarially audit, harden, and defend a complete `CHU-504` **Graduate Security Research & Governance Package** centered on a synthetic, dual-use-adjacent memory-safety or firmware-analysis benchmark executed strictly inside an isolated local or Foundry workspace (zero external scanning, real targets, or non-EU transfer of controlled artifacts). First (`Build`), produce three integrated components: (1) a pre-registered, single-command reproducible evaluation repository (pinned container/Nix/lockfile, fixed seeds, Paxson self-consistency and outlier diagnostics, and Rossow egress-containment checks conforming to ACM Artifact Review and Badging v1.1); (2) a paired **Menlo Report** / **Horizon Europe Ethics Self-Assessment** and **Berkeley Protocol** evidence kit (Online Investigation Plan, Digital Threat & Risk Assessment, non-intermingling compartmentalization rules, Annex V tool-validation log, and researcher psychosocial resilience plan); and (3) an **EU Dual-Use Reg. (EU) 2021/821** Internal Compliance Programme (ICP) screening dossier (addressing Nov 20, 2026 Annex I and non-EU visiting collaborator ITT rules) paired with a **Linux Foundation CVD / ISO 29147–30111** disclosure timeline and **EU CRA Art. 14** statutory matrix. Second (`Prove`), demonstrate clean-room reproduction, statistical power (`>= 0.80`) with effect-size CIs, zero-PII minimization audits, and SLSA v1.2 Build L3 / Source L4 provenance alignment. Third (`Break`), execute a hostile reproducibility, anti-hype (Shannon/Heuer), compartmentalization, and ITT/active-exploit CVD stress test exposing latent gaps. Fourth (`Defend`), close all reproducibility, claim-scoping, privacy, and ICP export-hold gaps (including mandatory legal-counsel escalation for Wassenaar \"intrusion software\" edge cases). Finally (`Litigate`), compile the complete Moot Ethics, Disclosure & Export-Control Board hearing dossier inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "artifact/run_experiment.py",
+      "governance/menlo_berkeley_dossier.md",
+      "governance/eu_2021_821_icp_and_cvd.md",
+      "tests/test_reproducibility_and_privacy.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: pre-registered reproducible artifact, Menlo/Horizon/Berkeley kit, and EU 2021/821 ICP + LF CVD package",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: deterministic clean-room reproduction, Paxson/Rossow/power checks, privacy audit, and SLSA L3/L4 hygiene",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: hostile artifact, anti-hype, compartmentalization, and ITT/CRA-vs-CVD stress audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: narrowed evidence-backed claims, hard ICP export-hold gates, and verified clean-room remediation",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Moot Ethics & Export Board filing integrating EU 2021/821, CRA Art. 14/24(3), AI Act Omnibus, and LF CVD",
+        "weight": 15
+      }
+    ]
+  }
+}

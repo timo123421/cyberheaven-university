@@ -1,0 +1,384 @@
+{
+  "code": "ELC-401",
+  "title": "Quantum Networking, QKD & Post-Quantum Embedded Constraints",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-401/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under Mosca's Theorem (\\(x + y > z\\)) for Harvest-Now-Decrypt-Later (HNDL) risk analysis, what do the three variables \\(x\\), \\(y\\), and \\(z\\) represent?",
+      "options": [
+        "Qubit coherence time \\(x\\), fiber length \\(y\\), and detector dark-count rate \\(z\\)",
+        "Public key size \\(x\\), ciphertext size \\(y\\), and microcontroller SRAM ceiling \\(z\\)",
+        "Data shelf-life \\(x\\), enterprise migration duration \\(y\\), and time until a cryptographically relevant quantum computer \\(z\\)",
+        "BB84 QBER \\(x\\), LDPC reconciliation overhead \\(y\\), and privacy-amplification compression \\(z\\), summed against the Shannon limit"
+      ],
+      "answer": 2,
+      "explanation": "Mosca's Theorem states that if confidentiality shelf-life (\\(x\\)) plus migration duration (\\(y\\)) exceeds the arrival horizon of a cryptographically relevant quantum computer (\\(z\\)), data encrypted today with quantum-vulnerable public-key schemes is already at risk from HNDL collection."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In idealized single-photon BB84, an intercept-resend eavesdropper measures every photon in a randomly chosen rectilinear or diagonal basis and re-emits the observed state. What expected Quantum Bit Error Rate (QBER) does this induce on sifted bits?",
+      "options": [
+        "\\(25\\%\\): Eve picks the wrong basis half the time, then Bob errs half the time",
+        "\\(11\\%\\): the Shor-Preskill abort threshold, reached only if Eve measures every second photon",
+        "\\(50\\%\\): Eve's wrong-basis rounds give random bits, so half of all sifted bits flip",
+        "\\(75\\%\\): three of the four basis and outcome combinations disturb Bob's result"
+      ],
+      "answer": 0,
+      "explanation": "Eve picks the wrong basis with probability \\(1/2\\), randomizing the photon state so Bob obtains the wrong bit with probability \\(1/2\\) even when his basis matches Alice's. The resulting expected QBER is \\(0.5 \\times 0.5 = 25\\%\\)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does weak-coherent-pulse QKD (attenuated lasers) require decoy states to defeat Photon-Number Splitting (PNS) attacks?",
+      "options": [
+        "Decoy states remove the need for an authenticated classical channel, because the random intensity pattern itself authenticates every optical pulse",
+        "Decoy states convert fiber attenuation into effectively zero-loss transmission by amplifying multi-photon pulses in flight",
+        "Decoy states replace privacy amplification with AES-256, since randomized intensities already compress away any leaked bits",
+        "Occasional multi-photon pulses can be split off unseen; varying intensities lets Alice and Bob bound single-photon yield and error"
+      ],
+      "answer": 3,
+      "explanation": "Poisson photon statistics produce multi-photon pulses (\\(n \\ge 2\\)) vulnerable to selective PNS splitting. Randomly interleaving signal, decoy, and vacuum intensities exposes selective multi-photon forwarding by tightly bounding single-photon yield \\(Y_1\\) and error rate \\(e_1\\)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which statement accurately describes the operational role of ETSI GS QKD 014?",
+      "options": [
+        "It standardizes the optical modulation waveform and detector gating used by free-space CubeSat QKD laser terminals",
+        "It defines a REST key-delivery API through which applications request symmetric keys and key IDs from a Key Management Entity",
+        "It specifies the Module-LWE lattice parameters, sampling distributions and encoding rules of the FIPS 203 ML-KEM standard document",
+        "It mandates replacing all TLS certificates with unauthenticated optical keys delivered directly from the photon detector"
+      ],
+      "answer": 1,
+      "explanation": "ETSI GS QKD 014 specifies an interoperable REST API (`get_key`, `get_key_with_key_ids`, `get_status`) between Secure Application Entities (SAEs) and Key Management Entities (KMEs) that manage physical QKD key pools."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why do national security agencies (NSA, BSI, ANSSI, NCSC) emphasize that metropolitan QKD cannot serve as a drop-in replacement for Post-Quantum Cryptography (PQC)?",
+      "options": [
+        "QKD is broken in polynomial time by Shor's algorithm, so it only offers temporary protection against quantum computers",
+        "It still needs authenticated classical channels, gives no digital signatures for firmware boot, and relies on trusted nodes over long links",
+        "QKD only distributes asymmetric RSA moduli rather than symmetric keys, so existing certificate infrastructure and HSM hardware cannot consume its output at all",
+        "QKD cannot operate over fiber longer than ten meters because single photons are absorbed by any amount of cladding loss"
+      ],
+      "answer": 1,
+      "explanation": "QKD solely distributes symmetric bitstrings over point-to-point optical channels; it still requires pre-shared keys or PQC signatures for authentication, lacks public-key signing for firmware updates, relies on trusted nodes across multi-hop spans, and faces hardware-level detector side channels."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does a streaming `no_std` Cortex-M4 implementation of FIPS 203 ML-KEM-768 keep peak SRAM stack consumption strictly below \\(8\\,\\mathrm{KB}\\)?",
+      "options": [
+        "By truncating the polynomial degree from 256 coefficients down to 32 so each ring element fits in a small register file",
+        "By disabling the Fujisaki-Okamoto re-encryption comparison during decapsulation to avoid storing a second ciphertext buffer and a re-encrypted public-key vector in SRAM",
+        "By storing secret keys and matrix rows in unencrypted external UART buffers so the on-chip stack stays nearly empty at all times",
+        "By expanding each entry of the \\(3 \\times 3\\) public matrix on the fly with SHAKE128 and accumulating products row by row in one polynomial buffer"
+      ],
+      "answer": 3,
+      "explanation": "Materializing all nine degree-256 polynomials of \\(\\hat{\\mathbf{A}}\\) consumes several kilobytes before scratch buffers. Expanding \\(\\hat{A}_{i,j}\\) on the fly from `SHAKE128(rho || j || i)` and immediately multiplying-accumulating into the output slot saves kilobytes of SRAM while producing bit-identical FIPS 203 outputs."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In FIPS 203 ML-KEM decapsulation, why does implicit rejection return a pseudorandom key \\(\\bar{K} = J(z \\| c)\\) instead of an explicit error code when re-encryption yields \\(c' \\neq c\\)?",
+      "options": [
+        "To deny chosen-ciphertext attackers a decryption-failure oracle that would leak the secret vector \\(\\mathbf{s}\\)",
+        "To reduce ciphertext size over LoRaWAN links by roughly 50 percent while keeping IND-CCA2 security unchanged for constrained devices",
+        "To let classical X25519 peers decrypt ML-KEM ciphertexts during a hybrid transition without needing any additional key material",
+        "Because ARM Cortex-M4 microcontrollers lack an error-return register convention, so a pseudorandom value is the only safe return"
+      ],
+      "answer": 0,
+      "explanation": "Implicit rejection preserves IND-CCA2 security by denying an adaptive adversary an explicit validity bit; crucially, the comparison `c == c'` and key selection must execute in constant time so timing or power traces do not re-create a plaintext-checking oracle."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What is the primary danger of combining a QKD-derived key and an ML-KEM shared secret using plain `K = K_QKD XOR K_MLKEM` without a domain-separated KDF and transcript binding?",
+      "options": [
+        "XOR doubles the output key length beyond 256 bits",
+        "XOR cannot be computed on 32-bit ARM Cortex-M0+ processors",
+        "Plain XOR lacks transcript/context binding against cross-protocol or downgrade substitution and can be malleable if one key source is attacker-influenced or non-uniform",
+        "Plain XOR invalidates the No-Cloning Theorem on optical fiber"
+      ],
+      "answer": 2,
+      "explanation": "A dual-PRF / domain-separated HKDF binding both secrets alongside algorithm IDs, ciphertexts, public keys, and the QKD `key_ID` prevents downgrade substitution and ensures confidentiality whenever either key source remains secure."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is an avalanche photodiode (APD) detector-blinding attack a major physical-layer concern for commercial QKD receivers?",
+      "options": [
+        "Bright illumination increases the secret-key rate above the Shannon limit",
+        "Detector blinding breaks the hardness of Module-LWE in ML-KEM",
+        "Detector blinding only affects wireless Wi-Fi 7 routers",
+        "Tailored bright illumination forces the APD out of Geiger single-photon mode into linear mode, letting an active eavesdropper control detector click outcomes without raising QBER"
+      ],
+      "answer": 3,
+      "explanation": "Lydersen et al. (Nature Photonics, 2010) showed that bright tailored light forces APDs into linear operation so Eve can trigger clicks deterministically only when Bob's basis matches hers, bypassing naive QBER alarms unless photocurrent monitoring or MDI-QKD is used."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "When comparing FIPS 204 (ML-DSA-44) and FIPS 205 (SLH-DSA-128s) for secure firmware boot on a bandwidth-constrained \\(10\\,\\mathrm{kbps}\\) satellite link, what is the core architectural trade-off?",
+      "options": [
+        "SLH-DSA-128s has a tiny 32-byte public key and conservative hash-only security but a larger ~7.9 KB signature and slower verification, whereas ML-DSA-44 has smaller ~2.4 KB signatures and faster verification under lattice assumptions",
+        "ML-DSA-44 relies purely on SHA-3 hashes while SLH-DSA-128s relies on Euclidean lattices",
+        "Both standards produce identical 64-byte signatures",
+        "Neither standard can verify signatures on ARM Cortex-M4 silicon"
+      ],
+      "answer": 0,
+      "explanation": "SLH-DSA offers conservative hash-based security with minimal public keys at the cost of much larger signatures and heavier verification cycles, making ML-DSA attractive for routine OTA updates while hash-based signatures excel as conservative long-term root/recovery anchors."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "How does Shor's algorithm impact classical public-key algorithms compared with Grover's algorithm on symmetric primitives and cryptographic hash functions?",
+        "options": [
+          "Grover breaks RSA in polynomial time while Shor only halves the effective key length of AES and SHA-3 digests",
+          "Shor breaks RSA, DH and ECC in polynomial time, while Grover gives only a quadratic speedup answered by doubling symmetric key and digest lengths",
+          "Both algorithms break AES-256 in polynomial time, so symmetric encryption must also move to lattice-based replacements immediately",
+          "Neither algorithm affects elliptic-curve Diffie-Hellman, because elliptic-curve discrete logarithms lack the group structure Shor needs, and Grover cannot attack hashes"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In the Shor-Preskill asymptotic secret-key rate formula \\(r = 1 - 2 h_2(\\mathrm{QBER})\\) for BB84, above approximately what QBER threshold does the extractable secret-key rate drop to zero?",
+        "options": [
+          "\\(1\\%\\), the point where detector dark counts alone exhaust the key rate",
+          "\\(5\\%\\), the typical alarm level used by commercial gateways in practice",
+          "\\(25\\%\\), the QBER induced by a full intercept-resend attacker, which already forces an abort",
+          "\\(11\\%\\), where \\(1 - 2h_2(\\mathrm{QBER})\\) reaches zero"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "During classical post-processing in QKD, what is the distinct security purpose of universal hash privacy amplification (e.g., Toeplitz matrices) immediately following Cascade/LDPC error reconciliation?",
+        "options": [
+          "To compress the reconciled key and remove partial information leaked during quantum transmission and the classical parity exchanges",
+          "To correct the bit-flip errors introduced by optical fiber noise before the sifted key is handed to the authentication step",
+          "To replace Wegman-Carter message authentication on the classical channel with a keyed Toeplitz tag that is cheaper to compute",
+          "To convert the reconciled fiber QKD pulses into satellite radio signals so that free-space links can reuse the same key material across the ground segment"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does an unauthenticated classical channel completely break BB84 QKD even if the quantum fiber itself obeys perfect single-photon mechanics?",
+        "options": [
+          "Photons cannot propagate through fiber unless the classical channel carries TLS 1.3 headers that announce the polarization basis",
+          "Classical sifting fails to converge unless every sifting message is encrypted with RSA-2048 before the basis comparison",
+          "An active attacker can run separate BB84 sessions with Alice and Bob, producing normal QBER while knowing every key bit",
+          "Detector dark counts double whenever the classical channel is unauthenticated, which pushes QBER above the abort threshold at once"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What is the primary security risk of a multi-hop metropolitan QKD network built with classical trusted-node relays instead of entanglement-swapping quantum repeaters?",
+        "options": [
+          "Trusted nodes convert optical signals into quantum superposition states that cannot be copied, which blocks all key forwarding",
+          "Trusted nodes prohibit the use of ETSI GS QKD 014 REST interfaces, so no application can request keys from the network",
+          "Trusted nodes halve the speed of light in silica fiber, which cuts the achievable secret-key rate to zero beyond the first hop of any metropolitan ring",
+          "Every relay holds plaintext hop keys, so compromising one relay exposes end-to-end key material unless end-to-end PQC is layered on top"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In an ETSI GS QKD 014 deployment, what catastrophic failure occurs if two concurrent IPsec or TLS handshakes accidentally consume the exact same `key_ID` from the local KME?",
+        "options": [
+          "The KME silently upgrades both sessions to FIPS 205 SLH-DSA signatures and keeps issuing fresh key identifiers to each peer",
+          "Single-use consumption is violated, so key or keystream reuse across two sessions can collapse confidentiality",
+          "Fiber attenuation doubles across the metropolitan ring because both sessions now compete for the same photon detection window",
+          "Only the session MTU drops from 1500 bytes to 128 bytes, a performance penalty that has no confidentiality consequence"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which code-based backup KEM did NIST select on March 11, 2025 (`NIST IR 8545`) to provide algorithmic diversity alongside lattice-based FIPS 203 (ML-KEM)?",
+        "options": [
+          "SIKE",
+          "Rainbow",
+          "HQC",
+          "Dual_EC_DRBG"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which benchmark suite developed by Kannwischer, Rijneveld, Schwabe, and Stoffelen serves as the canonical open-source framework for profiling cycle counts, stack usage, and code size of NIST PQC implementations on ARM Cortex-M4 microcontrollers?",
+        "options": [
+          "`pqm4`",
+          "`syzkaller`",
+          "`OpenLane`",
+          "`YARA-X`"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "During an `objdump` disassembly audit of an ARM Cortex-M4 ML-KEM `poly_compress()` routine, which instruction operating on secret-derived polynomial coefficients represents a KyberSlash-class timing side-channel hazard?",
+        "options": [
+          "A constant-time bitwise exclusive-or (eor) applied to the packed coefficient words before the compression step",
+          "A fixed logical shift right (lsr) by a compile-time constant after the coefficients are multiplied by 2^d",
+          "An unconditional register move (mov) that copies the coefficient into the output buffer pointer before the loop",
+          "A variable-latency integer division (udiv or sdiv) by \\(q = 3329\\) on secret-derived coefficients"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What occurs if an embedded ML-KEM decapsulation implementation on a Cortex-M4 leaks whether the Fujisaki-Okamoto ciphertext re-encryption check `c == c'` succeeded via power traces or timing?",
+        "options": [
+          "No practical impact because implicit rejection still outputs 32 bytes, so the observable ciphertext validity bit is hidden",
+          "Only public-key generation slows down by roughly two percent, because the comparison is executed on the encapsulation side",
+          "The IND-CCA2 guarantee collapses into a plaintext-checking oracle that allows adaptive recovery of the secret polynomial vector",
+          "The ciphertext expands beyond 64 KB, because the failure branch appends a diagnostic trace to each rejected message"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When framing a hybrid X25519 + ML-KEM-768 handshake over a lossy \\(128\\,\\mathrm{byte}\\) MTU RF or CubeSat link, why must the microcontroller enforce fixed static fragment-reassembly pools and per-peer timeouts?",
+        "options": [
+          "To prevent heap exhaustion and half-open fragmentation state deadlocks on a target with 32 KB of SRAM or less",
+          "Because ML-KEM-768 ciphertexts fit inside one 32-byte frame, so reassembly state is only needed for the X25519 part",
+          "To bypass the mandatory QKD sifting steps, since fragmentation allows the receiver to skip the basis comparison",
+          "Because ARM Thumb-2 forbids static arrays in interrupt context, so pools must be allocated from a dynamic heap"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What fail-closed policy must a hybrid QKD + PQC gateway enforce when its optical receiver reports an anomalous QBER spike above \\(7\\%\\) or unexpected APD photocurrent bias?",
+        "options": [
+          "Silently downgrade to unauthenticated plaintext transmission to preserve latency",
+          "Halt QKD key issuance, raise a security alarm, and fall back cleanly to authenticated FIPS 203 ML-KEM without silent classical downgrade",
+          "Disable privacy amplification to recover lost throughput",
+          "Reuse the previous hour's exhausted `key_ID` pool indefinitely"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In non-specific fixed-vs.-random Test Vector Leakage Assessment (TVLA) over Silicon Lab power traces of an embedded ML-KEM implementation, what Welch's \\(t\\)-statistic threshold conventionally flags statistically significant first-order leakage?",
+        "options": [
+          "\\(|t| > 0.5\\)",
+          "\\(|t| > 450\\)",
+          "\\(|t| > 4.5\\)",
+          "\\(t = 0\\) exactly"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847) and NIST IR 8547, why must embedded industrial devices shipping in 2027–2028 include dual-slot crypto-agile secure bootloaders?",
+        "options": [
+          "Because 15-year field lifetimes span the post-2030/post-2035 quantum transition and EU CRA CE conformity (December 11, 2027) mandates maintainable security updates if an algorithm or implementation fails",
+          "Because NIST IR 8547 bans all hardware microcontrollers after 2028",
+          "Because CRA forbids lattice-based signatures in Europe",
+          "Because QKD keys replace bootloader firmware verification"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under EU Dual-Use Regulation (EU) 2021/821 (incorporating the November 20, 2026 Annex I replacement), which Annex I category primarily governs cryptographic items and specialized quantum-cryptography controls?",
+        "options": [
+          "Category 0 — Nuclear Materials",
+          "Category 8 — Marine Vessels",
+          "Category 9 — Aerospace Propulsion",
+          "Category 5 Part 2 — Information Security"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An attenuated QKD laser emits weak coherent pulses following a Poisson photon-number distribution with mean photon number \\(\\mu = 0.5\\). Compute the multi-photon pulse probability \\(P(n \\ge 2) = 1 - e^{-\\mu}(1 + \\mu)\\) expressed as a percentage (0 to 100), rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using the Shor-Preskill asymptotic BB84 secret-key fraction \\(r = 1 - 2 h_2(\\mathrm{QBER})\\), where \\(h_2(p) = -p\\log_2 p - (1-p)\\log_2(1-p)\\), compute \\(r\\) for \\(\\mathrm{QBER} = 0.05\\), rounded to 3 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In FIPS 203 ML-KEM-768 (\\(k = 3\\), polynomial degree \\(n = 256\\)), storing the entire \\(k \\times k\\) public NTT matrix \\(\\hat{\\mathbf{A}}\\) in RAM using 2-byte (`int16_t`) coefficients requires how many exact bytes?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A standard single-mode optical fiber at \\(1550\\,\\mathrm{nm}\\) exhibits attenuation of \\(0.2\\,\\mathrm{dB/km}\\). Compute the fractional optical power transmittance \\(T = 10^{-\\mathrm{loss}_{\\mathrm{dB}}/10}\\) remaining after a \\(50\\,\\mathrm{km}\\) span (enter a decimal between 0 and 1, exact to 2 decimal places)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "To replace secret-dependent hardware division by the FIPS 203 modulus \\(q = 3329\\) on a constrained microcontroller using Barrett multiply-shift reduction with shift width \\(k = 26\\), compute the exact integer constant \\(M = \\lceil 2^{26} / 3329 \\rceil\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Quantum-Safe Constrained Edge & Optical QKD Hybrid Gateway Studio",
+    "brief": "Engineer, mathematically verify, stress-test, and govern a two-tier hybrid quantum-safe system connecting an isolated simulated metropolitan QKD gateway to a strictly RAM-bounded embedded PQC edge node inside a reproducible local or HeavenForge Silicon/RF studio environment. First, implement a zero-heap, streaming `no_std` Rust or C17 FIPS 203 ML-KEM-512/768 engine targeting ARM Cortex-M4/M0+ constraints (verified peak stack strictly below 8,192 bytes via static stack analysis and zero secret-dependent `udiv`/`sdiv` instructions via `objdump`), paired with a simulated decoy-state BB84 optical link and an authenticated ETSI GS QKD 014 REST Key Management Entity (KME) feeding a transcript-bound dual-PRF / HKDF-SHA3 hybrid combiner over a simulated lossy 128-byte MTU channel. Second, prove the BB84 intercept-resend QBER and Shor-Preskill key-rate bounds, dual-PRF hybrid IND-CCA2 preservation, static stack ceiling, and fragmentation deadlock freedom. Third, execute controlled synthetic Break tests simulating APD blinding/QBER spikes, KME key-pool exhaustion and downgrade probes, non-specific TVLA timing assessment, and truncated MTU fragment replays. Fourth, remediate every finding with fail-closed QBER aborts, constant-time Barrett reduction and implicit-rejection comparison, bounded static reassembly pools, and crypto-agile dual-slot boot headers. Finally, deliver a balanced agency QKD-vs-PQC brief, NIST IR 8547 / EU CRA transition roadmap, and EU Dual-Use Regulation (EU) 2021/821 Category 5 Part 2 screening memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/embedded_mlkem/",
+      "src/qkd_etsi014_kme.py",
+      "tests/test_hybrid_tvla.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: streaming FIPS 203 ML-KEM (<8 KB static stack) + ETSI GS QKD 014 KME + hybrid combiner",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: BB84 QBER/Shor-Preskill derivation, dual-PRF combiner reduction, static stack & MTU proofs",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic QBER/blinding, key-pool exhaustion, TVLA timing, and MTU tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: fail-closed QBER policy, constant-time Barrett/FO fixes (|t|<4.5), and crypto-agile boot",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: agency QKD critique, NIST IR 8547 / EU CRA roadmap, and EU 2021/821 export memo",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "SYS-322",
+  "title": "Cyber-Physical Systems: OT/ICS, Mobility & Space Security",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/sys-322/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In the IEC 62443 model, what is a zone and what is a conduit?",
+      "options": [
+        "A zone is a physical building that houses the control room, and a conduit is the cable tray that carries power to it, so IEC 62443 zones and conduits are mainly a facility-layout concept rather than a network one",
+        "A zone is a physical building and a conduit is a power cable",
+        "A zone is a password and a conduit is a user",
+        "A zone is a grouping of assets with common security requirements, and a conduit is a controlled communication path between zones where security controls are applied"
+      ],
+      "answer": 3,
+      "explanation": "IEC 62443 segments an industrial system into zones and restricts communication through conduits, which is the basis for defense-in-depth and security levels."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why must a safety instrumented function keep a physical or independent trip path that cannot be disabled by network commands?",
+      "options": [
+        "Because trips are only for testing",
+        "Because a compromised network or controller must not be able to defeat the last line of defense against physical harm",
+        "Because it reduces cabling cost",
+        "Because network commands are processed too slowly to be relied upon for protective actions, so the trip must run in firmware on the same controller to guarantee deterministic millisecond reaction times"
+      ],
+      "answer": 1,
+      "explanation": "Independence between the control system and the safety function ensures a cyber-compromise cannot also disable the protection that prevents an unsafe state."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What does Secure Onboard Communication (SecOC) in AUTOSAR add to CAN messages?",
+      "options": [
+        "Encryption of the entire bus",
+        "A symmetric encryption layer for the complete payload together with a sender address field, so that eavesdroppers cannot read signal values, while authenticity and replay protection are left to the application layer",
+        "A new physical layer",
+        "A truncated message authentication code and a freshness value appended to each protected message to provide authenticity and replay protection"
+      ],
+      "answer": 3,
+      "explanation": "SecOC adds a freshness value and an authenticator, subject to the small payload budget of the CAN frame, so receivers can reject forged or replayed messages."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does adding authentication to a safety-critical control message require a timing analysis?",
+      "options": [
+        "Because it removes the need for safety analysis",
+        "Because computing and transmitting the authenticator adds latency and bus load, which must fit inside the control loop deadline",
+        "Because timing is irrelevant in cars",
+        "Because authentication increases the message payload size beyond 8 bytes on classic CAN, any authenticated frame must be fragmented, and fragmentation is the only effect that matters for real-time deadlines"
+      ],
+      "answer": 1,
+      "explanation": "A real-time loop must still meet its deadline after cryptographic overhead, so worst-case latency and jitter are verified, not assumed."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What is the aim of STPA-Sec analysis?",
+      "options": [
+        "To enumerate unsafe control actions and the security causes that could produce them within the control structure, linking safety and security",
+        "To design user interfaces",
+        "To replace functional testing, since the control-structure diagram and a list of unsafe control actions demonstrate that every hazardous scenario has been exercised on the physical test bench",
+        "To count lines of code"
+      ],
+      "answer": 0,
+      "explanation": "STPA-Sec extends the system-theoretic approach with adversarial causal scenarios for each unsafe control action."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A CubeSat command uplink must resist replay. Which design addresses that requirement?",
+      "options": [
+        "Using authenticated commands with sequence numbers or time-bound freshness checked on board, and key management for the ground segment",
+        "Using a longer antenna",
+        "Rebooting the satellite's command receiver every day so that any captured uplink frame expires, together with a long shared secret printed in the mission operations handbook for ground controllers",
+        "Sending commands in plain text"
+      ],
+      "answer": 0,
+      "explanation": "Authenticated telecommands with freshness prevent an adversary from retransmitting captured valid commands."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why is passive monitoring often preferred in a live OT network before enabling active scanning?",
+      "options": [
+        "Passive monitoring is illegal",
+        "Fragile controllers may fail under unexpected traffic, so baselining with passive monitoring avoids disturbing the process",
+        "Because active scanning consumes more bandwidth than the typically narrow serial links in field networks, so it should be limited to maintenance windows and never replaced by passive baselining otherwise",
+        "Active scanning is always safe"
+      ],
+      "answer": 1,
+      "explanation": "OT devices often have limited tolerance for unusual packets; passive observation builds asset inventory and baselines safely."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under ISO 26262, what is the role of an ASIL rating?",
+      "options": [
+        "It sets the car price",
+        "It defines the paint color",
+        "It rates fuel efficiency",
+        "It classifies the risk of a hazard so the rigor of safety measures can be matched, from ASIL A to ASIL D"
+      ],
+      "answer": 3,
+      "explanation": "ASIL integrates severity, exposure, and controllability to scale the required safety measures; security measures must not break these safety goals."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Which CRA date applies to the start of Article 14 reporting for connected products?",
+      "options": [
+        "11 December 2027",
+        "2 August 2026",
+        "11 September 2026",
+        "2 August 2028"
+      ],
+      "answer": 2,
+      "explanation": "Article 14 reporting obligations begin 11 September 2026; the full CRA obligations apply from 11 December 2027."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is the defensive reason to simulate a power-system disturbance in a micro-twin instead of a live grid?",
+      "options": [
+        "Live grids cannot be measured",
+        "A twin is faster to buy",
+        "It allows testing of protections and attack scenarios without risk to people or real infrastructure",
+        "Twins are not realistic"
+      ],
+      "answer": 2,
+      "explanation": "A contained physical micro-twin lets students observe consequences safely and validate that safeguards hold."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A substation architecture connects the corporate network directly to the PLC network through a single firewall with an any-any rule. What is the most important correction under IEC 62443 principles?",
+        "options": [
+          "Make the rule bidirectional",
+          "Keep the rule but add a second firewall in front of the PLC network with the same any-any policy, because redundant devices provide defence in depth even when each device permits all traffic",
+          "Remove the firewall",
+          "Introduce a demilitarized zone, define conduits with least-privilege rules, and restrict protocols to the required flows"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A relay protection scheme relies on a software setting that an engineering workstation can change remotely. Which design change improves resilience?",
+        "options": [
+          "Hide the engineering workstation behind network address translation and rotate its password monthly, which makes any remote setting change impossible without a physical visit to the substation",
+          "Increase the password length only",
+          "Allow more remote users",
+          "Add an independent hardware over-limit trip that remains in effect regardless of software or network commands"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A CAN gateway adds a 64-bit MAC to a message that already uses most of an 8-byte payload. What problem arises, and what is a mitigation?",
+        "options": [
+          "The bus becomes silent",
+          "Messages become unsigned",
+          "The payload no longer fits; use CAN-FD for larger frames or truncate the MAC and freshness value within an analyzed security budget",
+          "No problem arises, because the MAC replaces the payload bytes it protects, so the remaining signal data is simply carried inside the authenticator and the frame length stays within eight bytes"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which finding from a traffic baseline in an OT network is most indicative of a new unknown device that merits investigation?",
+        "options": [
+          "The usual HMI read of a tag",
+          "A scheduled historian poll",
+          "A previously unseen IP address issuing write commands to a PLC outside maintenance windows",
+          "A scheduled historian poll that now arrives from a new IP address after a planned switch replacement, using the same function codes and register range as before the change"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A satellite ground station key is compromised. What is the best containment strategy for a CubeSat that supports key rotation?",
+        "options": [
+          "Ignore the incident",
+          "Shut down permanently without analysis",
+          "Rotate the command keys over an authenticated channel, invalidate the compromised key, and maintain a safe mode for unauthenticated commands",
+          "Broadcast a new key to every ground station in the clear on the public uplink so that all operators receive it simultaneously, and keep the compromised key valid until the next scheduled pass"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why can a replay of a valid CAN message be dangerous even without modification?",
+        "options": [
+          "A replayed message corrupts the cable shield on the bus because duplicated frames raise the bus load above the arbitration limit, which is the only way a valid but repeated frame can cause harm",
+          "A valid but stale command, such as a brake or throttle request, may be accepted in a different vehicle state if freshness is not checked",
+          "It cannot be dangerous",
+          "It increases the bit rate"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which statement describes the conflict between patching and availability in OT?",
+        "options": [
+          "Patching may require downtime and revalidation of a safety-critical process, so compensating controls and scheduled maintenance windows are used",
+          "Patching is never required in OT",
+          "Patching is instant in OT because vendors push updates over the control network, and the only conflict is the cost of licences, so safety revalidation is not a factor in scheduling the update",
+          "Availability does not matter"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In STPA-Sec, which question is asked of a control action such as open valve?",
+        "options": [
+          "How many pixels it has",
+          "Could the action be provided too early, too late, out of order, or not at all, and what causal scenarios, including adversarial ones, lead there",
+          "What color is it",
+          "Who approved the design of the actuator and which standard defines its colour coding, so that the analyst can determine which team is responsible when the control action is rejected by the operator"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which feature is most effective at containing the impact of a compromised engineering workstation in an ICS?",
+        "options": [
+          "Sharing its administrator password with the vendor support desk through a ticketing system and allowing direct access to all zones so that engineering changes need no jump host or session recording",
+          "Allowing internet browsing",
+          "Granting it access to all zones",
+          "Restricting it to a jump host with strong authentication, session recording, and limited conduits to the controllers"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why should unmanned aircraft failsafe behavior on loss of link be specified and tested?",
+        "options": [
+          "It only affects battery",
+          "A defined safe response such as return to a safe location prevents harm if jamming or spoofing interrupts command",
+          "Link loss never happens",
+          "It is a marketing feature"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which IEC 62443 concept describes the target level of protection assigned to a zone?",
+        "options": [
+          "Frame rate",
+          "Cable gauge",
+          "Security level target (SL-T)",
+          "Payload size"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A team measures the 99.99th-percentile latency of a braking loop before and after SecOC. What is the correct acceptance rule?",
+        "options": [
+          "Accept if average latency is below the deadline",
+          "Accept only if the worst-case or high-percentile latency including authentication stays within the loop deadline with margin",
+          "Accept always",
+          "Accept if the code compiles"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is the best reason to keep cryptographic keys for a vehicle ECU in a hardware security module?",
+        "options": [
+          "It protects keys from extraction through software compromise and supports secure key use",
+          "It makes the ECU smaller",
+          "It removes the need for freshness",
+          "It makes keys public"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which approach to a historian server in an industrial DMZ reduces risk?",
+        "options": [
+          "Share its credentials",
+          "Allow inbound connections from the internet",
+          "Give it control authority",
+          "Place it in the DMZ with one-way or tightly filtered data flows from the control zone and no direct path back"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under the EU CRA, which date marks the start of full CE-marking obligations for products with digital elements?",
+        "options": [
+          "11 December 2027",
+          "2 August 2026",
+          "11 September 2026",
+          "15 August 2026"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A braking control loop has a deadline of \\(5.0\\text{ ms}\\). Sensor sampling takes \\(2.8\\text{ ms}\\), controller computation takes \\(0.6\\text{ ms}\\), and the authenticated bus transfer including SecOC takes \\(0.90\\text{ ms}\\). Compute the remaining timing margin in **milliseconds**, rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A SecOC-protected CAN-FD message carries \\(12\\) bytes of control data, a \\(3\\)-byte truncated freshness value, and an \\(8\\)-byte truncated CMAC. Compute the total payload size in bytes (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A CubeSat ground pass lasts \\(8\\) minutes (\\(480\\text{ s}\\)) with a downlink of \\(256\\text{ kbps}\\) (\\(32\\text{ KB/s}\\) in decimal units). Compute the maximum data volume in decimal **megabytes** (\\(1\\text{ MB} = 1000\\text{ KB}\\)), rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "At a busbar, the incoming current is \\(420\\text{ A}\\) and three feeders carry \\(150\\text{ A}\\), \\(135\\text{ A}\\), and \\(95\\text{ A}\\). Compute the magnitude of the Kirchhoff current residual \\(|I_{in} - \\sum I_{out}|\\) in **amperes** (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A plant scores risks with weights Low = 1, Medium = 3, High = 7. A zone has \\(4\\) Low, \\(2\\) Medium, and \\(3\\) High findings. Compute the total weighted risk score (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Multi-Domain Safe-Failure Crucible: Substation Micro-Twin and Mobility or Space Control Plane",
+    "brief": "Engineer, verify, stress-test, harden, and defend a safe-failure control architecture on physically isolated synthetic testbeds with no connection to real infrastructure. In Build, segment a mini-substation micro-twin (PLC, HMI, historian, external telemetry) into IEC 62443 zones and conduits with an independent over-limit trip that network commands cannot disable, and implement either a CAN-FD SecOC gateway for a simulated braking loop or an authenticated CubeSat-style telecommand plane with freshness checks. In Prove, deliver a complete STPA-Sec control-structure analysis with all unsafe control actions, a latency and jitter histogram over at least 100,000 frames showing the authenticated loop meets its deadline, and bench evidence that the physical trip remains independent. In Break, run synthetic disturbance and replay-style scenarios on the micro-twin and simulated bus, recording the physical or functional consequences and the root causes in the control design. In Defend, add allow-list conduits, freshness enforcement, safe-mode behavior, and monitoring with a passive baseline, and rerun the scenarios to measure improvement. In Litigate, prepare a safety and security assurance brief that maps the design to IEC 62443, ISO 26262 safety goals, and the EU Cyber Resilience Act Article 14 reporting and full obligation dates.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "stpa/control_structure.md",
+      "testbed/zones_and_conduits.yaml",
+      "measurements/latency_histogram.csv",
+      "tests/safe_failure_scenarios"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build zoned architecture, independent trip, and authenticated control plane",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove STPA-Sec completeness, latency evidence, and trip independence",
+        "weight": 25
+      },
+      {
+        "criterion": "Break synthetic disturbance and replay scenario analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend conduits, freshness, safe mode, and measured improvement",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate IEC 62443, ISO 26262, and CRA assurance mapping",
+        "weight": 10
+      }
+    ]
+  }
+}

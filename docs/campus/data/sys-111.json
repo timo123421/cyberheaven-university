@@ -1,0 +1,376 @@
+{
+  "code": "SYS-111",
+  "title": "From Transistors to Processes: Computer Systems & OS Foundations",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/sys-111/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In x86-64 canonical 4-level paging with 4 KiB pages, what exact hardware event occurs when a Ring 3 user-space process attempts to read a virtual address whose Page Table Entry (PTE) has the User/Supervisor bit set to `U/S = 0`?",
+      "options": [
+        "The CPU temporarily promotes the faulting Ring 3 thread to Ring 0 for that load instruction and restores Ring 3 afterward",
+        "The MMU flushes the entire TLB and retries the virtual-to-physical translation until the kernel remaps the page",
+        "The processor masks the load silently and returns zero bytes in the destination register without raising a hardware trap",
+        "The MMU raises a `#PF` (vector 14) trap into Ring 0, and the kernel delivers `SIGSEGV` with the protection and user-mode error bits set"
+      ],
+      "answer": 3,
+      "explanation": "Page-table permission enforcement happens in hardware during address translation. Violating `U/S = 0` from Ring 3 triggers a synchronous `#PF` exception, transferring control safely to the kernel fault handler, which terminates the offending user process with `SIGSEGV`."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Immediately after `pid_t p = fork();`, parent and child observe the identical virtual address `&x`, yet executing `x = 99;` in the child leaves `x` unchanged in the parent. What exact hardware-kernel sequence implements this isolation?",
+      "options": [
+        "Linux disables hardware virtual-memory translation inside forked children until they execute `execve()`",
+        "`fork()` eagerly allocates and copies every writable physical RAM page of the parent before returning to user space",
+        "The child executes strictly inside CPU general-purpose registers without referencing physical memory frames",
+        "Shared frames are marked read-only (`W=0`); the child's write traps `#PF`, triggering a 4 KiB frame copy (CoW)"
+      ],
+      "answer": 3,
+      "explanation": "Copy-on-Write (CoW) lets parent and child share read-only physical pages cheaply until either process attempts a write, at which point a page fault triggers transparent physical page duplication and independent virtual-to-physical mappings."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is a user-space `ptrace` sandbox that inspects the pathname pointer passed to `openat(2)` at syscall entry fundamentally unsound as a security boundary against a multi-threaded child?",
+      "options": [
+        "A sibling thread can overwrite the shared pathname buffer between tracer check and kernel `copy_from_user()` (TOCTOU)",
+        "Linux forbids multi-threaded processes from invoking `openat(2)` while attached to an external user-space `ptrace` tracer",
+        "The `ptrace` interface intercepts legacy `open(2)` calls only and cannot pause a process at `openat(2)` syscall entry",
+        "The kernel ignores user-space pathname pointers on traced syscalls and resolves file descriptors strictly by inode number"
+      ],
+      "answer": 0,
+      "explanation": "Because the inspected pathname lives in writable user memory shared by sibling threads, a concurrent thread can swap `\"/tmp/ok\"` for `\"/etc/shadow\"` after the tracer approves the entry stop and before the kernel copies the string; security enforcement belongs in kernel mechanisms (`seccomp-bpf`, Landlock, LSMs, namespaces)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Michael Kerrisk's three-layer Linux kernel file-state model (per-process FD table \\(\\to\\) system-wide open file description \\(\\to\\) filesystem inode), why does `pipe2(fds, O_CLOEXEC)` close a race condition that calling `pipe(fds)` followed by `fcntl(..., FD_CLOEXEC)` leaves open?",
+      "options": [
+        "Another thread can `fork()+execve()` between `pipe()` and `fcntl()`, leaking the open FD to a child",
+        "The `FD_CLOEXEC` flag applies only to regular filesystem inodes and has no effect on anonymous kernel pipe buffers",
+        "Calling `fcntl(fd, F_SETFD, FD_CLOEXEC)` fails with `EINVAL` on pipe file descriptors created by legacy `pipe()`",
+        "`pipe2(fds, O_CLOEXEC)` encrypts the kernel pipe ring buffer transparently so child processes cannot read leaked bytes"
+      ],
+      "answer": 0,
+      "explanation": "Setting `O_CLOEXEC` atomically at descriptor creation prevents any concurrent `fork + execve` in another thread from inheriting sensitive parent descriptors across privilege boundaries."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why MUST the CPU hardware—rather than user-space code—switch privilege mode and jump to a kernel-configured entry vector (`MSR_LSTAR` on x86-64 / `stvec` on RISC-V) when `syscall` or `ecall` executes?",
+      "options": [
+        "POSIX mandates that all kernel system calls execute inside Ring 3 user space for portability across microkernels",
+        "Unprivileged user-space code cannot execute indirect jump instructions without first enabling supervisor mode",
+        "Letting user code pick kernel targets or run on a user stack would bypass entry checks and corrupt kernel state",
+        "Hardware trap vectors (`MSR_LSTAR`/`stvec`) exist purely to accelerate single-core pipelines and offer no isolation"
+      ],
+      "answer": 2,
+      "explanation": "Controlled entry gates (`MSR_LSTAR` / `stvec`) combined with immediate switch to a per-CPU kernel stack guarantee that Ring 3 code can enter Ring 0 only at audited, fixed kernel dispatch points."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Three child processes of a shell terminate simultaneously while `SIGCHLD` is pending. Why does executing a single `waitpid(-1, &status, WNOHANG)` inside the `SIGCHLD` handler leak zombie entries in the process table?",
+      "options": [
+        "POSIX process tables restrict each parent shell to tracking at most one background child exit per signal cycle",
+        "Passing `WNOHANG` inspects child exit status without releasing the exited child's task structure from the process table",
+        "Standard signals coalesce in a bitmask, so one `SIGCHLD` can cover multiple exits—needing a `while (waitpid(...) > 0)` loop",
+        "`waitpid(-1, ...)` is async-signal-unsafe and refuses to reap zombie descriptors whenever invoked inside a signal handler"
+      ],
+      "answer": 2,
+      "explanation": "Standard signals record only a pending bit, not a delivery count. Draining all exited children in a non-blocking `while` loop guarantees zombie-free reaping even under burst exits."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why can calling `malloc()` or `printf()` inside a POSIX `SIGCHLD` signal handler deadlock a single-threaded C program permanently?",
+      "options": [
+        "The Linux kernel automatically sends `SIGKILL` to any process that invokes dynamic heap allocation inside a signal stack",
+        "Interrupting code holding a heap or `stdio` lock and re-entering `malloc()`/`printf()` deadlocks on that non-reentrant lock",
+        "Standard `printf()` buffers cannot flush to Linux pipes or sockets during signal delivery, causing permanent kernel blocking",
+        "POSIX signal handlers execute with virtual memory paging disabled, so accessing heap arenas causes an infinite page-fault loop"
+      ],
+      "answer": 1,
+      "explanation": "Signal handlers interrupt arbitrary instructions on the same thread; only POSIX async-signal-safe functions (e.g., setting a `volatile sig_atomic_t` flag or writing 1 byte to a self-pipe via `write(2)`) may run safely inside handlers."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a shell executing the pipeline `cmd1 | cmd2`, the parent forks both children but forgets to call `close(pipefd[1])` (the pipe write end) in the parent process. What observable failure occurs after `cmd1` finishes writing and exits?",
+      "options": [
+        "The kernel immediately destroys the pipe ring buffer when `cmd1` exits, discarding unread bytes before `cmd2` finishes",
+        "`cmd2` receives an asynchronous `SIGPIPE` signal and terminates abnormally as soon as `cmd1` closes its stdout",
+        "`cmd2` blocks forever waiting for `EOF` because the parent still holds an open write-end reference to the pipe's kernel open file description",
+        "`cmd1` detaches from the process group and continues running as an orphaned daemon holding the terminal"
+      ],
+      "answer": 2,
+      "explanation": "A pipe signals `EOF` to readers only when *every* file descriptor referring to its write end across all processes has been closed. An unclosed parent write end keeps the pipe open forever."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a combinational Boolean gate circuit computing \\(F = AB + \\neg A C\\) where \\(B = C = 1\\), what physical phenomenon can produce a brief static-1 glitch when input \\(A\\) transitions \\(1 \\to 0\\), and how do synchronous D flip-flops prevent it from corrupting CPU registers?",
+      "options": [
+        "Supply-rail voltage inversion flips the output permanently; D flip-flops eliminate all combinational gate propagation delays",
+        "Unequal inverter delay pulls both terms low briefly; flip-flops sample only at the clock edge after signals settle",
+        "Capacitive thermal runaway latches the OR gate at zero; D flip-flops gate off the system clock until temperature drops",
+        "Transient parity mismatches trigger a hardware memory fault; D flip-flops replay the combinational stage via interrupts"
+      ],
+      "answer": 1,
+      "explanation": "Combinational hazards arise from unequal path delays. Synchronous clocking absorbs settling glitches as long as the clock period exceeds critical-path delay plus flip-flop setup time (and deliberately violating setup time underpins clock-glitch fault injection in `SYS-321`)."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What exact crash occurs on x86-64 System V ABI when a hand-written assembly routine invokes a glibc function with the stack pointer misaligned (`rsp % 16 == 8` immediately before `call`)?",
+      "options": [
+        "The x86-64 hardware silently rounds `rsp` downward to the nearest 16-byte boundary, corrupting one local variable slot",
+        "The dynamic linker rejects the stack frame at PLT resolution time and aborts with an ELF relocation architecture mismatch",
+        "Only 64-bit signed return values in `rax` suffer bit-shift sign corruption while control flow continues normally",
+        "Aligned 128-bit SSE/AVX stack spills (`movaps`) inside glibc fault (`#GP`), terminating with `SIGSEGV` on the misaligned frame"
+      ],
+      "answer": 3,
+      "explanation": "The System V AMD64 ABI guarantees `rsp % 16 == 0` prior to `call` (so `rsp % 16 == 8` at callee entry after pushing the 8-byte return address). Violating this alignment breaks compiler-emitted aligned SIMD spills inside libc."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In x86-64 4-level canonical virtual addressing with 4 KiB pages, which exact bit slice of a 48-bit virtual address indexes the Page Offset within the 4 KiB frame?",
+        "options": [
+          "Bits `[47:39]`",
+          "Bits `[63:48]`",
+          "Bits `[20:12]`",
+          "Bits `[11:0]`"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "How does RISC-V RV64I's `jal ra, target` calling mechanism differ from x86-64's `call target` instruction?",
+        "options": [
+          "RV64I places the return address in link register `ra` (`x1`) instead of pushing to memory, saving traffic on leaf calls",
+          "RV64I pushes four redundant copies of the return address onto the stack to harden against single-word stack overflows",
+          "x86-64 `call` saves the return address in `r15` and therefore cannot support nested recursive calls without manual spills",
+          "RV64I forbids register parameter passing and transmits every integer argument exclusively through the memory stack"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which page-table permission invariant enforces `W^X` (Write XOR Execute) across a process's virtual address space in `/proc/<pid>/maps`?",
+        "options": [
+          "No virtual region holds both writable (`w`) and executable (`x`) permissions simultaneously",
+          "The stack remains executable for signal trampolines while `.text` and `.rodata` stay strictly read-only",
+          "Writable heap pages must be flushed and swapped out to encrypted disk storage before any code fetch occurs",
+          "Every mapped user segment carries `rwx` permissions while kernel PTEs enforce write protection exclusively"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does `seccomp-bpf` eliminate the user-space pointer TOCTOU race inherent in `ptrace` syscall filtering, and what fundamental limitation does `seccomp-bpf` retain?",
+        "options": [
+          "`seccomp-bpf` parses ext4 directory entries directly in user space, avoiding kernel-to-user context-switch overhead",
+          "`seccomp-bpf` temporarily marks all writable user pages read-only during syscall dispatch so sibling threads block on writes and then reboot every thread",
+          "`seccomp-bpf` evaluates syscall rules in Ring 0 while permitting sandboxed children to re-acquire dropped root capabilities",
+          "`seccomp-bpf` inspects copied syscall registers in-kernel, but cannot safely dereference user pathname pointers (TOCTOU-free)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In a 5-stage pipelined RISC-V processor (IF, ID, EX, MEM, WB), what mechanism resolves a back-to-back ALU read-after-write (RAW) data hazard (`ADD x1, x2, x3` followed immediately by `SUB x4, x1, x5`) without stalling the pipeline?",
+        "options": [
+          "Halving the processor clock frequency dynamically whenever adjacent instructions share a destination register",
+          "EX-to-EX hardware forwarding (bypassing) feeding the ALU result directly to the next EX cycle without inserting a bubble",
+          "Disabling virtual-memory address translation during back-to-back arithmetic instructions to eliminate MEM latency as in embedded cores",
+          "Flushing the instruction cache and TLB so the dependent `SUB` restarts cleanly after write-back completes"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which privilege-mode sequence orders RISC-V hardware execution modes from *most privileged* to *least privileged*?",
+        "options": [
+          "User (`U`) \\(\\to\\) Supervisor (`S`) \\(\\to\\) Machine (`M`)",
+          "Supervisor (`S`) \\(\\to\\) Machine (`M`) \\(\\to\\) User (`U`)",
+          "Machine (`M`) \\(\\to\\) Supervisor (`S`) \\(\\to\\) User (`U`)",
+          "User (`U`) \\(\\to\\) Machine (`M`) \\(\\to\\) Supervisor (`S`)"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does installing a `seccomp-bpf` filter as an unprivileged process require setting `prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)` first?",
+        "options": [
+          "To grant the unprivileged caller temporary `CAP_SYS_ADMIN` authority needed to load BPF bytecode into the kernel as part of the sandbox profile",
+          "To disable Address Space Layout Randomization (ASLR) so BPF jump offsets remain deterministic across `execve`",
+          "To allow subsequent `execve(2)` calls to bypass `O_CLOEXEC` restrictions on inherited sandbox socket descriptors",
+          "To block using `seccomp` to break error paths inside a later `setuid`-root binary (`execve` escalation) by an unprivileged caller"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In an x86-64 System V ABI function call, which register set MUST a callee preserve before returning to its caller (callee-saved registers)?",
+        "options": [
+          "`xmm0` through `xmm15`",
+          "`rbx, rbp, rsp, r12, r13, r14, r15`",
+          "`rax, rdi, rsi, rdx, rcx, r8, r9`",
+          "Only `rax` and `r11`"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "How does a Prime+Probe microarchitectural cache observation infer whether a co-resident victim accessed an address mapping to L1D cache set \\(k\\)?",
+        "options": [
+          "By overwriting the victim process's `CR3` page-table base register from Ring 3 to redirect its cache fills",
+          "By reading the victim's virtual address space directly across shared physical frames without page-table permissions",
+          "By filling set \\(k\\) with observer lines, letting the victim run, and timing reloads to detect evictions",
+          "By disabling hardware timer interrupts from user space so the observer can inspect L1D tag arrays atomically"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `SYS-111` strictly forbid `system(3)` and `popen(3)` when engineering the hardened mini-shell `chu-sh`?",
+        "options": [
+          "`popen(3)` spawns its subshell directly inside Ring 0 kernel mode, bypassing all user-space resource limits",
+          "`system(3)` invokes `/bin/sh -c`, re-introducing metacharacter injection and bypassing direct `execve(2)` arg boundaries",
+          "Both `system(3)` and `popen(3)` were removed from POSIX and glibc on 64-bit Linux architectures for memory safety on all 64-bit builds",
+          "`system(3)` truncates command strings past 16 bytes, breaking pipeline redirection and safe argument passing"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In Michael Kerrisk's kernel file-state model, when a parent opens a file descriptor `fd = 3` and calls `fork()`, what happens to the file offset if the child reads 100 bytes from `fd = 3`?",
+        "options": [
+          "The kernel automatically closes `fd = 3` in the parent process as soon as the forked child performs its first read",
+          "The child's `read(2)` fails with `EACCES` because open file descriptors cannot be shared across `fork()` boundaries",
+          "The parent's file offset stays at 0 because `fork()` duplicates the kernel open file description with an independent cursor for each child",
+          "The parent's offset also advances by 100 bytes because both FD tables reference the same open file description (shared offset)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What security weakness arises if an unprivileged user-space `chu-trace` log file is relied upon as sole forensic evidence in a legal proceeding?",
+        "options": [
+          "A same-privilege compromise can alter or forge user-space logs without kernel immutability (`auditd`) and integrity chains",
+          "Line-delimited JSONL log files cannot encode monotonic nanosecond kernel timestamps required by court evidence rules",
+          "Collecting system-call traces with `ptrace` automatically violates ECHR Article 8 privacy protections even on lab hosts and synthetic targets",
+          "The Linux kernel discards audit subsystem records permanently whenever a user-space tracer attaches via `ptrace`"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does mapping an unmapped guard page (`PROT_NONE`) immediately adjacent to a buffer or thread stack improve spatial fault detection?",
+        "options": [
+          "Sequential overruns crossing into `PROT_NONE` trigger an immediate `#PF` (`SIGSEGV`) instead of silent corruption",
+          "Marking an adjacent page `PROT_NONE` instructs the MMU to encrypt neighboring stack frames with per-page hardware keys",
+          "Reserving a non-accessible guard page locks adjacent stack translations permanently inside the L1 TLB, cutting misses",
+          "Mapping a `PROT_NONE` page reserves a double-sized physical shadow frame so out-of-bounds writes are absorbed safely"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In IEEE-754 binary64 floating-point arithmetic, why should security-critical byte counters and cryptographic limbs NEVER be stored in `double` (`f64`) variables?",
+        "options": [
+          "Modern x86-64 and RISC-V processors lack hardware floating-point adders and emulate all `f64` arithmetic via kernel traps",
+          "Each IEEE-754 `f64` value occupies 256 bits in memory, quadrupling L1 cache pressure during modular arithmetic",
+          "`f64` has only 53 bits of significand, silently rounding integers above \\(2^{53}\\) and adding NaN/subnormal timing pitfalls",
+          "IEEE-754 binary64 encoding represents strictly nonnegative magnitudes and cannot encode signed subtraction carries"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "A 32 KiB (\\(32{,}768\\) bytes) 8-way set-associative L1D cache uses 64-byte cache lines. Compute the exact number of cache sets. Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "For the 32 KiB 8-way set-associative cache above (64-byte cache lines) operating with 48-bit physical addresses, how many bits are used for the cache **tag** field? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In standard x86-64 4-level paging, each page table occupies exactly one 4 KiB (\\(4096\\)-byte) frame and each Page Table Entry (PTE) is \\(8\\) bytes wide. How many PTEs fit inside a single page table? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "How many low-order virtual address bits serve as the in-page byte offset for a 2 MiB (\\(2 \\times 1024 \\times 1024\\) bytes) huge page? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Interpret the 8-bit two's-complement binary byte `0xD6` (`11010110`) as a signed integer. Enter the exact signed integer (including the minus sign)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A single lowest-level x86-64 page table fills one 4 KiB frame with \\(8\\)-byte entries, each mapping a 4 KiB page. How much total virtual address space (in KiB) does one complete lowest-level page table cover? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hardened POSIX Mini-Shell & Syscall-Boundary Tracer Studio",
+    "brief": "Build, prove, audit, harden, and report on the complete SYS-111 Hardened POSIX Mini-Shell and Syscall-Boundary Tracer inside an isolated local Linux or Tartarus sandbox using raw POSIX/Linux system calls (strictly prohibiting `system(3)` and `popen(3)`). First, build two C17 systems programs compiled with `-Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2`: (1) `chu-sh`, a POSIX mini-shell supporting pipelines, I/O redirection, strict `PATH`/environment sanitization, `pipe2(..., O_CLOEXEC)`, `setrlimit` CPU/memory/process caps, and async-signal-safe `SIGCHLD` reaping via a `while (waitpid(-1, &status, WNOHANG) > 0)` loop; and (2) `chu-trace`, a read-only `ptrace` syscall observability tracer logging structured JSONL syscall telemetry. Second, prove four systems invariants in `report.md`: zero file-descriptor leakage verified via `/proc/<child>/fd`, ABI stack-alignment and callee-save preservation via `objdump`, strict `W^X` compliance via `/proc/<pid>/maps`, and zombie-free coalesced-signal process reaping. Third, construct synthetic educational Break tests demonstrating why user-space `ptrace` pathname inspection fails under a multi-threaded TOCTOU race, how omitting `O_CLOEXEC` leaks a synthetic sentinel descriptor across `execve`, and how calling `malloc()` inside a signal handler induces deadlock. Fourth, enforce kernel-space `seccomp-bpf` allow-listing with `PR_SET_NO_NEW_PRIVS`, `close_range(..., CLOSE_RANGE_CLOEXEC)`, capability dropping, and self-pipe signal handling. Finally, author an OS telemetry integrity and EU CRA / NL Cyberbeveiligingswet hardening brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chu_sh.c",
+      "src/chu_trace.c",
+      "src/seccomp_policy.c",
+      "tests/test_boundaries.sh"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: raw-syscall POSIX mini-shell (pipelines, O_CLOEXEC, rlimits) and ptrace JSONL syscall tracer",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: verified /proc/fd zero-leak proof, objdump ABI alignment check, W^X maps audit, and zombie-free reaping",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic demos of ptrace TOCTOU race, descriptor leak, and async-signal-unsafe deadlock",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: kernel seccomp-bpf with PR_SET_NO_NEW_PRIVS, close_range hygiene, capability drop, and self-pipe handler",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: forensic chain-of-custody analysis of user-space vs. kernel telemetry and EU CRA / NIS2 hardening brief",
+        "weight": 10
+      }
+    ]
+  }
+}

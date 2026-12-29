@@ -1,0 +1,382 @@
+{
+  "code": "CHU-701",
+  "title": "Graduate Residency / Lab Rotation",
+  "program": "msc",
+  "semester": 3,
+  "discipline": "MSC-CAP",
+  "track": null,
+  "ects": 20,
+  "us_ch": 10.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/capstone/chu-701/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does CyberHeaven University's **Dual-Modality Architecture** structure parity of rigor inside `CHU-701` (`20 ECTS`) between the **Research Modality** and the **Principal Engineer Modality**?",
+      "options": [
+        "Principal Engineer Modality carries `10 ECTS` (`280` hours) paired with two additional seminars, while Research Modality carries the full `20 ECTS`",
+        "Research Modality is evaluated strictly on a theoretical survey manuscript and exempts candidates from submitting executable code or reproducibility scripts",
+        "Principal Engineer Modality replaces the Tier 0 Technical Interrogation and Five-Phase Loop with a single confidential host-manager performance appraisal",
+        "Research Modality embeds in a HeavenForge/partner research lab targeting top-venue science + hermetic Nix/OCI reproducibility, while Principal Engineer Modality hardens Aegis Commons / critical-infrastructure / vetted OSS systems graded on merged PRs, measured MTTR/posture deltas, EUCC/CRA readiness, and SLSA v1.2 Build L3 + Source L4 provenance"
+      ],
+      "answer": 3,
+      "explanation": "Both modalities share identical 20-ECTS (`560 h`) depth, Five-Phase Loop requirements, independent adversarial `Break` audits, EU 2021/821 ITT governance, and the hard `>= 70%` Tier 0 Technical Interrogation gate."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under `CHU-701`'s **Tripartite Residency Agreement**, a Principal Engineer host organization's legal team proposes an NDA forbidding the student from sharing any source diffs, threat models, or telemetry snapshots with CHU faculty examiners. How MUST CHU respond?",
+      "options": [
+        "Accept the host NDA unmodified and award 20 ECTS on the strength of a notarized executive summary letter written by the engineering director",
+        "Reject the audit-blocking clause; require Examination Board inspection with redaction and `<= 12 mo` embargo",
+        "Delegate formal university examination and Dutch WHW grading authority to the external host company's Chief Information Security Officer",
+        "Require the student to publish unredacted host credentials and customer telemetry publicly in an open repository to satisfy NVAO transparency rules"
+      ],
+      "answer": 1,
+      "explanation": "NVAO/EQF Level 7 degree integrity requires accredited CHU faculty to verify the actual technical contribution directly; CHU protects host trade secrets through bounded embargoes and credential/PII redaction without surrendering examiner auditability or grading authority."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "For a **5-Year Integrated Honors Fast-Track (`4+1`, `300 distinct ECTS`)** student taking `CHU-701` in **Semester 9 (`S9`)**, what strict academic-integrity rule governs the relationship between their Year 4 Honors Project Phoenix (`FRG-421`) and `CHU-701`?",
+      "options": [
+        "They may re-submit their Year 4 Project Phoenix repository unchanged for 20 M.Sc. ECTS because Year 4 Honors credits automatically carry dual qualification",
+        "4+1 Integrated Honors candidates bypass `CHU-701` entirely upon passing `GATE-IV` and proceed straight into the `30-ECTS` `CHU-702` thesis semester",
+        "Demonstrate a strictly new `560`-hour graduate contribution delta beyond Year 4 Phoenix, preventing double-crediting",
+        "4+1 Honors candidates are restricted solely to the Research Modality and are prohibited from selecting the Principal Engineer track during Semester 9"
+      ],
+      "answer": 2,
+      "explanation": "While the 4+1 track shares `60` dual-qualified Year 4 ECTS, Year 5 (`S9–S10`) comprises `60` exclusive M.Sc. ECTS (`10` Track `6x5..6` + `20` `CHU-701` + `30` `CHU-702`), requiring strictly novel graduate work."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In a Principal Engineer `CHU-701` release pipeline conforming to **SLSA v1.2**, suppose an adversary compromises a resident engineer's personal laptop and SSH signing key. Which specific SLSA v1.2 control blocks a unilateral backdoored merge to the protected release branch?",
+      "options": [
+        "Relaxing `Cargo.lock` dependency pinning inside CI so upstream crates auto-update nightly against newly disclosed advisories",
+        "SLSA v1.2 Build L1 provenance generation recording which build script ran on the compromised developer workstation",
+        "SLSA v1.2 **Source L4 (Two-party review)** enforced by the Source Control System (requiring a second independent trusted reviewer), reinforced by **Source L3 (Continuous technical controls)**",
+        "SLSA v1.2 Build L2 (hosted build provenance generated on a persistent CI runner without enforced protected-branch peer review)"
+      ],
+      "answer": 2,
+      "explanation": "Canonical SLSA v1.2 caps the Build Track at `Build L3` while retaining **Source L4 (Two-party review)** above **Source L3 (Continuous technical controls)** specifically to resist single-insider or single-account compromise."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "When measuring an operational **Mean Time to Remediate (MTTR)** reduction inside Aegis Commons or a host staging environment during `CHU-701`, why should residents report median, 90th/95th tail quantiles, survival curves, and bootstrap confidence intervals rather than a bare arithmetic mean?",
+      "options": [
+        "Incident durations are heavy-tailed, right-skewed, and right-censored, so means distort tail regressions",
+        "Standard Python numerical libraries suffer catastrophic floating-point overflow when averaging incident duration timestamps recorded in seconds",
+        "Operational incident durations follow a symmetric narrow Gaussian bell curve whose variance collapses to zero once automated detection rules run",
+        "EUCC Common Criteria evaluation rules under Regulation (EU) 2024/482 prohibit citing arithmetic means inside operational resilience dossiers"
+      ],
+      "answer": 0,
+      "explanation": "Heavy-tailed operational telemetry requires robust quantile/survival statistics and explicit confounder analysis (e.g., traffic shifts or rule drift) to substantiate causal posture gains."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under **Commission Recommendation (EU) 2021/1700** and **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced November 20, 2026), when must `CHU-701` residents complete Intangible Technology Transfer (ITT) and Internal Compliance Programme (ICP) screening?",
+      "options": [
+        "Only when shipping physical air-gapped server blades or hardware security modules across external EU maritime customs borders",
+        "Never, because European university residency rotations receive a blanket statutory exemption from EU Regulation 2021/821 regardless of collaborator location",
+        "Only after graduating from `CHU-702` and depositing the final thesis monograph inside the institutional open-access repository",
+        "Prior to Week 1 onboarding—before granting cross-border Git/artifact access or transferring technical assistance"
+      ],
+      "answer": 3,
+      "explanation": "Pre-work ICP screening prevents accidental unlicensed ITT via cloud repositories or remote engineering collaboration, distinguishing basic scientific research/public-domain boundaries from controlled applied development."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "During the `CHU-701` **Tier 1 AI Orchestration** workflow, what strict rule governs handling proprietary host credentials, customer PII, or export-controlled ITT artifacts with external commercial cloud LLM APIs?",
+      "options": [
+        "Sending proprietary host credentials to commercial cloud LLM APIs is permitted provided the student records the API request IDs in Git",
+        "No proprietary secrets, PII, or controlled ITT artifacts may go to external APIs; use air-gapped **Prometheus**",
+        "Residents must disable Tier 1 AI orchestration audit logging during external host rotations so prompt traces never reference host architectures",
+        "External commercial APIs satisfy host confidentiality requirements whenever the system prompt instructs the model not to retain submitted secrets"
+      ],
+      "answer": 1,
+      "explanation": "Data-classification and export-control boundaries require keeping sensitive host or ITT material strictly inside authorized sovereign/air-gapped infrastructure while logging all Tier 1 agent workflows."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In `CHU-701`'s Week 11 **Independent Adversarial Audit (`Break` Crucible)**, what standard interchange format is mandated for logging confirmed static/dynamic security findings paired with deterministic synthetic PoVs?",
+      "options": [
+        "OASIS **SARIF 2.1.0**",
+        "Unstructured plaintext Telnet session transcripts archived alongside host firewall syslog dumps",
+        "Annotated Microsoft Word vulnerability summary tables paired with cropped terminal screenshots",
+        "Proprietary vendor-specific binary scan archives exported without line-number or PoV cross-references"
+      ],
+      "answer": 0,
+      "explanation": "SARIF 2.1.0 provides machine-readable, auditable finding schemas linking exact file/line locations, rule IDs, severity metadata, and PoV regression harnesses across CI/CD and audit dossiers."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What mandatory deliverable authored in Week 14 and defended in Week 16 of `CHU-701` gates admission into `CHU-702` (`30 ECTS` Thesis / Landmark Artifact)?",
+      "options": [
+        "Completion of an additional undergraduate Summer Forge build-break-defend sprint in Tartarus alongside Year 3 B.Sc. students",
+        "A faculty-countersigned administrative waiver exempting the candidate from the `CHU-702` 30-minute Tier 0 Closed Interrogation",
+        "A brief executive marketing slide deck summarizing host product adoption without specifying falsifiable claims or evaluation metrics",
+        "An Examination Board-approved 12–15 page `CHU-702` Thesis / Landmark Proposal with venue/bar and 16-week plan"
+      ],
+      "answer": 3,
+      "explanation": "`CHU-701` serves as the direct launchpad and feasibility gate for `CHU-702`, ensuring every candidate enters Semester 4 (`S4`/`S10`) with a vetted, high-rigor execution charter."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In `CHU-701`'s **Supervision Triad** for the Principal Engineer Modality, who holds sole statutory authority to assign the candidate's final university grade?",
+      "options": [
+        "The three-member student peer Break-team that executed the Week 11 adversarial SARIF audit inside Tartarus",
+        "Accredited CHU faculty examiners (with the Host Engineering Sponsor's Impact Attestation as advisory input)",
+        "The external host company's executive sponsor and engineering director under the commercial Tripartite Residency Agreement",
+        "An automated GitHub Actions continuous-integration workflow scoring merged pull requests and SARIF closure counts"
+      ],
+      "answer": 1,
+      "explanation": "Under Dutch WHW and NVAO academic governance, external industry sponsors provide vital operational mentorship and verification attestations, while statutory grading authority rests exclusively with accredited university examiners."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact set of four prerequisite courses MUST be completed prior to enrolling in `CHU-701` (`Graduate Residency / Lab Rotation`) according to `registry/courses.yaml`?",
+        "options": [
+          "`CHU-501`, `CHU-502`, `CHU-503`, and `CHU-504`",
+          "`CHU-702` (M.Sc. Thesis / Landmark Artifact) together with undergraduate Qualifying Gate IV (`GATE-IV`)",
+          "`MTH-111`, `MTH-112`, `PRG-111`, and `SYS-111` (the Semester 1 B.Sc. foundational computing cluster)",
+          "`CHU-500` (Pre-Term Diagnostic Bridge) alone, allowing incoming students to begin residency in Semester 1"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In `CHU-701`'s assessment rubric, what happens if a resident scores `95%` on their written engineering report and `90%` on their mid-rotation proposal, yet scores `58%` on the Week 16 **Tier 0 Closed Technical Interrogation** (`>= 70%` hard gate)?",
+        "options": [
+          "The resident fails `CHU-701`; the Tier 0 Interrogation is a non-compensable `>= 70%` authorship floor",
+          "Because the weighted composite average across report, proposal, and oral exceeds `80%`, the resident passes `CHU-701` cleanly without remediation",
+          "The external Principal Engineer host sponsor may formally override the CHU oral panel score by signing a supplementary operational impact letter",
+          "The resident may submit a supplementary Tier 1 AI-assisted written appendix within 72 hours to compensate for the missed Tier 0 oral threshold"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which concurrent coursework pairs with `CHU-701` (`20 ECTS`) to form a `30-ECTS` semester for (a) standard 2-year M.Sc. FCAD students (`S3`) versus (b) `4+1` Integrated Honors students (`S9`)?",
+        "options": [
+          "Both Standard `S3` and `4+1` Honors `S9` cohorts enroll in `CHU-702` (`30 ECTS`) concurrently alongside `CHU-701` to finish in one year",
+          "Standard `S3`: `2 × 5 ECTS` Cross-Track Seminars; `4+1` `S9`: `2 × 5 ECTS` Track Core (`CHU-6x5..6`)",
+          "Neither cohort takes concurrent coursework during `CHU-701`, treating the `20-ECTS` residency as an entire standalone semester load",
+          "Standard `S3` pairs `CHU-701` with `CHU-500` Diagnostic Bridge, while `4+1` Honors `S9` pairs it with `GATE-I` and `GATE-II`"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In the **Research Modality (`Prove` phase)** of `CHU-701`, what clean-room engineering bar must the candidate's **Nix flake / pinned OCI container** reproducibility pipeline clear?",
+        "options": [
+          "The pipeline only needs to execute on the candidate's personal workstation while connected to public package registries and cloud model hubs",
+          "An independent evaluator on a clean Foundry node must be able to reproduce every core table, benchmark figure, or zero-stub formal proof via a single documented command with deterministic locked inputs (`flake.lock` / digests), aligned with ACM v1.1 *Functional & Reusable* rules",
+          "The archive may omit random seeds, compiler versions, and hardware details provided static screenshots of the original figures are attached",
+          "All build scripts and evaluation harnesses must be distributed solely as stripped binary blobs to prevent reviewers from altering parameters"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Under **EUCC (Commission Implementing Regulation (EU) 2024/482)**, what primary escalation distinguishes preparing a `CHU-701` Principal Engineer artifact for **Assurance Level High** versus **Assurance Level Substantial**?",
+        "options": [
+          "EUCC under Regulation (EU) 2024/482 consolidates all Common Criteria evaluations into a single uniform assurance level with no `AVA_VAN` scaling",
+          "Assurance Level High replaces independent penetration and vulnerability resistance analysis (`AVA_VAN`) with automated vendor self-declaration",
+          "Assurance Level Substantial evaluates solely architectural prose documentation without requiring live test-harness or configuration audits",
+          "Deeper `AVA_VAN` high-attack-potential resistance, stricter formal design assurance, and CAB audit evidence"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What mandatory component inside a `CHU-701` candidate's **Tier 1 AI Orchestration Audit Log** directly evidences active human verification rather than passive rubber-stamping of LLM output?",
+        "options": [
+          "A **Human Rejection & Correction Ledger** logging AI bugs, unsound proofs, or bad policies caught and fixed",
+          "Listing the frontier LLM model version and release date as an official co-author on the `CHU-701` residency report title page",
+          "Exporting a raw cloud-API token-billing invoice proving the resident spent the full Prometheus compute allocation across prompt iterations",
+          "Pruning all failed or rejected agent trajectories from the Git history before Week 12 freeze so examiners see only clean passing diffs"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When a `CHU-701` Break-team discovers an unpatched remotely exploitable vulnerability in a widely deployed open-source component shipped by a European host inside a commercial digital product, which two legal/disclosure frameworks must the resident synchronize?",
+        "options": [
+          "Deferring all vulnerability notifications internally until `CHU-702` concludes the following year so the finding stays novel for thesis submission",
+          "**Linux Foundation / OpenSSF Coordinated Vulnerability Disclosure (CVD)** (embargoed maintainer coordination and patch verification) harmonized with **EU CRA Art. 14** (24h/72h/14d reporting active Sep 11, 2026) and **Art. 24(3)** OSS-steward duties (Dec 11, 2027)",
+          "Publishing the full unpatched Proof-of-Vulnerability exploit payload publicly within 24 hours to accelerate downstream user awareness",
+          "Filing a provisional defensive software patent covering the exploit trigger before notifying the upstream open-source security contact"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which **NIST SP 800-218 (SSDF)** and software bill-of-materials standards anchor Principal Engineer traceability in `CHU-701`'s `Prove` phase?",
+        "options": [
+          "Manually edited dependency spreadsheets stored in shared team folders without cryptographic hash pinning or transitive component trees",
+          "ISO 9001 quality-management process checklists signed by commercial marketing teams without machine-readable vulnerability exploitability metadata",
+          "Legacy MD5 binary checksum lists transmitted in plaintext email release announcements without transparency-log attestation",
+          "NIST SP 800-218 v1.1 (SSDF) + **SPDX / CycloneDX SBOM + VEX** + **Sigstore** provenance"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What specific week-by-week governance checkpoint in `CHU-701` evaluates preliminary quantitative results or live staging hardening demos before a 2-examiner panel, carrying `10%` of the course grade?",
+        "options": [
+          "Week 16 Formative Mock Viva and Peer Presentation Rehearsal",
+          "Week 20 Examination Board Archival Deposit and Embargo Confirmation",
+          "Week 8 **Mid-Rotation Gate & Risk Audit**",
+          "Week 1 Tripartite Residency Charter and EU 2021/821 Onboarding Check"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `CHU-701`'s Oral Defence Question Bank explicitly test **blast-radius containment and deterministic rollback** engineering for Principal Engineer residents?",
+        "options": [
+          "Because automated rollback orchestration replaces deterministic regression suites and eliminates the need for staging verification",
+          "Because CHU residency governance prohibits deploying security patches onto staging environments before formal thesis completion",
+          "Because `Aegis Commons` runs strictly offline static log replays and never observes live service availability metrics",
+          "Because production hardening controls (e.g., eBPF policies, strict CSP/IAM rules, PQC handshakes, or autonomous guardrails) can trigger severe availability outages unless deployed with canary scoping, explicit fail-open vs. fail-closed analysis, and verified rollback paths"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under CHU's `CHU-701` steady-state oral-examination capacity planning (`800` students, `67` examiners), what is the verified annual human-examiner viva workload across the university (Erratum (a))?",
+        "options": [
+          "`62.7` examiner-hours/year (`4,200 / 67` examiners)",
+          "`420.0` examiner-hours/year (`4,200` viva hours divided across `10` track chairs without faculty examiners)",
+          "`12.0` examiner-hours/year (`800` student headcount divided across `67` examiners assuming 1 hour each)",
+          "`35.8` examiner-hours/year (`2,400` regular viva hours divided across `67` examiners, omitting Qualifying Gates)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which security failure in a `CHU-701` **Research Modality** Nix/OCI pipeline most commonly causes clean-room reproduction failure on an air-gapped Foundry node?",
+        "options": [
+          "Providing a single-command `Makefile` or shell entrypoint that runs all clean-room verification scripts sequentially without manual prompts",
+          "Cross-compiling verified cryptographic or capability libraries against Rust `no_std` targets inside a pinned toolchain derivation",
+          "Undeclared runtime downloads (`pip`/HuggingFace without hashes), unpinned seeds, or non-deterministic timestamps/GPU kernels",
+          "Pinning exact Git commit SHAs and cryptographic SHA-256 tarball digests inside `flake.lock` prior to the Week 12 artifact freeze"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under `CHU-701`'s **EU AI Act Digital Omnibus (Reg. (EU) 2026/1744)** compliance rules, what must happen if an optional formative AI mock-viva helper has NOT completed **Annex III** conformity assessment prior to **December 2, 2027**?",
+        "options": [
+          "Suspend all M.Sc. residency graduations indefinitely until the third-party AI vendor completes notified-body Annex III certification",
+          "Continue using the uncertified AI mock-viva assistant for binding summative pass/fail grading while documenting an internal risk waiver",
+          "Fall back to 100% human mock vivas, preserving Art. 5, Art. 50 disclosure, and human-only decisions",
+          "Replace all synchronous oral chalkboard examinations across CHU with unproctored asynchronous multiple-choice web quizzes"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which exact four HeavenForge Labs are registered in `registry/courses.yaml` as the primary infrastructure footprint for `CHU-701`?",
+        "options": [
+          "`Silicon`, `RF & Orbital`, `OT/ICS`, and `Moot Court` (hardware and compliance labs only)",
+          "`Moot Court`, `Aegis Commons`, `Silicon`, and `OT/ICS` (omitting Tartarus and Prometheus)",
+          "`Tartarus`, `Prometheus`, `Foundry`, and `Aegis Commons`",
+          "`RF & Orbital`, `Silicon`, `Foundry`, and `OT/ICS` (physical-layer engineering labs only)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What is the exact purpose of the **Week 12 Artifact Freeze (`v1.0-freeze`)** in `CHU-701`?",
+        "options": [
+          "To purge the working residency Git repository immediately after the Week 11 Break phase so host source snippets never enter archival storage",
+          "To disable GPG/SSH cryptographic commit signature checks during Weeks 13–16 while students perform rapid post-audit refactoring",
+          "To defer all regression testing, SBOM generation, and reproducibility validation until the candidate enrolls in `CHU-702` next semester",
+          "Lock the patched post-Break commit SHA so final grading, dossiers, and viva reference one immutable artifact"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under the Dutch WHW and Bologna standard (`1 ECTS = 28` student hours), compute the exact total statutory student workload in **hours** for `CHU-701` (`20 ECTS`). Enter an exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under CyberHeaven University's primary `2:1` US Credit Hour conversion (`us_ch = ects / 2`), compute the exact US Credit Hour equivalent of `CHU-701` (`20 ECTS`). Enter an exact number."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A Principal Engineer `CHU-701` resident deploys automated detection-as-code and containment hardening inside Aegis Commons, reducing median incident MTTR from `96.0` minutes (baseline) to `62.4` minutes (post-hardening). Compute the exact percentage reduction in median MTTR rounded to 1 decimal place (enter `25.0` for `25.0%`)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In CHU's verified 5-Year Integrated Honors Fast-Track (`4+1`), students complete `180` exclusive B.Sc. ECTS (`S1–S6`), `60` dual-qualified Year 4 Bridge ECTS (`S7–S8`), and `60` exclusive M.Sc. ECTS (`S9–S10`, including `CHU-701` and `CHU-702`). Enter the exact total **distinct ECTS** required across all five years."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "What is the maximum Examination Board-approved publication **embargo** duration (in exact **months**) permitted for NDA-sensitive or coordinated-disclosure `CHU-701` residency artifacts while preserving full unredacted examiner inspection? Enter an exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "CHU-701 Graduate Residency Portfolio: Dual-Modality Artifact, Adversarial Audit & CHU-702 Proposal",
+    "brief": "Execute and package a complete, self-contained `CHU-701` **Graduate Residency / Lab Rotation** portfolio in either the **Research Modality** (targeting top-venue publication and hermetic Nix/OCI clean-room reproducibility) or the **Principal Engineer Modality** (targeting upstream production hardening, statistically measured MTTR/posture deltas, EUCC/CRA audit readiness, and SLSA v1.2 Build L3 + Source L3/L4 provenance), operating strictly inside isolated synthetic or explicitly authorized staging boundaries. First (`Build`), submit a signed Git repository containing your primary residency artifact—either an experimental research prototype/formal proof codebase or production hardening subsystem/PR diff—paired with pinned dependency locks, a `CHU-701` Problem Charter, and a signed Tier 1 AI Orchestration Audit Log (including a Human Rejection & Correction Ledger). Second (`Prove`), attach machine-checkable verification: single-command clean-room Nix/OCI reproduction scripts + zero-stub proofs (Research) OR statistical baseline-vs.-hardened MTTR/posture delta scripts with bootstrap CIs + SPDX/CycloneDX SBOM/VEX + SLSA v1.2 Build L3 / Source L4 provenance evidence (Principal Engineer). Third (`Break`), conduct and log a hostile adversarial audit against your own frozen testbed in **OASIS SARIF 2.1.0** format with deterministic synthetic PoVs. Fourth (`Defend`), patch every confirmed high/critical finding, tag `v1.0-freeze`, and verify zero regressions or rollback hazards. Finally (`Litigate`), deliver your EU Dual-Use Reg. (EU) 2021/821 ITT/ICP screening record, Tripartite NDA/auditability confirmation, EU CRA Art. 14/EUCC/LF CVD readiness dossier, and a scoped `CHU-702` Thesis / Landmark Artifact Proposal inside `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "charter/residency_charter_and_icp.md",
+      "artifact/repro_or_provenance_pipeline.py",
+      "audit/break_findings.sarif",
+      "proposal/chu702_proposal.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: substantive modality-aligned artifact, signed Git history, and Tier 1 AI Rejection & Correction Log",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: clean-room Nix/OCI reproducibility & proofs OR statistical MTTR delta + SBOM + SLSA Build L3 / Source L4",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: honest adversarial self/peer audit documented in SARIF 2.1.0 with deterministic synthetic PoVs",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: regression-verified v1.0-freeze remediations, rollback safety, and sustained delta/reproduction checks",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EU 2021/821 ITT/ICP clearance, CRA/EUCC/CVD dossier, and rigorous CHU-702 proposal",
+        "weight": 15
+      }
+    ]
+  }
+}

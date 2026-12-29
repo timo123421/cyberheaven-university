@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D2",
+  "title": "RefinedRust 2, Verus & Lean 4 Backends",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What exact concurrency failure caused `CVE-2025-68260`, the first official CVE assigned to mainline Linux kernel Rust code inside `rust_binder` (`Node::release`)?",
+      "options": [
+        "A stack buffer overflow inside safe Rust slice indexing without any `unsafe` keyword in the driver",
+        "An integer wraparound inside `rustc`'s borrow-checker NLL lifetime inference engine",
+        "Moving `death_list` onto the stack, dropping the lock early, and racing an `unsafe` `.remove()`",
+        "Importing an unsound custom Lean 4 axiom into the mainline Linux kernel Kbuild verification script"
+      ],
+      "answer": 2,
+      "explanation": "`CVE-2025-68260` demonstrated that safe Rust's borrow checker alone does not verify protocol invariants spanning `unsafe` intrusive data structures: dropping the lock around a moved stack list allowed a concurrent `unsafe` `.remove()` to corrupt linked-list pointers."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In Iris higher-order separation logic (`RefinedRust` / `RustBelt`), why does the separating conjunction \\(p \\mapsto v_1 * q \\mapsto v_2\\) capture Rust's `&mut T` aliasing invariant whereas classical logical conjunction \\(p \\mapsto v_1 \\land q \\mapsto v_2\\) does not?",
+      "options": [
+        "Separating conjunction requires disjoint heap domains (\\(p \\neq q\\)), whereas \\(\\land\\) allows aliasing",
+        "Classical logical conjunction \\(\\land\\) is undefined over 64-bit raw pointer addresses inside Rocq Iris logic",
+        "Separating conjunction forces pointers \\(p\\) and \\(q\\) to occupy contiguous adjacent bytes on the thread stack",
+        "Classical logical conjunction prohibits reading immutable shared references (`&T`) across threads"
+      ],
+      "answer": 0,
+      "explanation": "In separation logic, \\(P * Q\\) splits the heap into disjoint sub-heaps satisfying \\(P\\) and \\(Q\\) respectively, ruling out pointer aliasing (`p != q`) and directly formalizing Rust's aliasing-XOR-mutability soundness rule."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In Verus, both `Ghost<T>` and `Tracked<T>` values erase completely to zero bytes at runtime. Why is `Ghost<T>` strictly insufficient for representing exclusive memory ownership (`PointsTo`) or a non-duplicable lock token?",
+      "options": [
+        "`Ghost<T>` values cannot be referenced inside Verus `proof` blocks or function `ensures` clauses",
+        "`Ghost<T>` is restricted to primitive integers and cannot wrap generic struct or pointer types",
+        "`Ghost<T>` requires discharging ownership obligations inside an external Rocq kernel instead of Z3",
+        "`Ghost<T>` is freely duplicable (`Copy`), letting proofs forge duplicate ownership, whereas `Tracked<T>` obeys affine moves"
+      ],
+      "answer": 3,
+      "explanation": "Because `Ghost<T>` can be arbitrarily duplicated, it cannot enforce resource conservation. `Tracked<T>` harnesses Rust's own borrow checker and move semantics so linear ghost permissions cannot be cloned or double-spent."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does `Aeneas` (consuming `Charon`'s Low-Level Borrow Calculus `LLBC`) translate a safe Rust function taking and returning a mutable borrow, such as `fn get_mut(v: &mut Vec<u32>, i: usize) -> &mut u32`, into a pure functional language like Lean 4?",
+      "options": [
+        "It embeds an untrusted raw byte-array heap monad inside every generated Lean 4 pure functional theorem",
+        "It emits a forward function returning the element plus a backward continuation updating the `Vec`",
+        "It forbids mutable `&mut` borrows completely and translates only immutable `const` Rust functions",
+        "It invokes the Z3 SMT solver at runtime to mutate Lean 4 heap references in place"
+      ],
+      "answer": 1,
+      "explanation": "Aeneas avoids explicit heap modeling for safe Rust by compiling `&mut` lifetimes into pure forward functions and backward prophecy/continuation functions that thread the post-borrow mutated value back into the containing structure."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does the `Lithium` proof-search engine (originating in RefinedC and powering RefinedRust) automate separation-logic proofs inside Rocq without delegating trust to an external SMT solver?",
+      "options": [
+        "By running unbounded breadth-first search across all Rocq standard-library lemmas until timeout",
+        "By invoking Z3 as an unchecked external oracle and bypassing the foundational Rocq proof kernel",
+        "Deterministic goal-directed separation-logic search inside Rocq emitting kernel-checked terms",
+        "By translating `unsafe` Rust directly into Isabelle/HOL theories via `AutoCorres`"
+      ],
+      "answer": 2,
+      "explanation": "Lithium uses deterministic, syntax-directed separation-logic programming rules and ownership canonicalization inside Rocq, emitting foundational proof terms checked directly by Rocq's small kernel."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A Verus crate verifies cleanly with `0` errors, yet one leaf FFI helper marked `#[verifier::external_body]` accidentally specifies an unsatisfiable postcondition `ensures false`. What is the exact soundness consequence across the rest of the crate?",
+      "options": [
+        "Any caller can derive `false` and vacuously prove arbitrary invalid theorems via \\(\\bot \\to P\\)",
+        "Verus automatically rejects all `#[verifier::external_body]` annotations during early MIR parsing",
+        "Only the leaf FFI wrapper loses soundness while all downstream callers keep valid verification proofs",
+        "The Rust compiler automatically converts `ensures false` into a runtime `panic!()`"
+      ],
+      "answer": 0,
+      "explanation": "`#[verifier::external_body]` instructs Verus to trust the function's contract as an axiom. A contradictory postcondition makes downstream SMT queries vacuously unsatisfiable, silently invalidating all theorems proved after calling it."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a Verus proof, renaming an unrelated helper lemma suddenly causes Z3 to time out after previously passing in milliseconds (the SMT \"butterfly effect\"). Which mechanical phenomenon is the primary culprit, and which disciplined remedy mitigates it?",
+      "options": [
+        "Exponential Rust borrow-checker blowup; remedied by rewriting safe slices into raw `unsafe` pointers",
+        "Rocq universe constraint inconsistency; remedied by disabling `Corelib` polymorphism globally",
+        "Stack overflow inside `rustc` LLVM codegen; remedied by compiling crates at `-O0`",
+        "E-matching trigger loops; remedied via explicit `#[trigger]`, `opaque`/`reveal`, and `assert by`"
+      ],
+      "answer": 3,
+      "explanation": "Quantifier instantiation heuristics in Z3 are sensitive to E-graph term order and matching cycles. Explicit triggers, opaque function definitions, and modular proof scoping keep solver queries small and deterministic."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "When architecting a hybrid multi-backend verification strategy for a heterogeneous Rust systems codebase (`unsafe` intrusive list + concurrent lock-guarded queue + pure wire codec), which backend pairing matches `CHU-6D2`'s comparative strengths?",
+      "options": [
+        "Aeneas/Lean 4 for `unsafe` raw-pointer aliasing; RefinedRust 2 for high-throughput SMT lock-queue prototyping",
+        "RefinedRust 2 (Iris/Rocq) for `unsafe` pointer soundness, Verus for SMT concurrent locks (`Tracked`), and Aeneas/Lean 4 for pure codecs",
+        "Verus exclusively for RTL hardware silicon synthesis; Charon exclusively for bare-metal x86 assembly",
+        "Standard `rustc` borrow checking for `unsafe` blocks, reserving formal backends solely for test drivers"
+      ],
+      "answer": 1,
+      "explanation": "RefinedRust excels at foundational separation-logic proofs over `unsafe` raw pointers, Verus excels at scalable SMT-automated concurrent state machines using linear ghost permissions, and Charon/Aeneas -> Lean 4 excels at deep pure functional proofs over safe Rust."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is Lean 4's `#print axioms <theorem>` audit a mandatory CI gate in `CHU-6D2`'s Charon / Aeneas verification workflow?",
+      "options": [
+        "It compiles verified Lean 4 functional specifications directly into native x86-64 ELF machine code",
+        "It replaces the Charon MIR extractor so Aeneas consumes Rust source text directly",
+        "It benchmarks Z3 SMT E-matching quantifier instantiation latency across every crate module in CI",
+        "It exposes every classical/custom axiom or proof placeholder a theorem transitively depends on"
+      ],
+      "answer": 3,
+      "explanation": "`#print axioms` inspects the Lean 4 kernel environment for all transitive axioms used by a proved theorem, immediately catching hidden custom axioms or unproved placeholders before code merges."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does creating two overlapping `&mut T` references from a raw pointer inside an `unsafe` Rust helper trigger undefined behavior under Stacked/Tree Borrows and LLVM codegen even if the second reference never visibly overwrites bytes during a naive test run?",
+      "options": [
+        "Because Rust strictly forbids casting references into `*mut T` raw pointers inside `no_std` crates",
+        "Because `rustc` inserts a mandatory runtime abort whenever any raw `*mut T` pointer is dereferenced",
+        "`&mut T` emits LLVM `noalias` exclusivity whose violation breaks optimizations immediately on use",
+        "Because LLVM cannot optimize any function taking two pointers of identical type"
+      ],
+      "answer": 2,
+      "explanation": "Rust's `&mut T` carries a strict uniqueness contract lowered to LLVM `noalias` metadata; violating disjoint provenance inside `unsafe` triggers immediate UB under Stacked/Tree Borrows, permitting LLVM to reorder loads/stores unsoundly."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "How does a Verus `tokenized_state_machine!` paired with `Tracked` lock-ownership tokens mathematically eliminate the `CVE-2025-68260` (`rust_binder`) premature-lock-drop race class at verification time?",
+        "options": [
+          "Every link mutation requires borrowing the unique `Tracked` lock token, making unlocked edits unprovable",
+          "It wraps every Rust process inside a hardware VM so concurrent threads can never access shared memory",
+          "It broadcasts cross-core IPIs to freeze all hardware CPU threads before every intrusive linked-list traversal",
+          "It replaces all intrusive doubly linked lists with immutable static arrays at link time"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Compare the Trusted Computing Base (TCB) of `RefinedRust 2` (checked in Rocq `9.3.0`), `Verus` (backed by Z3 SMT), and `Aeneas` (checked in Lean 4). Which statement accurately characterizes their TCB trade-offs?",
+        "options": [
+          "Verus has the smallest TCB because the C++ Z3 SMT solver is formally verified inside Isabelle/HOL's kernel",
+          "RefinedRust 2 and Lean 4 invoke Z3 on every proof step whereas Verus relies strictly on a de Bruijn kernel",
+          "All three backends share identically sized TCBs because every tool parses standard Rust source syntax",
+          "RefinedRust 2 and Aeneas/Lean 4 check proofs in small de Bruijn kernels (plus frontends), while Verus trades a larger SMT TCB for concurrency speed"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In *RustBelt* / Iris semantic typing, how is the safety of a standard-library or kernel abstraction like `Mutex<T>` or `Cell<T>`—whose internal implementation relies on `unsafe` raw pointers and `UnsafeCell`—proved sound?",
+        "options": [
+          "By running standard syntactic Rust borrow checking strictly inside the `unsafe` implementation block",
+          "By proving an Iris resource/lifetime semantic invariant matching the safe Rust type interface",
+          "By disabling borrow checking across the entire crate whenever a struct wraps `core::cell::UnsafeCell`",
+          "By executing 10,000 randomized fuzzing trials compiled with release optimizations"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Verus's three-mode discipline (`spec`, `proof`, `exec`), which rule strictly governs what may call what and what survives compilation into the executable binary?",
+        "options": [
+          "`exec` functions invoke `spec` functions at runtime to derive cryptographic keys from mathematical integers",
+          "`spec` functions mutate physical heap pointers directly so compiled `exec` code observes ghost state updates",
+          "`spec`/`proof` erase before codegen; `exec` passes ghost/tracked annotations without branching on `spec`; `proof` calls `spec` to prove goals",
+          "`proof` functions compile into runtime panic assertions executed on every production function invocation"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `CHU-6D2`'s Charon -> Aeneas -> Lean 4 pipeline, what is the role of Charon's Low-Level Borrow Calculus (`LLBC`) intermediate representation?",
+        "options": [
+          "It links optimized LLVM bitcode modules directly into mainline Linux kernel loadable `.ko` drivers",
+          "It lifts Rust MIR into structured control flow with borrows before Aeneas emits pure Lean 4 code",
+          "It replaces the foundational Lean 4 de Bruijn kernel with an automated SMT bitvector decision solver",
+          "It emulates raw `unsafe` x86-64 inline assembly blocks inside a headless QEMU sandbox"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Suppose an `unsafe` Rust function converts a `*mut Node` pointer into `usize`, adds an offset crossing into a separate heap allocation, casts back to `*mut Node`, and mutates the adjacent object. Which runtime/formal auditing tool in `CHU-6D2`'s Defend phase detects this strict-provenance violation dynamically alongside RefinedRust's formal ownership proof?",
+        "options": [
+          "Standard `cargo fmt` and `clippy` syntactic lint checks in Foundry CI",
+          "Lean 4's `#print axioms` transitive kernel dependency inspection audit pass",
+          "SLSA v1.2 Build L1 unsigned build-provenance JSON",
+          "Miri configured with Stacked Borrows / Tree Borrows provenance checks"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How do RefinedRust, Verus, and Aeneas treat standard Rust arithmetic addition `a + b` between unsigned integers (`u32`/`u64`) when verifying panic-freedom?",
+        "options": [
+          "They require proving `a + b` stays in bounds (preventing panic/wrap) unless checked/wrapping is used",
+          "They model all Rust fixed-width integer types (`u32`/`u64`) as unbounded mathematical integers in RAM",
+          "They ignore unsigned arithmetic overflow automatically whenever the crate carries `#![no_std]` headers",
+          "They allow silent modular wraparound by default without requiring explicit operators"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During `CHU-6D2`'s Break phase, Layer 2 (Verus) and Layer 3 (Aeneas -> Lean 4) both compile and pass their respective verifiers independently, yet a crafted synthetic wire message escalates capability bits across the boundary. What architectural verification flaw explains this?",
+        "options": [
+          "The Lean 4 type-checking kernel accepted a logically false arithmetic theorem over unsigned bytes",
+          "The `rustc` backend failed to erase zero-sized `Ghost<T>` fields during codegen",
+          "An unchecked glue mismatch between Verus's `external_body` contract and Lean's real policy semantics",
+          "Iris separating conjunction does not apply to raw byte slices parsed across binary wire-protocol codecs"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What key motivation drove **Rust-Prover** (`arXiv:2610.03994`, October 2026), studied in `CHU-6D2` alongside Charon/Aeneas and Verus?",
+        "options": [
+          "Replacing Rust's compile-time borrow checker with a tracing garbage collector for kernel drivers",
+          "Proving mathematically that Z3 never hits quantifier instantiation timeouts on concurrent queues",
+          "Translating the mainline Linux `rust_binder` kernel driver back into standard C89",
+          "Translating Rust/Verus obligations to Lean 4 for interactive tactics checked by a small kernel"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Iris separation logic, what is the role of the *later modality* (\\(\\triangleright P\\)) when verifying recursive data structures or lock invariants in `RefinedRust`?",
+        "options": [
+          "It delays physical hardware store visibility until the CPU executes an explicit cache-line flush",
+          "It enables guarded recursion (Löb induction) over step-indexed invariants without logical paradoxes",
+          "It downgrades affine `Tracked<T>` ownership tokens into freely duplicable `Ghost<T>` copy terms in Verus",
+          "It defers type-checking raw `unsafe` pointer casts until runtime exception traps"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What milestone occurred in December 2025 regarding Rust adoption in mainline Linux—making `CHU-6D2`'s formal verification of `unsafe` kernel bindings operationally urgent?",
+        "options": [
+          "Linux Kernel Maintainers Summit ended Rust's experimental phase (Dec 2025) the same month `CVE-2025-68260` hit mainline `rust_binder`",
+          "Mainline Linux deprecated Rust driver support permanently and reverted all binder modules back to C89",
+          "Linux mandated that every in-tree kernel module pass Isabelle/HOL refinement proofs starting in January 2026",
+          "Cloudflare retired its Rust FL2 proxy back to LuaJIT directly after `CVE-2025-68260` was disclosed"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CHU-6D2`'s Litigate phase, an engineering organization deploys a Verus- and RefinedRust-verified IPC broker in an EU digital product and needs source-control governance over pull requests touching `unsafe`, `#[verifier::external_body]`, or formal specifications. Which canonical SLSA v1.2 control enforces mandatory dual human sign-off on those diffs?",
+        "options": [
+          "SLSA v1.2 Build L4 (Two-party hermetic build review) with Source L2 tracking",
+          "SLSA v1.2 Source L2 (Version-controlled commit history without dual sign-off)",
+          "SLSA v1.2 Source L4 (Two-party review) with SLSA v1.2 Build L3 provenance",
+          "SLSA v1.2 Build L1 (Unsigned build provenance metadata records only)"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Verus, suppose a developer defines a recursive specification function `spec fn sum(s: Seq<int>) -> int` and marks it `#[verifier::opaque]` to stop Z3 from blindly unfolding it across every lemma. How does a specific proof lemma legitimately inspect the body of `sum`?",
+        "options": [
+          "By deleting the `spec` qualifier so the recursive function executes inside compiled `exec` binaries",
+          "By calling `reveal(sum)` (or `reveal_with_fuel(sum, k)`) locally inside the proof block",
+          "By annotating the entire enclosing Rust module with `#[verifier::external_body]` to skip SMT",
+          "By casting the recursive `sum` closure into a raw `*mut int` ghost function pointer"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "If a memory-corruption vulnerability analogous to `CVE-2025-68260` is actively exploited in a shipped EU product incorporating an `unsafe` Rust broker after September 11, 2026, which statutory duty applies under EU CRA (Reg. (EU) 2024/2847) Article 14?",
+        "options": [
+          "Products written in memory-safe languages like Rust are statutorily exempt from EU CRA Art. 14",
+          "Vulnerability notifications are legally deferred until full CE conformity begins December 11, 2027",
+          "Only a public GitHub advisory is required whenever the affected broker uses Rust",
+          "24h early warning, 72h vulnerability notice, and 14-day final report once a fix is available"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In a Lean 4 proof generated by `Aeneas` for a safe Rust wire codec (`encode` and `decode`), which theorem formally captures lossless round-trip bijectivity for every valid message `m`?",
+        "options": [
+          "`forall m, ValidMsg m -> decode (encode m) = Result.ok m`",
+          "`exists m, ValidMsg m /\\ encode m = [] /\\ decode [] = ok m`",
+          "`forall bytes, decode bytes = Result.ok default_msg_payload`",
+          "`forall m1 m2, ValidMsg m1 -> encode m1 = encode m2`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A `no_std` synthetic `rust_binder`-style intrusive doubly linked list allocates a contiguous arena array of `16` elements of `#[repr(C)] struct Node` on a 64-bit target (`8`-byte pointer alignment). Each `Node` contains `prev: *mut Node` (`8` bytes), `next: *mut Node` (`8` bytes), `id: u64` (`8` bytes), and `flags: u32` (`4` bytes). Accounting for `#[repr(C)]` trailing struct alignment padding, compute the exact total size in bytes of the `16`-element `Node` arena array (`16 * size_of::<Node>()`). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A Verus-verified concurrent slab-allocator struct `#[repr(C)] struct VerifiedSlab` on a 64-bit target (`8`-byte alignment) contains the following fields in declaration order: `base_ptr: *mut u8` (`8` bytes), `capacity: usize` (`8` bytes), `free_count: usize` (`8` bytes), `epoch: u64` (`8` bytes), `flags: u16` (`2` bytes), `active: bool` (`1` byte), `perm: Tracked<PointsToRaw>` (erased to `0` bytes at runtime), and `model: Ghost<Seq<u8>>` (erased to `0` bytes at runtime). Compute the exact runtime `core::mem::size_of::<VerifiedSlab>()` in bytes after Verus ghost/tracked erasure, including trailing `#[repr(C)]` alignment padding. Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An unstable Verus quantifier matching loop begins with `3` ground terms at instantiation depth `0`. Every ground term at depth \\(d\\) triggers exactly one instantiation of the axiom, and that instantiation produces `2` fresh ground terms at depth \\(d + 1\\). If the SMT solver executes every instantiation from depth `0` through depth `4` inclusive (`5` depth levels: \\(d = 0, 1, 2, 3, 4\\)) before hitting its instantiation cap, how many total quantifier instantiations occur across those `5` depth levels combined? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A `10,000`-SLOC Rust IPC capability broker is verified across `CHU-6D2`'s three backends: `1,200` SLOC of `unsafe` intrusive-list code verified in RefinedRust 2 (proof-to-code ratio `14.5:1`), `5,300` SLOC of concurrent lock-protocol code verified in Verus (proof-to-code ratio `4.0:1`), and `3,500` SLOC of safe wire-codec and policy code verified via Charon/Aeneas in Lean 4 (proof-to-code ratio `6.8:1`). Compute the weighted overall proof-to-code ratio across the entire `10,000`-SLOC crate (total proof lines divided by `10,000` SLOC), rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In an unverified `no_std` Rust wire codec compiled in release mode without overflow checks, an untrusted packet header supplies a `16`-bit unsigned offset `off: u16 = 65500` and payload length `len: u16 = 80`. Compute the exact unsigned integer value returned by `off.wrapping_add(len)` modulo \\(2^{16}\\), showing why a naive check `off.wrapping_add(len) <= 1024` erroneously passes. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Tri-Backend Verified IPC & Capability Broker Crucible (RefinedRust 2, Verus & Lean 4)",
+    "brief": "Architect, verify, red-team, harden, and document a three-layer `no_std` synthetic Rust Inter-Process Capability and Message Broker inside an isolated HeavenForge Foundry sandbox, mirroring the structural concurrency pattern behind Linux kernel `rust_binder` (`CVE-2025-68260`). During Build, partition the broker cleanly across three verification targets: Layer 1, an `unsafe` intrusive doubly linked list and fixed-pool node arena manipulating raw `*mut Node` pointers; Layer 2, a multithreaded lock-guarded `Node::release` and reclamation queue protocol; and Layer 3, a pure safe Rust binary wire codec and monotonic capability-policy evaluator. During Prove, verify Layer 1 in RefinedRust 2 / Iris / Rocq `9.3.0` using Lithium automation to establish pointer alignment, disjoint ownership, and list-membership invariants; verify Layer 2 in Verus using `tokenized_state_machine!` and linear `Tracked` lock tokens so no thread can mutate node links without owning the list lock; and translate Layer 3 through Charon (`LLBC`) and Aeneas into Lean 4 to prove parser round-trip bijectivity (`decode(encode(m)) = ok m`) and monotonic capability attenuation with clean `#print axioms` output and zero unproved proof holes. During Break, diagnose three injected defects in a synthetic Foundry challenge workspace: a premature lock-drop race masked by an overly permissive `#[verifier::external_body]` stub, a Stacked/Tree-Borrows raw-pointer aliasing violation caught under Miri, and a cross-layer specification desynchronization permitting synthetic capability escalation. During Defend, replace unsound escapes with `Tracked` permissions, enforce strict provenance (`NonNull`), re-verify across Miri, Rocq, Verus, and Lean 4, and add an automated Foundry CI manifest auditing every `unsafe` block, `external_body`, and axiom list. During Litigate, author a post-`CVE-2025-68260` assurance memo paired with an EU CRA Art. 14 advisory and SLSA v1.2 Build L3 / Source L4 (Two-party review) PR policy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "crates/intrusive_store/src/lib.rs",
+      "proofs/refinedrust/intrusive_proof.v",
+      "crates/broker_queue/src/lib.rs",
+      "crates/policy_codec/src/lib.rs",
+      "proofs/lean/PolicyCodecProof.lean",
+      "ci/tcb_escape_audit.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: clean three-layer Rust broker architecture separating unsafe store, concurrent lock protocol, and safe codec",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: machine-checked RefinedRust/Rocq, Verus Tracked state machine, and Aeneas/Lean 4 proofs (0 unproved holes)",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: deterministic Miri/Loom/Foundry diagnosis of lock-drop race, aliasing UB, and cross-layer spec desync",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: elimination of unsound external_body stubs, strict provenance repair, and automated Foundry TCB-manifest CI",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: CVE-2025-68260 root-cause assurance memo, EU CRA Art. 14 timeline, and SLSA v1.2 Build L3 / Source L4 policy",
+        "weight": 10
+      }
+    ]
+  }
+}

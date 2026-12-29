@@ -1,0 +1,11 @@
+site/
+dist/
+.cache/
+assessments/src/
+research/
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/

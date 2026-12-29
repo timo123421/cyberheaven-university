@@ -1,0 +1,381 @@
+{
+  "code": "PHY-131",
+  "title": "Calculus-Based Mechanics & Waves",
+  "program": "eac",
+  "semester": 1,
+  "discipline": "PHY",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/eac/phy-131/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A mass m on a spring of stiffness k (no damping) obeys m x'' = -k x. Which expression gives its natural angular frequency, and what does it imply for a MEMS sensor?",
+      "options": [
+        "omega0 = k m, so heavier masses ring faster at a given spring constant",
+        "omega0 = m / k, so stiffer springs ring slower, which makes a stiff sensor resonate at low frequency in any housing",
+        "omega0 = 2 pi k, independent of the mass, so only the spring determines the resonance",
+        "omega0 = sqrt(k / m); a sensor's proof mass and spring set a resonance that sound at that frequency can excite"
+      ],
+      "answer": 3,
+      "explanation": "Solving the second-order linear ODE gives sinusoidal motion at sqrt(k/m). MEMS accelerometers and gyroscopes are exactly such mass-spring systems, so acoustic energy at resonance produces outsized readings."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A damped oscillator has natural angular frequency omega0 = 10 rad/s, mass 0.5 kg and damping coefficient b = 0.25 kg/s. What is its quality factor Q = omega0 m / b?",
+      "options": [
+        "Q = 2, because the damping coefficient is divided by the product of mass and frequency",
+        "Q = 20, the natural frequency times the mass divided by the damping coefficient",
+        "Q = 0.2, because a heavier mass lowers the sharpness of the resonance peak",
+        "Q = 400, the squared natural frequency divided by the damping coefficient"
+      ],
+      "answer": 1,
+      "explanation": "Q = 10 x 0.5 / 0.25 = 20. A high-Q resonator has a narrow, tall resonance peak, which makes it sensitive to a narrow band of injected sound but also easy to protect with a notch filter."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A 12.7 kHz ultrasonic tone reaches a MEMS sensor whose output is sampled at 2.0 kHz with no anti-aliasing filter. At what baseband frequency does the tone appear?",
+      "options": [
+        "700 Hz, the distance from 12.7 kHz to the nearest multiple of the 2.0 kHz sampling rate",
+        "12.7 kHz, because the sampling rate does not change the frequency of an out-of-band tone",
+        "2.0 kHz, because every aliased tone appears at the sampling frequency itself",
+        "The tone is invisible, because everything above half the sampling rate is removed by the converter"
+      ],
+      "answer": 0,
+      "explanation": "Sampling at fs maps a tone f to its nearest multiple of fs, so |12,700 - 6 x 2000| = 700 Hz. Out-of-band acoustic injection can fake in-band motion unless the analog front end filters it."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Two equal masses m = 3 kg are connected by three identical springs (k = 16 N/m) in a chain between two fixed walls. What is the angular frequency of the antisymmetric normal mode, omega2 = sqrt(3k/m)?",
+      "options": [
+        "About 2.3 rad/s, obtained as sqrt(k/m) while ignoring the contribution of the middle spring",
+        "8 rad/s, obtained by doubling the single-spring natural frequency of the chain",
+        "4 rad/s, since the middle spring is stretched twice as much by the antisymmetric motion",
+        "16 rad/s, the value of 3k/m before taking the square root"
+      ],
+      "answer": 2,
+      "explanation": "sqrt(3 x 16 / 3) = sqrt(16) = 4 rad/s, while the symmetric mode is sqrt(k/m). Coupled resonators have several modes, so an enclosure has to be checked across all of them."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A sound wave moves from a medium of acoustic impedance Z1 = 100 into one with Z2 = 900. What fraction of intensity is reflected, R = ((Z2 - Z1)/(Z2 + Z1))^2?",
+      "options": [
+        "0.80, the amplitude reflection coefficient, which is not the intensity fraction",
+        "0.36, the intensity fraction that is transmitted into the second medium",
+        "0.64, the square of the amplitude reflection coefficient of 0.8",
+        "0.90, the ratio of the two impedances"
+      ],
+      "answer": 2,
+      "explanation": "R = (800/1000)^2 = 0.64. Large impedance mismatches reflect most energy, which is the basis for layered acoustic barriers that keep emanations from leaving an enclosure."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What did the 2017 WALNUT research (Trippel et al.) show about MEMS accelerometers?",
+      "options": [
+        "Crafted sound could inject false data into some accelerometers, exposing a gap between sensor and trusting software",
+        "Accelerometers always reject sound, because the proof mass is far heavier than any air pressure wave in the audible band",
+        "Accelerometers need a network connection to be attacked, so air-gapped devices are not affected",
+        "Only optical sensors can be attacked, because MEMS devices have no analog front end to disturb"
+      ],
+      "answer": 0,
+      "explanation": "The work demonstrated analog sensor-level acoustic injection and proposed hardware and software defences such as better filtering and sensor-fusion checks."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Energy conservation for a spring-mass system gives total energy E = (1/2) m v^2 + (1/2) k x^2. For amplitude A, what is the maximum speed?",
+      "options": [
+        "v = k A, the spring force at maximum displacement divided by one unit of time in the same system",
+        "v = A sqrt(k/m) = A omega0, from converting all stored spring energy into kinetic energy",
+        "v = A / omega0, because a larger natural frequency gives a smaller maximum speed",
+        "v = m A, since the momentum at the equilibrium point equals the mass times the amplitude"
+      ],
+      "answer": 1,
+      "explanation": "At the equilibrium position all energy is kinetic, so (1/2) m v^2 = (1/2) k A^2, giving v = A sqrt(k/m)."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "The wave speed on a stretched string is v = sqrt(T / mu). Why does this matter for a vibration side channel on a tensioned structure?",
+      "options": [
+        "It does not matter, because wave speed depends only on the frequency of the excitation",
+        "Speed is independent of tension, so structures cannot be detuned by changing their mounting or preload",
+        "It only applies to light, since mechanical waves travel at a fixed speed in all materials",
+        "Changing tension or mass per length shifts speed and resonances, so modes can be detuned from a threat band"
+      ],
+      "answer": 3,
+      "explanation": "Wave speed sets the mode frequencies of a bounded medium, so the designer can intentionally shift modes away from frequencies produced by a workload such as a switching regulator."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "A voltage-regulator whine at a few kilohertz changes with the CPU workload and can be picked up by a microphone. What is the best first mitigation in the lab?",
+      "options": [
+        "Ignore it, because acoustic emissions below 10 kHz cannot be demodulated by a microphone in the room",
+        "Run the workload faster, so that the regulator whine moves above the audible range",
+        "Increase the volume of the lab speakers to mask the whine from the microphone",
+        "Reduce emission at the source, add damping and impedance-mismatched barriers, then confirm by calibrated spectra"
+      ],
+      "answer": 3,
+      "explanation": "Defences are verified by measurement: capture spectra with the workload on and off, propagate the uncertainty and show that the difference is below a defined detection threshold."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A spring has force F = -k x with k = 100 N/m. How much work is done stretching it by 0.2 m from rest, W = integral of k x dx from 0 to 0.2?",
+      "options": [
+        "20 J, the product of the spring constant and the displacement",
+        "4 J, the product of the spring constant and the squared displacement",
+        "2 J, one half of the spring constant times the squared displacement",
+        "0.2 J, the product of the displacement and one unit of force"
+      ],
+      "answer": 2,
+      "explanation": "W = (1/2) k x^2 = 0.5 x 100 x 0.04 = 2 J. The integral form is the calculus link between force and stored potential energy."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which step is essential when reporting a lab measurement of a physical side channel?",
+        "options": [
+          "Propagating measurement uncertainties to the derived quantity and stating confidence intervals",
+          "Rounding all results to the nearest ten to hide the noise in the measurement trace",
+          "Using only one trial per configuration so that the comparison is not diluted by averaging over repeated runs",
+          "Omitting calibration, because the instrument manufacturer already specified its accuracy"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "The Nyquist criterion states that to represent a signal without aliasing one must do what?",
+        "options": [
+          "Sample at any rate, as long as the digital filter after the converter removes the alias",
+          "Use only digital filters after sampling, because aliasing is a property of the converter and not of the signal",
+          "Sample above twice the highest frequency present, after an analog anti-aliasing filter",
+          "Sample below the signal frequency, so that fast motion is captured in a single sample"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Under a sinusoidal drive, a damped oscillator reaches a steady-state amplitude that peaks near which frequency?",
+        "options": [
+          "Zero hertz, because a driven damped oscillator is dominated by the static deflection",
+          "Infinity, because higher frequencies always excite the mass more efficiently",
+          "Twice the natural frequency, where the driving force is in phase with the velocity of the mass at all times",
+          "Approximately the natural frequency, sharper and taller as damping decreases"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "An elastomer isolation mount has natural frequency far below the disturbance frequency. In the transmissibility curve, what region does this place the system in?",
+        "options": [
+          "The isolation region, where transmitted vibration is attenuated",
+          "The resonance region, where it is amplified by the quality factor of the mount",
+          "The static region, where the mount has no effect on the transmitted vibration",
+          "An undefined region, where the transmissibility curve cannot be applied to a mount"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which quantity is conserved in an isolated collision between two masses when no external force acts?",
+        "options": [
+          "Kinetic energy always, because a collision cannot convert mechanical energy to heat or deformation",
+          "Total linear momentum, because no external force acts on the system of two masses",
+          "The speed of each object, since collisions only exchange the direction of motion",
+          "Heat, which is stored in the colliding bodies and returned after the impact"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "The superposition principle for waves of small amplitude implies what?",
+        "options": [
+          "Waves destroy each other permanently where they overlap, leaving a gap in the medium",
+          "Waves cannot overlap, because two disturbances never occupy the same place at once",
+          "Only one wave may exist in a medium at a time, so a second source switches the first off at once",
+          "The displacement at a point is the sum of individual displacements, so waves reinforce or cancel"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does active noise cancellation help against an acoustic emanation channel?",
+        "options": [
+          "It makes a louder sound that masks the emanation from the board under test and from the enclosure",
+          "It generates an anti-phase wave that reduces the net amplitude at the sensor, depending on geometry and bandwidth",
+          "It removes the need for any enclosure, because it cancels all sound at every position",
+          "It converts sound into light, which a photodiode can then filter more easily"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a Fourier spectrum of a captured trace, a persistent narrow line that shifts with the executed workload indicates what?",
+        "options": [
+          "Nothing, because narrow spectral lines appear in every trace taken in a quiet room and are ignored",
+          "A workload-dependent periodic source such as a switching regulator, a candidate side channel",
+          "A broken microphone, because lines that persist cannot come from the environment",
+          "A calibration error of the data acquisition card, which adds a fixed tone to the signal"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What does the Doppler effect change for a moving source of a wave?",
+        "options": [
+          "The amplitude only, while the frequency is the same for all observers of the wave",
+          "The medium in which the wave travels, because the source drags the air along",
+          "The observed frequency, higher when approaching and lower when receding",
+          "The wave speed in the medium, which increases when the source approaches the observer"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "An acoustic barrier made of two layers with very different impedances reflects more energy than a single homogeneous layer because of what?",
+        "options": [
+          "The layers are tuned to the same impedance so that no energy is reflected, and the attenuation then comes from absorption alone",
+          "Interference between the two reflected waves always cancels the transmitted wave completely at every frequency, whatever the thicknesses",
+          "Sound travels faster in the second layer, so the transmitted wave is always compressed and loses amplitude at the boundary",
+          "Each interface reflects a fraction R, and multiple reflections plus absorption reduce transmitted intensity"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which calculus operation relates a measured acceleration trace to velocity and position?",
+        "options": [
+          "Integration, with attention to integration constants and drift from sensor bias",
+          "Differentiation only, since velocity is the derivative of the measured acceleration trace",
+          "Multiplication of the trace by the sampling interval, which gives the position directly",
+          "Taking logarithms of the trace, which converts acceleration into a velocity amplitude"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A critically damped system returns to equilibrium how?",
+        "options": [
+          "With ever-growing oscillations, because the damping force adds energy at each cycle",
+          "Without oscillating and in the shortest time among the non-oscillatory cases",
+          "It never returns to equilibrium, because the damping force vanishes at that point",
+          "With a constant offset that is proportional to the damping coefficient of the system"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why is sensor fusion a sound defence against acoustic injection on a single MEMS channel?",
+        "options": [
+          "It makes the sensor louder, so that the injected tone is easier to discard in software afterwards",
+          "It removes the need for any filter, since redundant sensors cancel analog noise",
+          "It uses only the accelerometer, which is the most trustworthy among the sensing types",
+          "Injected signals rarely look consistent across independent sensing principles, so disagreement can be flagged"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In a lab report, which is a correct treatment of a systematic error such as a miscalibrated gain?",
+        "options": [
+          "Average it away by repeating the same measurement many times with identical equipment and settings",
+          "Ignore it, because systematic errors cancel when the sample size is large enough",
+          "Identify it by calibration against a reference and correct or bound it separately from random error",
+          "Hide it in rounding, because it is smaller than the least significant digit of the report"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which is the correct SI unit of acoustic intensity?",
+        "options": [
+          "Pascal, the SI unit of the pressure amplitude of the sound wave",
+          "Decibel, a logarithmic ratio that needs a reference intensity",
+          "Watt per square metre, power transported per unit area",
+          "Newton per metre, the unit of the spring constant of the sensor"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A spring-mass oscillator has spring constant k = 100 N/m and mass m = 0.25 kg. Compute its undamped natural angular frequency omega0 = sqrt(k/m) in radians per second."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A damped oscillator has omega0 = 20 rad/s, mass m = 0.25 kg and damping coefficient b = 0.1 kg/s. Compute the dimensionless quality factor Q = omega0 m / b."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A 22.4 kHz ultrasonic tone drives a MEMS sensor that is sampled at 1.0 kHz without an anti-aliasing filter. Compute the apparent baseband frequency in hertz, using |f - n fs| with the integer n that gives the smallest result."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Two equal masses m = 1 kg are coupled by three identical springs of constant k = 12 N/m between fixed walls. Compute the antisymmetric normal-mode angular frequency omega2 = sqrt(3k/m) in radians per second."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A sound wave crosses from a medium with acoustic impedance Z1 = 100 into a medium with Z2 = 300 (same units). Compute the intensity reflection coefficient R = ((Z2 - Z1)/(Z2 + Z1))^2 as a dimensionless decimal."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Physical-Channel Mechanics: Acoustic Emanation & MEMS Resonance Bench",
+    "brief": "Construct and characterise, in the air-gapped Silicon Lab, an instrumented bench that studies how mechanical and acoustic energy couples into and out of a faculty-issued educational microcontroller, using only that synthetic target and never someone else's device. Build a damped acoustic and mechanical enclosure around the board, which alternates heavy multiply bursts with idle loops and carries a benchtop MEMS accelerometer, together with a calibrated metrology rig of microphone, contact piezo sensor and synchronized data acquisition running a spectral-analysis and uncertainty-propagation pipeline you write yourself. Prove, before any experiment, the steady-state transfer function and the isolation bound for your mount, the aliasing mapping of an out-of-band tone, and the impedance-mismatch reflection budget of your barrier. Break your own enclosure in controlled measurements: sweep a tone across the sensor resonance, record workload-dependent emanation lines and quantify the alias folding. Defend by remediation, adding anti-aliasing filtering, damping, mode detuning and sensor-fusion consistency checks, and show with repeated measurements and confidence intervals that the defended system lowers the effect below the noise floor. Litigate by writing a short metrology and safety dossier covering exposure limits, honest reporting and the evidence the ABET basic-science requirement needs.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "data/raw_traces/",
+      "src/spectral_pipeline.py",
+      "notebooks/uncertainty.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: damped enclosure, calibrated metrology rig and spectral pipeline",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: transfer-function, isolation, aliasing and reflection derivations",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible resonance sweep, emanation line and alias measurements with uncertainty",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: filtering, damping, detuning, sensor fusion and quantified improvement",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: metrology, safety and ABET evidence dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

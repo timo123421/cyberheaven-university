@@ -1,0 +1,382 @@
+{
+  "code": "SYS-311",
+  "title": "Trusted Hardware, Confidential Computing & Attestation",
+  "program": "bsc",
+  "semester": 5,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/sys-311/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In a TPM 2.0 measured-boot chain, why can a compromised operating system running *after* boot not spoof an earlier firmware measurement stored in a Platform Configuration Register (PCR)?",
+      "options": [
+        "Because PCR values are written once at the silicon factory and never change after manufacturing",
+        "Because TPM 2.0 chips encrypt the entire operating system disk image automatically",
+        "Because PCRs accept updates only via the one-way hash chain \\(\\mathrm{PCR}_{\\text{new}} = H(\\mathrm{PCR}_{\\text{old}} \\parallel \\text{digest})\\) and can only be reset by a hardware platform reset (or locality-restricted dynamic root of trust)",
+        "Because PCR registers are stored inside CPU L1 cache and cleared on every context switch"
+      ],
+      "answer": 2,
+      "explanation": "Because `PCR_Extend` hashes the previous PCR value together with the new measurement using a collision- and preimage-resistant hash (e.g., SHA-256), post-boot software cannot overwrite or roll back an earlier measurement without resetting the platform."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In the IETF RATS architecture (RFC 9334), what distinguishes the **Background-Check** model from the **Passport** model?",
+      "options": [
+        "Background-Check eliminates the need for a Verifier freshness nonce",
+        "Passport works only for bare-metal x86 servers, whereas Background-Check works only for GPUs",
+        "In Background-Check, the Attester sends raw Evidence to the Relying Party, which forwards it to the Verifier for appraisal; in Passport, the Attester first obtains signed Attestation Results from the Verifier and presents that passport to the Relying Party",
+        "In Background-Check, no cryptographic signatures are verified; in Passport, only TPM 1.2 is supported"
+      ],
+      "answer": 2,
+      "explanation": "RFC 9334 defines two canonical interaction flows: Background-Check (Attester -> Relying Party -> Verifier -> Relying Party) and Passport (Attester -> Verifier -> Attester -> Relying Party), differing in which entity contacts the Verifier and how freshness nonces are routed."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does AMD SEV-SNP's hardware-enforced **Reverse Map Table (RMP)** defeat hypervisor page-remapping and memory-aliasing attacks that compromised earlier SEV / SEV-ES guests?",
+      "options": [
+        "By moving the Linux hypervisor scheduler inside the AMD Platform Security Processor (PSP)",
+        "By maintaining an authoritative physical-page-to-(ASID, GPA, Validated) mapping checked by hardware on every nested page walk, guaranteeing each private guest GPA maps uniquely to one guest-validated host physical page",
+        "By disabling second-level nested paging (NPT) so guests access physical RAM directly",
+        "By moving nested page-table walks into the Platform Security Processor so that the hypervisor never programs second-level translations, and by encrypting every guest page under the same static platform key so that identical plaintext pages share identical ciphertext"
+      ],
+      "answer": 1,
+      "explanation": "The RMP enforces 1-to-1 ownership and `PVALIDATE` state per 4 KiB host physical page. If an untrusted hypervisor remaps, aliases, or replays a guest page without guest validation, hardware triggers an RMP page fault (`#PF` / `#VC`)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Intel TDX, what is the architectural distinction between `MRTD` and the runtime measurement registers `RTMR[0..3]`?",
+      "options": [
+        "`MRTD` and `RTMR` are identical aliases for the Intel SGX `MRENCLAVE` register",
+        "`MRTD` records the initial build-time measurement of the Trust Domain (virtual firmware/initial pages) before execution starts, whereas `RTMR[0..3]` provide TPM-PCR-like runtime extend registers for OS kernel, initrd, and workload configuration",
+        "`MRTD` measures GPU firmware, whereas `RTMR` measures x86 CPU microcode",
+        "`MRTD` is writable by the untrusted host VMM after TD boot, whereas `RTMR` is fixed at build time"
+      ],
+      "answer": 1,
+      "explanation": "Intel TDX captures initial TD image/metadata in `MRTD` during `TDH.MR.EXTEND`/`TDH.MR.FINALIZE`, while `RTMR[0..3]` are extended dynamically inside the TD (via `TDG.MR.RTMR.EXTEND`) as virtual firmware loads the kernel, command line, and `dm-verity` root hash."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Under Nvidia H100/B200 GPU Confidential Computing (GPU-CC), how are tensors and weights protected while traversing the untrusted host PCIe bus between a Confidential VM (CVM) and the GPU's protected HBM?",
+      "options": [
+        "The hypervisor holds the GPU session keys and re-encrypts each tensor into a shared staging region, so the host can scrub weights and activations for malware before the GPU decrypts them inside its protected high-bandwidth memory",
+        "PCIe transactions travel in plaintext because PCIe slots are physically inside the chassis",
+        "Host hypervisor DMA engines hold the GPU decryption keys to accelerate zero-copy RDMA",
+        "The guest GPU driver encrypts and authenticates DMA transfers via AES-GCM inside shared Confidential Bounce Memory (CBM) using session keys negotiated with the attested GPU SPDM/hardware RoT"
+      ],
+      "answer": 3,
+      "explanation": "In H100/B200 GPU-CC, the CPU CVM and the GPU establish an encrypted channel after hardware attestation; host-visible bounce buffers (CBM) carry only AES-GCM authenticated ciphertexts, which the GPU decrypts inside its on-package copy engines before writing to protected HBM."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which set of GPU multi-tenancy and networking features is explicitly **unsupported / disabled** in documented Nvidia H100/B200 Confidential Computing VM (CC-VM) deployment profiles?",
+      "options": [
+        "Encrypted PCIe bounce buffers and SPDM certificate verification",
+        "Multi-Instance GPU (MIG), Multi-Process Service (MPS), and direct RDMA / GPUDirect over untrusted NICs",
+        "Single-tenant whole-GPU passthrough to one CVM, with GPU memory scrubbed at every tenant reassignment and a full device reset on teardown",
+        "Linux Unified Kernel Images (UKI) and `dm-verity`"
+      ],
+      "answer": 1,
+      "explanation": "Documented H100/B200 CC-VM profiles require single-tenant whole-GPU assignment and explicitly disallow MIG, MPS, and unencrypted GPUDirect RDMA because those modes violate strict hardware isolation boundaries or bypass authenticated bounce-buffer encryption."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why must a Confidential VM bind its ephemeral TLS public key AND a Verifier-supplied freshness nonce directly into the hardware attestation quote's `report_data` field (e.g., `report_data = SHA256(nonce || pubkey)`) before a Key Broker Service releases secrets?",
+      "options": [
+        "To cryptographically prevent replay of stale quotes and relay/MITM substitution where an attacker presents a legitimate CVM's quote while terminating the TLS session on an attacker-controlled key",
+        "To shorten the TLS handshake by letting the Key Broker Service reuse the guest's quote as the TLS client certificate, so that the freshness nonce becomes unnecessary once the public key is bound into report_data",
+        "To compress the TLS handshake from two round trips to zero",
+        "To allow the untrusted cloud host to cache and replay a single quote across 24 hours"
+      ],
+      "answer": 0,
+      "explanation": "Without a fresh Verifier nonce, an attacker replays old quotes; without binding the attested workloads's ephemeral public key inside hardware-signed `report_data`, a MITM attacker can relay a victim CVM's valid quote while decrypting the provisioned secrets using the attacker's own TLS endpoint key."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What core confidential-computing architectural lesson is illustrated by host-to-guest / inference-boundary vulnerabilities such as SGLang RCE, Mior (`CVE-2026-0462`), and Skyfall (`CVE-2026-40671`)?",
+      "options": [
+        "Hardware memory encryption is cryptographically broken and cannot protect RAM confidentiality",
+        "The lesson is that confidential VMs cannot protect weights at all, because the hardware encryption keys are recoverable by any guest root user once an inference RCE gives code execution inside the attested workload, which is why attestation is considered obsolete for inference serving and should be replaced with network firewalls alone",
+        "Hardware TEEs isolate memory from the host, but any unhardened guest-side parsing boundary, untrusted host input/virtio surface, or application-level RCE inside the attested enclave compromises secrets from within the TCB",
+        "Attestation eliminates the need to audit application frameworks running inside a CVM"
+      ],
+      "answer": 2,
+      "explanation": "Confidential computing shrinks the platform TCB by excluding the host hypervisor, but the guest application and every paravirtualized/host-to-guest interface remain inside the TCB. RCE inside an inference engine or unsafe host-guest boundary handling fully compromises in-enclave weights and prompts despite perfect DRAM encryption."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does `SYS-311` mandate launching CVMs from an immutable Unified Kernel Image (UKI) with a `dm-verity` read-only root filesystem whose root Merkle digest is measured into boot measurements, rather than booting a standard mutable cloud VM image?",
+      "options": [
+        "If an untrusted host can modify unmeasured disk blocks or container runtime arguments after firmware launch, the initial firmware/kernel quote passes while the host injects arbitrary malicious user-space code",
+        "`dm-verity` eliminates the need for AMD SEV-SNP or Intel TDX CPU extensions",
+        "`dm-verity` automatically patches zero-day kernel vulnerabilities at runtime",
+        "A mutable root disk is harmless because the launch measurement already covers the entire virtual disk by construction, so dm-verity only serves to speed up boot by skipping fsck on read-only filesystem images in the guest, and measuring its Merkle root adds no security property"
+      ],
+      "answer": 0,
+      "explanation": "Measuring only firmware and kernel leaves the root disk and launch scripts unattested; a malicious host could swap `/sbin/init` or container layers on the virtual disk. Binding a `dm-verity` Merkle root hash into the attested UKI guarantees every read block matches the attested digest."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Before releasing a decryption key to an attested SEV-SNP or TDX CVM, which check MUST the Key Broker Service (KBS) perform on the hardware certificate chain (`VCEK` / `PCK`) and TCB Security Version Number (`SVN`)?",
+      "options": [
+        "Cache the first valid quote indefinitely without checking TCB version rollbacks",
+        "Accept any self-signed certificate presented by the host hypervisor as long as `MRTD` matches",
+        "Verify only the guest's reported TCB_SVN against the last release, because certificate chain validation and revocation checks are the cloud provider's duty and duplicating them in the Key Broker Service would add latency without improving security",
+        "Verify the certificate chain up to the pinned silicon vendor Root CA, check freshness against current CRLs/OCSP, and enforce minimum acceptable microcode/firmware `TCB_SVN` policies"
+      ],
+      "answer": 3,
+      "explanation": "Without pinning vendor root certificates, checking revocations, and enforcing minimum `TCB_SVN` floors, an attacker can roll back host CPU/PSP microcode to a known-vulnerable firmware version and still produce syntactically valid vendor-signed quotes."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In an AMD SEV-SNP Confidential VM running a privileged paravisor (e.g., Coconut-SVSM) at `VMPL0` while the guest Linux kernel runs at `VMPL1`, what security capability do Virtual Machine Privilege Levels (VMPLs) provide?",
+        "options": [
+          "VMPLs allow user-space processes to execute hypervisor `VMRUN` instructions",
+          "VMPLs allow the untrusted host hypervisor to read `VMPL0` private memory directly",
+          "Hardware-enforced intra-guest privilege separation via RMP permission bits, enabling an isolated `VMPL0` vTPM/paravisor whose private state cannot be tampered with even if the `VMPL1` guest OS kernel is compromised",
+          "VMPLs let the guest hypervisor, rather than the AMD firmware, schedule memory encryption keys per privilege level, so a compromised VMPL1 kernel can no longer be read by the host but can still modify VMPL0 private state through nested page tables"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A team deploys a Confidential AI inference service on an SEV-SNP CVM attached to an H100 GPU-CC device, but their Key Broker Service verifies **only** the CPU SEV-SNP attestation report and skips Nvidia GPU SPDM/RIM attestation. What attack becomes trivially feasible for a malicious cloud host?",
+        "options": [
+          "The host can attach an emulated, unencrypted, or tampered non-CC GPU (or rogue PCIe device) to the CVM, tricking the guest into sending decrypted model weights across the host bus to attacker-controlled hardware",
+          "The CPU SEV-SNP RMP automatically rejects PCIe enumeration if GPU attestation is skipped",
+          "The host cannot intercept any data because the CPU CVM encrypts HBM natively",
+          "The host can only delay inference by reordering virtio queues, because the CPU report already authenticates every attached PCIe device, and the CVM refuses DMA from any GPU whose firmware measurement is absent from the CPU attestation report"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "When evaluating a confidential serving stack against a hostile hypervisor that controls interrupt injection, APIC timers, and host-to-guest `virtio` queues, why is deterministic host-input validation inside the guest kernel critical?",
+        "options": [
+          "Because the SEV-SNP RMP already validates every shared page and virtio ring against the guest's page table, host-controlled descriptors cannot corrupt guest memory, so input validation is needed only for network payloads arriving after TLS termination",
+          "Because untrusted host-controlled MMIO, `virtio` rings, and shared GPA bounce buffers are a direct memory-corruption attack surface (Iago / paravirtualized driver bugs) against the guest kernel",
+          "Because hypervisors cannot inject synthetic interrupts into SEV-SNP or TDX guests",
+          "Because `dm-verity` automatically sanitizes all dynamic `virtio` network payloads"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Intel TDX, what is the security purpose of the CPU-enforced **SEAM** (Secure Arbitration Mode) execution environment?",
+        "options": [
+          "It lets the host VMM inspect guest general-purpose registers during `TDEXIT` for debugging",
+          "It executes third-party Python inference scripts inside L1 instruction cache",
+          "It lets the host VMM inspect and patch guest general-purpose registers on every TD exit for debugging, with the TDX module acting only as a logging layer that records which registers the VMM modified between entries",
+          "It hosts the vendor-signed Intel TDX Module in isolated SEAMRR memory, mediating all host-VMM-to-TD transitions so the untrusted VMM cannot directly access TD private memory or register state"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why can a passive malicious host still learn partial information about an attested CVM's execution even when DRAM encryption, RMP/TDX integrity, and `dm-verity` are properly configured?",
+        "options": [
+          "Because AES-128-XEX keys are printed in cleartext inside `/proc/cpuinfo`",
+          "Because the untrusted host still observes controlled-channel signals such as 4 KiB page-fault sequences, cache-line contention, instruction counts, and encrypted PCIe/network traffic sizes and timing",
+          "Because SEV-SNP and TDX encrypt only the guest stack and kernel text while the heap remains readable in plaintext to the host, so allocation patterns and heap-resident prompts remain observable even with correct integrity enforcement",
+          "Because SEV-SNP and TDX encrypt only the guest stack and leave the heap in plaintext"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "An engineer proposes placing the secret model decryption key inside the initial CVM disk image before generating the launch measurement (`MRTD` / SEV-SNP launch digest). Why is this design fatally flawed?",
+        "options": [
+          "The guest kernel cannot read files from a `dm-verity` filesystem",
+          "`MRTD` refuses to hash files larger than 4 KiB",
+          "The untrusted host VMM loads the initial unencrypted disk/image pages to launch the VM, so any secret baked into the launch image is directly visible to the host before memory encryption protects runtime state; secrets must be provisioned *after* attestation over a bound encrypted channel",
+          "Keys inside the disk image violate RFC 9334 JSON syntax"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In an attested CVM architecture, what is the security consequence if the guest reads unverified environment variables or CLI flags passed via QEMU `-append` / cloud-init user data without extending them into a measured register (`RTMR` / `PCR`)?",
+        "options": [
+          "A malicious host can inject malicious flags (e.g., `LD_PRELOAD`, debug shell hooks, or alternate policy URLs) while the initial kernel/UKI measurement still verifies cleanly",
+          "Environment variables cannot influence program behavior inside Linux containers",
+          "The initial kernel and UKI measurement fails to verify, because RTMR registers also hash every kernel parameter delivered through cloud-init and any unmeasured flag changes the launch digest before the guest starts executing",
+          "Cloud-init user data is automatically signed by the AMD VCEK key"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which attack class is mitigated by SEV-SNP **Secure TSC** and TDX monotonic time-source checks inside a Confidential VM?",
+        "options": [
+          "SQL injection in an upstream web proxy outside the CVM",
+          "Physical decapsulation of the silicon die with fuming nitric acid",
+          "Host-induced clock manipulation (freezing, rewinding, or fast-forwarding virtual time) aimed at defeating certificate expiration checks, nonce TTLs, or key-rotation schedules inside the guest",
+          "Physical decapsulation attacks that read DRAM contents with a probe station, because a monotonic time source authenticates each memory read and makes cold-boot extraction detectable by the guest at the next clock tick"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "During an AMD SEV-SNP remote attestation check, the KBS receives a quote with the `DEBUG` policy bit set to `1`. What MUST a production Relying Party do?",
+        "options": [
+          "Accept the quote but restrict the session to a read-only inference mode, because the debug bit only allows the host to read performance counters and attestation signatures remain valid, so key release is still safe",
+          "Allow the quote if the workload is running in a European data center",
+          "Accept the quote and reduce the session key length from 256 bits to 128 bits",
+          "Deterministically reject the quote, because `DEBUG=1` authorizes the untrusted host hypervisor to invoke PSP debug decryption APIs (`SNP_DBG_DECRYPT`) and read guest private memory"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does Confidential Computing on an H100/B200 GPU introduce measurable throughput/latency overhead on small-batch or host-memory-bound workloads compared to large compute-bound GEMM workloads?",
+        "options": [
+          "Because GPU tensor cores execute at half clock speed in CC mode",
+          "Because every host-to-GPU and GPU-to-host DMA transfer must pass through authenticated AES-GCM encryption/decryption in Confidential Bounce Memory (CBM), adding fixed per-transfer overhead that amortizes over large compute-heavy batches but dominates small frequent transfers",
+          "Because CC mode disables HBM3 memory channels and falls back to host DDR5",
+          "Because every CUDA kernel launch requires a fresh HTTPS round trip to Nvidia's verification server"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In a deterministic reproducible CVM build pipeline for `SYS-311`, why must timestamps, non-deterministic build paths, and random UUIDs be stripped from the UKI and `dm-verity` root image?",
+        "options": [
+          "Because TPM 2.0 rejects images whose size is an odd multiple of 4 KiB",
+          "Because Linux kernels panic if file modification timestamps equal zero",
+          "Because deterministic builds are required by the TDX module to load an image, which rejects any UKI whose file modification timestamps differ from the signing time recorded by the cloud provider at image upload and caches the digest per timestamp for the next boot",
+          "Because even a single differing bit in the built image completely changes the cryptographic launch measurement (`MRTD` / SEV-SNP launch digest), preventing independent third-party verifiers from recomputing and trusting the golden reference value"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is a **Reference Integrity Manifest (RIM)** in hardware/GPU attestation (such as Nvidia GPU-CC verification)?",
+        "options": [
+          "A vendor-signed manifest containing expected golden cryptographic measurements (e.g., GPU VBIOS/driver firmware digests) against which the Verifier appraises live SPDM device measurements",
+          "A runtime firewall rule table inside the guest Linux kernel",
+          "A plain-text list of allowed tenant email addresses",
+          "A hypervisor-maintained runtime allow-list of PCIe device identifiers that the guest kernel consults when binding drivers, signed by the cloud provider and refreshed whenever a new GPU is hot-plugged into the confidential VM"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "How does **cipher-text side-channel** leakage (e.g., CipherLeaks on earlier SEV-ES) differ from a classic buffer-overflow vulnerability inside a CVM?",
+        "options": [
+          "Cipher-text side channels only occur when TLS 1.3 is disabled",
+          "If memory encryption lacks per-write randomized freshness/tweaks on frequently updated structures, a malicious host can detect whether a guest wrote the same vs. different ciphertext block at a known address (e.g., RSA/ECDSA register save areas) without corrupting memory",
+          "Cipher-text side channels require the attacker to hold the guest's AES key in advance",
+          "Buffer overflows cannot occur inside hardware-encrypted memory"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "When designing a sovereign European Confidential AI deployment under GDPR and EU sector regulations, why is hardware attestation alone insufficient as a complete compliance control?",
+        "options": [
+          "Because confidential VMs cannot emit structured audit logs",
+          "Because GDPR explicitly forbids encrypting data in RAM",
+          "Because AMD and Intel hardware attestation certificates are legally invalid inside the EU",
+          "Because hardware attestation proves *which code and silicon state* executed at launch, but must be combined with auditable open-source/reproducible builds, key-custody governance, incident reporting, and guest-boundary hardening to substantiate legal data-protection claims"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In an attested Key Broker Service (KBS) enforcing strict policy-as-code, which condition should trigger immediate key refusal AND high-severity security alerting?",
+        "options": [
+          "A quote arriving with a mismatched `report_data` nonce, downgraded `TCB_SVN`, or an unexpected `MRTD`/`RTMR` digest differing from the signed release manifest",
+          "A guest presenting a fresh nonce bound to its ephemeral X25519 key",
+          "A guest reconnecting after a planned rolling reboot with a freshly generated ephemeral key and new nonce",
+          "A guest running the pinned `dm-verity` root hash with `DEBUG=0` and current `TCB_SVN`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A TPM 2.0 `PCR_Extend` operation using the SHA-256 hash bank updates a PCR via \\(\\mathrm{PCR}_{\\text{new}} = \\mathrm{SHA256}(\\mathrm{PCR}_{\\text{old}} \\parallel \\text{digest})\\). Compute the exact total byte length of the concatenated input passed into SHA-256 (exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In AMD SEV-SNP, the hardware Reverse Map Table (RMP) stores one \\(16\\)-byte entry for every \\(4\\text{ KiB}\\) physical memory page on the host. Compute the exact RMP DRAM memory footprint in **GiB** required to cover a \\(512\\text{ GiB}\\) physical host (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A sovereign AI lab compares renting an on-demand cloud 8x H100 node (`p5.48xlarge`) at \\(\\$55.04\\text{/hour}\\) continuously (\\(24\\text{ hours/day}\\)) against purchasing an OEM on-premises 8x HGX H100 confidential-capable node for \\(\\$285{,}000\\) pure hardware CapEx (excluding power and colocation). Compute the exact pure-CapEx break-even horizon in **days**, rounded to 1 decimal place."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Confidential VM transfers \\(1{,}024\\text{ MiB}\\) (\\(1\\text{ GiB}\\)) of encrypted activation tensors to an H100 GPU through the AES-GCM Confidential Bounce Memory (CBM) PCIe path at a sustained effective throughput of \\(40\\text{ GiB/s}\\). Compute the exact transfer time in **milliseconds** (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A hardware attestation quote provides a \\(64\\)-byte `report_data` field. The guest populates the first \\(32\\text{ bytes}\\) with the SHA-256 digest of its ephemeral TLS public key and the next \\(16\\text{ bytes}\\) with a Verifier-issued freshness nonce. Compute the exact number of remaining zero-padded bytes in `report_data` (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Confidential AI Inference & Dual-Attestation Boundary Lab",
+    "brief": "Engineer, formally verify, adversarially test, harden, and audit a complete Confidential AI inference boundary inside an isolated Prometheus / Foundry SEV-SNP or TDX simulation and attestation testbed. In Build, assemble three components: (1) a deterministic, reproducible measured CVM workload built as an immutable Unified Kernel Image (UKI) with a `dm-verity` read-only root filesystem serving a synthetic inference endpoint; (2) a dual CPU+GPU IETF RATS (RFC 9334) Remote Attestation Verifier and Key Broker Service (KBS) enforcing strict vendor root pinning, minimum `TCB_SVN` policy, `DEBUG=0`, RIM appraisal, and `report_data` binding of `H(nonce || pubkey)`; and (3) a minimal, explicitly audited host-to-guest boundary documenting every byte crossing shared GPA / `virtio` / Confidential Bounce Memory (CBM) interfaces. In Prove, deliver a protocol binding proof (Dolev-Yao trace or symbolic sketch), bit-for-bit measurement reproducibility across two clean builds, and deterministic negative unit tests rejecting revoked certificates, downgraded `TCB_SVN`, and mismatched `MRTD`/`RTMR`. In Break, execute synthetic hostile-host fault injections: quote-replay and MITM key-substitution attempts, unmeasured CLI-flag injection, synthetic clock skew, and inference-boundary parser fuzzing motivated by SGLang / Mior (`CVE-2026-0462`) / Skyfall (`CVE-2026-40671`). In Defend, lock down the guest parser, enforce `RTMR` measurement of runtime configs, document CC-VM exclusions (no MIG/MPS/RDMA), and harden CBM throughput handling. In Litigate, write a concise sovereign-AI assurance dossier evaluating what hardware attestation proves—and fails to prove—for EU GDPR and sector-regulated confidential workloads.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "kbs/verifier.py",
+      "guest/uki_build_manifest.json",
+      "tests/test_attestation_vectors.py",
+      "policy/tcb_policy.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build architecture (immutable UKI/dm-verity, dual RATS KBS & minimal boundary)",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove rigor (channel-binding proof, build reproducibility & negative policy vectors)",
+        "weight": 25
+      },
+      {
+        "criterion": "Break hostile-host testing (replay, MITM, unmeasured args & boundary fuzzing)",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend boundary hardening, CC-VM operational constraints & CBM accounting",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate sovereign-AI legal/assurance analysis & reproducibility",
+        "weight": 10
+      }
+    ]
+  }
+}

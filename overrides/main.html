@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="theme-color" content="#0B132B">
+  <meta property="og:site_name" content="CyberHeaven University (CHU)">
+  <meta property="og:title" content="{% if page and page.meta and page.meta.title %}{{ page.meta.title }}{% elif page and page.title %}{{ page.title }}{% else %}{{ config.site_name }}{% endif %}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:type" content="website">
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta and page.meta.code %}
+    {% set norm_src = page.file.src_uri if page.file.src_uri is defined else (page.file.src_path | replace('\\', '/')) %}
+    {% if not norm_src.startswith('campus/') %}
+    {% set course_code = page.meta.code %}
+    {% set course_slug = course_code | lower %}
+    {% set campus_course_url = ('campus/courses/' ~ course_slug ~ '/') | url %}
+    {% set qa_url = 'https://github.com/timo123421/cyberheaven-university/discussions/new?category=q-a&title=%5B' ~ (course_code | urlencode) ~ '%5D+' %}
+    <aside class="chu-course-banner chu-no-print" aria-label="Open Campus Course Actions">
+      <div class="chu-course-banner__meta">
+        <div class="chu-course-banner__eyebrow">
+          <span>CHU Open Campus</span>
+          <span class="chu-badge chu-badge--teal">{{ course_code | e }}</span>
+          {% if page.meta.ects is defined %}
+            <span class="chu-badge chu-badge--slate">{{ page.meta.ects }} ECTS</span>
+          {% endif %}
+          {% if page.meta.ai_tier %}
+            <span class="chu-badge chu-badge--amber">{{ page.meta.ai_tier | e }}</span>
+          {% endif %}
+        </div>
+        <p class="chu-course-banner__title">
+          Self-paced practice quiz, automated graded exam, Signature Lab assignment &amp; Ed25519 certificate
+        </p>
+      </div>
+      <div class="chu-course-banner__actions">
+        <a class="chu-btn chu-btn--primary" href="{{ campus_course_url | e }}">
+          Take Practice Quiz, Graded Exam &amp; Assignment
+        </a>
+        <a class="chu-btn chu-btn--hero-ghost" href="{{ qa_url | e }}" target="_blank" rel="noopener noreferrer">
+          Ask a Question (GitHub Q&amp;A)
+        </a>
+      </div>
+    </aside>
+    {% endif %}
+  {% endif %}
+
+  {{ super() }}
+
+  {% if config.extra and config.extra.giscus and config.extra.giscus.enabled and page and not page.is_homepage %}
+    <section class="chu-giscus-wrap chu-no-print" aria-label="Course Discussion Comments">
+      <hr>
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ config.extra.giscus.repo | default('timo123421/cyberheaven-university') }}"
+        data-repo-id="{{ config.extra.giscus.repo_id | default('') }}"
+        data-category="{{ config.extra.giscus.category | default('Q&A') }}"
+        data-category-id="{{ config.extra.giscus.category_id | default('') }}"
+        data-mapping="{{ config.extra.giscus.mapping | default('pathname') }}"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="{{ config.extra.giscus.theme | default('preferred_color_scheme') }}"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </section>
+  {% endif %}
+{% endblock %}

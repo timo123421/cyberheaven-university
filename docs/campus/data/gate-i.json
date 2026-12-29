@@ -1,0 +1,376 @@
+{
+  "code": "GATE-I",
+  "title": "Qualifying Gate I: Bare-Metal, Algorithms & Proof Crucible",
+  "program": "gate",
+  "semester": 2,
+  "discipline": "GATE",
+  "track": null,
+  "ects": 0,
+  "us_ch": 0.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/gates/gate-1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What exact passing rule governs progression to Year 2 across the three components of **Qualifying Gate I (`GATE-I`)** (Part 1: 4h Bare-Metal & Network Practical `45%`; Part 2: Math & Stats Chalkboard Proof `30%`; Part 3: 20-Min `PRG-122` Rust & Threat-Model Viva `25%`)?",
+      "options": [
+        "Scoring 100% on all coursework assessments grants automatic exemption from the cumulative `GATE-I` practical, math board, and viva",
+        "A simple weighted average of 65% across the three parts regardless of whether any individual component falls below the threshold",
+        "A strict **conjunctive passing threshold**: the candidate MUST score `>= 70%` on **EACH** of the three parts independently",
+        "Passing Part 1 alone automatically waives Parts 2 and 3 because the bare-metal practical covers the full Year 1 syllabus"
+      ],
+      "answer": 2,
+      "explanation": "`GATE-I` enforces conjunctive mastery: high marks on coding cannot mask inability to derive mathematical proofs or personally defend one's own `PRG-122` Rust codebase under live viva questioning."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What exact consequence follows under CyberHeaven University's `GATE-I` remediation policy when a candidate fails one or more components on the primary May–June sitting, and what occurs if they fail again on the retake?",
+      "options": [
+        "The student receives **one official retake within 6 weeks** (supported by mentored Tier 0 remediation clinics); failing any component twice places the student into a mandatory **one-semester Remediation Semester** before entering Year 2",
+        "Automatic promotion to Year 2 with a written warning note, followed by a supplementary assignment submitted during the first Year 2 semester, a rule that applies instead of any mandatory remediation semester when the primary sitting had borderline scores",
+        "Unlimited monthly retakes while simultaneously enrolling in Year 2 kernel courses, until the candidate reaches the pass mark on every component",
+        "Immediate permanent expulsion after the first failed attempt, with no remediation semester and no right to appeal the committee decision"
+      ],
+      "answer": 0,
+      "explanation": "The 6-week retake plus mentored remediation clinics give fair recovery without allowing unverified candidates into Year 2 kernel isolation (`SYS-211`) or offensive auditing (`SEC-211`)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why are all three components of `GATE-I` administered strictly inside **RF-shielded Tier 0 halls** on stateless air-gapped workstations with zero automated emotion-recognition proctoring?",
+      "options": [
+        "Because Linux compilers require Faraday cages to link ELF binaries without leaking cryptographic key material through electromagnetic emissions, a requirement that was dropped after the 2025 pilot when emission-security rules were harmonized across all European exam centers",
+        "RF shielding counters covert AI-wearables and wireless whisper aids (ensuring authentic Tier 0 mastery), while banning emotion-recognition proctoring strictly obeys **EU AI Act Art. 5** and avoids ~40% commercial proctoring false-positive rates",
+        "Because `GATE-I` is an open-book Tier 1 AI orchestration exam in which candidates are expected to use shielded assistants throughout the session",
+        "Because EU law forbids human faculty from grading oral exams, so RF shielding is needed to prevent the grading panel from being observed"
+      ],
+      "answer": 1,
+      "explanation": "Physical RF shielding neutralizes modern wearable cheating hardware without resorting to invasive, inaccurate, or EU-AI-Act-prohibited emotion-tracking software."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "During `GATE-I` Part 3 (20-minute `PRG-122` Rust & Threat-Model Panel Viva), what happens if a candidate cannot trace or explain core functions inside their own cryptographically hashed `PRG-122` repository?",
+      "options": [
+        "The candidate may query an LLM to explain the code, provided that every prompt and response is logged in `AI-AUDIT.md` afterwards, but only for syntax",
+        "The panel awards 70% automatically if `cargo test` passed earlier, since compilation success implies understanding of the submitted code",
+        "The examiners rewrite the missing proof on the board for the candidate, who then continues the viva using the corrected derivation",
+        "Part 3 results in an automatic fail (`0%`) and triggers a formal academic-integrity investigation regardless of prior compilation scores"
+      ],
+      "answer": 3,
+      "explanation": "Authorship accountability is the non-negotiable core of CyberHeaven University's anti-LLM assessment architecture; unexplainable submitted code constitutes an immediate veto failure."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does CyberHeaven University issue **BOTH** an **ELM / European Digital Credential (EDC)** and a **1EdTech Open Badges 3.0 / CLR 2.0** credential (on W3C VCDM 2.0) upon passing `GATE-I`?",
+      "options": [
+        "Because Open Badges 3.0 cannot carry Ed25519 digital signatures, so a second credential format is needed for cryptographic issuer authentication",
+        "Because `BitstringStatusListEntry` prevents issuing more than one badge per student, so a separate European credential is required for the second award, which is the stated reason why universities in the European Higher Education Area refuse to accept Open Badges at all",
+        "Open Badges 3.0 gives rapid zero-PII employer verification (with `BitstringStatusListEntry` revocation) but lacks built-in ELM EQF/ECTS/QA fields and eIDAS 2.0 QEAA status, so ELM/EDC is co-issued for formal European recognition",
+        "Because ELM/EDC is used exclusively by North American employers, while Open Badges 3.0 is reserved for European academic recognition procedures"
+      ],
+      "answer": 2,
+      "explanation": "Dual Shadow Transcript issuance aligns technical skills verification (W3C VCDM 2.0 / Reg. (EU) 2026/1731 pathway) seamlessly with formal EU academic/EQF legal portability."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In a `GATE-I` Part 1 bare-metal C23 debugging prompt, `objdump` of an `-O2`-compiled binary shows zero branch before `malloc()` for source code `if (n + 16 < n) return NULL;` where `n` is `int32_t`. What exact cross-course defect (`PRG-111` + `PRG-121`) occurred?",
+      "options": [
+        "A BGP RPKI origin mismatch caused by an announcement from the wrong autonomous system that the optimizer then folded into the allocation path",
+        "An `O_CLOEXEC` file-descriptor inheritance leak that makes the compiler remove the overflow guard before the allocation call returns",
+        "Signed integer overflow Undefined Behavior permitted the `-O2` optimizer to assume `n + 16 >= n` always holds and erase the guard; fixed via C23 `<stdckdint.h>` `ckd_add` or pre-bound `n > INT32_MAX - 16`",
+        "A hardware TLB eviction bug on the test machine that forces the processor to skip the conditional branch in front of the allocation call"
+      ],
+      "answer": 2,
+      "explanation": "`GATE-I` fuses Year 1 knowledge across `PRG-111`, `SYS-111`, and `PRG-121`: recognizing UB check erasure directly in disassembly and writing strictly conforming C23 remediations."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a `GATE-I` Part 2 chalkboard derivation (`MTH-121`), an RSA-CRT signing oracle outputs a single faulted signature \\(\\tilde{s}\\) where the \\(p\\)-branch succeeded (\\(\\tilde{s} \\equiv m^d \\pmod p\\)) and the \\(q\\)-branch suffered a transient bit flip (\\(\\tilde{s} \\not\\equiv m^d \\pmod q\\)). Which single algebraic expression recovers prime factor \\(p\\), and which verification line blocks the attack?",
+      "options": [
+        "\\(p = \\gcd(\\tilde{s}^e - m, N)\\); block by verifying \\(\\tilde{s}^e \\equiv m \\pmod N\\) before emitting any output (or applying Shamir / infective CRT checks)",
+        "\\(p = \\gcd(e, N)\\); block by switching to 32-bit integers",
+        "\\(p = \\gcd(\\tilde{s} + m, N)\\); block by disabling modular exponentiation",
+        "\\(p = \\tilde{s} \\bmod e\\); block by padding with zeros"
+      ],
+      "answer": 0,
+      "explanation": "Because \\(p \\mid (\\tilde{s}^e - m)\\) while \\(q \\nmid (\\tilde{s}^e - m)\\), a single faulty signature factors \\(N\\) immediately unless verified prior to release."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a `GATE-I` Part 3 Rust perturbation, examiners point to a 12-line snippet holding a `MutexGuard`, moving raw intrusive linked-list pointers onto the stack, explicitly calling `drop(guard)`, and iterating to unlink items inside `unsafe`. Which real-world Linux kernel vulnerability pattern does this directly mirror?",
+      "options": [
+        "KyberSlash hardware division timing, because the snippet performs integer division on a secret-dependent operand inside the critical section",
+        "Kaminsky DNS cache poisoning, because the snippet reuses a predictable transaction identifier across concurrent resolver threads",
+        "HTTP/1.1 `CL.TE` request smuggling, because two threads disagree on message framing while mutating a shared intrusive queue",
+        "`CVE-2025-68260` (`rust_binder` `Node::release` premature lock drop causing a concurrent raw-pointer data race on `death_list`)"
+      ],
+      "answer": 3,
+      "explanation": "`GATE-I` expects Year 1 graduates to diagnose lock-drop raw-pointer races inside `unsafe` blocks immediately and refactor ownership/lock scopes safely."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a `GATE-I` Part 1 synthetic `.pcap` audit (`NET-121`), an unvalidated spoofed-source client sends a single 1,200-byte QUIC Initial datagram and receives 4,800 bytes immediately from the server. Which exact protocol invariant is violated?",
+      "options": [
+        "DNSSEC `NSEC3` hash iteration count limits, because the capture shows repeated hashed denial-of-existence responses sent to the spoofed address, a limit that applies only to authoritative servers in signed zones",
+        "QUIC `RFC 9000 §8.1` `3×` anti-amplification limit (`4800 > 3 × 1200 = 3600`), fixed via strict unvalidated byte-budget accounting and cryptographic `Retry` address-validation tokens",
+        "RFC 4271 BGP maximum AS-path length, because the oversized response resembles a route announcement with an unreasonably long attribute list",
+        "TCP `SYN-ACK` MSS scaling, because the 4,800-byte burst exceeds the negotiated segment size for an unvalidated half-open connection"
+      ],
+      "answer": 1,
+      "explanation": "Synthesizing wire packet reading with RFC 9000 state-machine constraints catches UDP amplification defects immediately during Part 1 triage."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "During `GATE-I` Part 3's cross-domain synthesis, examiners ask what legal and economic steps apply if testing your parser against an open-source library uncovers a critical crash in that upstream library. Which integrated `GLP-111` + `GLP-122` answer demonstrates Year 1 mastery?",
+      "options": [
+        "Ignore the flaw unless a 5×5 heat-map turns dark red, because qualitative scoring determines whether disclosure obligations apply under Dutch law",
+        "Publish unredacted exploit payloads immediately without notifying maintainers, because public pressure is the fastest way to secure patch deployment",
+        "Probe production servers running that library to verify real impact, then sell the crash anonymously to fund the research project",
+        "Reproduce strictly locally on synthetic inputs (Dutch Art. 138ab Sr, CHU Adversarial Covenant), report via Linux Foundation CVD timelines, and rank patch priority by marginal FAIR/Gordon-Loeb risk reduction against remediation cost"
+      ],
+      "answer": 3,
+      "explanation": "Multi-domain fluency at `GATE-I` combines technical root-cause precision with statutory CVD boundaries and quantitative FAIR/Gordon-Loeb capital logic."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact set of 12 courses constitutes the cumulative Year 1 scope of `GATE-I` (6 Semester 1 prerequisites + 6 Semester 2 corequisites)?",
+        "options": [
+          "Prerequisites `MTH-111`, `MTH-112`, `PRG-111`, `SYS-111`, `SEC-111`, `GLP-111` plus corequisites `MTH-121`, `STA-121`, `PRG-121`, `PRG-122`, `NET-121`, `GLP-122`",
+          "All 47 B.Sc. courses across Years 1 through 4, including the Year 4 capstone and the Qualifying Gates II through IV preparation modules",
+          "Only `PRG-122` and `MTH-121`, which are the two Semester 2 courses that include a viva component in the Year 1 assessment plan",
+          "Only the six Semester 2 courses, since the Semester 1 prerequisites are assessed through coursework rather than the cumulative gate"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 1 (RISC-V RV64I bare-metal trace), a callee function modifies saved register `s0` (`x8`) without saving and restoring it on the 16-byte-aligned stack frame. What exact failure results?",
+        "options": [
+          "Automatic hardware page fault on `ret`, because the architecture detects the modified saved register and traps into machine mode",
+          "Silent corruption of the caller's preserved state across the function call, violating the RISC-V psABI callee-save contract",
+          "No failure, because `s0` is a caller-saved temporary register that the callee is free to overwrite at any point in the function",
+          "Conversion of `ra` into a floating-point register, which corrupts the return address and makes the following jump unconditionally fault"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How does CyberHeaven University ensure that any optional formative practice-viva tool piloted *prior* to `GATE-I` strictly complies with the **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**?",
+        "options": [
+          "By concealing AI involvement from students during practice sessions so that the formative results are not influenced by knowledge of the tool, a position that the university rejected in its pilot terms because the students would then be unable to give informed consent to the pilot",
+          "By allowing AI models to issue binding expulsion sanctions automatically once a practice session flags an integrity concern in the transcript",
+          "Upfront **Art. 50** transparency disclosure (from August 2, 2026), no emotion recognition (**Art. 5**), human-only summative grading and sanctions, and **Annex III** conformity before December 2, 2027 (else 100% human practice vivas)",
+          "EU AI Act rules do not apply to higher-education assessment tools, since the regulation covers only employment and law-enforcement systems"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 2 (Discrete Logic & Induction), why does proving a directed graph \\(G = (V, E)\\) admits a strict topological ranking \\(r: V \\to \\mathbb{N}\\) with \\((u, v) \\in E \\implies r(u) < r(v)\\) establish acyclicity in one contradiction?",
+        "options": [
+          "Because summing strict inequalities around any putative cycle \\(v_1 \\to \\dots \\to v_k \\to v_1\\) yields the contradiction \\(r(v_1) < r(v_1)\\)",
+          "Because every cycle in a directed graph has an odd number of vertices, which contradicts the strictly increasing rank assigned along each edge",
+          "Because every acyclic graph has zero edges, so a ranking function can assign the same rank to every vertex without any contradiction",
+          "Because topological rankings require negative integers, which cannot be embedded into the natural numbers needed for a strict ordering"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 1 (ELF64 & POSIX hardening), a student checks their patched C23 binary with `readelf -l` and `readelf -d`. Which combination confirms all three standard binary hardening baselines (`PIE`, `NX`, and `Full RELRO`) are active?",
+        "options": [
+          "`ET_REL`, stripped `.text`, and writable `.got.plt`, which together indicate a relocatable object with lazily bound imports",
+          "`ET_EXEC`, `PT_GNU_STACK` `RWE`, and lazy binding, which together indicate a non-PIE executable with an executable stack",
+          "`ET_CORE` with `-O0` optimization, which together indicate a crash dump rather than a hardened runnable binary",
+          "`ET_DYN` (PIE), `PT_GNU_STACK` `RW` (no `E`/`X` bit), and `PT_GNU_RELRO` paired with `BIND_NOW`"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What privacy and integrity properties are jointly enforced by CyberHeaven University's **`GATE-I` Open Badges 3.0 / CLR 2.0** credential on **W3C VCDM 2.0** (aligned with EUDI Wallet Impl. Reg. (EU) 2026/1731)?",
+        "options": [
+          "Cryptographic issuer DID signature binding the `GATE-I` pass criteria and SHA-256 commit digest of the orally defended `PRG-122` repo, **zero unnecessary PII** in public fields, and instant revocation via **`BitstringStatusListEntry`**",
+          "Public exposure of the student's home address and national ID number, so employers can independently verify the identity of the credential holder",
+          "Self-signed student credentials with no institutional issuer DID, so that verification relies on the student attesting their own result",
+          "Irrevocable plaintext PDF certificates emailed without signatures, so that employers can read the result but cannot detect later alterations"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 3, examiners examine a candidate's `PRG-122` zero-copy parser deployed in front of an internet-facing `NET-121` edge proxy. Which pairing accurately maps **STRIDE Denial-of-Service** and **LINDDUN Linking** defenses onto that parser?",
+        "options": [
+          "STRIDE DoS mitigated by zero-allocation `&[u8]` slices, panic-freedom (`unwrap` ban), and bounded compression-pointer hop limits; LINDDUN Linking mitigated by telemetry IP/query pseudonymization and strict data minimization",
+          "LINDDUN Linking is mitigated by adding stack canaries to the parser binary, which prevents correlation of telemetry records across sessions",
+          "Both threats are eliminated solely by enabling TLS 1.3 `0-RTT`, because early data hides the client address from the parser entirely",
+          "Ignore compression-pointer hops entirely and log full cleartext client IPs forever, because forensic completeness outweighs availability concerns, a position that is incompatible with both the NIS2 availability objective and the GDPR data minimization principle in practice"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 1 (POSIX descriptor isolation, Kerrisk's three-layer file-state model), which single check dynamically proves that a spawned child process of `chu-sh` inherited strictly `{0, 1, 2}` with zero leaked parent sentinel descriptors?",
+        "options": [
+          "Measuring the file size of `/etc/passwd` before and after the `execve` call to see whether the child still has access to it",
+          "Running `ping 127.0.0.1` from the child to check whether loopback networking remains reachable after the descriptor table is reset",
+          "Checking `sizeof(int)` at compile time to confirm that the descriptor type is wide enough for the number of open files",
+          "Inspecting `/proc/<child_pid>/fd` inside the isolated Tartarus environment after `execve`"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 2 (Linear Algebra & Crypto Math), why is a 256-symbol distribution with \\(P(\\mathrm{0x00}) = 0.5\\) and \\(P(k) = \\frac{1}{510}\\) for \\(k = 1 \\dots 255\\) a decisive counterexample against using Shannon entropy to certify cryptographic RNGs?",
+        "options": [
+          "Because its Shannon entropy is strictly zero, which means the distribution is deterministic and the first symbol is always chosen",
+          "Because its Shannon entropy is high (\\(H(X) \\approx 5.0\\) bits/byte), yet its cryptographic min-entropy collapses to \\(H_\\infty(X) = 1.0\\) bit/byte because a single guess (`0x00`) wins 50% of the time",
+          "Because the probabilities do not sum to 1, so the distribution is invalid and no entropy measure can be computed for it at all",
+          "Because \\(H_\\infty(X)\\) exceeds \\(8.0\\) bits/byte, which is impossible for a byte alphabet and therefore shows that the model is incorrect"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What exact moderation safeguard applies whenever a `GATE-I` candidate receives a borderline component score in the **`67%–72%`** range?",
+        "options": [
+          "Automatic rounding down to 60% for every borderline component so that no candidate benefits from an unverified marginal score",
+          "Random coin flip by the examination office, which decides whether the borderline component is marked as passed or failed",
+          "Independent double-blind review of Part 1/Part 2 artifacts and mandatory two-examiner consensus verification on standardized uniform rubrics for Part 3",
+          "Waiving the 70% threshold for that cohort whenever the average score across all candidates falls below the expected distribution"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In `GATE-I` Part 2 (Montgomery reduction `REDC`), why does replacing a branchless conditional subtraction (`mask = 0u64.wrapping_sub(cond)`) with `if (t >= N) { t -= N; }` violate constant-time security even though both produce identical mathematical outputs?",
+        "options": [
+          "Because Montgomery reduction never yields \\(t \\ge N\\), so the conditional subtraction is dead code that the compiler removes entirely, an argument that holds only for Montgomery variants using an extra reduction step",
+          "Because `if (t >= N)` produces the wrong residue modulo \\(N\\), since the branch variant subtracts \\(N\\) twice for large inputs",
+          "Because `wrapping_sub` runs only on RISC-V processors, so the masked variant cannot be compiled for the x86-64 target",
+          "Because executing or skipping the subtraction on a secret-dependent condition creates branch-predictor and execution-time variance recoverable via Welch's \\(t\\)-test statistical timing analysis"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's `GATE-I` credit accounting, how many ECTS credits does `GATE-I` itself award, and why is it structured that way?",
+        "options": [
+          "`15 ECTS` counted toward M.Sc. Track D, because the gate replaces the first elective of the research-oriented master track, a structure that applies only to Track D candidates admitted through the research-oriented master program",
+          "`0 ECTS` (`0.0 US CH`): it is a cumulative progression crucible embedded inside the Semester 2 Week 19–20 examination window validating synthesis across all twelve Year 1 courses",
+          "`6 ECTS` counted as a Summer Forge, because the gate is scheduled in the break after the second semester examination window",
+          "`30 ECTS` replacing Semester 2 courses, because the gate is a full semester of supervised preparation before Year 2"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which exact safeguard governs candidates who passed one or two `GATE-I` components at **`>= 75%`** on the primary sitting while failing another component below `70%`?",
+        "options": [
+          "They must retake all three components from scratch regardless of prior scores, because component marks never carry across sittings, a rule that applies only to the third attempt",
+          "They are barred from the 6-week retake and must wait for the next annual sitting before attempting the failed component",
+          "Passing component marks at `>= 75%` carry forward, allowing the candidate to focus their 6-week remediation clinic and retake sitting strictly on the failed component(s)",
+          "Their Year 1 coursework credits are revoked immediately until the failed component has been passed in a later sitting"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which exact formal appeal path is available to a `GATE-I` candidate contesting a procedural irregularity under Dutch higher-education governance?",
+        "options": [
+          "No appeal mechanism exists, because the gate is an academic judgment that the Dutch WHW excludes from formal complaint procedures",
+          "Direct appeal to the ENISA Single Reporting Platform, which handles examination irregularities across all higher-education institutions",
+          "Posting an anonymous GitHub issue in the course repository, which triggers an independent review by the examination board",
+          "Formal appeal to the institutional Examination Appeals Board (CBE) under the Dutch WHW / OER framework within 6 weeks of decision notice"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "How many total cumulative Year 1 ECTS credits (`Semester 1 + Semester 2`, excluding `GATE-I`'s `0 ECTS` progression check) must a B.Sc. ASCE student complete alongside `GATE-I`? Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "At CyberHeaven University's steady state (`800` students, `67` examiners: `2,400` annual regular-viva examiner-hours plus `1,800` annual two-examiner Qualifying Gate panel hours = `4,200` total examiner-hours/year), compute the exact corrected annual oral-assessment load in examiner-hours per examiner per year, rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A `GATE-I` candidate passes all three components individually with Part 1 (`45%` weight) = `80`, Part 2 (`30%` weight) = `70`, and Part 3 (`25%` weight) = `90`. Compute the exact weighted composite `GATE-I` percentage score. Enter the exact decimal value."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "*(Year 1 Cross-Domain Math Synthesis — `MTH-121`)* Using the Chinese Remainder Theorem, find the unique integer \\(x \\in [0, 76]\\) satisfying \\(x \\equiv 3 \\pmod{7}\\) and \\(x \\equiv 5 \\pmod{11}\\). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "*(Year 1 Cross-Domain Statistics Synthesis — `STA-121`)* A security sensor has true-positive rate \\(\\mathrm{TPR} = 0.99\\) and false-positive rate \\(\\mathrm{FPR} = 0.01\\) on an event stream with breach base rate \\(p = 0.001\\). Compute the exact posterior probability \\(P(\\text{Breach} \\mid \\text{Alert})\\) expressed as a **percentage** rounded to 2 decimal places (e.g., enter `12.34` for `12.34%`)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "*(Year 1 Cross-Domain Systems Synthesis — `SYS-111`)* A 64 KiB (\\(65{,}536\\)-byte) 4-way set-associative cache uses 64-byte cache lines. Compute the exact number of cache sets. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Qualifying Gate I Capstone Portfolio: Integrated Bare-Metal, Proof & Rust Viva Dossier",
+    "brief": "Compile and verify the complete Qualifying Gate I (`GATE-I`) Year 1 Synthesis Portfolio inside an isolated, reproducible Tier 0 local or Tartarus/Foundry workspace demonstrating simultaneous mastery across all twelve Year 1 courses (`60 ECTS`). First, build an integrated bare-metal and memory-safe systems artifact pairing: (1) a hardened C23/POSIX or QEMU RV64I framed network service compiled with `PIE`, `NX`, `Full RELRO`, and strict `O_CLOEXEC`/`seccomp-bpf` isolation; and (2) your archived `PRG-122` `#![no_std]`, `#![forbid(unsafe_code)]` zero-copy binary parser with its minimal audited `extern \"C\"` FFI airlock (`<= 25` `unsafe` LoC) and SHA-256 commit manifest. Second, deliver three complete closed-form Year 1 chalkboard derivations in `report.md` spanning discrete graph acyclicity (`MTH-111`), Montgomery `REDC`/Bellcore CRT fault algebra (`MTH-121`), and Bayesian base-rate + Shannon-vs-min-entropy separation (`STA-121`), alongside your Miri Tree Borrows and `UNSAFE-AUDIT.md` soundness proofs. Third, execute synthetic Break triage across three seeded Year 1 targets: an `-O2` signed-overflow UB erasure in C23, a synthetic QUIC `3×` anti-amplification `.pcap` violation, and a `CVE-2025-68260`-analog lock-drop `unsafe` Rust race. Fourth, apply and verify clean patches passing ASan/UBSan, Miri, and deterministic unit/fuzz tests. Finally, produce a concise cross-domain Litigate dossier covering STRIDE/LINDDUN threat boundaries, Dutch Art. 138ab Sr / Linux Foundation CVD ethics, FAIR/Gordon-Loeb patch justification, and Dual Shadow Transcript (ELM/EDC + Open Badges 3.0) provenance verification.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "part1/hardened_service.c",
+      "part2/chalkboard_proofs.md",
+      "part3/rust_parser_audit_manifest.json",
+      "tests/verify_gate_i.sh"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: hardened C23/POSIX/RV64 service (PIE/NX/Full RELRO/seccomp) paired with zero-copy Rust parser and FFI airlock",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight cross-domain proofs (MTH-111/121, STA-121) plus Miri Tree Borrows and UNSAFE-AUDIT.md invariants",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible diagnosis of -O2 UB erasure, QUIC 3x amplification PCAP fault, and CVE-2025-68260-analog race",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: sanitizer-clean, Miri-clean, fuzz-tested patches enforcing bounded complexity and zero descriptor leaks",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: integrated STRIDE/LINDDUN, Art. 138ab Sr / LF CVD, FAIR/Gordon-Loeb, and Dual Shadow Transcript provenance",
+        "weight": 10
+      }
+    ]
+  }
+}

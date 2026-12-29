@@ -1,0 +1,382 @@
+{
+  "code": "SYS-321",
+  "title": "Silicon Security, Side-Channels & CHERI Compartments",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-3/sys-321/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In a power side-channel analysis of a CMOS device, why does the Hamming-weight or Hamming-distance model correlate with measured power?",
+      "options": [
+        "Power consumption is dominated by the number of lines of source code",
+        "Power consumption depends on the Hamming weight of the program counter only, so the model predicts which instruction is executing rather than data values, and its correlation with secret-dependent operands is incidental",
+        "Dynamic power depends on the number of bit transitions or set bits in registers and buses, which depend on secret-dependent intermediate values",
+        "Only the clock frequency matters"
+      ],
+      "answer": 2,
+      "explanation": "CMOS switching energy is data dependent; a leakage model such as Hamming distance between successive register values predicts consumption and enables correlation analysis."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What does Correlation Power Analysis (CPA) on an AES first-round S-box output exploit?",
+      "options": [
+        "The operating system version",
+        "The correlation between measured traces and a predicted leakage of an intermediate value computed from known plaintext and a key-byte hypothesis, which peaks for the correct hypothesis",
+        "The file system layout",
+        "The statistical independence of the ciphertext length from the key, because AES produces fixed-length output, so any measured variation in trace length is evidence that the attacker has recovered the correct key byte"
+      ],
+      "answer": 1,
+      "explanation": "For each of 256 hypotheses per key byte, the predicted leakage is correlated with the traces; the correct hypothesis produces a distinct correlation peak."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is Test Vector Leakage Assessment (TVLA) with Welch's t-test used by defenders?",
+      "options": [
+        "It proves a device is perfectly secure",
+        "It recovers the key byte directly from a single fixed-plaintext trace by averaging, which is why a failed TVLA proves that the device leaks no first-order information about any intermediate value",
+        "It detects statistically significant data-dependent differences between fixed and random input trace sets without attempting key recovery, flagging leakage that needs mitigation",
+        "It measures clock jitter only"
+      ],
+      "answer": 2,
+      "explanation": "A threshold such as \\(|t| > 4.5\\) indicates a leakage detection at high confidence; passing it does not prove security but failing it identifies a concrete weakness."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "How does first-order Boolean masking protect an intermediate value \\(x\\)?",
+      "options": [
+        "It encrypts x with AES",
+        "It deletes x after use",
+        "It encrypts the intermediate value with a fresh AES key before every operation, so that probes observe only ciphertext and the leakage is independent of the secret at every statistical order",
+        "It splits x into random shares \\(x = x_0 \\oplus x_1\\) so that any single wire is statistically independent of x and first-order leakage does not reveal it"
+      ],
+      "answer": 3,
+      "explanation": "Each share alone is uniformly random, so first-order statistics of a single probe are independent of the secret, though higher-order attacks combine shares."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What distinguishes fault injection such as voltage glitching or electromagnetic fault injection (EMFI) from passive side-channel observation?",
+      "options": [
+        "Fault injection actively disturbs computation to cause erroneous behavior, while side-channel analysis only observes physical emissions",
+        "Side channels require physical destruction",
+        "Fault injection and passive side-channel analysis differ only in measurement bandwidth, since both require the attacker to observe emissions and neither can alter the computation of the target device",
+        "Fault injection is purely software"
+      ],
+      "answer": 0,
+      "explanation": "Active faults can skip instructions or corrupt values, so countermeasures include redundancy, infective computation, and sensors, in addition to leakage defenses."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is a CHERI capability in a 128-bit capability architecture?",
+      "options": [
+        "A hash of a pointer",
+        "A kind of page table entry only",
+        "An unforgeable hardware-enforced pointer carrying bounds and permissions, protected by a one-bit validity tag stored out-of-band",
+        "A hash of the pointer value stored next to it so that any later change is detected, with bounds and permissions maintained in a separate software table by the operating system kernel"
+      ],
+      "answer": 2,
+      "explanation": "Capabilities carry base, length, and permissions; the tag clears if non-capability writes modify the value, preventing forgery."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What is capability monotonicity?",
+      "options": [
+        "Capabilities can be widened only by the kernel after an authorisation check, so authority may grow but each growth step is logged in an audit table inspected at compartment switches",
+        "Capabilities always have the same size",
+        "Capabilities can be freely widened",
+        "Operations can only reduce bounds and permissions of a capability, never increase them, so authority cannot be amplified"
+      ],
+      "answer": 3,
+      "explanation": "Derivation can narrow bounds or drop permissions but not widen them, which underpins safe compartment delegation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "How does CHERIoT improve memory safety for embedded firmware compared with an MPU-only design?",
+      "options": [
+        "It makes the clock faster",
+        "It provides fine-grained, per-object spatial and temporal safety through capabilities and revocation, enabling cheap compartmentalization of components within one address space",
+        "It removes the need for any software",
+        "It disables interrupts"
+      ],
+      "answer": 1,
+      "explanation": "Capabilities allow compartments inside a shared address space, with compartment switches mediated by sealed capabilities rather than coarse MPU regions."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why must constant-time code avoid secret-dependent branches and table lookups?",
+      "options": [
+        "They are illegal in compilers",
+        "They use more registers",
+        "They are slower only",
+        "Secret-dependent control flow and memory addresses cause timing and cache differences that leak the secret to an observer"
+      ],
+      "answer": 3,
+      "explanation": "Observers can measure timing or cache state, so secret-independent control flow and addresses remove those channels."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which statement describes the role of the Common Criteria style EUCC assurance levels in hardware evaluation?",
+      "options": [
+        "Higher assurance levels require more rigorous vulnerability analysis, including physical attack resistance for secure elements",
+        "They only certify software licenses",
+        "They are unrelated to hardware",
+        "They are optional marketing labels"
+      ],
+      "answer": 0,
+      "explanation": "Evaluators test resistance to attacks proportional to the claimed attack potential, which is why side-channel and fault testing is part of high-assurance evaluation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A TVLA run on an unprotected AES implementation yields a maximum \\(|t|\\) of 25 at the first-round S-box time window. What is the correct interpretation?",
+        "options": [
+          "The key is already recovered",
+          "The device is secure because the maximum is far above the threshold only in a single narrow window, so the leakage is not exploitable and masking is unnecessary for the remainder of the algorithm",
+          "The oscilloscope is broken",
+          "There is overwhelming statistical evidence of data-dependent leakage at that window, so mitigations such as masking are needed"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A masked S-box implementation passes first-order TVLA but is attacked using a second-order analysis that combines two points in time. Why can this succeed?",
+        "options": [
+          "First-order masking provides no protection at all",
+          "Masking is only for software implementations, because hardware shares are recombined in the S-box output wires and any second-order combination is physically impossible on an FPGA",
+          "First-order masking only guarantees independence for single probes; combining the leakage of two shares can reveal the secret, so higher-order masking is needed",
+          "Second-order analysis uses a different cipher"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "On a CHERI system, a parser compartment holds a capability to a 256-byte buffer and tries to read at offset 300. What happens?",
+        "options": [
+          "The hardware raises a bounds exception because the access falls outside the capability bounds",
+          "The tag is set to one",
+          "The offset wraps to zero",
+          "The read succeeds because capability bounds are advisory and are enforced only on stores, so out-of-bounds loads return zero-filled data without raising an exception"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does an integrity-protected capability tag matter for compartment isolation?",
+        "options": [
+          "It prevents software from forging or corrupting a pointer into a valid capability, since overwriting capability memory with data clears the tag",
+          "It hides stack addresses",
+          "It speeds up loads by letting the memory controller skip ECC checks for tagged granules, and it has no effect on whether software can fabricate a pointer to another compartment's data",
+          "It encrypts memory"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which countermeasure best addresses a single-glitch instruction-skip attack on a security-critical branch in firmware?",
+        "options": [
+          "Increase the font size of the source",
+          "Lower the clock frequency and increase the supply voltage so that glitches can no longer propagate through the pipeline, which makes an instruction skip impossible on every silicon process",
+          "Lower the clock only",
+          "Use redundant checks, complementary condition encoding, and duplicated computation with consistency checks so one skipped instruction cannot grant access"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "An engineer claims a hardened device is secure because CPA failed after 10,000 traces. What is the main flaw?",
+        "options": [
+          "Ten thousand traces is a conservative upper limit for AES leakage, so a failed first-order CPA at that count shows that the implementation resists all power analysis, including second-order and template attacks by well-resourced evaluators",
+          "Failing with a limited trace count shows only a lower bound on attack effort; stronger models, more traces, or higher-order methods may succeed, so claims need a leakage evaluation with stated assumptions",
+          "Failure proves perfect security",
+          "CPA is the only possible attack"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "When a TVLA test is run on many independent time samples, why should the analyst expect occasional threshold crossings even for a leakage-free device?",
+        "options": [
+          "Because noise has a Gaussian distribution, a few samples always exceed the threshold regardless of device behaviour, so TVLA must be repeated with a larger threshold of eight before any crossing is accepted as evidence",
+          "Because multiple comparisons inflate the chance of a false crossing, so crossings must be confirmed by replication across independent trace sets",
+          "Because devices always leak",
+          "Because the t-test is invalid"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "What is the benefit of sealing a capability for a compartment entry point in CHERIoT?",
+        "options": [
+          "A sealed capability cannot be modified or dereferenced directly and can only be used through the controlled switcher, enforcing compartment-entry discipline",
+          "It makes the entry point faster to compile",
+          "It encrypts the entry point",
+          "It disables interrupts for the duration of every compartment call, and the sealed capability stores the callee's stack pointer so the switcher can restore registers without trusting the caller's saved state"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "An ML-KEM (FIPS 203) implementation performs a secret-dependent early exit during decapsulation comparison. What is the defensive fix?",
+        "options": [
+          "Use a shorter ciphertext",
+          "Print an error message when decapsulation fails so operators can identify the invalid ciphertext quickly, since early exits are acceptable as long as the shared secret is zeroised before returning",
+          "Cache the result",
+          "Compare ciphertexts in constant time and select the output with branch-free masking so timing does not reveal validity"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why is electromagnetic fault injection considered a concern even for devices without exposed pins?",
+        "options": [
+          "It cannot affect digital logic",
+          "It requires soldering a probe onto the supply pins of the package, so devices without exposed pins and with an epoxy-potted housing cannot be attacked and EMFI is therefore a threat only to development boards",
+          "A probe can couple energy through the package to induce faults without electrical contact to the I/O pins, so physical shielding and sensors are part of the defense",
+          "It only affects analog radio"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which statement about timing of capability revocation in CHERIoT-style systems is correct?",
+        "options": [
+          "Freed memory can be reused immediately without any concern",
+          "Revocation sweeps invalidate stale capabilities so use-after-free through dangling capabilities is prevented before memory is reallocated",
+          "Revocation prevents all side channels",
+          "Revocation is only needed for stack data"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A team reports leakage with `\\(|t| = 3.1\\)` at a single sample out of 100,000. How should a careful evaluator respond?",
+        "options": [
+          "Declare a failure",
+          "Lower the threshold to 1",
+          "Note it is below the usual detection threshold, check replication on a second independent set, and avoid claiming leakage from one sub-threshold sample",
+          "Ignore the entire test"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why are random delays inserted as a side-channel countermeasure only a partial defense?",
+        "options": [
+          "They desynchronize traces but an attacker can realign with signal processing, so they raise cost rather than remove leakage",
+          "They fix all faults",
+          "They are illegal",
+          "They make attacks easier"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which design principle best supports defense in depth for a secure element?",
+        "options": [
+          "Hide the datasheet",
+          "Disable testing",
+          "Rely on one countermeasure",
+          "Combine leakage countermeasures, fault detection, memory safety through capabilities, and verified evaluation under a defined attack potential"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In a FPGA lab, a team measures a fixed-versus-random TVLA on the unhardened core and the hardened core. What conclusion is supported if the hardened core stays under threshold with 50,000 traces?",
+        "options": [
+          "The core is provably unbreakable",
+          "The unhardened core is also secure",
+          "No first-order leakage is detected at this trace count and setup, which supports but does not prove the countermeasure",
+          "The test is invalid"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An 8-bit register changes from `0xA5` to `0x3C`. Compute the Hamming distance between the two values, that is, the number of differing bits (exact integer)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A TVLA threshold of \\(|t| > 4.5\\) has a two-sided false-crossing probability of \\(6.8 \\times 10^{-6}\\) per independent sample for a leakage-free device. For \\(100{,}000\\) independent samples, compute the expected number of chance crossings, rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A single-byte Correlation Power Analysis tests all \\(256\\) key-byte hypotheses for each of the \\(16\\) bytes of an AES-128 key, treating bytes independently. Compute the total number of key-byte hypotheses evaluated (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A CHERI system stores one validity tag bit per \\(128\\)-bit capability-aligned granule of memory. Compute the tag storage, in **KiB**, needed for \\(16\\text{ MiB}\\) of DRAM (\\(16{,}384\\text{ KiB}\\)) (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A tunable replica circuit uses a delay code that rises from \\(84\\) to \\(92\\) after a calibration step. Compute the percentage increase of the code relative to \\(84\\), rounded to 2 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "FPGA Side-Channel Evaluation, Fault Hardening, and CHERIoT Compartmentalization Lab",
+    "brief": "Build, measure, harden, and defend an embedded cryptographic target on an isolated open FPGA bench using only your own synthetic test keys and lab hardware. In Build, synthesize an unhardened baseline core running AES-128 and a didactic ML-KEM operation, plus a hardened build on a CHERIoT-Ibex soft core with a masked, fault-checked cryptographic block and an untrusted parser compartment that calls the crypto compartment only through sealed entry points. In Prove, give a first-order probing argument for the masked sub-circuit, enumerate every capability crossing the parser-to-crypto boundary to show monotonicity and bounds, and report a fixed-versus-random TVLA with at least 50,000 traces on the hardened build. In Break, evaluate the baseline with leakage assessment and a correlation analysis using your own synthetic keys, run controlled fault-injection experiments in the lab on the baseline and hardened designs, and document root causes; keep every step defensive and confined to the lab bench. In Defend, add constant-time comparison, redundant checks, and tuned masking, and demonstrate by repeated measurement that detected leakage and fault outcomes are reduced. In Litigate, write an assurance summary that maps the evaluation to EUCC assurance expectations, states the attack potential assumptions and limits of the claim, and explains responsible handling of any finding.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "hw/masked_crypto_core",
+      "compartments/capability_map.md",
+      "measurements/tvla_summary.csv",
+      "tests/constant_time_checks"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build baseline and hardened CHERIoT design quality",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove probing argument, capability crossing analysis, and TVLA evidence",
+        "weight": 25
+      },
+      {
+        "criterion": "Break leakage and fault evaluation with documented root causes",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend countermeasures with repeated measured improvement",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate EUCC-style assurance claim and responsible handling",
+        "weight": 10
+      }
+    ]
+  }
+}

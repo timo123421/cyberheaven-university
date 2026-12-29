@@ -1,0 +1,376 @@
+{
+  "code": "GLP-122",
+  "title": "Economics of Security, Risk Quantification & Incentives",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/glp-122/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A junior analyst tells the CFO: *\"The Gordon-Loeb model says we must always spend 37% of our total asset value \\(L\\) on cybersecurity.\"* What two fundamental mathematical errors does that statement contain?",
+      "options": [
+        "Gordon-Loeb says to spend 100% of \\(L\\) on security, and applies only to physical locks and alarm systems rather than information assets, a claim that the original 2002 paper explicitly refutes in its discussion of the optimal investment level",
+        "Gordon-Loeb applies only to qualitative 5×5 heat-maps, so it can only rank scenarios and never bound a spending budget numerically",
+        "First, the Gordon-Loeb ceiling \\(1/e\\) is a strict **upper bound** (not a mandatory flat target—optimal spend is often much lower); second, it bounds spend relative to **expected loss \\(vL\\)**, NOT gross asset value \\(L\\)",
+        "Gordon-Loeb sets 37% as a minimum floor on expected loss \\(vL\\), so spending below that threshold is always irrational for any asset"
+      ],
+      "answer": 2,
+      "explanation": "Gordon and Loeb (ACM TISSEC, 2002) proved \\(z^*(v, L) \\le \\frac{1}{e}\\, v L\\) for broad convex breach-probability classes—an upper ceiling on rational marginal expenditure, never a mandatory percentage of asset value."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In the **Gordon-Loeb (2002)** vulnerability paradox, why can a profit-maximizing firm rationally spend **less** protecting an ultra-vulnerable asset (\\(v = 0.99\\)) than an identically valued asset with intermediate vulnerability (\\(v = 0.50\\))?",
+      "options": [
+        "Because \\(v = 0.99\\) implies zero expected loss for the asset, so any positive spending is strictly dominated by accepting the risk entirely",
+        "Because ultra-vulnerable assets cannot experience further financial loss once compromised, so additional security spending has no benefit at all, an argument that holds only for Class I breach probability functions and fails once hardening costs rise convexly",
+        "Because FAIR forbids modeling vulnerabilities above 0.80, so analysts must cap the input and spend according to the capped value instead",
+        "Because under steep convex hardening curves (Class II), reducing breach probability on an exceedingly vulnerable system can be prohibitively costly per unit of risk reduction, yielding higher marginal ROI on moderately vulnerable assets"
+      ],
+      "answer": 3,
+      "explanation": "Optimal expenditure equates marginal reduction in expected loss to marginal control cost. When an extremely fragile legacy system costs far too much to secure meaningfully, rational capital shifts toward moderately vulnerable assets (or full retirement/replacement)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In the **Open FAIR** risk taxonomy (Freund & Jones, 2014), an analyst models *\"lack of phishing-resistant MFA\"* as an increase in **Threat Event Frequency (TEF)**. Why is this a taxonomy error, and where does MFA actually belong?",
+      "options": [
+        "FAIR cannot model authentication controls because they act on identity rather than on loss events, so MFA must be excluded from the taxonomy",
+        "MFA does not prevent attackers from attempting credential stuffing (Contact Frequency / TEF); MFA increases **Resistance Strength (RS)**, thereby reducing **Vulnerability (V)**",
+        "MFA belongs under Primary Replacement Loss because it must be re-purchased after each incident, and does not change the frequency of attacker contact, an effect confined to the secondary loss branch",
+        "MFA belongs exclusively under Legal Fines & Judgments because regulators mandate it, so it only affects the secondary loss branch of the taxonomy"
+      ],
+      "answer": 1,
+      "explanation": "FAIR cleanly separates threat attempts (`TEF = CF × PoA`) from the conditional probability that an attempt succeeds (`V = f(TCap, RS)`). Putting controls in the wrong branch causes double counting and invalidates sensitivity audits."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Two competing cloud architectures have identical mean Annualized Loss Exposure (\\(\\mathrm{ALE} = 200{,}000\\) EUR/year), yet Architecture B exhibits a 99th-percentile Expected Shortfall (\\(\\mathrm{CVaR}_{99}\\)) of \\(18{,}000{,}000\\) EUR (threatening insolvency) while Architecture A caps \\(\\mathrm{CVaR}_{99}\\) at \\(1{,}500{,}000\\) EUR. Why does optimizing mean ALE alone fail corporate fiduciary duty?",
+      "options": [
+        "Because mean ALE obscures heavy-tailed correlated insolvency shocks; boards and DORA regulators evaluate tail solvency across the 95th–99th percentile of the Loss Exceedance Curve",
+        "Because Architecture B always has lower insurance premiums, so a mean-only comparison understates how much cheaper it is to operate each year",
+        "Because VaR and CVaR always equal the mean ALE for any distribution, so the tail percentile adds no new information to the comparison",
+        "Because mean ALE cannot be computed from Monte Carlo trials, so only percentile outputs are valid when comparing two simulated architectures"
+      ],
+      "answer": 0,
+      "explanation": "As Jon Danielsson (*Financial Risk Forecasting*) and Hubbard & Seiersen emphasize, two distributions with identical averages can carry radically different existential ruin risk in the extreme upper tail."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does **ex-ante moral hazard** differ from **ex-post** insurer intervention in cyber liability insurance (Khalili, Naghizadeh & Liu, IEEE TIFS 2018)?",
+      "options": [
+        "Ex-ante moral hazard means raising security effort after buying insurance, whereas ex-post intervention applies only before a policy is underwritten",
+        "Pre-screening increases moral hazard by removing security audits from the underwriting process, while ex-post panels increase premiums for all insureds, which is why regulators discourage underwriting questionnaires and require insurers to offer coverage without any security assessment",
+        "Both ex-ante and ex-post moral hazard occur only after litigation ends, and differ solely in whether the insurer or the insured funds the settlement",
+        "**Ex-ante** moral hazard is the temptation to slacken preventive controls once risk is transferred (countered by pre-screening, MFA/EDR warranties, and deductibles), whereas **ex-post** insurer-vetted IR panels can reduce post-breach losses"
+      ],
+      "answer": 3,
+      "explanation": "Khalili et al. (IEEE TIFS 2018) proved that pre-screening and risk-based premium discounts convert cyber insurance from a moral-hazard drag into a positive-externality mechanism that raises net interdependent network security."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Drawing on Ross Anderson's 2001 security-economics critique, why did commercial software markets historically under-invest in memory safety and vulnerability remediation—and how does the **EU Cyber Resilience Act (Reg. (EU) 2024/2847)** alter that market equilibrium?",
+      "options": [
+        "Because encryption was illegal in commercial products until 2026, so vendors could not legally ship hardened software before the CRA entered into force, an explanation the 2001 paper rejected because it assumed engineers could not be incentivized by liability rules",
+        "Negative externalities, Akerlof's market-for-lemons opacity, and EULA liability disclaimers pushed breach costs onto victims while rewarding speed; the CRA moves lifecycle patching, Art. 14 reporting, and CE liability onto manufacturers",
+        "Because software engineers never knew how to fix bugs in memory-unsafe languages, and the CRA provides free compilers that remove that knowledge gap",
+        "Because the CRA eliminates all software patents, which previously let vendors defer security investment while competing on features and release speed"
+      ],
+      "answer": 1,
+      "explanation": "When buyers cannot inspect code security and vendors disclaim liability, rational short-term vendors race to ship features over security. Statutory liability and mandatory conformity re-align vendor profit incentives with secure-by-design engineering."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "When autonomous Cyber Reasoning Systems demonstrated at the **DARPA AIxCC Final (August 2025)** cut synthetic vulnerability discovery and patching costs to roughly `~$152` per task in `~45` minutes, how does this cost deflation reshape enterprise security investment ROI?",
+      "options": [
+        "It makes patching obsolete because autonomous discovery eventually drives the number of remaining bugs in production software to zero",
+        "It makes qualitative 5×5 heat-maps mathematically exact, because cheaper discovery removes the uncertainty about which vulnerabilities exist",
+        "Cheap automated discovery raises attacker TEF against unpatched surfaces, shifting the highest marginal defensive ROI toward automated patch verification, rollout velocity, and structurally memory-safe architectures",
+        "It reduces attacker discovery speed by a factor of 100, because defenders now run the same tools before every release and exhaust the bug supply, a view that ignores how often fixes introduced by autonomous patching systems regress in production"
+      ],
+      "answer": 2,
+      "explanation": "When bug discovery becomes cheap and dual-use, the scarce defensive bottleneck shifts from slow manual bug hunting to shrinking mean-time-to-verify-and-deploy and eliminating entire bug classes structurally."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What core cross-border problem does the **ENISA Interoperable EU Risk Management Toolbox** (February 2023, DOI `10.2824/68948`) solve for European organizations and regulators?",
+      "options": [
+        "It maps heterogeneous risk methods (ISO 27005, NIST SP 800-30, EBIOS RM, FAIR) onto common taxonomies so cross-border entities and authorities interpret risk outputs consistently",
+        "It replaces TLS 1.3 with symmetric-only encryption so that every cross-border risk report can be exchanged without public key infrastructure",
+        "It bans FAIR and ISO 27005 across all EU Member States in favor of one mandatory qualitative scoring method defined by the Commission",
+        "It sets fixed mandatory insurance premiums across Europe so that insurers can price cross-border cyber policies without actuarial uncertainty, leaving every national authority to choose its own scheme"
+      ],
+      "answer": 0,
+      "explanation": "ENISA's Toolbox bridges heterogeneous national and enterprise frameworks (e.g., its DSO energy competent-authority workflow) without forcing every organization to abandon its native modeling engine."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does simulating three enterprise loss scenarios inside a Monte Carlo FAIR engine using strictly **independent** random draws dangerously understate 99th-percentile tail exposure?",
+      "options": [
+        "Because Python's random generator cannot sample 10,000 trials without repeating seeds, so independent draws always underestimate the tail",
+        "Because real-world cloud-provider outages, shared supply-chain backdoors, and software monocultures trigger correlated simultaneous losses across multiple assets in the extreme upper tail",
+        "Because independence doubles the mean Annualized Loss Exposure, which in turn inflates the 99th percentile by the same proportion for every scenario",
+        "Because PERT distributions only accept correlated integers, so any independent sampling procedure produces invalid parameters for the loss magnitude"
+      ],
+      "answer": 1,
+      "explanation": "Ignoring cross-asset systemic correlation creates illusory diversification, severely underestimating joint catastrophe reserves and cyber-insurance accumulation exposure."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under **NIS2 Directive (EU) 2022/2555 Article 20** (transposed into Dutch law via the Cyberbeveiligingswet effective August 15, 2026), what structural governance shift elevates quantitative risk reporting directly to corporate boards?",
+      "options": [
+        "Management bodies must formally approve and oversee cybersecurity risk-management measures, undergo regular training, and can be held personally liable for non-compliance",
+        "Boards are prohibited from viewing monetary Loss Exceedance Curves because Article 20 restricts directors to qualitative compliance dashboards only",
+        "Boards may delegate 100% of legal accountability for cybersecurity risk-management measures to external penetration testers and managed service providers",
+        "Article 20 applies exclusively to academic universities, which are the only essential entities the directive requires to train their boards"
+      ],
+      "answer": 0,
+      "explanation": "Personal management-body oversight and accountability under NIS2 Art. 20 force CISOs and engineers to communicate cyber risk in transparent, auditable financial and solvency metrics rather than opaque technical jargon."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the Open FAIR taxonomy, which six canonical **Loss Forms** comprise Primary and Secondary Loss Magnitude (`LM`)?",
+        "options": [
+          "Productivity, Response, Replacement, Reputation, Fines & Judgments, and Competitive Advantage",
+          "Prevention, Detection, Containment, Eradication, Recovery, and Lessons Learned, which are the phases of the incident response lifecycle",
+          "Hardware, Software, Cloud, Electricity, Cooling, and Salaries, which are the primary cost categories of operating a data center annually",
+          "Confidentiality, Integrity, Availability, Authenticity, Privacy, and Safety, which together define the six security objectives"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What exact mathematical decomposition links the top-level **Open FAIR** frequency factors?",
+        "options": [
+          "\\(\\mathrm{LEF} = \\mathrm{TEF} \\times \\mathrm{V}\\), where \\(\\mathrm{TEF} = \\mathrm{CF} \\times \\mathrm{PoA}\\) and \\(\\mathrm{V} = f(\\mathrm{TCap}, \\mathrm{RS})\\)",
+          "\\(\\mathrm{Risk} = \\mathrm{CF} + \\mathrm{RS}\\)",
+          "\\(\\mathrm{LEF} = \\mathrm{LM} / \\mathrm{CF}\\)",
+          "\\(\\mathrm{TEF} = \\mathrm{RS} \\times \\mathrm{LM}\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In the **Gordon-Loeb (2002)** Class I breach-probability model \\(S^I(z, v) = \\frac{v}{(\\alpha z + 1)^\\beta}\\) (with \\(\\alpha > 0, \\beta \\ge 1\\)), what is the firm's objective function minimized with respect to security investment \\(z \\ge 0\\)?",
+        "options": [
+          "Maximize \\(v \\cdot L\\) without spending any capital, since any positive investment lowers the firm's expected net benefit, so that the firm treats the problem as a pure engineering optimization rather than a budgeting trade-off",
+          "Maximize the security spend \\(z\\) subject to \\(z \\le L\\), so the firm always invests up to the full potential loss",
+          "Minimize \\(S^I(z, v)\\) to exactly zero regardless of how much capital \\(z\\) is required to reach a perfectly secure state",
+          "Minimize total expected security cost \\(\\mathrm{TC}(z) = S^I(z, v) \\cdot L + z\\) (equivalently maximize Expected Net Benefit of Investment \\(\\mathrm{ENBIS}(z) = (v - S^I(z, v))L - z\\))"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What does a **Loss Exceedance Curve (LEC)** plot cleanly on its horizontal and vertical axes for executive capital-allocation briefings?",
+        "options": [
+          "Horizontal axis: staff headcount; Vertical axis: uptime percentage, so the curve ranks teams by their operational availability",
+          "Horizontal axis: number of firewall rules; Vertical axis: CPU temperature, so the curve shows device stress as configuration grows, so executives can read the expected annual loss directly from the steepest portion",
+          "Horizontal axis: annualized financial loss magnitude (EUR/USD); Vertical axis: probability \\(P(\\text{Annual Loss} \\ge x)\\) of losing at least that amount or more in a given year",
+          "Horizontal axis: ordinal colors 1–5; Vertical axis: CVE counts, so the curve summarizes scanner findings by severity band"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "How does **Expected Shortfall (\\(\\mathrm{CVaR}_{99}\\))** strictly improve upon standard **Value-at-Risk (\\(\\mathrm{VaR}_{99}\\))** when measuring heavy-tailed cyber catastrophe risk (Danielsson, 2011)?",
+        "options": [
+          "\\(\\mathrm{VaR}_{99}\\) requires Monte Carlo simulation while \\(\\mathrm{CVaR}_{99}\\) can be computed from ordinal scores alone",
+          "\\(\\mathrm{VaR}_{99}\\) ignores losses beyond the 99th percentile and fails subadditivity, whereas \\(\\mathrm{CVaR}_{99}\\) averages the severity of all worst-1% outcomes and is a coherent risk measure",
+          "They are mathematically identical for power-law losses because both measures diverge to infinity when the tail index is below two",
+          "\\(\\mathrm{CVaR}_{99}\\) is always strictly smaller than \\(\\mathrm{VaR}_{99}\\), which makes it a less conservative measure of tail loss"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In Hubbard & Seiersen's **calibrated probability estimation** training, what does it mean for a security engineer to be *statistically well-calibrated* on 90% confidence intervals?",
+        "options": [
+          "Every single interval has width zero, because the engineer reports a point estimate with full confidence for each question asked, which would make the interval useless for decisions because it carries no information about the uncertainty",
+          "Across a large set of uncertain estimation questions, approximately 90% of true answers actually fall inside the engineer's stated 90% confidence intervals (avoiding narrow overconfidence)",
+          "Intervals always match the median of a 5×5 matrix, so the engineer reports the center rating of the standard risk heat-map",
+          "100% of true answers fall outside the interval, which shows consistent bias that can then be corrected by adding a fixed offset"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What exact market-failure problem arises when a government proposes an **unconditional public financial backstop** for catastrophic cyber-insurance losses without strict private underwriting and baseline hygiene mandates?",
+        "options": [
+          "Automatic compliance with ENISA risk interoperability guidance, since the backstop standardizes loss reporting across all participating insurers, since the guarantee would also oblige insurers to standardize policy wording in every member state",
+          "Complete disappearance of all ransomware threats, since the guarantee removes the financial incentive for criminals to demand payments",
+          "Elimination of all software vulnerabilities overnight, since insured firms are required to patch before the backstop activates",
+          "Systemic public-backstop moral hazard: insurers and policyholders under-price correlated accumulation risk and under-invest in preventive resilience expecting taxpayers to absorb extreme tail losses"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In `GLP-122`'s Break phase, what is the purpose of a **Tornado sensitivity chart** applied to a FAIR Monte Carlo capital-allocation model?",
+        "options": [
+          "To rank input parameters by their effect on output variance (NPV/ALE), exposing fragile recommendations whose ROI turns negative when one or two optimistic assumptions fail",
+          "To hide correlation matrices from the CFO so that the presentation focuses only on the headline ALE number from the simulation",
+          "To visualize physical datacenter wind cooling patterns so that facility teams can plan airflow around the server racks in the model",
+          "To replace discounted cash-flow NPV math with a simpler diagram that does not require any discount rate assumption at all"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why do cyber-insurance **war and state-backed critical-infrastructure exclusion clauses** pose acute balance-sheet risk for European operators relying heavily on risk transfer?",
+        "options": [
+          "Because war exclusions apply only to physical paper records, so digital incidents always remain covered under the standard policy terms",
+          "Because DORA prohibits purchasing cyber insurance for ICT risk, which forces operators to retain all tail exposure on their balance sheets, a risk that European supervisors explicitly assume to be fully covered by standard policy wording today",
+          "Because exclusions increase policy payout limits automatically whenever a state-backed actor is suspected of involvement in the incident",
+          "Because ambiguous attribution during hybrid geopolitical cyber operations can trigger coverage denials right when catastrophic correlated losses strike, leaving `>40%` of tail exposure uninsured"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In **Akerlof's \"Market for Lemons\"** applied to commercial software security, what happens when buyers cannot reliably distinguish high-assurance secure products from cheap insecure products before a breach?",
+        "options": [
+          "Information asymmetry disappears spontaneously once enough buyers have purchased from several vendors, even without standards or audits, a dynamic Akerlof described only for used cars and which later economists argued cannot apply to modern software because vendors always publish their testing results",
+          "Buyers gladly pay a 500% premium for every vendor, because uncertainty about quality makes every product appear equally valuable",
+          "Willingness to pay collapses toward average quality, driving high-assurance engineering out of the market unless verifiable signals (independent audits, SBOM/SLSA provenance, EUCC certification, CRA conformity) restore observability",
+          "Insecure vendors exit the market immediately, because buyers can always identify defective products before they complete a purchase"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under **EU AI Act Annex III, point 5(c)** (Reg. (EU) 2024/1689), which exact insurance lines are classified as high-risk AI underwriting/pricing systems?",
+        "options": [
+          "Maritime hull insurance only, because it is the only line in which AI systems are used to price physical assets for natural persons",
+          "Strictly **life and health insurance** risk assessment and pricing for natural persons (distinct from commercial corporate cyber/P&C underwriting)",
+          "No insurance systems are listed in Annex III, because pricing models are regulated exclusively by the Solvency II framework instead",
+          "All commercial cyber-liability and property/casualty insurance lines, because Annex III covers every AI system used by insurers in the Union"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does **Expected Value of Perfect Information (EVPI)** establish a strict upper ceiling on what a rational CFO should pay for a pre-investment red-team assessment or threat-intel feed?",
+        "options": [
+          "Because EVPI ignores the cost of the audit, so a rational CFO should pay any price for information that reduces uncertainty at all",
+          "Because real-world audits are always imperfect, so an organization should never pay more for a noisy measurement than the maximum expected regret eliminated by knowing the parameter with 100% certainty",
+          "Because EVPI always equals 50% of company revenue, which fixes the maximum audit budget regardless of the actual uncertainty in the decision, so any assessment must be commissioned from a vendor that guarantees the result with certainty first",
+          "Because red-team assessments always have negative Value of Information, which makes it irrational to buy them under any circumstances"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In **ENISA's Cloud Computing Risk Assessment**, what structural economic risk arises when a national banking sector migrates core settlement workloads onto a single hyperscale cloud region and identity control plane?",
+        "options": [
+          "Complete elimination of insider threats, because privileged access is centralized under the provider's identity control plane",
+          "Lower 99th-percentile tail exposure than multi-provider diversification, because a single vendor manages all correlated failures consistently, which the ENISA assessment recommends as the default posture for all systemic financial infrastructure workloads",
+          "Systemic **concentration risk** and vendor lock-in: one control-plane defect or geopolitical disruption propagates correlated losses across the whole sector (regulated under DORA ICT third-party risk)",
+          "Zero latency overhead for settlement transactions, because the workload runs in the same availability zone as the central bank ledger"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In **Woods and Böhme's** *SoK: Quantifying Cyber Risk* (IEEE S&P 2021), why do cyber-risk quantification frameworks struggle to validate probability estimates purely from historical public breach datasets?",
+        "options": [
+          "Because Bayes' theorem cannot combine expert calibration with empirical incident logs, so only frequentist methods apply to the data",
+          "Because historical breach datasets contain infinite samples, which makes every empirical frequency estimate numerically unstable",
+          "Because historical datasets suffer from severe under-reporting, selection bias, non-stationarity as adversary tooling evolves, and sparse extreme-tail observations",
+          "Because financial losses cannot be expressed in euros, so breach datasets from different jurisdictions are never directly comparable"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Compute the classic **Gordon-Loeb (2002)** universal upper bound percentage \\(100 / e\\) (in percent, rounded to 2 decimal places; e.g., enter `12.34` for `12.34%`)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the Gordon-Loeb Class I model \\(S^I(z, v) = \\frac{v}{(\\alpha z + 1)^\\beta}\\) with \\(\\beta = 1\\), \\(\\alpha = 0.0001\\), vulnerability \\(v = 0.5\\), and potential loss \\(L = 2{,}000{,}000\\) EUR, compute the exact optimal security investment \\(z^* = \\frac{\\sqrt{v \\alpha L} - 1}{\\alpha}\\) in EUR. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a simplified FAIR scenario, Threat Event Frequency is \\(\\mathrm{TEF} = 20\\) events/year, Vulnerability is \\(\\mathrm{V} = 0.15\\), and mean Loss Magnitude per successful event is \\(\\mathrm{LM} = 120{,}000\\) EUR. Compute the exact expected Annualized Loss Exposure (\\(\\mathrm{ALE} = \\mathrm{TEF} \\times \\mathrm{V} \\times \\mathrm{LM}\\)) in EUR. Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Using the standard PERT distribution mean formula \\(\\mu = (\\text{min} + 4 \\cdot \\text{mode} + \\text{max}) / 6\\), compute the exact PERT mean Loss Magnitude in EUR for calibrated estimates \\(\\text{min} = 50{,}000\\), \\(\\text{mode} = 110{,}000\\), and \\(\\text{max} = 410{,}000\\) EUR. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A hardening project requires an immediate upfront outlay of \\(150{,}000\\) EUR today (\\(t = 0\\)) and yields an expected avoided cyber loss of \\(216{,}000\\) EUR at \\(t = 1\\) year. At an \\(8\\%\\) corporate discount rate (\\(r = 0.08\\)), compute the exact Net Present Value \\(\\mathrm{NPV} = \\frac{216{,}000}{1.08} - 150{,}000\\) in EUR. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "An enterprise information set carries vulnerability \\(v = 0.4\\) and gross loss exposure \\(L = 500{,}000\\) EUR (expected loss \\(vL = 200{,}000\\) EUR). Using the Gordon-Loeb \\(1/e\\) ceiling, compute the exact maximum rational security spend \\(vL / e\\) in EUR, rounded to the nearest integer euro."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Quantitative Patch-and-Hardening Capital Business Case Crucible",
+    "brief": "Build, prove, stress-test, optimize, and defend the complete GLP-122 Quantitative Cyber Risk & Capital Allocation Business Case for a fictional European financial-infrastructure operator (*Meridian Clearing B.V.*, subject to DORA, NL Cbw/NIS2 Art. 20, and EU CRA supply-chain obligations) operating under a fixed `650,000 EUR` annual security capital budget across four competing technical proposals (C-to-Rust edge-parser migration, BGP RPKI + DDoS scrubbing, phishing-resistant FIDO2 MFA rollout, and expanded cyber-liability insurance). First, build a zero-black-box standard-library Python 10,000-trial seeded FAIR Monte Carlo simulator using calibrated 90% confidence intervals fitted to PERT/lognormal distributions across three scoped loss scenarios, generating baseline and post-control Loss Exceedance Curves (LECs), mean ALE, 95th-percentile VaR, and 99th-percentile Expected Shortfall (CVaR), paired with Gordon-Loeb optimality ceilings and a 2,000-word Executive Capital Brief. Second, prove four quantitative results in `report.md`: analytical Gordon-Loeb Class I \\(z^*\\) and \\(1/e\\) verification, stochastic LEC dominance with positive 3-year NPV at an 8% discount rate, Expected Value of Perfect Information (EVPI) on the top-uncertainty factor, and ENISA February 2023 Toolbox interoperability mapping. Third, execute adversarial Break stress-testing injecting correlated systemic cloud/supply-chain shocks, cyber-insurance ex-ante moral hazard and war-exclusion gaps, and Tornado sensitivity perturbations. Fourth, add a correlated shock layer and rebalance the `650,000 EUR` portfolio so NPV stays positive under lower-bound efficacy. Finally, write a Boardroom/CFO hearing defence memo addressing capital ROI, DORA, NIS2 Art. 20, and CRA shifts.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/fair_monte_carlo.py",
+      "src/gordon_loeb_opt.py",
+      "dossier/cfo_capital_brief.md",
+      "tests/test_risk_models.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible 10k-trial FAIR Monte Carlo LEC engine, Gordon-Loeb checker, and 650k EUR portfolio model",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Gordon-Loeb 1/e derivation, LEC dominance and 8% NPV proof, EVPI calculation, and ENISA Toolbox mapping",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: correlated systemic tail-shock stress test, insurance moral-hazard/exclusion audit, and Tornado sensitivity",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: correlated shock layer integration and robust positive-NPV capital/insurance portfolio rebalance",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: crisp zero-FUD Boardroom/CFO investment defence grounded in DORA, NIS2 Art. 20, and EU CRA",
+        "weight": 10
+      }
+    ]
+  }
+}

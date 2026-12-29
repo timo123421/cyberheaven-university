@@ -1,0 +1,384 @@
+{
+  "code": "ELC-409",
+  "title": "Subsea Cables, ISP Core Defense & Anycast DDoS Engineering",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/electives/elc-409/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Roughly what share of intercontinental internet traffic is carried by submarine cables, which makes cable resilience a core national-security topic?",
+      "options": [
+        "About 5 percent, because satellite capacity carries the rest and cables serve mostly regional links between neighbouring countries",
+        "About 30 percent, because most traffic stays inside content delivery networks near the user",
+        "About 50 percent, because cables and satellites share intercontinental traffic roughly equally",
+        "Well over 90 percent, since satellite capacity is only a small fraction of the total"
+      ],
+      "answer": 3,
+      "explanation": "Submarine fibre carries the overwhelming majority of intercontinental data, and satellite capacity is a small fraction. A few chokepoints and repair-ship constraints therefore dominate resilience planning."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Which BGP incident in 2008 illustrated that a single unauthorised more-specific announcement could black-hole a major video service globally?",
+      "options": [
+        "The Heartbleed disclosure, when many operators withdrew prefixes of their TLS-terminating front ends and customer networks",
+        "Pakistan Telecom's announcement of a more-specific YouTube prefix that leaked to the global table",
+        "The Morris worm, which saturated the early internet routers with spurious route announcements",
+        "The Y2K bug, which caused several large providers to purge their BGP tables on 1 January 2000"
+      ],
+      "answer": 1,
+      "explanation": "A more-specific prefix wins longest-prefix matching. Prefix filtering, max-prefix limits and RPKI route-origin validation are the modern controls against such origin hijacks and leaks."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What does RPKI route-origin validation (RFC 6811) classify a BGP announcement as, when a matching ROA exists for the prefix but names a different origin AS?",
+      "options": [
+        "Valid, because the prefix is covered by a ROA that authorises some origin AS",
+        "NotFound, because the announced origin does not appear in any ROA for that prefix",
+        "Invalid, which a validating router should drop under a sound policy",
+        "Prepended, because the origin AS appears more than once in the path of the announcement"
+      ],
+      "answer": 2,
+      "explanation": "ROV yields Valid, Invalid or NotFound. An announcement covered by a ROA but with the wrong origin AS or exceeding the maximum length is Invalid."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does anycast help absorb a volumetric DDoS attack?",
+      "options": [
+        "Many sites announce the same prefix and routing sends each source to a nearby site, so load is spread over all PoP capacity",
+        "It drops all traffic automatically at the first router that sees the announcement, so the victim sees nothing of the flood",
+        "It makes the attack packets smaller by fragmenting them across the sites that announce the prefix",
+        "It hides the victim from DNS because queries are answered by the nearest site rather than by the origin"
+      ],
+      "answer": 0,
+      "explanation": "Anycast turns total capacity into the sum of per-site capacity, and traffic that arrives at one site can be scrubbed locally or withdrawn from the BGP announcement."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A 540 Gbps flood is spread evenly by anycast over 6 points of presence. How much attack traffic reaches each point of presence?",
+      "options": [
+        "540 Gbps, because anycast delivers the entire flood to the nearest point of presence",
+        "270 Gbps, because only half of the PoPs receive traffic from any given attack source",
+        "180 Gbps, because the flood is divided by the number of upstream providers instead of the PoPs",
+        "90 Gbps, the total flood divided by six sites, which each need headroom and a way to shed traffic"
+      ],
+      "answer": 3,
+      "explanation": "540 / 6 = 90 Gbps per site. In practice distribution is uneven, so each site needs headroom and the ability to shed traffic through BGP communities or Flowspec."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A 64-byte DNS query elicits a 2880-byte response that is sent to a spoofed victim address. What is the amplification factor and which control addresses the root cause?",
+      "options": [
+        "Factor 4.5, and a larger firewall at the victim solves the root cause of the reflection",
+        "Factor 45, and source-address validation (BCP 38 / BCP 84) plus response-rate limiting address the cause",
+        "Factor 450, and the only effective control is to disable DNSSEC on every resolver in the network",
+        "Factor 2880, and only the victim can stop the reflection by closing UDP port 53 on its own host"
+      ],
+      "answer": 1,
+      "explanation": "2880 / 64 = 45. Reflection depends on spoofed source addresses, so ingress filtering stops it at the origin, while response-rate limiting and minimal responses reduce reflection value at the server."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "On a 1 Gbps Ethernet link, a minimum frame occupies 84 wire bytes (672 bits) including preamble and inter-frame gap. What time and packet rate does this give per frame?",
+      "options": [
+        "336 ns per frame, about 2.98 million frames per second on the link",
+        "1344 ns per frame, about 0.74 million frames per second on the link",
+        "672 ns per frame, about 1.49 million frames per second, the per-packet budget an XDP program must meet",
+        "84 ns per frame, about 11.9 million frames per second on the link"
+      ],
+      "answer": 2,
+      "explanation": "672 bits / 1 Gbps = 672 ns, which corresponds to about 1.49 million packets per second. The same arithmetic at higher link speeds sets the per-packet budget of a scrubber."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why can an eBPF/XDP program drop attack packets earlier and cheaper than iptables?",
+      "options": [
+        "It runs inside the browser of the administrator, so that dropped packets can be inspected graphically in real time",
+        "It encrypts packets before they reach the stack, so that the kernel never has to process plaintext",
+        "It decides at the earliest receive point in the driver, before sk_buff allocation and the full network stack",
+        "It slows the network card until the attack stops, because the card reduces its rate under overload"
+      ],
+      "answer": 2,
+      "explanation": "XDP operates on the raw packet buffer in the driver path and can return XDP_DROP, XDP_PASS or XDP_TX, avoiding most per-packet kernel overhead. The verifier guarantees termination and memory safety."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What is the purpose of the Generalized TTL Security Mechanism (GTSM, RFC 5082) for an eBGP session between adjacent routers?",
+      "options": [
+        "To compress routes in the routing table so that the router can hold more prefixes in memory",
+        "To encrypt prefixes sent over the session so that peers cannot learn the internal topology",
+        "To select the best path among several equal-length announcements received from different peers at the same exchange point",
+        "To accept packets only with TTL 255 on arrival, so off-link attackers cannot forge session traffic"
+      ],
+      "answer": 3,
+      "explanation": "A packet from a remote source cannot arrive with TTL 255 if the peer is directly connected, so GTSM cheaply blocks spoofed session resets and floods from outside the link."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How many /24 IPv4 subnets fit inside a single /20 prefix?",
+      "options": [
+        "16, because the difference of four prefix bits yields 2^4 distinct /24 blocks",
+        "8, because a /20 covers three more bits than a /24 and each adds one block",
+        "32, because a /20 holds twice as many addresses as the /21 that it contains",
+        "4, because the prefix length differs by four and each bit doubles the address size"
+      ],
+      "answer": 0,
+      "explanation": "The number of /24 blocks in a /20 is 2^(24-20) = 16. This arithmetic matters when deciding which more-specific announcements an operator may need during mitigation."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which Flowspec-related mechanism lets a network distribute fine-grained filtering rules such as source prefix, protocol and port to its edge routers during an attack?",
+        "options": [
+          "BGP communities alone, which tag routes but carry no match criteria for packet header fields",
+          "BGP Flow Specification (RFC 8955) NLRI, carrying match fields such as prefix, protocol and port",
+          "Static NAT entries that rewrite the destination address of attack packets to a discard prefix on each border router",
+          "SNMP version 1 traps sent from the scrubber, which configure the filters on the routers"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A destination under attack is signalled to upstream providers with a remotely triggered blackhole. What is the main drawback of RTBH?",
+        "options": [
+          "It increases the attack bandwidth, because dropped packets are retransmitted by the upstream provider",
+          "It slows BGP convergence, because each blackhole route must be propagated to every router in the network and acknowledged by each peer",
+          "It needs quantum keys to authenticate the trigger sent to the upstream provider's route server",
+          "The attacked destination becomes unreachable, so the attacker achieves the denial of service for that address"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which two controls together best defend a network against hijack of its own prefixes?",
+        "options": [
+          "Publishing ROAs for its own prefixes and enforcing strict prefix filters at every customer and peer edge",
+          "Publishing ROAs and disabling BGP towards peers, so that no foreign router can announce the prefixes",
+          "Publishing ROAs for another provider's prefixes only, because origin validation protects the announcer's customers",
+          "Removing all routers from the edge, since a network without BGP speakers cannot be hijacked at all"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which feature of ASPA, the BGP path-validation approach, improves on origin-only validation?",
+        "options": [
+          "It changes the IP header of every packet so that routers can verify the sender at the data plane, as in source address validation",
+          "It verifies the content of web pages served from the prefix against a signed manifest",
+          "It lets an AS declare its authorised upstream providers so route leaks and some forged paths can be detected",
+          "It encrypts BGP sessions end to end so that on-path attackers cannot alter announcements in transit"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "An anycast DNS service runs only one software implementation on every point of presence. What risk does this monoculture create?",
+        "options": [
+          "A single defect or crafted query could take down every site at once, so dual implementations improve resilience",
+          "No risk, because anycast routing sends each query to one site and failures never spread between sites at all",
+          "Higher RPKI validity, since a uniform software stack signs all of its zones with the same key",
+          "Lower latency only, because identical software lets the sites share a cache without any coordination cost"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which cable-protection measure is most effective against anchor-drag and fishing damage in shallow water near shore?",
+        "options": [
+          "Painting the cable bright yellow so that fishing vessels can see it and avoid anchoring above its route in shallow water",
+          "Removing the repeaters in shallow water so that fewer components are exposed to anchor strikes",
+          "Using a thinner cable near the shore so that a dragged anchor can pass over it without catching",
+          "Trenching and burial, armoured cable, protected corridors, vessel monitoring and AIS-based alerting"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What does the EU Cable Security Toolbox and action plan on cable security emphasise?",
+        "options": [
+          "Banning submarine cables from the territorial waters of Member States that lack their own cable industry",
+          "Coordinated risk assessment, redundancy, rapid repair capacity, surveillance and protection, with Member State cooperation",
+          "Replacing all cables by satellite constellations operated by European providers within the decade as a resilient alternative",
+          "Reserving cable capacity for private use by operators that finance the repair fleet of the region"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why is a SYN cookie an effective defence against a SYN flood?",
+        "options": [
+          "It is stored in browser cookies so that a returning client can skip the three-way handshake",
+          "It slows down the legitimate client deliberately, so that attackers cannot complete handshakes faster than users do in normal operation",
+          "The server encodes state in the initial sequence number and allocates memory only after a valid ACK, so spoofed SYNs use no state",
+          "It blocks IPv6 connections during the flood, which removes half of the attack surface of the server"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "On a router control plane, what does CoPP (control-plane policing) do?",
+        "options": [
+          "Speeds up data-plane forwarding by moving the access lists into hardware tables on the line cards",
+          "Changes BGP weights during an attack so that traffic is steered away from the congested peering links and the filters are removed",
+          "Provides DNSSEC validation for the router's own management interface and its routing daemon",
+          "Rate-limits and filters traffic destined to the router's own CPU so floods cannot starve routing protocols"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under NIS2, which obligation applies to an important or essential entity that experiences a significant incident?",
+        "options": [
+          "No reporting duty, because transmission networks are covered by the telecom code and not by NIS2 incident rules",
+          "Early warning within 24 hours of becoming aware, incident notification within 72 hours, final report within one month",
+          "An annual summary to the regulator listing all incidents of the year in a consolidated report",
+          "A report only to customers, with notice to the regulator when more than one thousand users are affected"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which measure limits how far a reflection and amplification attack can be scaled using the provider's own open resolvers?",
+        "options": [
+          "Leave resolvers open to the whole internet, which maximises the benefit of caching for all users and reduces upstream query load",
+          "Restrict recursion to authorised clients, apply response-rate limiting and disable amplifying features such as ANY responses",
+          "Increase the UDP payload size to the maximum, so that fewer queries are needed to complete a lookup",
+          "Turn off logging on the resolver, because log volume is the main factor that enables amplification"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "An operator lets a downstream customer announce prefixes. What filtering belongs at the provider edge?",
+        "options": [
+          "Accept any prefix the customer announces, because the contract already covers its address space and its downstream customers",
+          "Accept only default routes from the customer, because specific prefixes are not needed",
+          "Per-customer prefix lists built from IRR and RPKI data, max-prefix limits and bogon filtering",
+          "Accept prefixes with the longest AS path, because those are the least likely to be hijacks"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is the most important reason for withdrawing an anycast announcement from a single saturated PoP during an attack?",
+        "options": [
+          "It shifts traffic to other sites with spare capacity or to a scrubbing centre, preserving service for users",
+          "It deletes the zone file at the saturated site so that the attack no longer has a target to query for answers",
+          "It improves DNSSEC validation at the site by removing queries that do not carry signatures",
+          "It reduces the TTL of cached answers at every resolver on the internet within a few seconds"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is the principal governance risk of a single landing station or a single repair vessel for a regional cable system?",
+        "options": [
+          "Excess redundancy, which doubles the cost of the system without improving its resilience to faults and repairs",
+          "A single point of failure in physical access, power, jurisdiction and repair time, solved by diverse routes and landings",
+          "No risk, because modern cables are armoured and repair vessels can be hired at short notice anywhere",
+          "Higher latency only, since the extra distance to a distant landing station is the only drawback"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "When testing XDP filters in this course, which environment is permitted?",
+        "options": [
+          "A production transit link during a maintenance window, with the upstream provider informed beforehand",
+          "A university campus uplink outside of working hours, with the network team notified of the test",
+          "An isolated Tartarus topology with synthetic traffic generators and virtual interfaces",
+          "A customer network at night, if the customer has signed a general agreement to security testing"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A 100 Gbps Ethernet link (10^11 bits per second) carries minimum-size frames of 64 bytes plus 20 bytes of preamble and inter-frame gap (84 bytes, 672 bits on the wire). Compute the maximum packet rate in millions of packets per second (Mpps), rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "On a 10 Gbps Ethernet link (10^10 bits per second), compute the time budget in nanoseconds per minimum-size frame of 84 wire bytes (672 bits), rounded to 1 decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A 60-byte DNS query elicits a 3600-byte DNSSEC response. Compute the amplification factor as response size divided by query size."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A 450 Gbps flood is spread evenly across 3 anycast points of presence. Compute the attack traffic arriving at each PoP in Gbps."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Compute how many /24 IPv4 subnets are contained in one /21 prefix, using 2 raised to the power (24 - 21)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Multi-PoP Anycast XDP Scrubbing & RPKI/Flowspec Core Defense",
+    "brief": "Architect and operate a miniature sovereign ISP and anycast edge inside the isolated Tartarus network using only synthetic traffic generators and virtual links. Build a three-PoP anycast network in a private autonomous system that peers with five synthetic neighbours using FRRouting and ExaBGP, with router hardening such as CoPP and GTSM, RPKI route-origin validation against a local signed ROA repository, and dual-implementation DNSSEC authoritative resolvers. Add a line-rate eBPF/XDP scrubber with per-CPU rate-limit maps, stateless SYN-cookie validation and amplification-signature filtering. Prove the packet-per-second budget and anycast capacity arithmetic, the correctness of the ROV decision table and the verifier-safety of the XDP code path. Break the topology with sandboxed simulations of a prefix hijack, a route leak, a SYN flood, a DNS reflection flood and a simulated subsea-cable cut, and measure the impact. Defend with remediation: strict prefix filters, ROAs, Flowspec and community-based traffic engineering, PoP withdrawal playbooks and diverse cable landings. Litigate by drafting a NIS2 incident-reporting timeline and a legal memo on blackhole and filtering liability and on cable-security obligations.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "configs/frr/",
+      "src/xdp_scrub/",
+      "tests/test_rov_and_flood.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: three-PoP anycast core with ROV, hardening, dual DNSSEC and XDP scrubber",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: pps budget, anycast capacity, ROV table and XDP safety arguments",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible hijack, leak, SYN, reflection and cable-cut simulations",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: filters, ROAs, Flowspec, PoP withdrawal playbooks and path diversity",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: NIS2 reporting timeline and filtering and cable-security legal memo",
+        "weight": 10
+      }
+    ]
+  }
+}

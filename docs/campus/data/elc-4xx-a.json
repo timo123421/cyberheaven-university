@@ -1,0 +1,388 @@
+{
+  "code": "ELC-4xx-A",
+  "title": "Technical Concentration Elective Slot I",
+  "program": "bsc",
+  "semester": 7,
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-4/elc-4xx-a/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why does CyberHeaven University defer technical concentration electives (`ELC-4xx-A` and `ELC-4xx-B`) until Year 4 (Semesters 7 and 8) rather than allowing premature specialization in Year 1 or Year 2?",
+      "options": [
+        "Because Years 1–3 foundational courses carry zero ECTS credits under the Dutch WHW Bologna framework",
+        "So every student completes the 180-ECTS multi-domain core (`GATE-III`) before specializing, eliminating disciplinary silos",
+        "Because HeavenForge labs such as Tartarus, Silicon, and Prometheus remain closed to undergraduate B.Sc. cohorts until Semester 7 enrollment locks are finalized",
+        "Because Year 4 technical concentration electives carry zero mathematical or systems prerequisites"
+      ],
+      "answer": 1,
+      "explanation": "Passing `GATE-III` certifies mastery across the entire Years 1–3 core (`180 ECTS`), which simultaneously eliminates disciplinary siloing and satisfies the prerequisite chains for all 12 electives (`ELC-401..ELC-412`)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "On `ELC-4xx-A`'s 100-point Advisor Selection Rubric, which criterion carries the single highest weight (`35 points`) when approving a student's Semester 7 elective choice?",
+      "options": [
+        "Duplicating the exact same technical host-attachment project completed earlier in `FRG-351`",
+        "Project Phoenix Synergy—whether the elective supplies verification tools, hardware benches, or threat models empowering `FRG-412`/`FRG-421`",
+        "Maximizing cohort enrollment popularity and selecting the most convenient afternoon research seminar time slot",
+        "Choosing the elective with the lowest coding workload and minimal formal proof verification requirements so students conserve hours for non-technical seminars"
+      ],
+      "answer": 1,
+      "explanation": "The 100-point rubric weights Project Phoenix Synergy (35 pts), Coherent Advising Track Alignment (25 pts), Lab Capacity & Safety Clearance (20 pts), and Portfolio Breadth Balance (20 pts), requiring `>= 75/100` approval before enrollment lock."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which pair of electives from the 12-course bank (`ELC-401..ELC-412`) aligns most directly with a student pursuing **M.Sc. Track D (Formal Verification, Verified OS & Compilers)** and building a verified Rust hypervisor for Project Phoenix?",
+      "options": [
+        "`ELC-403` (Advanced Rust Formal Verification: Verus, Aeneas & Charon) and `ELC-402` (Kernel & Hypervisor Vulnerability Research & Mitigation)",
+        "`ELC-411` (Usable Privacy, UX Engineering & Human-Subjects Research) paired with `ELC-407` (Maritime, Aviation & Rail Cyber-Physical Defense)",
+        "`ELC-408` (Anonymity Networks, Mixnets & Anti-Censorship Systems) and `ELC-410` (Malware Research & Reversing)",
+        "`ELC-406` (Bio-Cybersecurity, Genomic Privacy & Medical Devices) and `ELC-409` (Subsea Cables & Anycast Defense)"
+      ],
+      "answer": 0,
+      "explanation": "`ELC-403` (Verus/Aeneas/Charon) and `ELC-402` (Kernel & Hypervisor Vulnerability Research) directly anchor the Track D formal-verification & verified-OS advising concentration."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What strict academic-integrity rule governs the **Concentration-to-Phoenix Technical Synthesis Brief** (`25%` of `ELC-4xx-A`) bridging the Semester 7 elective into `FRG-412` (Project Phoenix I)?",
+      "options": [
+        "The elective deliverable must be a distinct module cleanly interfacing with `FRG-412` with zero credit double-counting",
+        "The Concentration-to-Phoenix synthesis brief legally replaces `FRG-412`'s formal threat proof and PDR gate",
+        "Students are strictly barred from reusing any methodology or notation from their Semester 7 elective inside `FRG-412`",
+        "Students must submit the exact same unmodified codebase and technical report concurrently for duplicate full credit across both `ELC-4xx-A` and `FRG-412`"
+      ],
+      "answer": 0,
+      "explanation": "`ELC-4xx-A` rewards genuine architectural leverage—modularizing a specialized capability imported into `FRG-412`—while strictly prohibiting double-dipping identical deliverables for separate ECTS credits."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Which subset of the 12 electives (`ELC-401..ELC-412`) requires mandatory pre-enrollment **Institutional Ethics / GDPR Human-Subjects (IRB)** clearance before conducting live user studies?",
+      "options": [
+        "`ELC-403` (Advanced Rust Formal Verification)",
+        "`ELC-409` (Subsea Cables, ISP Core Defense & Anycast DDoS Engineering)",
+        "`ELC-411` (Usable Privacy, UX Engineering & Human-Subjects Research)",
+        "`ELC-412` (Open-Source Silicon Tape-Out Studio)"
+      ],
+      "answer": 2,
+      "explanation": "`ELC-411` involves human-subjects usability and privacy experimentation, requiring formal Institutional Ethics / GDPR IRB pre-clearance prior to participant recruitment."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which two electives in the `ELC-401..ELC-412` bank are explicitly designated under CHU's high-sensitivity dual-use offensive-research boundary (`CONTRIBUTING-AGENTS.md` §3), requiring strictly conceptual, defender-framed, air-gapped synthetic Tartarus scope?",
+      "options": [
+        "`ELC-402` (Kernel & Hypervisor Vulnerability Research) and `ELC-410` (Malware Research, Threat Actor Reversing & Emulation)",
+        "`ELC-403` (Advanced Rust Formal Verification: Verus, Aeneas & Charon) and `ELC-411` (Usable Privacy, UX Engineering & Human-Subjects Research)",
+        "`ELC-401` (Quantum Networking, QKD & Post-Quantum Constraints) and `ELC-405` (Smart-Contract & DeFi Security)",
+        "`ELC-406` (Bio-Cybersecurity & Medical Device Engineering) and `ELC-408` (Anonymity Networks & Mixnets)"
+      ],
+      "answer": 0,
+      "explanation": "`ELC-402` and `ELC-410` sit alongside `SEC-211`, `SEC-311`, `SEC-421`, and M.Sc. Track E under CHU's strictest dual-use safety boundary: isolated synthetic Tartarus targets, zero harmful payloads or live malware propagation, EU 2021/821 ICP, and Linux Foundation CVD."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What hard anti-duplication invariant does CHU's registrar enforce across Semester 7's `ELC-4xx-A` and Semester 8's `ELC-4xx-B`?",
+      "options": [
+        "Students may take `ELC-401` only if they skip `FRG-412`",
+        "Both slots must be taken inside the exact same HeavenForge laboratory",
+        "Students must repeat the exact same elective code twice across Semesters 7 and 8 to accumulate 6 ECTS of single-domain concentration depth",
+        "Students MUST select two strictly distinct course codes from `ELC-401..ELC-412` (zero duplicate credit across the two 3-ECTS slots)"
+      ],
+      "answer": 3,
+      "explanation": "The 6 ECTS `ELC` discipline bucket consists of two strictly distinct 3-ECTS courses selected from the 12-course elective bank (unless subsumed inside the 4+1 Honors 60-ECTS dual-qualified Year 4 bridge)."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why is `ELC-4xx-A`'s `ai_tier` designated **`Tier 0/1`** in `registry/courses.yaml`?",
+      "options": [
+        "Because CHU's Examination Board randomly reassigns AI policy tiers each semester depending on Prometheus GPU cluster utilization and external cloud availability",
+        "Because AI coding and verification assistants are unconditionally prohibited across all twelve Year 4 electives",
+        "Because Tier 0 air-gapped assessments are restricted exclusively to Semester 1 foundational mathematics modules",
+        "Electives span `Tier 0/1` and `Tier 1`, and every elective requires an >=8-min air-gapped Tier 0 viva segment"
+      ],
+      "answer": 3,
+      "explanation": "Students inherit the exact `ai_tier` of their chosen elective (`Tier 1` for `ELC-404`, `ELC-405`, `ELC-409`; `Tier 0/1` for the remaining nine) while every slot viva guarantees a minimum 8-minute air-gapped Tier 0 authenticity probe."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In `ELC-4xx-A`'s `Readings & Resources`, why is Claude Shannon's classic 1956 editorial *The Bandwagon* assigned to Year 4 students evaluating frontier specialty papers?",
+      "options": [
+        "To teach BGP Anycast routing convergence mechanics and argue against formal verification in high-assurance software systems engineering",
+        "To instill scientific skepticism against uncritical hype and misapplying formal models outside stated assumptions",
+        "To argue that formal verification and information theory have no valid application in modern systems security",
+        "To supersede NIST FIPS 203 ML-KEM cryptographic standards in post-quantum embedded engineering courses"
+      ],
+      "answer": 1,
+      "explanation": "Shannon's 1956 caution against bandwagon hype underpins CHU's literature-critique ILO—training students to expose unstated threat assumptions, contaminated benchmarks, and overclaimed security theorems when reading frontier papers."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which elective in `ELC-401..ELC-412` is anchored directly inside the **Silicon** lab and trains students to synthesize, verify, and prepare open-source hardware security blocks for tape-out?",
+      "options": [
+        "`ELC-405` (Smart-Contract, DeFi, MEV & Cryptoeconomic Security)",
+        "`ELC-411` (Usable Privacy, UX Engineering & Human-Subjects Research)",
+        "`ELC-412` (Open-Source Silicon Tape-Out Studio)",
+        "`ELC-408` (Anonymity Networks, Mixnets & Anti-Censorship Systems)"
+      ],
+      "answer": 2,
+      "explanation": "`ELC-412` (prerequisites `SYS-111`, `SYS-321`) runs inside the Silicon lab (`0-3-0` studio) bridging digital RTL design and side-channel countermeasures into open-source silicon tape-out."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact single formal prerequisite is registered in `registry/courses.yaml` for `ELC-4xx-A` (`Technical Concentration Elective Slot I`)?",
+        "options": [
+          "`GATE-III`",
+          "`GATE-II`",
+          "`FRG-412`",
+          "`GATE-I`"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which three electives in the `ELC-401..ELC-412` bank carry an **`ai_tier` of `\"Tier 1\"`** (rather than `\"Tier 0/1\"`) in `registry/courses.yaml`?",
+        "options": [
+          "`ELC-406` (Bio-Cybersecurity & Medical Devices), `ELC-407` (Maritime/Aviation/Rail CPS), and `ELC-408` (Mixnets)",
+          "`ELC-401` (Quantum Networking/QKD), `ELC-402` (Kernel & Hypervisor Research), and `ELC-403` (Advanced Rust Formal Verification)",
+          "`ELC-404` (GPU/TPU Security), `ELC-405` (Smart-Contract/DeFi/MEV), and `ELC-409` (Subsea Cables/ISP Core/Anycast)",
+          "`ELC-410` (Malware Research & Reversing), `ELC-411` (Usable Privacy & Human Subjects), and `ELC-412` (Silicon Tape-Out)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A student concentrating in **M.Sc. Track C (Silicon, Cyber-Physical Systems & Space Security)** wants to focus on safety-critical transportation defense covering maritime, aviation, and rail protocols in the `OT/ICS` and `RF & Orbital` labs. Which elective should they select?",
+        "options": [
+          "`ELC-407`",
+          "`ELC-408`",
+          "`ELC-411`",
+          "`ELC-405`"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is the minimum approval score required on `ELC-4xx-A`'s 100-point Four-Criterion Advisor Selection Rubric before a student's Semester 7 elective choice is locked?",
+        "options": [
+          "95 / 100",
+          "60 / 100",
+          "50 / 100",
+          "75 / 100"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which exact assessment weight distribution governs `ELC-4xx-A` across all 12 electives in the harmonized slot grading structure?",
+        "options": [
+          "50% Literature Survey Essay, 30% Closed-Book Multiple-Choice Quiz, and 20% Weekly Seminar Attendance",
+          "40% Team Presentation, 30% Peer-Voted Ranking, 20% Lab Attendance Log, and 10% Reading Reflections",
+          "45% Elective Studio & Five-Phase Lab, 25% Phoenix Synthesis Brief, 20% Oral Defence, 10% Seminars/Critiques",
+          "50% Selected Elective Core Studio & Literature Essay, 30% Closed-Book Written Exam, 10% Attendance, and 10% Multiple-Choice Vocabulary Quiz"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "A student pairs `ELC-401` (*Quantum Networking, QKD & Post-Quantum Embedded Constraints*) in Semester 7 with a Project Phoenix capstone implementing embedded hybrid `ML-KEM` on a constrained microcontroller. Which two HeavenForge laboratories anchor `ELC-401`?",
+        "options": [
+          "`OT/ICS` and `Moot Court`",
+          "`Silicon` and `RF & Orbital`",
+          "`Foundry` and `Aegis Commons`",
+          "`Moot Court` and `Aegis Commons`"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does `ELC-4xx-A`'s `Prove` contract differentiate evidentiary standards across electives—requiring machine-checked proofs (Verus/Lean 4/Rocq/SMT) in `ELC-403`/`ELC-405` versus statistical power, side-channel `t`-tests, or STPA-Sec matrices in `ELC-404`/`ELC-406`/`ELC-411`?",
+        "options": [
+          "Because Systems-Theoretic Process Analysis (STPA-Sec) is prohibited in regulated European cyber-physical systems",
+          "Because formal verification assistants such as Verus, Lean 4, and Rocq 9.3.0 cannot compile on Linux Foundry runners",
+          "Verification methods must fit the formal, physical, or human domain while keeping ACM v1.1 reproducibility rigor",
+          "Because statistical and empirical electives carry a reduced academic workload and waive quantitative artifact verification and ACM v1.1 reproducibility requirements"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which elective aligns directly with **M.Sc. Track B (PQC & Privacy-Enhancing Technologies)** and **Track F** by examining traffic-correlation resistance, onion/mixnet routing, and anti-censorship transport engineering inside `Tartarus` and `Foundry`?",
+        "options": [
+          "`ELC-412` (Open-Source Silicon Tape-Out, RTL & Side-Channel Verification Studio)",
+          "`ELC-404` (GPU, TPU & AI-Accelerator Architecture & Microarchitectural Security)",
+          "`ELC-407` (Maritime, Aviation & Rail Cyber-Physical Infrastructure Defense)",
+          "`ELC-408` (Anonymity Networks, Mixnets & Anti-Censorship Systems)"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What exact `contact` hours format (`L-Lab-S`) and `us_ch` value (`2:1` conversion) are registered in `registry/courses.yaml` for `ELC-4xx-A` (`3 ECTS`)?",
+        "options": [
+          "`2-3-0` and `2.5` US CH",
+          "`1-2-0` and `1.5` US CH",
+          "`0-6-1` and `3.5` US CH",
+          "`3-0-0` and `3.0` US CH"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which elective focuses specifically on genomic data privacy, bio-cybersecurity threat models, and regulated medical-device safety-security co-design across the `OT/ICS` and `Prometheus` labs?",
+        "options": [
+          "`ELC-402` (Kernel & Hypervisor Vulnerability Research, Isolation & Mitigation)",
+          "`ELC-403` (Advanced Rust Formal Verification with Verus, Aeneas & Charon)",
+          "`ELC-406` (Bio-Cybersecurity, Genomic Privacy & Medical Device Engineering)",
+          "`ELC-409` (Subsea Cables, ISP Core Routing Defense & Anycast DDoS Engineering)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which two international workforce/competency frameworks are synchronized via machine-readable JSON curriculum mappings across CHU's `ELC-4xx-A` advising matrices?",
+        "options": [
+          "ENISA European Cybersecurity Skills Framework (ECSF / EN 16234-1 e-CF) and NIST NICE Framework v2.2.0",
+          "International Financial Reporting Standards (IFRS) and Basel III Capital Adequacy Rules",
+          "ISO 9001 Quality Management Certification and legacy ITIL v2 Service Desk Guidelines",
+          "Payment Card Industry Data Security Standard (PCI-DSS v4.0) and U.S. Health Insurance Portability and Accountability Act (HIPAA) exclusively"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under `ELC-4xx-A`'s Week 16 graduation-cadence schedule, how does every student demonstrate peer-facing research communication before sitting for the 20-minute Individual Elective Oral Defence?",
+        "options": [
+          "By uploading an anonymous short-form blog critique and completing an unmonitored multiple-choice vocabulary quiz without presenting live to peers",
+          "By submitting a two-sentence abstract to the course portal without undergoing any live peer or faculty questioning",
+          "By completing an unproctored multiple-choice terminology quiz covering elective vocabulary definitions",
+          "By presenting a 10-minute lightning talk at the Year 4 Elective Research Colloquium and completing structured peer-review critiques"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "If a student selects `ELC-404` (*GPU, TPU & AI-Accelerator Architecture Security*) for `ELC-4xx-A`, which three Year 2–3 prerequisites in `registry/courses.yaml` provide its technical foundation (all guaranteed completed by passing `GATE-III`)?",
+        "options": [
+          "`MTH-111` (Discrete Mathematics), `GLP-111` (Foundations of Cyber Law), and `GLP-122` (Security Economics & Risk Analysis)",
+          "`SYS-311` (Trusted Hardware), `SYS-321` (Silicon Security), and `AIS-221` (ML & Adversarial AI)",
+          "`PRG-121` (C & Low-Level Systems), `SEC-211` (Binary Defenses), and `SEC-312` (Forensics & Threat Intel)",
+          "`NET-121` (Network Protocols), `SEC-322` (Privacy Engineering), and `GLP-321` (EU Cyber Regulation)"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Under `ELC-4xx-A`'s `Litigate` phase, why must a student working on `ELC-406` (Medical Devices) or `ELC-407` (Aviation/Rail CPS) perform a sector-specific regulatory review rather than checking software vulnerabilities in isolation?",
+        "options": [
+          "Sector safety regimes (EU MDR, ISO 26262, DO-178C, IEC 62443) interact with CRA/NIS2; uncertified hot-patching can break safety compliance",
+          "Because the EU Cyber Resilience Act prohibits issuing any firmware or software updates to certified embedded controllers",
+          "Because regulated medical devices and commercial aviation controllers are legally exempt from European cybersecurity regulations and require zero security patching",
+          "Because passing functional safety certification automatically eliminates software security vulnerabilities across field devices"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which elective in the 12-course bank investigates subsea fiber-optic cable threats, BGP/ISP core resilience, and high-volume Anycast DDoS scrubbing across `Tartarus` and `Aegis Commons`?",
+        "options": [
+          "`ELC-412`",
+          "`ELC-409`",
+          "`ELC-401`",
+          "`ELC-407`"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "What is the exact maximum annual syllabus refresh ceiling (`volatile_pct`) permitted for `ELC-4xx-A` under CyberHeaven University's constitutional NVAO separation rule, and what exact percentage does `ELC-4xx-A` declare as of `2026-12-29`?",
+        "options": [
+          "Ceiling `10%`; declared `5%`",
+          "Ceiling `50%`; declared `35%`",
+          "Ceiling `25%`; declared `20%`",
+          "Ceiling `18%`; declared `16%`"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "`ELC-4xx-A` carries \\(3\\) ECTS under the WHW/Bologna workload norm of \\(28\\) student hours per ECTS. Compute the exact total student workload in hours for `ELC-4xx-A`."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "How many distinct specialized technical concentration electives (`ELC-401` through `ELC-412`) are registered in CyberHeaven University's canonical B.Sc. Elective Bank? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "On `ELC-4xx-A`'s 100-point Advisor Selection Rubric (`35` Phoenix Synergy, `25` Track Alignment, `20` Lab/ICP Clearance, `20` Breadth Balance), a student earns scores of \\(32\\), \\(20\\), \\(18\\), and \\(15\\), respectively. Compute the exact total rubric score."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Across the full `240`-ECTS B.Sc. ASCE core degree, `ELC-4xx-A` (`3 ECTS`) and `ELC-4xx-B` (`3 ECTS`) comprise the `6`-ECTS `ELC` discipline bucket. Compute the exact percentage of the `240`-ECTS B.Sc. degree allocated to `ELC` (e.g., enter `4.2` for 4.2%)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Concentration Elective Selection Dossier, Baseline Replication & Phoenix Interface Spec",
+    "brief": "Complete the full `ELC-4xx-A` Technical Concentration Elective Slot I capstone-alignment studio for your chosen specialty from the 12-course bank (`ELC-401` through `ELC-412`) inside an isolated local or Foundry/Tartarus workspace. First, author a formal Elective Selection & Advising Dossier scoring your chosen specialty against all four criteria of the 100-point Selection Rubric (Project Phoenix Synergy, M.Sc. Track A–F alignment, HeavenForge Lab / EU 2021/821 ICP / IRB clearance, and portfolio breadth vs. `FRG-351`) and build a clean-room reproducible prototype or baseline literature replication artifact tailored to your chosen specialty (e.g., a Verus verification micro-module for `ELC-403`, a synthetic Anycast BGP policy simulator for `ELC-409`, a mixnet latency/anonymity simulator for `ELC-408`, or a pre-registered privacy-UX experiment harness for `ELC-411`). Second, construct a discipline- appropriate verification suite (`Prove` phase)—either machine-checked safety invariants, reproducible statistical power/timing bounds, or STPA-Sec traceability—satisfying ACM Artifact Review v1.1 Functional/Reusable criteria. Third, run controlled synthetic adversarial perturbations (`Break` phase) attempting to falsify your artifact's domain assumptions and identify a concrete limitation from a primary peer-reviewed paper you replicated. Fourth, implement permanent mitigations (`Defend` phase) with automated regression gates and explicitly specify the clean architectural interface transferring your distinct elective capability into `FRG-412` (Project Phoenix I) with zero double-counting of credit deliverables. Finally, write a sector-specific governance, ethics, and EU 2021/821 dual-use compliance memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "advising/selection_rubric.json",
+      "src/concentration_module.py",
+      "tests/test_domain_invariants.py",
+      "docs/phoenix_interface_spec.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: valid selection rubric (>=75/100) and reproducible domain artifact/baseline replication in chosen ELC-401..412 specialty",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: discipline-appropriate formal, statistical, or safety-security proof with ACM v1.1 reproducibility",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: synthetic domain stress testing and anti-hype critique of replicated primary literature assumptions",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened mitigations, regression tests, and non-duplicated architectural interface into FRG-412",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: sector-specific regulatory (CRA/AI Act/MDR/IEC 62443), IRB/ethics, and EU 2021/821 ICP compliance memo",
+        "weight": 15
+      }
+    ]
+  }
+}

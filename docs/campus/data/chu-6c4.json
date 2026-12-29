@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6C4",
+  "title": "Industrial Control & Energy Grid Security (IEC 62443)",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-c/chu-6c4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "According to NIST SP 800-82 Rev. 3 (*Guide to Operational Technology (OT) Security*), how does the core security priority order in Operational Technology (OT) differ from traditional enterprise IT?",
+      "options": [
+        "OT and enterprise IT share identical automated monthly OS reboot cycles and uniform CIA confidentiality rankings",
+        "OT prioritizes Confidentiality strictly above Physical Safety and real-time control",
+        "OT omits Integrity safeguards because analog field PLCs cannot execute modified control logic binaries",
+        "OT prioritizes Physical Safety and Availability first, followed by Integrity and Confidentiality"
+      ],
+      "answer": 3,
+      "explanation": "In industrial plants and power grids, stopping real-time physical control loops or impairing safety interlocks can destroy equipment or endanger human life, making Physical Safety and Availability paramount over Confidentiality."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does NIST SP 800-82 Rev. 3 (Ch. 2.3.7 and 4.2.2) mandate that Safety Instrumented Systems (SIS) reside on an isolated physical/network island separate from the Basic Process Control System (BPCS)?",
+      "options": [
+        "Because independent SIS logic solvers cannot process binary digital interlock signals",
+        "To prevent common-cause cyber failures so an independent SIS still trips safely if BPCS fails",
+        "To let enterprise IT monitoring agents query SIS emergency relays directly without passing through firewalls",
+        "Because IEC 62443 prohibits placing stateful firewalls or conduits between Purdue Level 3 and Level 4"
+      ],
+      "answer": 1,
+      "explanation": "Segregating SIS from BPCS prevents a single network compromise or shared engineering workstation breach from disabling both normal control and the final emergency safety layer simultaneously."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In **IEC 62443**, if a legacy substation protection relay supports only Capability Security Level `SL-C = 1` while the substation protection zone requires Target Security Level `SL-T = 3`, how must engineers bridge the gap to achieve `SL-A >= SL-T`?",
+      "options": [
+        "Schedule hourly active Nmap vulnerability scans across the substation protection relay bus",
+        "Connect the legacy relay to a cloud-managed corporate VLAN so automatic OTA security patches can update firmware",
+        "Deploy zone/conduit compensating controls—protocol gateways, diodes, locks, TAPs—and accept residual risk",
+        "Downgrade the substation protection zone's Target Security Level `SL-T` silently to `1` without risk review"
+      ],
+      "answer": 2,
+      "explanation": "IEC 62443-3-3 explicitly accommodates brownfield legacy components whose intrinsic `SL-C` falls below `SL-T` through architectural compensating countermeasures at zone/conduit boundaries so the overall Achieved Security Level `SL-A` meets target risk reduction."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is standard RSA digital signing per frame infeasible for IEC 61850 GOOSE substation protection trips, and what cryptographic primitive does **IEC 62351-6** employ instead?",
+      "options": [
+        "GOOSE trips require `< 3–4 ms` L2 latency; IEC 62351-6 uses symmetric HMAC-SHA256/AES-GMAC with KDC keys and `stNum`/`sqNum` counters",
+        "GOOSE protection traffic encapsulates frames inside HTTP/3 and TLS 1.3 tunnels using ephemeral ECDSA keys",
+        "IEC 61850 prohibits cryptographic authentication on Layer-2 substation buses to avoid dropping breaker frames",
+        "RSA cannot sign Ethernet frames shorter than 1500 bytes, so IEC 62351-6 mandates truncated MD5 checksums only"
+      ],
+      "answer": 0,
+      "explanation": "Asymmetric signing per frame violates hard millisecond protection relay timing budgets. IEC 62351-6 pairs fast symmetric message authentication codes (HMAC/AES-GMAC) with monotonic state and sequence counters (`stNum`/`sqNum`) to stay within `< 4 ms` end-to-end budgets."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In **NISTIR 8428** (*DFIR Framework for Operational Technology*), why is a dedicated hardware **Network TAP** strongly preferred over switch port mirroring (SPAN) for forensic traffic capture on critical OT networks?",
+      "options": [
+        "Switch SPAN mirrors inject active ICMP health probes that crash legacy Level 1 field PLCs",
+        "Hardware TAPs guarantee lossless burst capture and TX isolation, whereas oversubscribed SPAN drops",
+        "Switch SPAN ports cannot mirror raw TCP port 502 Modbus traffic without stripping industrial application headers",
+        "Passive hardware Network TAPs automatically decrypt TLS 1.3 SCADA tunnels using inline ASIC key recovery"
+      ],
+      "answer": 1,
+      "explanation": "NISTIR 8428 highlights that switch SPAN/port mirroring competes with switching backplane load and silently drops packets during bursts or attacks, whereas passive optical/copper Network TAPs provide deterministic zero-loss forensic evidence with physical isolation."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which six explicitly separated operational roles structure the **NISTIR 8428** five-phase OT DFIR escalation architecture?",
+      "options": [
+        "`SOC`, `FCR` (Facility Control Room), `FMT` (Field Maintenance), `TST`, `MGT`, and `IRT`",
+        "Red Team, Blue Team, Purple Team, White Team, Green Team, and External Regulatory Auditors (`ERA`)",
+        "Chief Executive (`CEO`), Chief Financial (`CFO`), Chief Security (`CISO`), Legal, HR, and Public Relations",
+        "Border Router, Core Switch, Firewall, Level 1 PLC, Control HMI, and Process Historian"
+      ],
+      "answer": 0,
+      "explanation": "NISTIR 8428 separates plant operations (`FCR`, `FMT`), engineering diagnosis (`TST`), cyber monitoring (`SOC`), executive escalation (`MGT`), and specialist forensics (`IRT`) so cyber causality is evaluated jointly from initial anomaly without jeopardizing plant safety."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does **DNP3 Secure Authentication (DNP3-SA)** protect critical SCADA operations (such as breaker `Operate` or setpoint `Write` commands) against spoofing and replay?",
+      "options": [
+        "By transmitting a cleartext 4-digit operator PIN inside the reserved TCP urgent pointer",
+        "By restricting SCADA master connections exclusively to signed Active Directory Kerberos tickets over SMBv3",
+        "The outstation sends a challenge nonce and the master replies with an HMAC binding key, command, and nonce",
+        "By forcing the outstation RTU to execute a full hardware watchdog reboot after every unauthenticated read"
+      ],
+      "answer": 2,
+      "explanation": "Knapp and Langill detail how DNP3-SA triggers challenge-response authentication on every critical function code (and periodically), cryptographically binding authority, integrity, and command-to-challenge pairing before actuation."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What is the defining engineering philosophy of the U.S. DOE / Idaho National Laboratory **National Cyber-Informed Engineering (CIE) Strategy**?",
+      "options": [
+        "Replacing legacy electromechanical valves and relays with cloud-connected IIoT controllers for rapid patching",
+        "Relying primarily on monthly enterprise endpoint antivirus signatures across transmission substation HMIs",
+        "Standardizing security-by-obscurity proprietary fieldbus framing so external scanners cannot decode commands",
+        "Engineering catastrophic physical outcomes out at design time via deterministic mechanical/analog failsafes that hold under cyber breach"
+      ],
+      "answer": 3,
+      "explanation": "Cyber-Informed Engineering assumes digital controls can be compromised and embeds non-digital physical bounds—such as hardwired synchrocheck relays, mechanical over-pressure relief valves, and optical data diodes—so cyber attacks cannot cause irreversible physical destruction."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In NIST SP 800-207 (*Zero Trust Architecture*) adapted to legacy industrial substations, which deployment topology wraps non-agent-capable PLCs and legacy IEDs inside a controlled enforcement perimeter, and what major residual threat from SP 800-207 Section 5 must defenders mitigate?",
+      "options": [
+        "Resource Portal model; mitigated by disabling certificate checks on Level 1 field relays",
+        "Flat Layer-2 VLAN bridging; mitigated by enabling unauthenticated Telnet management consoles on substation switches",
+        "BYOD Device-Agent model; mitigated by compiling endpoint EDR daemons onto legacy electromechanical bus relays",
+        "Enclave Gateway model; mitigating PE/PA subversion or lockout DoS and NPE service-account compromise"
+      ],
+      "answer": 3,
+      "explanation": "Legacy OT field devices cannot run endpoint ZTA agents, so the Enclave Gateway PEP pattern mediates zone conduits while explicitly defending the PE/PA control plane against subversion or denial-of-service lockouts that would impair grid availability."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In inter-utility electrical grid communications over **ICCP (IEC 60870-6)**, what mechanism enforces organizational access control between two cooperating utility control centers?",
+      "options": [
+        "Synchronized bilateral tables on both control centers restricting which objects peers may read or write",
+        "Implicit regional BGP ASN allow-lists granting full read/write SCADA authority to neighboring utility subnets",
+        "Unauthenticated Layer-3 UDP multicast broadcasts verified solely by matching utility station ID headers",
+        "Public DNSSEC TXT records publishing open substation breaker addresses to partner utilities"
+      ],
+      "answer": 0,
+      "explanation": "ICCP enforces strict cross-organization least privilege via mutually agreed bilateral tables; a peer control center can query or command only objects explicitly listed in its bilateral table."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In linearized DC power-grid state estimation with measurement Jacobian \\(\\mathbf{H}\\) and estimated state \\(\\hat{\\mathbf{x}}\\), why does an adversarial false-data injection vector of the form \\(\\mathbf{a} = \\mathbf{H}\\mathbf{c}\\) (Liu, Ning, and Reiter) evade standard bad-data residual detection \\(\\|\\mathbf{z} - \\mathbf{H}\\hat{\\mathbf{x}}\\|_2 > \\tau\\)?",
+        "options": [
+          "Because \\(\\mathbf{H}\\mathbf{c}\\) lies in \\(\\text{col}(\\mathbf{H})\\), shifting \\(\\hat{\\mathbf{x}}_a = \\hat{\\mathbf{x}}+\\mathbf{c}\\) while leaving residual \\(\\mathbf{r}_a = \\mathbf{r}\\) identical",
+          "Because the DC power-flow Jacobian \\(\\mathbf{H}\\) becomes identically singular whenever transmission losses exceed 2%",
+          "Because adding \\(\\mathbf{H}\\mathbf{c}\\) forces the squared Euclidean residual norm \\(\\|\\mathbf{r}\\|_2\\) to turn negative",
+          "Because classical chi-squared bad-data detection inspects grid frequency alone and ignores bus voltage angles"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A standard enterprise IT control from NIST SP 800-53 locks out an operator account for 30 minutes after three mistyped passwords. Why does the NIST SP 800-82 Rev. 3 OT Control Overlay warn against deploying this unmodified onto a Level 2 substation HMI?",
+        "options": [
+          "Because embedded Level 2 HMIs cannot compute salted PBKDF2 password hashes efficiently",
+          "Because NIST SP 800-53 explicitly prohibits multi-user role-based password authentication on industrial workstations",
+          "Because enforcing 30-minute account lockouts increases industrial Ethernet payload framing beyond the 1500 B MTU",
+          "Locking out operators during a grid emergency creates safety/blackout risk; use compensating controls"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A utility mounts cellular-connected IIoT vibration sensors directly on Level 0 substation transformers that also bridge onto the Level 1 protection Ethernet switch to share timing. What critical Purdue / IEC 62443 architectural violation does this create?",
+        "options": [
+          "It creates harmonic feedback that shifts transformer nominal AC frequency from 50 Hz down to 25 Hz",
+          "It bypasses the Level 3.5 IDMZ into Level 0/1; air-gap the sensors or terminate via an L3.5 data diode",
+          "It satisfies IEC 62443 zoning rules completely provided the cellular IoT modem uses a locked SIM PIN and TLS 1.3",
+          "It converts Layer-2 IEC 61850 GOOSE multicasts into queued TCP sessions that violate substation relay budgets"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In **NISTIR 8428**, what is the exact purpose of the **Supervised Routine** state entered after completing Post-Incident recovery in an industrial facility?",
+        "options": [
+          "Granting external OEM vendors unrestricted remote root access to field PLCs during post-incident rebuilds",
+          "Disconnecting passive TAP monitoring sensors temporarily while plant operators verify uptime",
+          "Maintaining heightened monitoring and rapid re-escalation until eradication holds before Routine",
+          "Suspending formal Management (`MGT`) situation assessments so technicians can reset alarms faster"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "An alert indicates anomalous Modbus write commands targeting a live Level 1 substation PLC. Which initial response sequence strictly obeys **NISTIR 8428** and OT-safe DFIR doctrine?",
+        "options": [
+          "Coordinate with `FCR` on physical/SIS state, preserve lossless TAP PCAPs and Historian/HMI logs, and diff live PLC logic non-invasively",
+          "Disable the hardwired CIE synchrocheck interlock temporarily to confirm whether anomalous Modbus writes actuate relays",
+          "Immediately cut PLC power, launch active Nmap scans across Level 1 subnets, and deploy a kernel live-memory dumper",
+          "Reboot the Level 2 HMI console and truncate Historian SQL tables to flush potentially poisoned operator tags"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In a digital substation protected by IEC 61850 GOOSE + IEC 62351-6, a passive TAP monitor observes a sudden jump in the GOOSE state number (`stNum`) without any corresponding physical auxiliary breaker-contact state change on the hardwired feedback circuit. What does this cross-layer discrepancy indicate?",
+        "options": [
+          "Routine NTP stratum clock drift propagating downward from the Level 4 enterprise controller",
+          "Likely spoofed GOOSE traffic or a compromised IED emitting trip frames unmatched by hardware state",
+          "Expected completion of a deterministic IEC 61131-3 Sequential Function Chart scan cycle inside the bay relay",
+          "Normal frame-counter wraparound observed whenever a unidirectional optical data diode bridges Level 2 to 3.5"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why do Knapp and Langill (*Industrial Network Security*, 2nd ed.) caution against flat `1-2-3` ordinal risk-scoring scales in industrial security assessments, favoring non-linear weighting such as `1-3-7`?",
+        "options": [
+          "Because linear `1-2-3` ordinal scales cannot be summed cleanly inside plant audit sheets",
+          "Because IEC 62443-3-3 defines exactly seven Target Security Levels matching a `1-to-7` risk scale",
+          "Flat linear scales let multiple trivial findings outweigh one catastrophic safety/grid defect",
+          "Because legacy industrial PLCs store diagnostic risk registers in unsigned 7-bit bitfields rather than bytes"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which pair of European statutes imposes distinct simultaneous reporting obligations when a substation incident stems from an actively exploited vulnerability in a third-party PLC protocol stack after September 11, 2026?",
+        "options": [
+          "GDPR Art. 17 erasure deadlines for the PLC vendor alongside UNECE R156 software-update approval for the substation",
+          "EU NIS2 / Dutch `Cbw` (Aug 15, 2026: 24h/72h/1m + Art. 20 liability) for the grid operator, plus EU CRA Art. 14 (Sep 11, 2026: 24h/72h/14d) for the PLC vendor",
+          "Voluntary ENISA guidance only for both parties until full CRA CE conformity begins on December 11, 2027",
+          "RTCA DO-326A airworthiness security reporting for the transmission operator and DORA Art. 4 for the PLC vendor"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In **Griffor's** *Handbook of System Safety and Security* (2017), why must cyber-physical defenders model **Adaptive Online (`AO`) adversaries** rather than assuming only single-fault random disturbances or static single-packet attackers?",
+        "options": [
+          "Because random single-fault redundancy already neutralizes Stuxnet-class PLC logic manipulation",
+          "Because `AO` adversaries operate strictly during offline factory acceptance testing rather than live plant runs",
+          "Closed-loop tolerance absorbs isolated faults, whereas `AO` adversaries chain feedback-driven perturbations",
+          "Because adaptive adversaries bypass physical sensors altogether and target only corporate Level 4 billing servers"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which **IEC 62443** standard parts specifically govern (a) system-level technical security requirements and Security Levels `SL 1–4`, and (b) component vendor secure product development lifecycle?",
+        "options": [
+          "`IEC 62443-1-1` (system `SL 1–4` controls) and `IEC 62443-2-3` (vendor product SDLC)",
+          "`IEC 62443-3-3` (system `SL 1–4`) and `IEC 62443-4-1` (vendor secure SDLC)",
+          "`IEC 61850-8-1` (substation `SL 1–4`) and `ISO/IEC 27001` (component secure SDLC)",
+          "`IEC 62443-2-1` (system `SL 1–4`) and `IEC 62443-3-2` (vendor SDLC)"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In the **Stuxnet** historical OT case study (Zetter 2014), which combination of technical tactics bypassed traditional perimeter and operator visibility simultaneously?",
+        "options": [
+          "Harvest-now quantum decryption targeting FIPS 203 ML-KEM substation handshakes over TLS",
+          "Coordinated GNSS satellite meaconing shifting substation synchrophasor timestamps across multiple time zones",
+          "Removable-media pivot, stolen signing keys, covert PLC logic edits, and replayed benign HMI telemetry",
+          "Volumetric botnet DDoS flooding of public utility customer-billing portals to trigger breaker lockout"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does **NISTIR 8428** highlight **Process Historians** as prime forensic ground truth during OT incident analysis?",
+        "options": [
+          "Long-term physical and setpoint histories expose covert manipulation tied to network/EWS events",
+          "Process Historians automatically decompile live IEC 61131-3 Ladder Logic into audited memory-safe Rust",
+          "Process Historians reside inside hardwired Level 0 relays immune to network compromise",
+          "Process Historians archive cleartext domain-admin Kerberos tickets used across Level 4 IT networks"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In **IEC 61131-3** PLC engineering, why must OT security auditors inspect deterministic **Ladder Logic / Structured Text scan cycles** against golden offline engineering baselines?",
+        "options": [
+          "Because industrial PLCs reload Ladder Logic projects from flash only once per calendar month",
+          "Because IEC 61131-3 Structured Text executes exclusively inside cloud-hosted browser engineering portals",
+          "Because IEC 61131-3 prohibits computing cryptographic SHA-256 hashes over offline engineering projects",
+          "Unauthorized rung/setpoint edits run every millisecond scan cycle without triggering IT OS alerts"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "How does an **analog electromechanical synchrocheck relay** wired directly on a substation circuit breaker embody Cyber-Informed Engineering (CIE)?",
+        "options": [
+          "It authenticates incoming Modbus TCP coil writes using 4096-bit RSA hardware signatures",
+          "It queries a cloud-hosted policy engine over cellular TLS before closing any transmission circuit breaker",
+          "It replaces Purdue Level 3.5 Industrial DMZ segmentation and unidirectional diodes across the substation",
+          "It physically checks phase, voltage, and frequency, blocking out-of-phase closure despite digital breach"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under the **EU AI Act (Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744)**, when an electric-grid operator deploys an AI-assisted anomaly-detection component integrated into the management and operation of critical digital/energy infrastructure (**Annex III**), what is the Omnibus high-risk conformity deadline?",
+        "options": [
+          "August 2, 2026",
+          "December 11, 2027",
+          "August 2, 2028",
+          "December 2, 2027"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An IEC 61850 GOOSE protection trip channel has a hard end-to-end latency ceiling of \\(4.00\\text{ ms}\\). Measured component latencies are: IED fault detection and relay logic \\(= 1.45\\text{ ms}\\), Layer-2 substation switch fabric propagation \\(= 0.35\\text{ ms}\\), and combined IEC 62351-6 HMAC-SHA256 generation plus verification \\(= 0.80\\text{ ms}\\). Compute the remaining safety timing margin in milliseconds (to 2 decimal places)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a linearized 3-sensor DC power-grid state estimator, the measurement Jacobian is \\(\\mathbf{H} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & -1 \\end{bmatrix}\\). For a stealthy zero-residual false-data injection perturbation \\(\\mathbf{c} = \\begin{bmatrix} 2 \\\\ -3 \\end{bmatrix}\\), compute the exact third component \\(a_3\\) of the attack vector \\(\\mathbf{a} = \\mathbf{H}\\mathbf{c}\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A substation physics-based intrusion detector observes sensor vector \\(\\mathbf{z} = [10, 4, 9]^T\\) against state-estimator prediction \\(\\mathbf{H}\\hat{\\mathbf{x}} = [10, 4, 6]^T\\). Compute the exact Euclidean (\\(L_2\\)) residual norm \\(\\|\\mathbf{z} - \\mathbf{H}\\hat{\\mathbf{x}}\\|_2\\). Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under EU NIS2 Directive (EU) 2022/2555 Article 23 and the Dutch Cyberbeveiligingswet (`Cbw`, effective August 15, 2026), what is the exact statutory deadline in **hours** from becoming aware of a significant incident for an essential energy entity to submit the second-stage formal **incident notification** (following the 24-hour early warning)? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Applying Knapp and Langill's non-linear `1-3-7` ICS risk-weighting scale (`1` = low, `3` = medium, `7` = critical), a digital substation audit identifies \\(5\\) low-severity documentation findings, \\(2\\) medium conduit-policy gaps, and \\(1\\) critical unsegregated SIS defect. Compute the exact total weighted risk score as an integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "IEC 62443 Digital Substation Micro-Twin: Zoning, CIE Interlocks, Physics IDS & NISTIR 8428 OT-DFIR",
+    "brief": "Design, formally model, stress-test, and harden a software-emulated IEC 62443 / NIST SP 800-82 Rev. 3 Digital Substation Micro-Twin inside an isolated local or OT/ICS sandbox environment (zero connections to live utilities or external networks). First, implement the segmented control-and-monitoring architecture spanning Purdue Levels 0–5 with a Level 3.5 Industrial DMZ (mirrored historian + unidirectional telemetry push + OT Zero Trust Enclave Gateway PEP), a synthetic IEC 61850 GOOSE + IEC 62351-6 HMAC-SHA256 authenticated protection relay loop meeting the `< 4.0 ms` latency budget, a simulated hardwired Cyber-Informed Engineering (CIE) synchrocheck/over-current interlock independent of BPCS, and an out-of-band passive Network TAP monitor running a Python Kirchhoff-law DC state-estimation residual IDS. Second, prove zero direct Enterprise-to-Level-1 routes in an IEC 62443-3-3 `SL-T`/`SL-A` zone/conduit matrix, verify NIST SP 800-82 Rev. 3 Safety Instrumented System (SIS) non-interference (showing no security control can block an emergency trip), and derive the exact stealthy FDI subspace \\(\\mathbf{a} = \\mathbf{H}\\mathbf{c}\\) alongside the compensating CIE physical interlock. Third, execute a synthetic Break suite testing an L4-to-L3.5 conduit pivot, replayed/spoofed GOOSE `stNum`/`sqNum` frames, stealthy sensor spoofing, and covert PLC setpoint drift. Fourth, execute a complete **NISTIR 8428** five-phase, six-role (`SOC`/`FCR`/`FMT`/`TST`/`MGT`/`IRT`) non-invasive OT-DFIR acquisition (TAP PCAP + Historian correlation + golden PLC hash diff), harden every conduit, and demonstrate transition through Supervised Routine. Finally, draft EU NIS2 / Dutch Cbw (`24h`/`72h`/`1m`) and EU CRA Art. 14 vendor notification filings in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/substation_twin.py",
+      "src/goose_iec62351_auth.py",
+      "src/physics_state_ids.py",
+      "config/iec62443_zones_conduits.yaml",
+      "tests/test_substation_resilience.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: segmented IEC 62443 L0-L3.5 twin, <4ms IEC 62351-6 GOOSE auth, CIE interlock, and passive TAP physics IDS",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: SL-T/SL-A compliance matrix, NIST SP 800-82r3 SIS non-interference proof, and Kirchhoff FDI subspace analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic tests covering IDMZ pivot, GOOSE replay/spoof, stealthy FDI, and PLC logic drift",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: non-invasive NISTIR 8428 6-role OT-DFIR workflow, golden baseline diffing, and hardened conduit remediation",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU NIS2 / Dutch Cbw statutory notifications, EU CRA Art. 14 vendor notice, and EU AI Act Annex III alignment",
+        "weight": 10
+      }
+    ]
+  }
+}

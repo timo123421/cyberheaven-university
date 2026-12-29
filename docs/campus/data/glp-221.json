@@ -1,0 +1,375 @@
+{
+  "code": "GLP-221",
+  "title": "EU & Global Cyber Regulation: CRA, NIS2/Cbw, DORA & AI Act",
+  "program": "bsc",
+  "semester": 4,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-2/glp-221/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act (CRA, Regulation (EU) 2024/2847), what milestone took effect on `11 September 2026` ahead of full CE-marking conformity on `11 December 2027`?",
+      "options": [
+        "Mandatory post-quantum ML-KEM replacement for all consumer Wi-Fi routers sold in the Union",
+        "Complete repeal of GDPR breach reporting under Article 33 for manufacturers of digital products",
+        "Mandatory licensing of all non-commercial open-source contributors as regulated financial institutions",
+        "Art. 14 reporting: 24h early warning, 72h notification, then a final report"
+      ],
+      "answer": 3,
+      "explanation": "The CRA uses a staggered timeline: Article 14 reporting duties took effect on `11 September 2026`, while full essential cybersecurity requirements, SBOMs, CE marking, and Open-Source Software Steward duties (Art. 24(3)) apply on `11 December 2027`."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under DORA (Regulation (EU) 2022/2554) and Commission Delegated Regulation (EU) 2025/301 Article 4(1)(a), what is the exact two-limb deadline for submitting an initial notification of a major ICT-related incident to the competent financial authority?",
+      "options": [
+        "Strictly within 72 hours from detection",
+        "Within 4 hours from the attacker's initial phishing email regardless of when the entity detects it",
+        "4h from classification as major AND no later than 24h from awareness",
+        "Within 14 calendar days after full forensic eradication has been completed by the CSIRT"
+      ],
+      "answer": 2,
+      "explanation": "Delegated Regulation (EU) 2025/301 Art. 4(1)(a) enforces a strict two-limb clock — both within `4` hours from classification as major AND no later than `24` hours from becoming aware — preventing entities from artificially delaying classification to evade rapid reporting."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How did the Netherlands transpose the NIS2 Directive (Directive (EU) 2022/2555) into national law, and when did that Dutch statute enter into force?",
+      "options": [
+        "Through the Wet op de inlichtingen- en veiligheidsdiensten (Wiv) in 2018 without adding any new sector rules",
+        "Cyberbeveiligingswet (Cbw), in force 15 August 2026, with 18 sectors and board accountability",
+        "Through an informal non-binding NCSC blog post that carries zero administrative sanctions",
+        "The Netherlands opted out of NIS2 permanently under Article 50 TEU after a national referendum"
+      ],
+      "answer": 1,
+      "explanation": "The Dutch Cyberbeveiligingswet (Cbw) transposes NIS2 into Dutch law with entry into force on `15 August 2026`, introducing statutory duty-of-care, 24h/72h/1mo incident reporting, and board accountability across Essential and Important entities."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Under the EU AI Act Digital Omnibus (Regulation (EU) 2026/1744), which insurance domain is classified as high-risk under Annex III point 5(c)?",
+      "options": [
+        "All commercial maritime, automotive, and home-contents property insurance lines of business",
+        "Only cybersecurity breach-response insurance policies sold to essential entities",
+        "No insurance AI systems are covered anywhere in Annex III, which is limited to credit scoring",
+        "AI for risk assessment and pricing of natural persons in life and health insurance"
+      ],
+      "answer": 3,
+      "explanation": "Annex III point 5(c) of the EU AI Act is strictly scoped to natural-person risk assessment and pricing in life and health insurance; overstating it to cover general property or auto insurance is a common legal compliance error."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does the EU Cyber Resilience Act (CRA) treat non-commercial open-source software developers versus \"Open-Source Software Stewards\" (Article 24)?",
+      "options": [
+        "Every individual GitHub contributor faces EUR 15 million CE-marking fines for hobby scripts",
+        "Non-commercial OSS is out of scope; stewards get light duties, manufacturers get full CE",
+        "Commercial vendors embedding OSS inside paid IoT devices are completely exempt from CRA obligations",
+        "Open-Source Software Stewards must pay annual royalties"
+      ],
+      "answer": 1,
+      "explanation": "The CRA deliberately shields individual non-commercial maintainers while placing full product-conformity liability on commercial manufacturers integrating OSS and creating a lighter, tailored Steward regime for foundations supporting commercial-grade open-source ecosystems."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Under NIS2 Article 20, what specific legal duty is placed directly on the management bodies (boards of directors) of Essential and Important entities?",
+      "options": [
+        "Boards approve measures, oversee them, take training, and can be held liable",
+        "Board members must personally write all Rust firewall rules for the entity's production systems",
+        "Management bodies may delegate all legal liability completely to an outsourced SOC vendor",
+        "Board members are exempt from supervision if they purchase a cyber insurance policy"
+      ],
+      "answer": 0,
+      "explanation": "NIS2 elevates cybersecurity from an IT operational issue to statutory board governance: directors must actively approve risk controls, complete training, and face personal accountability and potential temporary managerial bans (for Essential Entities) upon persistent breaches."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What is the legal relationship between DORA (Regulation (EU) 2022/2554) and NIS2 (Directive (EU) 2022/2555) for regulated EU financial entities such as banks and investment firms?",
+      "options": [
+        "DORA is lex specialis over NIS2 for finance on ICT risk, incidents, TLPT, and third parties",
+        "Financial entities must ignore DORA and follow only national NIS2 transposition laws",
+        "NIS2 completely overrides DORA on all ICT incident reporting for banks and insurers",
+        "Both laws prohibit financial entities from using cloud computing providers for critical functions"
+      ],
+      "answer": 0,
+      "explanation": "Under NIS2 Article 4 and DORA Recital 16, DORA serves as `lex specialis` for the financial sector, avoiding duplicative operational rules while maintaining strict, harmonized financial supervision across the EU."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does the EU Dual-Use Regulation (Regulation (EU) 2021/821, with Annex I updated on `20 November 2026`) matter directly to European cybersecurity engineering teams and universities?",
+      "options": [
+        "It regulates only physical nuclear centrifuges and never mentions software",
+        "It imposes export-control licensing rules on specified cyber-surveillance items, intrusion-software generation/command-and-control tools, and certain cryptographic capabilities exported outside the EU, while carving out narrow exemptions for vulnerability disclosure and defensive cyber incident response",
+        "It bans all academic publications on post-quantum lattice cryptography inside the EU",
+        "It forces open-source security tools to register with the European Central Bank"
+      ],
+      "answer": 1,
+      "explanation": "Cybersecurity researchers and vendors exporting offensive-capable tooling, intrusion software frameworks, or controlled cryptographic items outside the EU must evaluate EU Dual-Use Annex I classifications and rely accurately on defensive/disclosure/public-domain carve-outs."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What practical insight does the Dutch WODC Cahier 2022-8 empirical study highlight regarding statutory cybercrime enforcement and cross-border prosecution?",
+      "options": [
+        "Digital forensic logs are inadmissible in Dutch courts unless stored on paper",
+        "Private organizations are authorized under Dutch law to launch offensive hack-back operations abroad",
+        "Technical attribution, cross-border jurisdictional friction, ephemeral forensic evidence, and low victim reporting rates create major bottlenecks between statutory criminalization and actual convictions, requiring legally sound evidence preservation from minute one",
+        "Passing stricter statutory penalties automatically eliminates ransomware incidents within 30 days"
+      ],
+      "answer": 2,
+      "explanation": "WODC Cahier 2022-8 documents how attribution uncertainty, foreign hosting jurisdictions, and incomplete forensic chains limit prosecution, underscoring why engineers must build tamper-evident audit trails and lawful CSIRT/law-enforcement escalation workflows."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How should a rigorous 2026 global cyber compliance brief characterize the U.S. Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) rulemaking status?",
+      "options": [
+        "Honestly as a pending/staged U.S. federal CISA rulemaking process rather than assuming final reporting obligations are already uniformly in force, while still designing internal 24h/72h telemetry to harmonize with EU CRA, NIS2/Cbw, and DORA clocks",
+        "As a fully enforced federal reporting mandate that superseded GDPR across Europe in 2024",
+        "As an abolished statute repealed in 2022",
+        "As an EU regulation enforced directly by the Dutch Rijksinspectie Digitale Infrastructuur (RDI)"
+      ],
+      "answer": 0,
+      "explanation": "Regulatory precision requires distinguishing live statutory deadlines (CRA Art. 14 `11 Sep 2026`, NL Cbw `15 Aug 2026`, DORA `Del. Reg. 2025/301`, AI Act Omnibus `Reg. 2026/1744`) from pending rulemakings such as U.S. CIRCIA rather than fabricating premature enforcement dates."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act Digital Omnibus (Regulation (EU) 2026/1744), which pair of dates governs Article 50 general AI transparency obligations versus the Article 50(2) technical marking and watermarking transition deadline?",
+        "options": [
+          "Art. 50 applied 2 Aug 2026; Art. 50(2) marking transition runs to 2 Dec 2026",
+          "Both obligations were delayed until 2 August 2030 under the Digital Omnibus postponement package",
+          "Article 50 applies only to military AI systems that fall outside the Regulation's civil scope",
+          "Article 50 was repealed entirely by the Cyber Resilience Act's horizontal transparency chapter"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A Dutch bank suffers an active zero-day breach of a commercial EU-manufactured firewall appliance that disrupts payment clearing AND exposes customer personal data. Which four statutory clocks can be triggered simultaneously?",
+        "options": [
+          "Only GDPR Article 33 (72 hours), because financial institutions are exempt from every other cyber and sectoral reporting duty",
+          "Only EU Dual-Use Annex I export licensing, because the breach concerns a cross-border appliance",
+          "DORA two-limb clock, GDPR Art. 33 72h, CRA Art. 14 24h by the vendor, and NCSC/DNB duties",
+          "Only NIS2 Annex II because banks are classified as non-critical entities under the Directive"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What is the maximum administrative fine ceiling under EU Cyber Resilience Act (CRA) Article 64 for non-compliance with essential cybersecurity requirements (Annex I) or manufacturer obligations (Articles 13–14)?",
+        "options": [
+          "Up to EUR 50,000 flat fee regardless of company revenue or the severity of the violation",
+          "Up to EUR 5 million or 1% of global annual turnover",
+          "Criminal imprisonment of software engineers with zero corporate fines for the manufacturer",
+          "Up to EUR 15 million or 2.5% of worldwide turnover, whichever is higher"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Under DORA Chapter IV, what is Threat-Led Penetration Testing (TLPT, aligned with TIBER-EU) and how frequently must designated significant financial entities execute it?",
+        "options": [
+          "Intelligence-led live red-teaming of critical functions at least every 3 years",
+          "An annual automated port scan run internally by junior developers on staging environments",
+          "A one-time theoretical tabletop exercise conducted before the entity's incorporation date",
+          "A voluntary bug bounty program that replaces all regulatory audits and supervisory testing"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "How does the ENISA Interoperable EU Risk Management Toolbox assist organizations operating simultaneously under NIS2/Cbw, DORA, and CRA?",
+        "options": [
+          "It maps overlapping technical controls, asset-risk taxonomies, and evidence artifacts across ISO/IEC 27001, NIST CSF, NIS2, DORA, and CRA so one verifiable control baseline can satisfy multiple supervisory regimes without redundant silos",
+          "It replaces all national competent authorities with a single private consulting firm",
+          "It mandates using proprietary closed-source GRC software exclusively",
+          "It automatically waives all regulatory reporting deadlines for organizations using ISO 27001"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (CRA), why must manufacturers of products with digital elements generate and maintain a machine-readable Software Bill of Materials (SBOM) in addition to vulnerability-handling processes?",
+        "options": [
+          "So customers can recompile proprietary closed-source firmware from scratch using the listed sources",
+          "Machine-readable dependencies enable triage, support-period patching, and Art. 14 reporting",
+          "To publish every customer's private cryptographic keys in the EU Single Reporting Platform",
+          "To bypass CE-marking conformity assessments for Important and Critical product classes entirely"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In NIS2 / Dutch Cbw enforcement, what distinguishes the supervisory regime of an \"Essential Entity\" (Annex I) from an \"Important Entity\" (Annex II)?",
+        "options": [
+          "Important Entities have zero incident-reporting obligations under Article 23 of the Directive",
+          "Essential Entities are exempt from cybersecurity risk-management measures if certified under ISO 27001",
+          "Essential: ex ante, up to EUR 10M or 2%; Important: ex post, up to EUR 7M or 1.4%",
+          "Only Essential Entities operate digital networks"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under DORA Chapter V, what new European supervisory power applies to Critical ICT Third-Party Service Providers (CTPPs) such as major hyperscale cloud providers serving EU finance?",
+        "options": [
+          "Direct EU oversight by a Lead Overseer with inspection and periodic penalty powers",
+          "CTPPs are banned from operating data centers inside Europe once designated by the ESAs",
+          "CTPPs are supervised solely by each bank's internal IT helpdesk under outsourcing contracts",
+          "CTPPs receive automatic immunity from all service-level outage reviews during their first year"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Under the EU Product Liability Directive revision (`Dir. (EU) 2024/2853`) interacting with the CRA, why does software — including AI models and unpatched cybersecurity defects — create strict civil liability exposure beyond regulatory fines?",
+        "options": [
+          "Software vendors can waive all civil liability via a one-line README disclaimer shipped with the code",
+          "Software counts as a product, so missing security updates can make it defective",
+          "Civil liability applies solely to physical hardware casings and never to firmware or software updates",
+          "Strict liability applies only when an organization fails"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What is the exact CRA Article 14 three-stage timeline for an actively exploited vulnerability contained in a product with digital elements?",
+        "options": [
+          "4 hours early warning, 12 hours interim report, 7 days final report",
+          "24 hours early warning, 72 hours vulnerability notification (including general info & mitigations), and a final report within 14 days after a corrective or mitigating measure is available (with a 1-month final report track for severe incidents)",
+          "Immediate public zero-day disclosure on social media within 1 hour before notifying the CSIRT",
+          "30 days initial notice, 90 days intermediate notice, 1 year final report"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does CRA Article 14 mandate that manufacturers submit reports via the ENISA Single Reporting Platform (SRP) simultaneously routed to the designated national CSIRT and ENISA, while allowing justified dissemination delays for unpatched vulnerabilities?",
+        "options": [
+          "To force public release of unpatched exploit details before fixes exist",
+          "To replace GDPR data-subject breach notification letters automatically",
+          "To prevent national CSIRTs from ever seeing vulnerability reports",
+          "To balance rapid coordinated European situational awareness against the risk of premature disclosure of unpatched zero-day vulnerabilities before patches or mitigations are ready"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In the Netherlands, why must a security incident affecting a healthcare hospital or energy grid operator under the `Cyberbeveiligingswet` (Cbw) carefully coordinate notifications between the sectoral supervisory authority, NCSC-NL / CSIRT, and the Autoriteit Persoonsgegevens (AP)?",
+        "options": [
+          "Because the Autoriteit Persoonsgegevens enforces DORA financial liquidity ratios",
+          "Because notifying NCSC-NL automatically cancels GDPR obligations",
+          "Because Cbw forbids healthcare providers from logging security incidents",
+          "Because operational availability/integrity incidents trigger Cbw `24h/72h/1mo` CSIRT and sectoral supervisor filings, while any concurrent personal-data breach separately triggers GDPR Art. 33 `72h` notification to the AP with distinct evidentiary payloads"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under CRA Annex III & Annex IV, how does product classification (\"Default\", \"Important Class I\", \"Important Class II\", \"Critical\") impact conformity assessment before CE marking on `11 December 2027`?",
+        "options": [
+          "Critical products are completely exempt from conformity assessment",
+          "Classification depends exclusively on the programming language used to write the product",
+          "Default products (~90%) may use internal self-assessment (Module A), whereas Important Class I (if not following harmonized standards), Important Class II (e.g., hypervisors, firewalls, IDS/IPS), and Critical products require third-party Notified Body conformity assessment or EUCC certification",
+          "Every single web calculator app requires Common Criteria EAL7 government certification"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why do the EU AI Act Digital Omnibus (`Reg. (EU) 2026/1744`) compliance milestones distinguish between Annex III standalone high-risk AI systems (`2 December 2027`) and Annex I embedded safety-component AI systems (`2 August 2028`)?",
+        "options": [
+          "Because Annex I systems are banned permanently in 2027",
+          "Because Annex I systems are already regulated as safety components under sectoral New Legislative Framework (NLF) product laws (e.g., medical devices, machinery, aviation), requiring harmonized conformity-assessment alignment and an extra transition window until `2 August 2028`",
+          "Because Annex III systems never require risk management or logging",
+          "Because Annex I applies only to non-EU companies"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Under EU Cyber Resilience Act (CRA) Article 14, within how many hours of becoming aware of an actively exploited vulnerability must a manufacturer submit an early warning via the Single Reporting Platform?"
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under DORA `Delegated Regulation (EU) 2025/301` Article 4(1)(a), what is the first-limb deadline in hours *from the moment of classification as a major ICT-related incident* to submit the initial notification (subject to the second limb of no later than `24` hours from becoming aware)?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under NIS2 Article 34 (transposed in the Dutch Cyberbeveiligingswet `Cbw`), what is the maximum administrative fine ceiling for an Essential Entity expressed as a percentage of total worldwide annual turnover? Enter the numeric percentage (without the `%` sign)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "How many total regulated critical sectors are covered by NIS2 when combining Annex I (`11` Sectors of High Criticality) and Annex II (`7` Other Critical Sectors)?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under the EU AI Act Digital Omnibus (`Regulation (EU) 2026/1744`), in what calendar year do Annex III standalone high-risk AI obligations take effect?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under the EU AI Act Digital Omnibus (`Regulation (EU) 2026/1744`), in what calendar year do Annex I embedded safety-component high-risk AI obligations take effect?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Multi-Regime European Cyber Incident & Product Compliance Moot: CRA, NIS2/Cbw, DORA & AI Act",
+    "brief": "In this capstone Open Campus legal-engineering assignment, you will construct an audit-ready regulatory compliance architecture and crisis-response dossier for a fictional European financial and IoT-gateway technology company (\"NoordZee FinTech B.V.\", headquartered in the Netherlands) that manufactures an AI-assisted payment-fraud edge appliance sold to EU banks. First (Build), construct a machine-readable statutory control-mapping and incident-clock schedule (`reporting_clock_matrix.csv`) harmonizing CRA (`Reg. (EU) 2024/2847`), NIS2 / Dutch `Cbw` (`15 August 2026`), DORA (`Reg. (EU) 2022/2554` + `Del. Reg. (EU) 2025/301`), GDPR Art. 33, and the EU AI Act as amended by the Digital Omnibus (`Reg. (EU) 2026/1744`). Second (Prove), formally justify product classification (CRA Important Class II vs. Default, Open-Source Steward boundary under Art. 24, DORA `lex specialis` applicability over NIS2, and Annex III scope — explicitly confirming point 5(c) covers life/health insurance only) with exact article citations. Third (Break), stress-test your playbook against a synthetic cascading incident scenario: an actively exploited zero-day in an embedded C library combined with an adversarial evasion anomaly causing payment disruption and customer PII exposure — identifying where naive single-clock processes miss DORA's two-limb rule (`4h` from classification AND `<= 24h` from awareness) or CRA Art. 14's `24h/72h/14d` schedule. Fourth (Defend), design technical and governance controls (automated CycloneDX SBOM triage, ENISA Interoperable Risk Toolbox baseline, forensic chain of custody informed by WODC Cahier 2022-8, EU Dual-Use `Reg. (EU) 2021/821` Annex I export check, and honest tracking of pending U.S. CIRCIA rules). Fifth (Litigate), draft formal initial notifications (`dora_nis2_filing_draft.md`) and a CRA technical documentation annex (`cra_technical_file.md`) defensible before DNB, NCSC-NL, RDI, and the Autoriteit Persoonsgegevens.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "reporting_clock_matrix.csv",
+      "cra_technical_file.md",
+      "dora_nis2_filing_draft.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: Complete, accurate multi-regime reporting-clock matrix and statutory obligation ledger",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Rigorous article-level legal classification (CRA, NIS2/Cbw, DORA lex specialis, AI Act Omnibus)",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: Realistic cascading incident stress-test exposing clock collisions and DORA two-limb traps",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: Integrated ENISA Toolbox, SBOM triage, WODC forensic chain, Dual-Use check, and honest CIRCIA scoping",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Audit-grade regulator filing drafts and CRA technical documentation ready for Dutch/EU oversight",
+        "weight": 20
+      }
+    ]
+  }
+}

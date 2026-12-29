@@ -1,0 +1,384 @@
+{
+  "code": "ELC-412",
+  "title": "Open-Source Silicon Tape-Out Studio",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-412/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Which open-source flow turns synthesizable RTL into a GDSII layout for the SkyWater SKY130 process in this studio?",
+      "options": [
+        "OpenLane, orchestrating Yosys synthesis, OpenROAD place-and-route, OpenSTA timing and Magic or KLayout signoff",
+        "Vivado, which targets FPGA bitstreams and cannot produce a mask layout for the SKY130 process",
+        "GNU Make alone, which compiles the RTL into a GDSII layout without any synthesis or routing tools",
+        "Verilator, which simulates the RTL cycle by cycle and also writes the final layout file for fabrication after the signoff checks"
+      ],
+      "answer": 0,
+      "explanation": "OpenLane chains Yosys for logic synthesis, OpenROAD for floorplan, placement, clock-tree synthesis and routing, OpenSTA for timing, and Magic, KLayout and Netgen for DRC and LVS."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What does design-rule checking (DRC) verify and what does layout-versus-schematic (LVS) verify?",
+      "options": [
+        "DRC checks timing of paths against the clock; LVS checks the power consumption against the power budget of the tile and the supply grid sizing",
+        "DRC checks geometry against the foundry's manufacturing rules; LVS confirms the layout netlist matches the intended netlist",
+        "Both check software licences of the cells used in the design against the library manifest",
+        "DRC compares RTL to C code behaviour; LVS compares the C code to the Python reference model"
+      ],
+      "answer": 1,
+      "explanation": "A clean tape-out needs zero DRC violations, so the foundry can manufacture the geometry, and a matching LVS, so the physical circuit implements the verified logic."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A path has clock-to-Q 0.5 ns, maximum combinational delay 5.0 ns, setup 0.25 ns and a clock skew benefit of 0.15 ns. What is the minimum clock period?",
+      "options": [
+        "5.0 ns, the combinational delay alone, because registers add no delay on the critical path",
+        "5.9 ns, because clock skew must be added to the path delay rather than subtracted from it",
+        "5.6 ns, the sum of clock-to-Q, logic delay and setup time, minus the skew benefit",
+        "5.75 ns, because setup time and clock-to-Q are counted but the skew is ignored"
+      ],
+      "answer": 2,
+      "explanation": "Tmin = tcq + tcomb,max + tsetup - tskew = 0.5 + 5.0 + 0.25 - 0.15 = 5.6 ns, which corresponds to a maximum frequency of about 179 MHz."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which timing violation cannot be fixed by lowering the clock frequency, and what is its usual remedy?",
+      "options": [
+        "Setup violation, fixed by raising the supply voltage until the data path is fast enough to meet the original clock period",
+        "Clock violation, fixed by renaming the net that carries the clock tree to a faster class",
+        "Antenna violation, fixed by rebooting the router so that the charge dissipates before etching begins",
+        "Hold violation, fixed by inserting delay buffers, since hold depends on same-edge races, not the period"
+      ],
+      "answer": 3,
+      "explanation": "Hold checks compare data arriving at the same clock edge, so slowing the clock does not help. Tools insert delay cells or adjust skew to add margin."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Dynamic CMOS power is P = alpha C Vdd^2 f. If the supply voltage is reduced by 10 percent at constant frequency and activity, how does dynamic power change?",
+      "options": [
+        "It falls by 10 percent, because power is proportional to the supply voltage at fixed frequency and activity",
+        "It falls by 19 percent, because dynamic power scales with the square of the supply voltage",
+        "It rises by 10 percent, because a lower supply voltage forces cells to switch more often",
+        "It does not change, because only frequency and capacitance appear in the dynamic power formula"
+      ],
+      "answer": 1,
+      "explanation": "0.9 squared is 0.81, so dynamic power is 81 percent of the original. The quadratic voltage dependence is why supply scaling is a strong lever, and also why voltage glitching is dangerous for security."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Two 8-bit state encodings 10110010 and 10010111 are used in a lifecycle FSM. What is their Hamming distance and why does it matter?",
+      "options": [
+        "2, which is enough because a single flipped bit can never reach another legal state anyway",
+        "4, so a fault injection needs four flips to move to the other state, the minimum for any encoding",
+        "3, so a fault injection must flip three bits, which can be raised further by choosing codewords farther apart",
+        "8, because every bit of an 8-bit state differs between the two encodings in this example"
+      ],
+      "answer": 2,
+      "explanation": "XOR gives 00100101, which has three ones. A large minimum Hamming distance between legal states means a fault injection must flip many bits to reach another valid state."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Which hardware countermeasure detects a clock or voltage glitch aimed at skipping an instruction?",
+      "options": [
+        "A larger heat sink on the package, which lowers the die temperature and thereby the glitch rate of the logic",
+        "A prettier package with a metal lid, which hides the die from view and from the camera",
+        "A longer data sheet that documents the fault model and the recommended operating conditions",
+        "On-chip sensors or redundant logic that detect out-of-range voltage, clock or timing and trigger a fail-safe alert"
+      ],
+      "answer": 3,
+      "explanation": "Glitch detectors, dual-rail or redundant computation, and alert pins give the system a way to react before a faulty result is released."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What does the OpenTitan project demonstrate as a design pattern?",
+      "options": [
+        "A closed, undocumented controller whose security relies on keeping the design secret from competitors and attackers",
+        "An open silicon root of trust with a RISC-V core, crypto accelerators and lifecycle states, reviewed in public",
+        "A video codec for streaming media that is licensed under an open-source licence",
+        "A graphics card whose open drivers allow independent review of its shader compiler"
+      ],
+      "answer": 1,
+      "explanation": "OpenTitan is an open, transparent silicon root of trust, so its RTL, verification and lifecycle design can be inspected, a model for community-reviewed secure hardware."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is constant-cycle behaviour of a cryptographic accelerator desirable?",
+      "options": [
+        "It makes the chip smaller because fewer registers are needed to hold the intermediate values of the computation",
+        "It increases the clock speed because the pipeline no longer needs to stall on secret data",
+        "Execution time independent of secret data removes timing side channels at the hardware level",
+        "It improves yield because every die then behaves the same in manufacturing test"
+      ],
+      "answer": 2,
+      "explanation": "If the number of cycles never depends on key or data values, an observer cannot learn secrets from latency. Power and EM leakage still need separate masking or balancing."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What does formal bounded model checking with SymbiYosys add to simulation?",
+      "options": [
+        "A proof that assertions hold for all input sequences up to a bound, or a counter-example, not only for tested stimuli",
+        "A faster simulation clock for the testbench, obtained by compiling the RTL to native code",
+        "A physical test chip fabricated from the verified netlist for post-silicon validation of the tile",
+        "A software licence for the commercial simulator that is used in the studio regression flow and for the nightly gate-level runs"
+      ],
+      "answer": 0,
+      "explanation": "Bounded model checking exhaustively explores sequences up to a depth, and unbounded proof by induction can establish properties for all time, giving stronger evidence than directed tests."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "What is the main purpose of a Tiny Tapeout style shared shuttle for a student project?",
+        "options": [
+          "Selling retail chips to consumers through the same production line as commercial products and under the same warranty terms",
+          "Letting many small designs share the cost of one fabrication run so students can get real silicon",
+          "Avoiding verification, because the shuttle operator checks every design before manufacture",
+          "Training neural networks on the layout images that are produced by the signoff flow"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A hold slack is computed as (tcq + tcomb,min) - (thold + tskew). For tcq = 0.30 ns, tcomb,min = 0.30 ns, thold = 0.25 ns and tskew = 0.10 ns, which statement is correct?",
+        "options": [
+          "The slack is +0.25 ns, so hold timing is met with margin",
+          "The slack is -0.25 ns, so hold timing fails and delay cells are needed",
+          "The slack is zero, so the path is exactly critical and cannot be improved",
+          "Hold slack cannot be computed without the clock period of the design"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which design practice reduces risk of a hardware Trojan inserted in third-party IP?",
+        "options": [
+          "Using any netlist from the internet unchecked, since signed commits and a popular repository prove the absence of Trojans",
+          "Hiding the design from reviewers, so that an attacker cannot locate the inserted logic in the layout",
+          "Skipping formal checks, because simulation already covers all functional behaviour of the IP",
+          "Reviewing the RTL, using reproducible builds and applying formal equivalence checking and coverage analysis"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does a secure debug interface use challenge-response authentication tied to a lifecycle state?",
+        "options": [
+          "To make debugging faster for everyone, including the contract manufacturer and field engineers",
+          "To reduce die area, since challenge-response logic is smaller than a plain enable bit",
+          "So that debug is closed in production and re-opened only by an authorised party holding a secret",
+          "To disable simulation of the design before tape-out, which avoids leaking the netlist"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which device configuration protects against fault-injection reading of fuse-stored keys?",
+        "options": [
+          "Redundant reads, parity or ECC on fuse values, sensors and a lockdown to a failed state on mismatch",
+          "Storing keys in plain text on the package surface where a probe can read them directly",
+          "Using a single unprotected read so that the fuse value is available as early as possible",
+          "Removing all checks from the boot path, because every check can itself be targeted by a glitch attack"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What is a ChipWhisperer-style capture bench used for in this studio?",
+        "options": [
+          "Recording audio from the lab to detect acoustic leakage from the board under test and from the power supply",
+          "Printing circuit boards for the FPGA mirror with controlled impedance traces",
+          "Capturing power traces and applying controlled glitches to the FPGA mirror to evaluate leakage and faults",
+          "Charging batteries of the lab instruments in a controlled temperature chamber"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Antenna rule violations in a layout are caused by what?",
+        "options": [
+          "Radio waves from phones that couple into long traces and cause permanent gate damage in the final silicon after tape-out",
+          "Long metal wires collecting charge during plasma etching that can damage a gate oxide, fixed by diodes or jumpers",
+          "Software bugs in the place-and-route tool that leave nets unconnected in the final layout",
+          "Weak passwords on the foundry server that expose the layout before the mask is made"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which approach helps a masked cryptographic implementation resist first-order power analysis?",
+        "options": [
+          "Using one share only, so that the secret value is processed in a single register at a time",
+          "Clock gating alone, since it stops the registers from toggling between operations",
+          "Making the logic bigger, because a larger circuit hides small data-dependent differences in the supply current",
+          "Splitting secret values into random shares so no single signal depends on the secret, with care for glitches"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Static timing analysis in multiple corners is necessary because of what?",
+        "options": [
+          "Each corner tests a different clock frequency that the customer may select at run time, so the design must be validated for all speeds",
+          "Process, voltage and temperature variation changes delays, so setup and hold must be met in the worst corners",
+          "Different corners model different logic functions of the cells, so the synthesis tool must prove equivalence once for every corner",
+          "Corners represent different packaging options, and the substrate vendor requires a timing report for each one before assembly"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "What does an alert output pin with a fail-closed FSM trap state allow a system to do?",
+        "options": [
+          "Signal a detected fault to the host and lock the block into a state that zeroizes keys until an authorised reset",
+          "Increase gate count for no reason, which makes the layout harder to analyse for an attacker with a microscope",
+          "Hide faults from the host, so that an attacker cannot tell whether the injection worked",
+          "Disable the reset, so that the state of the FSM persists after every power cycle"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which licensing or openness property of the SKY130 PDK is key for this studio?",
+        "options": [
+          "It is proprietary and secret, available only to members of the foundry's design programme and under non-disclosure",
+          "It is classified, so only government laboratories may use it for secure designs",
+          "It is an open-source process design kit that anyone can use to design and publicly share layouts",
+          "It is only for military use, which is why export licences are required for every tape-out"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which design flaw makes a secure-boot FSM vulnerable to a single-bit fault?",
+        "options": [
+          "Using a one-hot encoding with a check that exactly one state bit is set in every cycle",
+          "Using longer wires between the state register and the next-state logic in the layout",
+          "Using more comments in the RTL source, which increases the size of the synthesised netlist and the area of the tile",
+          "A dense state encoding in which one flipped bit moves a locked state to an unlocked state"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which export-control consideration is relevant when publishing an open-source cryptographic hardware design in the EU?",
+        "options": [
+          "Regulation (EU) 2021/821 Category 5 Part 2 can cover cryptographic items, with public-domain exemptions checked case by case",
+          "None, because hardware designs are never subject to export controls once they are published openly in a public repository",
+          "Only customs duties on the fabricated chips when they are shipped from the foundry to the students' universities for testing",
+          "Only the tax treatment of the shuttle fee paid to the open-source silicon programme"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is the right action if OpenSTA reports negative setup slack after routing?",
+        "options": [
+          "Ignore it, because the clock constraint was only a suggestion for the tool",
+          "Increase the clock frequency, so that the register-to-register path becomes shorter and the slack positive",
+          "Inspect the critical path and fix it by pipelining, resizing or relaxing the clock, then re-run to confirm zero violations",
+          "Hide the report from the review, since timing is checked again by the foundry"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What is the benefit of mirroring the ASIC RTL on an FPGA before tape-out?",
+        "options": [
+          "FPGAs match ASIC timing exactly, so measurements transfer one to one to the final chip without any correction",
+          "It removes all verification, since the FPGA proves the correctness of the layout",
+          "It is cheaper than software testing, because no tools or lab equipment are needed",
+          "Behaviour and side-channel measurements can be explored on hardware first, though timing and power differ from silicon"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A register-to-register path has clock-to-Q delay 0.4 ns, maximum combinational delay 6.8 ns, setup time 0.3 ns and a clock skew benefit of 0.1 ns. Compute the minimum clock period Tmin = tcq + tcomb,max + tsetup - tskew in nanoseconds, rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A design has Tmin = 8.0 ns. Compute its maximum clock frequency fmax = 1 / Tmin in megahertz."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Compute the hold slack in nanoseconds as (tcq + tcomb,min) - (thold + tskew) for tcq = 0.35 ns, tcomb,min = 0.45 ns, thold = 0.20 ns and tskew = 0.15 ns, rounded to 2 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the dynamic power P = alpha x C x Vdd^2 x f in milliwatts for activity factor alpha = 0.5, switched capacitance C = 20 pF, supply Vdd = 1.8 V and frequency f = 100 MHz, rounded to 2 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Compute the Hamming distance, the number of differing bit positions, between the 6-bit FSM states 101100 and 010111."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "SKY130 Hardened Root-of-Trust Tile (RTL-to-GDSII Tape-Out Package)",
+    "brief": "Design, verify, implement and physically sign off a complete fabrication-ready security tile for the open SkyWater SKY130 process, in the form factor of a shared open-silicon shuttle. Build a compact constant-cycle hardware security accelerator, such as a masked Ascon or ChaCha core or an OpenTitan-inspired HMAC and key-slot peripheral, with a Hamming-distance encoded lifecycle FSM, a challenge-response debug lock and a glitch alert pin. Produce a reproducible OpenLane bundle with GDSII, LEF, netlist, parasitics and multi-corner timing reports showing zero DRC, zero LVS and zero setup or hold violations, and mirror the RTL on a lab FPGA wired to a capture bench. Prove, with SymbiYosys, that no unauthorised transition reaches a privileged state, that any single-bit state flip falls into a trap state and that cycle count is independent of secrets. Break the design in the lab with synthetic leakage tests and controlled glitch campaigns against the FPGA mirror. Defend by remediation of every finding, with masking, redundancy and re-verified signoff. Litigate by delivering a release dossier covering open-source licensing, export-control screening under Regulation (EU) 2021/821 and the Cyber Resilience Act obligations of a component manufacturer.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "rtl/",
+      "openlane/config.json",
+      "formal/"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: security tile RTL and clean OpenLane GDSII bundle with FPGA mirror",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: SymbiYosys lifecycle, trap-state and constant-cycle properties",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible leakage and glitch campaigns on the FPGA mirror",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: masking, redundancy, remediation and re-verified signoff",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: licensing, export-control and Cyber Resilience Act dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "code": "ELC-410",
+  "title": "Malware Research, Threat Actor Reversing & Emulation",
+  "program": "elective",
+  "semester": [
+    7,
+    8
+  ],
+  "discipline": "ELC",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/electives/elc-410/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In this course, which analysis environment is the only acceptable place to handle a faculty-supplied synthetic specimen?",
+      "options": [
+        "A developer's everyday laptop on the campus network, since synthetic specimens cannot cause any harm to other systems on the same subnet or to colleagues",
+        "A cloud virtual machine with an open security group, so that classmates can reach the analysis tools",
+        "An isolated Tartarus sandbox with no route to production or the internet, snapshot restore, and synthetic benign specimens only",
+        "A phone connected to home Wi-Fi, because mobile operating systems always isolate applications"
+      ],
+      "answer": 2,
+      "explanation": "Defensive analysis is carried out in a network-isolated sandbox with snapshots so any behaviour is contained and reversible. The specimens in this course are synthetic crackmes and benign emulators written for education."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Two specimen families have feature sets A and B with |A| = 20 and |B| = 30 and an intersection of 10 features. What is their Jaccard similarity?",
+      "options": [
+        "0.25, because the union holds 20 + 30 - 10 = 40 features and the intersection holds 10",
+        "0.33, because the intersection is divided by the size of the larger set alone, ignoring the elements that occur only in the smaller set",
+        "0.50, because the intersection is divided by the size of the smaller set alone",
+        "0.40, because the intersection is divided by the average of the two set sizes"
+      ],
+      "answer": 0,
+      "explanation": "The union has 20 + 30 - 10 = 40 members, so J = 10 / 40 = 0.25. MinHash estimates this value without comparing full feature sets."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A buffer contains only 16 equally likely byte values, for example hexadecimal text. What is its Shannon byte entropy and what does it suggest?",
+      "options": [
+        "About 1 bit per byte, which is typical of an encrypted or well-compressed section",
+        "About 8 bits per byte, the maximum, which marks the section as certainly packed or encrypted, whatever its structure or the surrounding code",
+        "About 2 bits per byte, which is typical of machine code compiled from a high-level language",
+        "Exactly 4 bits per byte, log2(16), typical of hex-encoded text and far below packed or encrypted data"
+      ],
+      "answer": 3,
+      "explanation": "log2(16) = 4 bits per byte. Packed or encrypted data approaches 8 bits per byte, but high entropy alone is not proof of anything hostile, so it is combined with other features."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why is a detection rule that matches only a specific file hash a weak long-term control?",
+      "options": [
+        "Hashes are not unique, so two different files regularly collide under a cryptographic hash and trigger false detections",
+        "A single changed byte produces a new hash, so rules should capture invariant behaviour or code structure instead",
+        "Hashes cannot be stored in a rule, because rule languages only support string and byte patterns",
+        "Hash rules run slower than any other rule type, because hashing requires reading the whole file"
+      ],
+      "answer": 1,
+      "explanation": "Hash indicators are exact and brittle. Rules on invariant structure, algorithms, strings in context or behaviour survive trivial recompilation or repacking."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A scanner has a true positive rate of 1.0 and a false positive rate of 0.001. It is run over 20 synthetic malicious files hidden among 50,000 benign files. What is the precision (positive predictive value)?",
+      "options": [
+        "About 100 percent, because every malicious file is detected with certainty",
+        "About 50 percent, because the scanner flags equal numbers of malicious and benign files",
+        "About 28.6 percent, because 50 false positives sit next to 20 true positives",
+        "About 0.1 percent, because the false positive rate of the scanner is 0.001"
+      ],
+      "answer": 2,
+      "explanation": "FP = 0.001 x 50,000 = 50, so PPV = 20 / (20 + 50) = 28.6 percent. Base rates dominate detection economics, so analysts must tune rules for precision at realistic prevalence."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What does the Sigma rule format provide to defenders?",
+      "options": [
+        "A way to compile binaries into signed packages for distribution to endpoint agents and update servers",
+        "A vendor-neutral YAML description of log-based detections that can be converted for many SIEM platforms",
+        "A packer for executables that hides detection logic from the endpoint agent during execution",
+        "A hardware token that signs detection rules before they are deployed to the production SIEM"
+      ],
+      "answer": 1,
+      "explanation": "Sigma separates detection logic from a specific SIEM query language, so one rule can be translated for different log back-ends and shared across teams."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What is the purpose of mapping a detection to a MITRE ATT&CK technique ID?",
+      "options": [
+        "To provide a shared vocabulary for coverage analysis, showing which adversary behaviours are or are not detected",
+        "To hide the rule from analysts, so that adversaries cannot learn which behaviours are monitored by the defenders and so cannot adapt",
+        "To increase the speed at which the rule is evaluated by the SIEM engine at query time",
+        "To replace logging, because a technique ID already contains the evidence of the behaviour"
+      ],
+      "answer": 0,
+      "explanation": "ATT&CK mapping lets a team express coverage in a standard taxonomy and prioritise gaps, but a mapping alone does not prove that the detection works, which needs testing."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Static analysis of a packed synthetic specimen shows a tiny import table and one section with high entropy. What is the sound next step in the lab?",
+      "options": [
+        "Run it on the host system to see what happens, since a debugger can then follow the whole process and its children",
+        "Upload it to a public service immediately, so that many engines can classify it in parallel",
+        "Unpack it in the isolated sandbox under a debugger or emulator, dump the memory image, then analyse the recovered code",
+        "Delete it and assume it is harmless, because a tiny import table indicates an empty program"
+      ],
+      "answer": 2,
+      "explanation": "Unpacking in a controlled environment, then dumping the decoded image, lets the analyst recover real imports, strings and logic for rule writing while keeping the process contained."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What does a Ghidra headless script (analyzeHeadless) allow a team to do at scale?",
+      "options": [
+        "Edit the BIOS of the analysis host so that the unpacker can run at the highest privilege level available",
+        "Print documents with the analysis report for each specimen after the pipeline has finished",
+        "Increase the screen resolution so that large control-flow graphs fit on one analyst monitor",
+        "Run the same automated analysis, such as resolving hashed API names, over a whole corpus without a GUI"
+      ],
+      "answer": 3,
+      "explanation": "Headless mode runs scripts in batch against many binaries, enabling reproducible enrichment of a corpus, for example resolving API-hash tables or exporting function features for clustering."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "A defender compares every pair in a corpus of 100 specimens. How many comparisons are required and why is it a scaling concern?",
+      "options": [
+        "4,950 pairs, growing quadratically, so MinHash with locality-sensitive hashing finds candidates instead",
+        "100 pairs, because each specimen is compared once with the reference sample",
+        "200 pairs, because comparisons are symmetric and each specimen appears twice",
+        "9,900 pairs, and the count cannot be reduced because every ordered pair is required"
+      ],
+      "answer": 0,
+      "explanation": "N(N-1)/2 = 100 x 99 / 2 = 4,950. The quadratic growth motivates sketching and LSH so similarity search stays tractable on million-sample corpora."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which of these is a defensible reason to apply obfuscation-simplification techniques such as opaque-predicate removal during analysis of a synthetic specimen?",
+        "options": [
+          "To restore readable control flow so that invariant behaviour can be described and detected",
+          "To make the specimen harder to read, so that the detection logic cannot be reverse engineered later",
+          "To publish an evasion guide that explains how each obfuscation layer defeats common scanners",
+          "To bypass the lab's isolation, since deobfuscated code can be executed on the analysis host"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A YARA-X rule's condition relies on a single short, common string. What is the most likely consequence in production?",
+        "options": [
+          "It will never match, because a short string is below the minimum length accepted by the scanner",
+          "It will encrypt files on the scanning host, since matching strings triggers the default rule action",
+          "It will fire on many unrelated benign files, producing false positives and analyst fatigue",
+          "It will improve precision, because common strings are present in every malicious sample of the family"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which deployment practice should precede pushing a new detection rule to a production SIEM?",
+        "options": [
+          "Skipping the tests to save time, because the rule was already validated by the vendor that published it",
+          "Running it on a single analyst's laptop for a week to see whether any alert is triggered",
+          "Enabling it for all hosts at once, so that any gap in coverage is closed as quickly as possible",
+          "Back-testing against a large known-benign corpus, measuring false positives and alert volume, then a staged roll-out"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which threat-intelligence sharing format is designed to exchange structured cyber threat information between organisations?",
+        "options": [
+          "YARA-X rule files exchanged as plain text archives, which describe detections but not indicators or context",
+          "SNMP traps forwarded from the SIEM, which carry alert counters and device status between organisations",
+          "SPDX documents listing the software components of the sandbox image and their licences",
+          "STIX as the structured data model for threat information, with TAXII for transport between organisations"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "For a corpus-wide clustering workflow, which advantage does locality-sensitive hashing of MinHash sketches provide?",
+        "options": [
+          "It encrypts the corpus so that specimens cannot be executed by accident during clustering or by a curious analyst",
+          "It finds highly similar pairs in sub-quadratic time by hashing similar sketches into the same buckets",
+          "It removes the need for sketches because buckets store the complete feature sets of each specimen",
+          "It increases entropy of the sketches so that unrelated families hash into different buckets"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What is the main limitation of dynamic analysis in a sandbox?",
+        "options": [
+          "It cannot show any behaviour, because specimens refuse to start inside a virtual machine",
+          "It is always faster than static analysis, so it should be used instead of any reversing work at all",
+          "It only works on Linux, because Windows kernel drivers cannot be monitored from a hypervisor",
+          "A specimen may check for analysis environments or need triggers, so observed behaviour can be incomplete"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which approach best tests whether an alerting pipeline works, without using hostile code?",
+        "options": [
+          "Benign atomic telemetry emulation that replays harmless documented artifacts mapped to ATT&CK techniques",
+          "Waiting for a real incident, because only genuine attacker activity can validate a pipeline in production",
+          "Running unknown files from email, because they approximate real attacker tooling closely enough",
+          "Disabling detections for a week, to measure how many alerts the analysts must handle without them"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When two specimens share a rare, non-trivial constant used in a custom routine, what can the analyst reasonably conclude?",
+        "options": [
+          "They were definitely written by the same named person, because rare constants are signatures of an author",
+          "They share code lineage or a common library, which is evidence of relatedness but not proof of the same actor",
+          "They are identical, because custom routines cannot be written independently with the same constant",
+          "Nothing at all can be concluded from shared constants, because every constant is also found in benign code"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why is it dangerous to attribute an intrusion to a named state actor solely from a shared code artifact?",
+        "options": [
+          "Code is never reused between operators, so a shared artifact always points to the same team and the same campaign",
+          "State actors do not exist as separate organisations, so the labels are only convenient names",
+          "Code and infrastructure can be shared, bought, leaked or imitated, so attribution needs independent corroboration",
+          "It is always correct, because a shared artifact is the most reliable indicator for attribution"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which Dutch or EU legal consideration applies to a university malware research group that keeps a collection of specimens?",
+        "options": [
+          "None, because research is exempt from every criminal statute when conducted at a university under a signed research agreement",
+          "National computer-crime law implementing Directive 2013/40/EU applies, so approval, access control and secure storage are needed",
+          "Specimens may be shared with the public, because transparency is the objective of research",
+          "Only the export rules matter, since possession of samples is never regulated by criminal law in any Member State"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "An analyst finds a vulnerability in third-party software while studying a synthetic specimen from a public dataset. What is the right process?",
+        "options": [
+          "Sell it to the highest bidder, because the finding has market value for several years after it is found",
+          "Publish a working exploit on a blog, so that vendors are pressured into a quick fix",
+          "Ignore it, since the specimen study does not cover third-party software defects",
+          "Report it to the vendor or a national CSIRT under a coordinated vulnerability disclosure policy"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Art. 4(1)(a), a financial entity must send the initial notification of a major ICT incident within which window?",
+        "options": [
+          "Within 72 hours only, as for personal data breaches under the GDPR",
+          "Within one week of the incident, followed by a monthly update to the authority and a final report within a year",
+          "Within 4 hours from classification as major and no later than 24 hours from becoming aware",
+          "Within 30 days, together with the final report to the competent authority"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which log source is most useful for a Sigma rule that detects unusual child processes launched by an office application on a Windows host?",
+        "options": [
+          "Process-creation telemetry with parent and child image paths and command lines",
+          "Firewall allow-list change records, which show rule edits but not the processes started on a host",
+          "DNS query logs of the resolver, which show domain lookups but not the process tree of the office host",
+          "Network flow records between subnets, which show volumes and ports but not the parent-child relation of processes"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What defines a safe emulation harness for detection testing in this course?",
+        "options": [
+          "It performs harmless, reversible actions such as writing a temp file or contacting a loopback sink",
+          "It sends real malicious payloads to a partner network to measure their reaction time",
+          "It needs administrator access on production hosts so that it can read their telemetry and rule hits",
+          "It disables antivirus on the campus network so that the emulator is not quarantined"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "What does a high false-negative rate for a detection mean for the defender?",
+        "options": [
+          "Too many false alerts, because the rule matches common benign behaviour in the environment and floods the queue",
+          "The rule is too specific to a text editor, so it rarely triggers on any other program",
+          "Many malicious samples are missed, so coverage must be improved with additional rules and layered controls",
+          "The rule is perfect, because it never raised an alert that an analyst had to investigate"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Two synthetic specimen feature sets have |A| = 30 and |B| = 25 elements with an intersection of 15 elements. Compute the Jaccard similarity |A intersect B| / |A union B| as a decimal number with 3 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A scanner with a true positive rate of 1.0 is run over 10 synthetic malicious files hidden among 100,000 benign files and has a false positive rate of 0.002 (200 false positives). Compute the precision TP / (TP + FP) as a percentage, rounded to 2 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A buffer holds uniformly distributed bytes over all 256 possible values. Compute its Shannon entropy log2(256) in bits per byte."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A detection rule produces TP = 45 true positives and FP = 5 false positives. Compute its precision TP / (TP + FP) as a decimal number."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A corpus holds N = 200 synthetic specimens and every unordered pair is compared once. Compute the number of comparisons N(N-1)/2."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Automated Binary Analysis, YARA-X Scaling & Benign Emulation Pipeline",
+    "brief": "Construct a reproducible, end-to-end defensive malware-analysis and detection pipeline inside the isolated Tartarus sandbox, using only faculty-supplied synthetic and benign educational specimens. Build a headless reversing and unpacking suite that dumps memory images of synthetic packed crackmes, runs a Ghidra headless script to resolve hashed API tables and simplify control flow, and clusters variants into family graphs using MinHash and Jaccard similarity. Build a detection pack of YARA-X and Sigma rules aligned to invariant features and ATT&CK techniques, and a benign telemetry emulator that replays harmless artifacts against a local loopback sink so you can test whether alerts fire. Prove the similarity estimator bounds, the precision arithmetic under realistic base rates and the soundness of your feature invariants. Break your own detections with sandboxed evasion simulations on synthetic samples, such as repacking, string changes and timing variation, and measure the false negatives. Defend by strengthening rules through remediation, back-testing against a benign corpus and documenting a conceptual response and a patch or mitigation recommendation. Litigate by writing a memo on research safeguards, coordinated disclosure, Directive 2013/40/EU and DORA two-limb notification duties.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/re_pipeline/",
+      "rules/",
+      "tests/test_detection_backtest.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: headless unpacking and reversing suite, YARA-X and Sigma pack, benign emulator",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: similarity bounds, precision under base rates and feature-invariance arguments",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible sandboxed evasion simulations with false-negative measurement",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened rules, benign back-testing and mitigation recommendations",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: safeguards, disclosure, Directive 2013/40/EU and DORA notification memo",
+        "weight": 10
+      }
+    ]
+  }
+}

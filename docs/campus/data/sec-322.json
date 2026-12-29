@@ -1,0 +1,376 @@
+{
+  "code": "SEC-322",
+  "title": "Privacy-Enhancing Technologies & High-Assurance Evaluation",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/sec-322/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What does \\(\\varepsilon\\)-differential privacy guarantee about a randomized mechanism \\(M\\)?",
+      "options": [
+        "That the mechanism never releases any record, so neighbouring datasets produce disjoint output ranges and an observer can always tell whether a given individual contributed to the data used",
+        "That outputs are always exact",
+        "That for neighboring datasets \\(D, D'\\) differing in one record and any output set \\(S\\), \\(\\Pr[M(D) \\in S] \\le e^{\\varepsilon} \\Pr[M(D') \\in S]\\)",
+        "That the mechanism is deterministic"
+      ],
+      "answer": 2,
+      "explanation": "The bound limits how much any single record can change the output distribution, which protects individuals against inference from the released result."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What is the Laplace mechanism noise scale for a query with \\(L_1\\) sensitivity \\(\\Delta f\\) under pure \\(\\varepsilon\\)-DP?",
+      "options": [
+        "\\(b = \\Delta f / \\varepsilon^{2}\\), so that the density ratio on neighbouring datasets stays below the square of the privacy parameter",
+        "\\(b = \\varepsilon / \\Delta f\\)",
+        "\\(b = \\Delta f / \\varepsilon\\)",
+        "\\(b = \\Delta f \\cdot \\varepsilon\\)"
+      ],
+      "answer": 2,
+      "explanation": "Noise from \\(\\mathrm{Lap}(\\Delta f / \\varepsilon)\\) makes the output density ratio on neighbors at most \\(e^{\\varepsilon}\\)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is a privacy budget accountant needed for repeated queries?",
+      "options": [
+        "Composition causes privacy loss to accumulate across queries, so total epsilon must be tracked and capped",
+        "It speeds up queries",
+        "Because each query is answered with independent noise, the privacy loss of the sequence equals that of the single most revealing query, so the accountant only needs to track the largest epsilon",
+        "Budgets expire daily without effect"
+      ],
+      "answer": 0,
+      "explanation": "Sequential composition adds the epsilons of successive releases, and tighter accountants such as Renyi DP give better accounting for Gaussian noise."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What does a zero-knowledge proof of knowledge guarantee?",
+      "options": [
+        "The verifier learns the witness",
+        "The proof is always large",
+        "Completeness, soundness, and zero-knowledge: an honest prover convinces the verifier, a cheating prover cannot except with negligible probability, and the verifier learns nothing beyond statement validity",
+        "Soundness and zero-knowledge only: an honest prover is allowed to fail with small probability, a cheating prover can succeed only with negligible probability, and the verifier learns the statement's witness in encrypted form for later audit"
+      ],
+      "answer": 2,
+      "explanation": "The three properties together let a prover demonstrate a statement, such as an age range, without revealing the underlying data."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In Shamir secret sharing with threshold \\(t\\), what is the degree of the polynomial used?",
+      "options": [
+        "\\(2t\\)",
+        "\\(t - 1\\)",
+        "\\(t \\cdot (n - 1)\\)",
+        "\\(t + 1\\)"
+      ],
+      "answer": 1,
+      "explanation": "A degree \\(t - 1\\) polynomial is determined by \\(t\\) points, so any \\(t\\) shares recover the secret and fewer reveal nothing."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is a key trade-off of fully homomorphic or leveled homomorphic encryption for analytics?",
+      "options": [
+        "It is faster than plaintext computation on large datasets because ciphertext operations are vectorised, but the server must hold the secret key to evaluate non-linear functions on the encrypted inputs",
+        "It enables computation on ciphertexts without decryption but at substantial computational and ciphertext size overhead",
+        "It is faster than plaintext computation",
+        "It reveals the plaintext to the server"
+      ],
+      "answer": 1,
+      "explanation": "Homomorphic schemes protect inputs from the computing server, but performance and noise growth constrain circuit depth and cost."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What does Tor onion routing protect, and what remains a limitation?",
+      "options": [
+        "It encrypts the destination server data at rest",
+        "It encrypts the destination server's data at rest and hides all traffic from a global passive observer, so the residual limitation is only that exit relays can read unencrypted application protocols",
+        "It protects against all adversaries including global observers",
+        "It hides the link between client and destination from any single relay, but traffic correlation by an observer of both ends can still deanonymize"
+      ],
+      "answer": 3,
+      "explanation": "Layered encryption separates knowledge across relays, but an adversary seeing both entry and exit traffic may correlate timing and volume."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under the EU Cybersecurity Certification Scheme (EUCC), which assurance levels can a certificate claim?",
+      "options": [
+        "Gold, Silver, and Bronze",
+        "Basic, Substantial, and High",
+        "Only one level",
+        "Level 1 to Level 10"
+      ],
+      "answer": 1,
+      "explanation": "The EUCC under Regulation (EU) 2024/482 follows the Cybersecurity Act levels and uses Common Criteria evaluation rigor for higher assurance."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What is the purpose of a Security Target (ST) in a Common Criteria style evaluation?",
+      "options": [
+        "To advertise the product",
+        "To list prices",
+        "To store keys",
+        "To define the target of evaluation, its threats, security objectives, and security functional requirements against which the evaluation is conducted"
+      ],
+      "answer": 3,
+      "explanation": "The ST is the claim set: the evaluators test the product against exactly what the ST states."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why is secure multiparty computation with malicious security more expensive than with only semi-honest security?",
+      "options": [
+        "It must detect and prevent deviation from the protocol, for example with authenticated shares and MACs, which adds computation and communication",
+        "It is not, because active security only changes the proof size and the network cost, while the number of computation rounds stays identical",
+        "It removes networking",
+        "It uses fewer parties"
+      ],
+      "answer": 0,
+      "explanation": "Active security needs verification of every operation, as in SPDZ-style MACs, over honest-but-curious protocols."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A service answers the same counting query thousands of times, each with fresh Laplace noise, and reports no budget accounting. What attack becomes feasible?",
+        "options": [
+          "None, because fresh noise on every query makes the answers independent, so repeated releases do not accumulate privacy loss and an accountant is optional for counting queries",
+          "Averaging the noisy answers to recover the true value, since the effective privacy loss grows with the number of queries",
+          "A timing attack on the network",
+          "Denial of service"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "An analyst implements the Laplace mechanism with floating-point arithmetic and naive sampling. Which defense is appropriate?",
+        "options": [
+          "Ignore it as long as the noise scale is large enough, because floating-point rounding errors are smaller than the noise and cannot be exploited by an observer of the released values",
+          "Use a snapping or discrete mechanism that avoids floating-point leakage in the least significant bits",
+          "Use a smaller epsilon only",
+          "Disable noise"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A ZK circuit checks that a private age value is at least 18 but omits the constraint that the value fits in 8 bits. What flaw can a malicious prover exploit?",
+        "options": [
+          "The verifier crashes",
+          "No flaw, because the comparison constraint on the age value already implies that the value is small, so a separate range check adds proof size without increasing soundness of the circuit",
+          "The proof becomes larger",
+          "A wrapped field element can satisfy the comparison arithmetic without being a real age, so the range constraint is required for soundness"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In an additive secret-sharing aggregation among three institutions, what must be assumed for the individual inputs to remain confidential?",
+        "options": [
+          "Fewer than the threshold of parties collude, and shares are sent over authenticated channels",
+          "No assumptions are needed beyond correct arithmetic, because shares are uniformly random and therefore remain hidden even if every institution colludes against the remaining participant",
+          "The network is public",
+          "All parties collude"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does the Gaussian mechanism need a delta parameter?",
+        "options": [
+          "Delta is the sensitivity",
+          "It provides approximate \\((\\varepsilon, \\delta)\\)-DP where a small failure probability delta is allowed",
+          "It gives pure epsilon-DP, and delta denotes the standard deviation of the Gaussian noise relative to the sensitivity of the released query",
+          "Delta is the noise scale"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which statement about group privacy is correct for an \\(\\varepsilon\\)-DP mechanism when considering groups of \\(k\\) records?",
+        "options": [
+          "The guarantee is unchanged",
+          "The guarantee improves",
+          "The guarantee degrades to roughly \\(k \\varepsilon\\) for groups of size k",
+          "The guarantee for a group of k records improves with the square root of k, because noise accumulates across individuals and masks the group"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A Groth16 proof requires a trusted setup. What risk does this create?",
+        "options": [
+          "If the setup randomness (toxic waste) is retained, a party could forge proofs, so ceremonies with multiple participants or transparent systems are used",
+          "Proofs become unverifiable",
+          "None, because the proof is verified with the public parameters alone, so the secrecy of the setup randomness has no effect on soundness and a single-party ceremony is as safe as a multi-party one",
+          "It reveals the witness"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which element of a Security Target reduces ambiguity about what is evaluated?",
+        "options": [
+          "A list of customer deployments and support contract terms, since evaluators focus on how the product is operated in practice rather than on the claimed boundary of the evaluation",
+          "A marketing slide",
+          "A precise definition of the TOE boundary, assumptions about the environment, and the claimed assurance level",
+          "A list of customers"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "A Tor user visits a service through a circuit whose entry and exit relays are both controlled by one adversary. What can the adversary do?",
+        "options": [
+          "Correlate timing and volume to link client and destination",
+          "Learn the client's real name from the directory authorities, since the consensus lists the identity of every user who built a circuit through a relay",
+          "Break TLS to the destination",
+          "Read the client disk"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why should a high-assurance evaluation include vulnerability analysis by an independent laboratory?",
+        "options": [
+          "It replaces the Security Target",
+          "It is optional for all levels",
+          "An independent party tests the claims against attack potential, reducing developer bias",
+          "To increase the cost only"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the main advantage of Renyi DP accounting for repeated Gaussian queries?",
+        "options": [
+          "It removes the need for sensitivity",
+          "It removes noise",
+          "It makes queries faster",
+          "It gives tighter composition bounds than naive sequential composition"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "A clinical consortium wants to compute a sum without any party seeing others inputs and wants resilience to a malicious party. Which choice fits?",
+        "options": [
+          "Public posting",
+          "Maliciously secure MPC with authenticated shares, aborting or identifying cheaters on misbehavior",
+          "A shared password",
+          "Plain email of data"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What does the CKKS scheme natively support?",
+        "options": [
+          "Exact integer arithmetic only",
+          "Hashing only",
+          "Key exchange only",
+          "Approximate arithmetic on encrypted real or complex numbers, which suits statistics and machine learning"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "An evaluation certificate claims EUCC High assurance. What does a defender consider before relying on it?",
+        "options": [
+          "The date of manufacture",
+          "Only the logo",
+          "The exact TOE configuration, the claimed assumptions, and the certificate validity and maintenance status",
+          "Nothing beyond the logo, since the certificate level already states the exact product version, configuration and operating environment that were tested"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "A counting query has \\(L_1\\) sensitivity \\(\\Delta f = 1\\) and the release uses \\(\\varepsilon = 0.25\\). Compute the Laplace noise scale \\(b = \\Delta f / \\varepsilon\\) rounded to 2 decimal places."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A service releases one \\(\\varepsilon = 0.5\\) query per day for \\(365\\) days. Using naive sequential composition, compute the total \\(\\varepsilon\\) spent, rounded to 1 decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A mechanism is pure \\(\\varepsilon\\)-DP with \\(\\varepsilon = \\ln 2\\). On one dataset an event has probability \\(0.15\\). Compute the maximum probability the same event can have on a neighboring dataset, rounded to 3 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A Groth16 proof on BLS12-381 is compressed to two \\(G_1\\) points of \\(48\\) bytes each and one \\(G_2\\) point of \\(96\\) bytes. Compute the total proof size in bytes (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Shamir secret sharing uses a \\((t, n) = (5, 9)\\) threshold, meaning any \\(5\\) of \\(9\\) shares recover the secret. Compute the degree of the sharing polynomial (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A fraction \\(f = 0.10\\) of entry relays and \\(f = 0.10\\) of exit relays are adversarial, chosen independently per circuit. For \\(100\\) independent circuits, compute the probability, as a percentage rounded to 1 decimal place, that at least one circuit has both a compromised entry and a compromised exit, using \\(1 - (1 - f^2)^{100}\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Privacy-Preserving Sovereign Analytics and EUCC Security Target Crucible",
+    "brief": "Design, prove, stress-test, harden, and document a privacy-preserving analytics pipeline for a synthetic European clinical or financial data consortium inside an isolated Foundry sandbox using only synthetic data. In Build, deliver a differentially private query and training service with a strict monotonic privacy accountant, a zero-knowledge selective-disclosure eligibility verifier using an arithmetic circuit toolchain of your choice, an encrypted cross-institution aggregation using either maliciously secure MPC or CKKS homomorphic encryption, and a formal Security Target for the pipeline in the style of ISO/IEC 15408 and the EUCC, Regulation (EU) 2024/482. In Prove, derive sensitivity bounds for every exposed query and a composition proof, give constraint-level soundness and range-constraint arguments for the ZK circuit, and demonstrate correctness and security-model tests for the aggregation. In Break, attempt synthetic averaging, floating-point leakage, under-constrained-circuit, and colluding-party scenarios and document each result. In Defend, fix the weaknesses with discrete noise, explicit range constraints, threshold limits, and budget enforcement, then rerun the tests. In Litigate, prepare an assurance dossier mapping the Security Target to the claimed EUCC Basic, Substantial, or High level and stating residual risks and limits of the privacy claims.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "dp/accountant_and_mechanisms",
+      "zk/circuit_and_constraint_notes.md",
+      "aggregation/protocol_tests",
+      "eucc/security_target.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build DP service, ZK verifier, aggregation, and Security Target",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove sensitivity, composition, circuit soundness, and aggregation correctness",
+        "weight": 25
+      },
+      {
+        "criterion": "Break synthetic averaging, leakage, under-constraint, and collusion scenarios",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend fixes with discrete noise, constraints, thresholds, and budgets",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate EUCC assurance mapping and residual risk statement",
+        "weight": 10
+      }
+    ]
+  }
+}

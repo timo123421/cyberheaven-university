@@ -1,0 +1,382 @@
+{
+  "code": "SYS-211",
+  "title": "Operating System Kernels, Isolation & Microkernels",
+  "program": "bsc",
+  "semester": 3,
+  "discipline": "SYS",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-2/sys-211/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What key engineering lesson did the first mainline Linux kernel Rust vulnerability (`CVE-2025-68260`, a concurrency race condition in `rust_binder` shortly after Rust exited experimental status in December 2025) prove?",
+      "options": [
+        "Rust provides zero memory-safety advantages over C",
+        "Linux removed Rust support in 2026",
+        "Spinlocks and memory barriers become completely unnecessary inside `no_std` Rust kernel drivers because the borrow checker prevents data races globally",
+        "Safe Rust stops memory bugs, yet locking/aliasing races across unsafe FFI still need verification"
+      ],
+      "answer": 3,
+      "explanation": "While Rust's borrow checker dramatically reduces spatial/temporal memory bugs, `CVE-2025-68260` demonstrated that concurrency and locking defects across `unsafe` intrusive kernel data structures remain a real Ring 0 hazard requiring explicit locking invariants and `// SAFETY:` audits."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What happens when a monolithic kernel driver validates a user-space `ioctl` header length twice directly from a user-mapped page (TOCTOU double-fetch) instead of copying it once into private kernel memory?",
+      "options": [
+        "Hardware SMEP automatically freezes all sibling user-space threads inside the same address space whenever Ring 0 reads a user page",
+        "The MMU converts the page into read-only memory permanently",
+        "The kernel triggers an automatic seL4 capability revocation",
+        "A concurrent user thread can mutate the page between check and use unless copied once"
+      ],
+      "answer": 3,
+      "explanation": "User-space pages remain writable by concurrent threads of the calling process. Single-copy atomic snapshotting into private kernel memory before validation eliminates TOCTOU double-fetch vulnerabilities."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is running an untrusted workload inside Linux PID, mount, network, and user namespaces fundamentally weaker isolation than a KVM/Firecracker microVM or an seL4 microkernel partition?",
+      "options": [
+        "Containers share one monolithic Linux kernel, whereas microVMs and seL4 shrink the TCB",
+        "Namespaces disable virtual memory paging",
+        "KVM hardware-virtualized guests execute directly inside unprivileged Ring 3 without requiring Intel VT-x or AMD-V extensions",
+        "Linux namespaces cannot restrict process IDs"
+      ],
+      "answer": 0,
+      "explanation": "Namespaces partition views of global kernel resources, not the underlying kernel binary itself; a single Ring 0 vulnerability in a shared syscall, filesystem, or netfilter subsystem breaks container boundaries across the host."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In the formally verified **seL4** microkernel (Klein et al., SOSP 2009), what is the exact role of a **Capability Derivation Tree (CDT)**?",
+      "options": [
+        "It compiles C drivers into Rust bytecode",
+        "Tracks capability lineage so an authority can recursively revoke delegated access",
+        "It stores Linux `seccomp-bpf` filter programs",
+        "It replaces hierarchical hardware MMU virtual-memory page tables with a flat physical capability addressing bus across all user tasks"
+      ],
+      "answer": 1,
+      "explanation": "Every time a capability is copied, minted with a badge, or retyped from Untyped Memory, seL4 records the lineage in the CDT, allowing deterministic bounded revocation without scanning arbitrary process address spaces."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What three static safety guarantees does the Linux **eBPF verifier** prove before permitting an eBPF program to load and JIT-compile into Ring 0?",
+      "options": [
+        "Bounded termination, valid memory/pointer bounds, and no kernel-pointer/uninit leaks",
+        "Full functional correctness of user-space applications",
+        "Immunity against physical PCIe DMA attacks",
+        "Cryptographic confidentiality, zero false-positive security alerts, and full Turing-complete unbounded recursion inside Ring 0"
+      ],
+      "answer": 0,
+      "explanation": "The eBPF verifier statically analyzes the control-flow graph and abstract register states to ensure Ring 0 safety (termination, in-bounds pointer arithmetic, and no leaking raw kernel pointers or uninitialized stack values), though policy logic remains the author's duty."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Suppose a KVM host grants a guest VM direct PCIe passthrough to a physical network card on a system WITHOUT an active hardware **IOMMU** (`VT-d` / `AMD-Vi`). Why do CPU two-dimensional page tables (`EPT`/`NPT`) fail to protect host hypervisor RAM?",
+      "options": [
+        "Because KVM automatically disables two-dimensional Extended Page Tables whenever high-throughput PCIe networking devices are attached",
+        "EPT/NPT restrict CPU accesses only; PCIe DMA hits host RAM unless an IOMMU isolates it",
+        "Because EPT translates only 32-bit addresses",
+        "Because PCIe devices execute inside user-space containers"
+      ],
+      "answer": 1,
+      "explanation": "DMA bypasses the CPU MMU completely; an IOMMU provides device-level address translation and domain isolation, confining PCIe DMA strictly to the guest VM's assigned physical frames."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "According to Michael Kerrisk (*The Linux Programming Interface*, Ch. 5), how do Linux's three kernel open-file tables interact when a parent process calls `fork()`?",
+      "options": [
+        "File descriptors are automatically closed on `fork()`",
+        "Each `fork()` deep-copies the entire underlying disk inode and resets file offsets independently so parent and child never collide",
+        "Separate FD tables point to one shared open file description (offset/flags) and inode",
+        "Parent and child share the same per-process file descriptor table"
+      ],
+      "answer": 2,
+      "explanation": "Sharing the intermediate open-file description explains why concurrent `read`/`write` calls across forked processes advance the same file offset—and why `O_CLOEXEC` and careful FD hygiene are vital across privilege transitions."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why does enabling UEFI Secure Boot alone fail to block a Bring-Your-Own-Vulnerable-Driver (BYOVD) privilege-escalation incident on a running operating system?",
+      "options": [
+        "Because Bring-Your-Own-Vulnerable-Driver attacks execute strictly inside unprivileged `seccomp-bpf` user sandboxes below the firmware check",
+        "Legitimately signed vulnerable drivers pass signature checks unless revoked via `dbx`/HVCI",
+        "Because UEFI Secure Boot checks only user-space browsers",
+        "Because UEFI disables hardware virtualization"
+      ],
+      "answer": 1,
+      "explanation": "Signature verification proves publisher identity, not absence of vulnerabilities. Blocking BYOVD requires active revocation databases (`dbx`/Microsoft/OS vulnerable-driver blocklists), minimal privileged driver footprints, and memory-integrity enforcement."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In Matrosov, Rodionov, and Bratus's boot-chain security model (*Rootkits and Bootkits*, conceptual defensive analysis), what is **early compromise asymmetry**?",
+      "options": [
+        "Only 32-bit operating systems have a boot chain",
+        "UEFI firmware cannot be stored on SPI flash",
+        "Because earlier boot stages initialize the very hardware and kernel facilities later used by OS defenses, compromise below the OS loader can subvert or blind higher-layer monitoring unless hardware-anchored Secure/Measured Boot verifies each stage",
+        "Bootloaders run slower than user-space applications"
+      ],
+      "answer": 2,
+      "explanation": "Trust flows upward from Hardware Root of Trust -> SPI Flash/UEFI (`PK/KEK/db/dbx`) -> Boot Manager -> Kernel -> Userland EDR; verifying lower layers via measured TPM PCRs and golden SPI baselines is essential to detect pre-OS tampering."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "In kernel memory forensics (Ligh et al., *The Art of Memory Forensics*), if a rootkit unlinks a hidden task from Linux's doubly linked process list (`tasks`), how can an analyst still detect the hidden process from a raw RAM dump?",
+      "options": [
+        "By cross-view and pool/structure scanning across scheduler runqueues, thread structs, file-descriptor tables, and active page-directory roots (`CR3`/PGD) that hardware execution still requires",
+        "Hidden tasks are permanently invisible once unlinked from `tasks`",
+        "By deleting `/proc` and rebooting the VM",
+        "By inspecting DNS logs only"
+      ],
+      "answer": 0,
+      "explanation": "To execute on the CPU, a task must still appear in scheduler/thread structures and valid page tables; cross-view memory forensics compares high-level lists against low-level kernel pools and hardware paging structures to uncover Direct Kernel Object Manipulation (DKOM)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact hardware protection trio separates Ring 0 execution from user pages and mitigates Meltdown-class speculative kernel-memory reads on x86-64?",
+        "options": [
+          "SMEP (no Ring 0 user exec), SMAP (no Ring 0 user data), and KPTI (unmaps kernel in user mode)",
+          "POSIX `umask` permission masks, `chroot` directory roots, and `nice` scheduler priorities enforcing strict Ring 0 separation",
+          "ASLR, DNSSEC, and OAuth 2.0",
+          "RAID, ECC RAM, and NAT"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does Kerrisk (*The Linux Programming Interface*, Ch. 18) warn that `chroot()` alone is NOT a secure confinement sandbox against a process retaining root privileges?",
+        "options": [
+          "Because invoking `chroot()` automatically grants `CAP_NET_ADMIN` and `CAP_SYS_PTRACE` to every child process spawned inside the jail",
+          "Because `chroot()` cannot run on 64-bit kernels",
+          "It only changes path lookup; root callers escape via directory FDs or nested `chroot`",
+          "Because `chroot()` disables virtual memory protection"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why must a Linux container launcher invoke `prctl(PR_SET_NO_NEW_PRIVS, 1)` before loading an unprivileged `seccomp-bpf` syscall filter and executing untrusted code?",
+        "options": [
+          "Stops a filtered process from escalating via `execve` of set-UID binaries or file caps",
+          "To force an immediate hardware TLB shootdown across all CPU cores before activating `seccomp-bpf` instruction filtering",
+          "To disable `cgroups v2` memory limits",
+          "To grant `CAP_SYS_ADMIN` inside the container"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In an eBPF-based security enforcement architecture, why is attaching a policy check to an **eBPF LSM hook** (operating on resolved kernel `struct path`/`inode` objects) safer than filtering raw pathname string pointers on a `sys_enter_openat` tracepoint?",
+        "options": [
+          "Raw `sys_enter_openat` tracepoints cannot read null-terminated user-space string pointers from 64-bit canonical virtual addresses",
+          "LSM hooks bypass the eBPF verifier",
+          "LSM hooks run in user space",
+          "LSM hooks inspect resolved kernel objects atomically, avoiding tracepoint path TOCTOU"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `seL4`, how does a root-task service distinguish which untrusted client sent a message over a shared synchronous IPC endpoint without trusting a client-supplied sender ID inside the message payload?",
+        "options": [
+          "Kernel stamps an unforgeable badge onto each client's endpoint capability on IPC",
+          "By directly mapping and reading the sending client's private physical memory frames during every synchronous IPC rendezvous",
+          "By asking the client to pass its PID as the first integer argument",
+          "By inspecting the client's IPv4 address"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Suppose a misconfigured `seL4` root task accidentally mints an endpoint capability with `Read + Write + Grant` rights instead of attenuated `Write`-only rights for an untrusted sensor driver. What security invariant does granting the `Grant` right violate?",
+        "options": [
+          "Minting `Grant` forces the seL4 separation kernel to fall back to monolithic Linux POSIX discretionary access control at runtime",
+          "It causes a CPU triple fault immediately on boot",
+          "It disables virtual memory paging inside the driver",
+          "`Grant` lets the untrusted driver transfer capabilities across domains over IPC"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which four kernel interception layers must defensive integrity monitors cover according to Matrosov, Rodionov, and Bratus's taxonomy of kernel-mode tampering?",
+        "options": [
+          "HTML, CSS, JavaScript, and WebAssembly",
+          "System events, system calls, filesystem operations, and the object dispatcher",
+          "BGP, DNS, TLS, and HTTP/3",
+          "L1 cache, L2 cache, L3 cache, and DRAM refresh"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In the UEFI Secure Boot cryptographic key hierarchy (`PK`, `KEK`, `db`, `dbx`), what exact role does the `dbx` database play?",
+        "options": [
+          "It stores the OEM Platform Key that owns the motherboard",
+          "It stores per-volume symmetric AES-GCM disk encryption keys sealed to motherboard TPM Platform Configuration Registers",
+          "Stores revoked image hashes and certs to block known-vulnerable signed bootloaders/drivers",
+          "It holds KVM guest EPT pointers"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What security role does **sVirt** (SELinux + libvirt/KVM integration) fulfill on a multi-tenant virtualization host?",
+        "options": [
+          "It removes the need to patch host kernels",
+          "It replaces hardware VT-d / AMD-Vi IOMMU isolation with periodic software polling of guest PCIe bus-master descriptor rings",
+          "It accelerates GPU shader compilation",
+          "Assigns unique SELinux/MCS categories per VM to confine any QEMU escape from sibling guests"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How do POSIX `*at()` directory-descriptor system calls (e.g., `openat(dirfd, name, O_NOFOLLOW)`) defend against classic filesystem TOCTOU symlink-race attacks?",
+        "options": [
+          "They resolve paths relative to a verified dirfd without following symlinks, stopping races",
+          "They acquire an exclusive global kernel spinlock across the entire mounted filesystem until the calling process terminates",
+          "They execute exclusively inside eBPF maps",
+          "They encrypt filenames in RAM"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does Android's security architecture (Elenkov) combine per-app Linux UIDs, **SELinux enforcing MAC policies**, Binder IPC kernel mediation, and hardware-backed Verified Boot?",
+        "options": [
+          "Because SELinux replaces all cryptographic signing",
+          "Because standard Linux user IDs cannot isolate multi-threaded Java/ART runtimes without replacing virtual memory with Binder IPC",
+          "SELinux confines privileged daemons, Binder authenticates caller UIDs, Verified Boot anchors OS",
+          "Because Android does not use virtual memory"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In a `no_std` Rust Linux kernel module, why must dynamic kernel allocations use fallible allocation APIs (returning `Result<_, AllocError>` with explicit `GFP_KERNEL`/`GFP_ATOMIC` flags) rather than standard user-space panicking `Vec::push`?",
+        "options": [
+          "Because passing `GFP_ATOMIC` guarantees unlimited reserved kernel slab memory even under extreme physical RAM exhaustion",
+          "OOM or sleeping allocations in atomic/spinlock Ring 0 contexts trigger panics or deadlocks",
+          "Because Rust forbids structs in `no_std`",
+          "Because Linux kernels have no heap allocator"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is the exact structural reason `seL4` pushes device drivers, network stacks, and filesystems into isolated user-space processes rather than compiling them into Ring 0?",
+        "options": [
+          "Microkernels cannot execute on x86-64 or RISC-V CPUs",
+          "User-space processes have direct unrestricted Ring 0 instruction access",
+          "Keeping the Ring 0 kernel minimal (~10,000 LOC) makes machine-checked formal verification feasible and ensures a buggy driver crashes only its confined user-space domain rather than the entire OS",
+          "User-space drivers require zero IPC"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "When evaluating a monolithic Rust-hardened Linux stack versus an `seL4` separation kernel for a safety-critical EU product under **EU CRA** and **EUCC High**, which trade-off is engineering-accurate?",
+        "options": [
+          "Neither system can satisfy EU CRA vulnerability-handling rules",
+          "seL4 offers a dramatically smaller, formally verified kernel TCB suited for EUCC High isolation cores, whereas hardened Linux (Rust drivers + eBPF + seccomp + KVM) offers broad hardware/driver ecosystem compatibility with higher TCB audit cost",
+          "Monolithic Linux has a smaller TCB than seL4",
+          "Both have identical TCB sizes once compiled with `-O2`"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "On x86-64 using standard 4-level paging with 4 KiB (`4096`-byte) page-table pages and 8-byte Page Table Entries (PTEs), how many PTEs fit inside a single 4 KiB page table? Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Each entry in an x86-64 Page Directory (PD) maps a 2 MiB region (512 × 4 KiB pages). How many MiB of virtual address space does one complete 512-entry Page Directory table cover? Enter the exact integer (in MiB)."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "How many least-significant bits of a virtual address serve as the byte offset inside a standard 4 KiB (`4096`-byte) memory page? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In an `seL4` CSpace, a root CNode is allocated with a radix size of \\(10\\) bits. How many capability slots does that CNode contain? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A Rust kernel driver allocates a single 4 KiB (`4096`-byte) page-aligned DMA descriptor ring where every descriptor occupies exactly `64` bytes with zero padding. How many descriptors fit cleanly inside one page? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "mcq",
+        "prompt": "In a multi-lock kernel subsystem, how does enforcing a strict global lock-acquisition order DAG (verified dynamically by `lockdep`) prevent kernel deadlocks?",
+        "options": [
+          "It halves the number of virtual memory pages",
+          "It eliminates one of the four Coffman conditions (circular wait), making AB-BA lock cycles impossible",
+          "It replaces spinlocks with unguarded raw pointers",
+          "It disables interrupts across all CPU cores permanently"
+        ]
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Dual-Paradigm Kernel Isolation Lab: Rust Driver Confinement & seL4 Capability Matrix",
+    "brief": "Design, audit, stress-test, and harden the SYS-211 Dual-Paradigm Kernel Isolation Lab inside an isolated local QEMU/VM or synthetic Tartarus testbench (never targeting host production OS kernels). First, construct two contrasting isolation artifacts: (1) a `no_std`-style Rust bounded-ring IPC device driver module (or user-space QEMU/kernel-module harness matching the exact `ioctl`/locking/FFI contract) featuring narrow `unsafe` FFI boundaries with explicit `// SAFETY:` invariants, single-copy atomic input parsing, and a companion eBPF/seccomp-bpf allow-list policy spec; and (2) an explicit seL4-style capability distribution model (CSpace slots, badged IPC endpoints, Capability Derivation Tree revocation graph, and minimal-rights sensor/client isolation) verifying zero ambient authority. Second, prove in `report.md` absence of lock-order cycles (contrasting explicitly with the Linux `rust_binder` `CVE-2025-68260` concurrency race), static eBPF verifier bounds, and non-interference across your seL4 subjects-by-objects capability matrix. Third, reproduce three synthetic Break isolation defects inside disposable test harnesses: a TOCTOU double-fetch / lock-order race, an incomplete container confinement profile missing `PR_SET_NO_NEW_PRIVS` and capability dropping, and an over-provisioned seL4 `Grant` capability leak. Fourth, deploy fail-closed single-copy locking, attenuated badged capabilities, and a synthetic memory-forensic cross-view DKOM check. Finally, author an executive TCB minimization and BYOVD/UEFI duty-of-care memo comparing hardened Rust Linux versus verified seL4 for EU CRA and EUCC Substantial/High assurance.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/rust_driver_ring.rs",
+      "src/sel4_cspace_model.py",
+      "policy/seccomp_ebpf_policy.json",
+      "tests/test_isolation_invariants.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: clean Rust driver ring/FFI safety invariants, eBPF/seccomp policy, and seL4 CSpace model",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: locking DAG (CVE-2025-68260 contrast), verifier bounds, and CSpace authority confinement matrix",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic TOCTOU race, container capability leak, and seL4 Grant over-grant demos",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: atomic single-copy locking, fail-closed confinement, attenuated badges, and DKOM audit check",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA / EUCC TCB trade-off memo and BYOVD / UEFI Secure Boot governance analysis",
+        "weight": 10
+      }
+    ]
+  }
+}

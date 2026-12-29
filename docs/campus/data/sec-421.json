@@ -1,0 +1,389 @@
+{
+  "code": "SEC-421",
+  "title": "Independent Adversarial Audit & Coordinated Disclosure",
+  "program": "bsc",
+  "semester": 8,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 4,
+  "us_ch": 2.0,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../bsc/year-4/sec-421/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What is the exact technical and ethical boundary separating a **minimal Proof of Vulnerability (PoV)** required in `SEC-421` from a harmful post-exploitation payload?",
+      "options": [
+        "A minimal PoV must establish persistent root-level remote command execution over an external production server while disabling compiler sanitizers to avoid detection",
+        "The smallest benign deterministic trigger (failing assertion, sanitizer trace, or counterexample) proving root cause in isolated Foundry/Tartarus",
+        "An unverified terminal screenshot claiming impact without providing reproducible input artifacts or failing assertions",
+        "A modified build script that suppresses AddressSanitizer diagnostics so memory corruption remains silent during testing"
+      ],
+      "answer": 1,
+      "explanation": "Minimal deterministic PoVs establish indisputable root cause for maintainers and CI regression gates while strictly avoiding harmful exploitation chains, aligning with DARPA AIxCC, ISO/IEC 29147, and Linux Foundation CVD ethics."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How do **ISO/IEC 29147:2018** and **ISO/IEC 30111:2019** divide responsibilities inside a mature coordinated vulnerability disclosure program?",
+      "options": [
+        "Both ISO/IEC 29147 and ISO/IEC 30111 specify low-level enterprise firewall rule syntax and packet-filtering baselines",
+        "ISO/IEC 30111 prohibits vendors from publishing coordinated security advisories or CVE identifiers after patches ship",
+        "ISO/IEC 29147 governs exclusively non-commercial open-source repositories, whereas ISO/IEC 30111 governs commercial banks and prohibits publishing advisories after patches ship",
+        "ISO 29147 governs external reporter coordination (intake, advisories); ISO 30111 governs internal triage, root-cause patching, and verification"
+      ],
+      "answer": 3,
+      "explanation": "Publishing an intake channel (`security.txt` / ISO 29147) fails unless backed by disciplined internal triage, remediation engineering, and fix verification (ISO 30111)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does `SEC-421` mandate **OASIS SARIF Version 2.1.0** output alongside prose audit reports?",
+      "options": [
+        "Vendor-neutral JSON encoding CWE rule IDs, file/line locations, code flows, and fingerprints for CI triage and fix tracking",
+        "Because SARIF v2.1.0 automatically patches C and Rust memory-safety bugs without human review and encrypts source repositories using post-quantum lattice keys",
+        "Because SARIF v2.1.0 automatically rewrites vulnerable C and Rust functions without requiring developer review",
+        "Because human-readable executive prose summaries are legally prohibited inside ISO/IEC 29147 disclosure advisories"
+      ],
+      "answer": 0,
+      "explanation": "OASIS SARIF v2.1.0 eliminates dead PDF audit reports by binding findings deterministically to exact commits, line ranges, CWE IDs, execution traces, and CI regression tracking."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "An automated dependency scanner flags a transitive crate CVE as `CVSS 9.8 Critical`, yet call-graph inspection inside Foundry proves the vulnerable function is completely unreachable in the audited Project Phoenix binary. How should a `SEC-421` auditor triage and communicate this using **SSVC** and **OpenVEX**?",
+      "options": [
+        "Silently remove the transitive dependency entry from the SPDX/CycloneDX SBOM so automated CI scanners stop alerting",
+        "Demand an immediate 30-day emergency production shutdown regardless of whether the vulnerable code path executes",
+        "Report the unreachable transitive library CVE as an immediate Critical emergency demanding a 30-day production shutdown so the audit report maximizes headline bug counts",
+        "Confirm unreachability, lower priority via SSVC exposure criteria, and emit a machine-readable OpenVEX `not_affected` record"
+      ],
+      "answer": 3,
+      "explanation": "Stakeholder-Specific Vulnerability Categorization (SSVC) paired with OpenVEX prevents severity inflation and alert fatigue by distinguishing theoretical library CVSS scores from verified deployment reachability and real impact."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "When auditing a paired Project Phoenix target whose core state machine was formally verified in Verus or Rocq 9.3.0, where does an experienced `SEC-421` auditor focus manual review effort first?",
+      "options": [
+        "Checking Markdown indentation consistency and trailing whitespace conventions across repository documentation files",
+        "Re-proving elementary integer arithmetic axioms inside the Rocq 9.3.0 trusted kernel and verifying Markdown indentation consistency across design documentation files",
+        "Replacing formally verified Rust modules with unverified C raw-pointer wrappers to measure fuzzing throughput",
+        "Unverified boundary glue—parsers, `unsafe` FFI, locks, config loaders, crypto encodings, CI/CD, and broken proof axioms"
+      ],
+      "answer": 3,
+      "explanation": "Even a 100% verified core kernel fails if an unverified parser, `unsafe` shim (exemplified by Linux kernel `CVE-2025-68260`), or misconfigured trust boundary violates the theorem's preconditions."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In `SEC-421`'s strict AI confidentiality policy, why may an auditor NEVER upload a paired peer team's `FRG-412` source code or pre-embargo vulnerability findings to public commercial LLM web APIs?",
+      "options": [
+        "Because `SEC-421` is classified strictly as Tier 0 and prohibits running any local AI tooling on Prometheus",
+        "Because OASIS SARIF v2.1.0 JSON logs routinely exceed 100 GB per scan and fail standard HTTPS uploads",
+        "Leaking pre-embargo flaws violates embargo confidentiality and ISO 29147; Tier 1 AI must stay on air-gapped Prometheus",
+        "Because public commercial LLM APIs cannot parse UTF-8 source files and SARIF v2.1.0 JSON logs routinely exceed the 100 GB per-request upload limit"
+      ],
+      "answer": 2,
+      "explanation": "Embargo hygiene forbids leaking unpatched vulnerability information outside authorized isolated environments; CHU restricts Tier 1 audit assistance exclusively to air-gapped sovereign Prometheus inference with signed audit logs."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does `SEC-421` explicitly require documenting **negative coverage** (high-risk surfaces audited and verified clean) rather than grading solely on raw vulnerability count?",
+      "options": [
+        "Bug-count-only grading incentivizes scanner spam; coverage maps prove which trust boundaries were genuinely audited clean",
+        "To pad the final PDF page count for grading committees because ISO/IEC 30111 prohibits counting confirmed defects or recording static-analysis precision metrics",
+        "Because ISO/IEC 30111 forbids auditors from recording confirmed vulnerability counts inside formal remediation reports",
+        "Because zero-defect software modules are mathematically impossible, making negative coverage verification meaningless"
+      ],
+      "answer": 0,
+      "explanation": "Rigorous security audits provide assurance through transparent methodology, branch/fuzzing coverage, and verified negative findings—enabling maintainers to know what was thoroughly inspected versus out of scope."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847)**, suppose an embargoed coordinated disclosure to a European commercial vendor is underway when threat intelligence confirms the flaw is already being actively exploited in the wild. How does active exploitation affect statutory reporting?",
+      "options": [
+        "The independent researcher must immediately publish raw crash reproducers online before coordinating with the vendor",
+        "Confirmed active exploitation cancels internal ISO/IEC 30111 root-cause patching duties while authorities investigate",
+        "Triggers CRA Art. 14 confidential reporting (24h/72h/14d via ENISA SRP / MijnNCSC) without forcing premature harmful disclosure",
+        "The commercial vendor must wait until Day 90 of the coordinated embargo expires before notifying CSIRTs or ENISA, while canceling internal ISO/IEC 30111 patching duties"
+      ],
+      "answer": 2,
+      "explanation": "CRA Art. 14 mandates rapid confidential statutory notification to CSIRTs/ENISA upon active exploitation while allowing coordinated mitigation rollout rather than reckless public harm."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In multi-tool invariant auditing of immutable smart contracts or state machines (synthesizing HADESS, Trail of Bits, and OpenZeppelin methodologies), why must auditors flag any contract invariant relying on strict equality `address(this).balance == tracked_deposits`?",
+      "options": [
+        "Because Solidity's `address(this).balance` opcode always evaluates to zero inside audited multi-signature vaults",
+        "Because strict balance equality consumes insufficient EVM gas to trigger standard reentrancy guard checks",
+        "Ether can be forced into a contract (e.g., `selfdestruct`/coinbase) bypassing handlers, breaking strict equality and locking logic",
+        "Because Ethereum virtual machine balances are stored as IEEE-754 floating-point values whose rounding drift breaks strict equality comparisons and consumes excess gas"
+      ],
+      "answer": 2,
+      "explanation": "Robust formal invariants account for adversarial external state inflows (`tracked_deposits <= address(this).balance`) and enforce pull-over-push withdrawal patterns so a single reverting caller cannot cause denial of service."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What strict authorization and isolation rule governs every hands-on target in `SEC-421`?",
+      "options": [
+        "Written Rules of Engagement charters are drafted and signed retroactively after Week 14 remediation completes",
+        "Test ONLY your assigned peer Phoenix mirror or faculty-approved OSS snapshot in air-gapped Tartarus/Foundry under signed RoE",
+        "Students select any external public website displaying a contact email address and run automated vulnerability scanners across campus production Wi-Fi prior to Week 14",
+        "Auditors run automated network vulnerability scanners across campus production Wi-Fi subnets during Week 3"
+      ],
+      "answer": 1,
+      "explanation": "`SEC-421` enforces written pre-engagement Rules of Engagement (aligned with Dutch OCW / TIBER-NL governance), air-gapped Tartarus/Foundry isolation, and zero unauthorized external testing under the CHU Adversarial Covenant."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "According to **The CERT Guide to Coordinated Vulnerability Disclosure** (Householder, Wassermann, Manion, and King, CMU/SEI), when an audit discovers a severe parser defect affecting twelve downstream Linux distributions and embedded vendors simultaneously, what coordination strategy minimizes user harm?",
+        "options": [
+          "Engage a multi-party coordinator (CERT/CC, NCSC-NL, distros list) for need-to-know embargo staging and synchronized release",
+          "Publish the unpatched parser defect and raw reproducer publicly on Day 1 so all twelve downstream Linux distributions and embedded vendors race to patch simultaneously",
+          "Notify only the highest-revenue commercial vendor while withholding vulnerability details from open-source maintainers",
+          "Maintain an indefinite non-disclosure embargo forever without shipping patches or notifying affected downstream users"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which four signals combine in modern **four-signal vulnerability triage** (Wolffenbuttel 2026 / PTEF v4 & CERT SSVC) to overcome raw CVSS base-score inflation?",
+        "options": [
+          "Server CPU core temperature, storage drive RPM, chassis fan speed, and rack power-distribution voltage telemetry",
+          "Authoritative DNS record TTL, BGP Autonomous System Number, Ethernet MTU size, and TCP receive-window scaling",
+          "CVSS v4.0, EPSS (Exploit Prediction Scoring System), CISA KEV (Known Exploited Vulnerabilities), and CERT SSVC decision trees",
+          "Total repository lines of code, lead maintainer tenure, public GitHub star count, and weekly commit frequency across upstream dependency repositories"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Under Dutch public-sector threat-led testing governance (**OCW Whitepaper Red Teaming** / **TIBER-NL** alignment), which five governance elements MUST appear in a signed Rules of Engagement charter before an audit begins?",
+        "options": [
+          "A blanket liability waiver authorizing unlimited collateral disruption across adjacent third-party cloud customer tenants",
+          "A formal confidentiality exemption relieving the audit team from recording UTC timestamps or chain-of-custody evidence",
+          "Written owner authorization, in/out-of-scope bounds, non-destructive limits, deconfliction/kill-switch contacts, and data-destruction rules",
+          "Only an informal verbal confirmation from a junior maintainer over instant messaging paired with a blanket waiver permitting collateral disruption of third-party cloud tenants"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What specific defect class did **Linux kernel `CVE-2025-68260`** (race condition in `rust_binder`) prove that `SEC-421` manual auditors must actively hunt even in 100%-Rust codebases?",
+        "options": [
+          "Safe Rust crates compile by default to unencrypted plaintext HTTP sockets lacking transport integrity checks",
+          "Memory-safe languages prevent most buffer overflows, yet data races, auth/logic flaws, and `unsafe` FFI boundaries persist",
+          "Memory-safe programming languages such as Rust automatically eliminate all concurrency data races, authorization flaws, and unsafe FFI risks, making independent audits unnecessary",
+          "Rust's ownership model prohibits using mutexes, atomic locks, or shared-memory synchronization inside kernel drivers"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "During Week 11 (`Defend` phase), why does `SEC-421` penalize a \"band-aid patch\" that merely hard-codes an `if (input == pov_bytes) return Error;` filter instead of fixing the root cause?",
+        "options": [
+          "Because conditional `if` statements are prohibited inside Rust and Python security patches and OASIS SARIF v2.1.0 rejects any remediation diff shorter than 500 lines",
+          "Because input-specific band-aid filters violate authoritative DNSSEC signature validation across TLS endpoints",
+          "Because OASIS SARIF v2.1.0 schema verification rejects any remediation patch shorter than 500 modified source lines",
+          "Hard-coded input checks leave the underlying defect class (bounds, auth, race) intact and trivially bypassed by variants"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **OASIS SARIF v2.1.0**, which structural field enables CI triage systems to track the *same* logical vulnerability cleanly across moving line numbers between commits without re-opening duplicate alerts?",
+        "options": [
+          "`rawEmailHeaders`",
+          "`partialFingerprints`",
+          "`bgpCommunityTags`",
+          "`cpuSerialNumber`"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In `SEC-421`'s Week 14 **Independent Fix-Verification & Re-Audit Cycle**, what two criteria must pass inside Foundry before an auditor signs off closure on a peer `FRG-421` team's remediation commit?",
+        "options": [
+          "The remediation commit bypasses SLSA v1.2 Source L4 two-party review to accelerate closure before Week 15",
+          "The peer team provides a verbal assurance that the defect is fixed, deletes the failing PoV regression test from Foundry, and bypasses SLSA v1.2 Source L4 review",
+          "Applying the defensive patch reduces automated Foundry code coverage by at least 20% across core parser branches",
+          "The minimal PoV fails pre-patch, passes post-patch with full tests green, and manual review confirms no bypass or regression"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under `SEC-421`'s **Safety & Dual-Use Scope**, if an authorized audit of a faculty-approved isolated open-source mirror unexpectedly uncovers a genuine unpatched upstream zero-day, what exact escalation protocol is mandatory?",
+        "options": [
+          "Immediately push the unpatched zero-day reproducer to a public personal GitHub repository and probe live external internet endpoints to measure global prevalence",
+          "Transfer the unpatched zero-day details privately to an unregulated commercial vulnerability broker to fund lab gear",
+          "Scan live external public internet endpoints to measure global deployment prevalence before contacting maintainers",
+          "Freeze under strict embargo, run EU 2021/821 ICP screening, and conduct private Linux Foundation / ISO 29147 CVD with faculty"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In conceptual web and API security auditing (OWASP API Top 10; Ball; Stuttard & Pinto), what distinguishes **Broken Object Level Authorization (BOLA)** from **Broken Function Level Authorization (BFLA)**?",
+        "options": [
+          "BOLA misses per-object ownership/permission checks on a requested ID; BFLA lets low-privilege callers invoke admin functions",
+          "Both BOLA and BFLA are legacy synonyms describing unparameterized SQL syntax injection inside relational queries",
+          "BOLA affects exclusively TLS handshake cipher negotiation, whereas BFLA affects exclusively hardware BIOS firmware and is automatically eliminated by enabling HTTPS",
+          "Broken Function Level Authorization is eliminated automatically whenever an API enforces TLS 1.3 HTTPS transport"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `SEC-421` require `GLP-411` (*Crisis Command, Cyber Litigation & Hague-Style Moot Court*) as a formal prerequisite alongside `SEC-311` and `SEC-321`?",
+        "options": [
+          "Auditors must master legal authorization, safe-harbor limits, statutory clocks (CRA/NIS2/DORA), and admissible evidence first",
+          "Because independent security auditors must serve as licensed criminal prosecutors in every academic engagement and `SEC-421` contains zero technical code-auditing labs",
+          "Because `SEC-421` evaluates legal pleadings exclusively and contains zero hands-on source-code auditing or patching work",
+          "Because `GLP-411` serves as the prerequisite course covering LLVM C++ compiler optimization passes and fuzzing internals"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under `SEC-421`'s Tier 1 AI audit policy, what happens if an auditor submits an LLM-generated vulnerability report (\"AI slop\") that cannot be deterministically reproduced inside clean-room Foundry?",
+        "options": [
+          "It receives full rubric credit whenever the prose sounds persuasive, shifting the evidentiary burden onto the audited maintainer to prove the unverified AI report false",
+          "It incurs an immediate rubric deduction because automated claims carry zero assurance credibility until deterministically reproduced and human-verified",
+          "The audited Project Phoenix maintainer bears the burden of disproving every unverified LLM alert in writing",
+          "Unreproduced LLM alerts are automatically assigned a CVSS v4.0 Base Score of 9.0 pending external vendor review"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In a multi-tool code verification pyramid (exemplified by `SmartBugs` / Foundry static-plus- dynamic orchestration), why do auditors combine **static pattern rules**, **coverage-guided invariant fuzzing**, and **symbolic execution / manual review**?",
+        "options": [
+          "Because chaining three automated vulnerability scanners eliminates any need for manual human architectural auditing",
+          "Because full symbolic execution executes in guaranteed constant `O(1)` time over arbitrary nested program loops",
+          "Static rules scale on syntax, invariant fuzzers hit deep stateful counterexamples, and symbolic/manual review catches logic/auth flaws",
+          "Because running all three automated engines in parallel produces identical findings while symbolic execution completes in constant `O(1)` time, eliminating human auditors"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What exact passing floor applies to the **Audit Read-Out Board & Individual Oral Defence** component (`15%` weight, including a 10-minute Tier 0 air-gapped code-audit probe) in `SEC-421`?",
+        "options": [
+          "50%",
+          "70%",
+          "60%",
+          "65%"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does `SEC-421` pair each patched High/Critical finding with an optional defensive telemetry rule (e.g., Sigma/eBPF/audit-log invariant) alongside the source-code patch?",
+        "options": [
+          "Because Sigma and eBPF detection rules completely replace source-code patching and permit teams to bypass ISO/IEC 30111 patch verification steps in Foundry",
+          "To bypass mandatory ISO/IEC 30111 internal patch-verification checks inside Foundry CI pipelines",
+          "So SOCs can detect active exploitation during pre-patch rollout windows and verify patch effectiveness across fleets",
+          "To intentionally introduce measurable CPU latency overhead across production servers during blue-team drills"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under **EU Cyber Resilience Act Article 24(3)**, when do open-source software steward vulnerability-policy and reporting obligations become legally applicable across the EU?",
+        "options": [
+          "December 11, 2027",
+          "September 11, 2026",
+          "January 17, 2025",
+          "August 15, 2026"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Which two machine-readable security-advisory formats complement **SARIF v2.1.0** during post-fix coordinated disclosure to help downstream consumers automate impact triage?",
+        "options": [
+          "Address Resolution Protocol (ARP) and Internet Control Message Protocol (ICMP) network diagnostics",
+          "Simple Mail Transfer Protocol (SMTP) and Post Office Protocol v3 (POP3) email transport standards",
+          "Uncompressed Bitmap (BMP) and Waveform Audio File Format (WAV) multimedia archival containers",
+          "CSAF 2.0 (Common Security Advisory Framework) and OpenVEX (Vulnerability Exploitability eXchange)"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "During Week 3 static auditing, an automated analyzer emits \\(80\\) SARIF v2.1.0 alerts; independent Foundry triage confirms \\(12\\) genuine root-cause defects and \\(68\\) false positives. Compute the automated analyzer's exact precision as a percentage (e.g., enter `22.5` for 22.5%)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "An isolated Foundry fuzzing campaign runs continuously for \\(72\\) hours at an average throughput of \\(4{,}500\\) executions per second. Compute the exact total number of fuzzing executions expressed in **millions** (e.g., enter `425.6` for 425.6 million executions)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under a standard \\(90\\)-day coordinated vulnerability disclosure embargo (ISO/IEC 29147 / CERT CVD norm), the audited maintainer acknowledges receipt on Day \\(2\\) and delivers a verified patch candidate on Day \\(64\\). Compute the exact number of calendar days remaining before Day \\(90\\) for downstream regression validation and coordinated advisory publication."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In `SEC-421`'s grading rubric (`40%` Independent Adversarial Audit Report, `25%` Verified Defensive Patches, `20%` CVD & CRA Dossier, `15%` Audit Read-Out & Oral Defence), an auditor earns scores of \\(90\\), \\(84\\), \\(85\\), and \\(80\\), respectively. Compute the exact weighted composite score out of \\(100\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Authorized Synthetic Security Audit: SARIF v2.1.0, Benign PoV Suite, Patch & CVD Dossier",
+    "brief": "Conduct a strictly authorized, defender-framed independent security audit and coordinated disclosure exercise modeling `SEC-421` exclusively against a self-contained, intentionally flawed **synthetic educational service** you build and mirror inside an isolated local sandbox (zero external or production targets). First, construct a small synthetic multi-tenant API or protocol parser containing four realistic, conceptual root-cause defects (e.g., broken object-level authorization, unchecked integer/buffer boundary, subtle time-of-check/time-of-use concurrency flaw, and missing cryptographic signature validation) alongside an automated static check and property/fuzzing harness emitting schema-valid **OASIS SARIF v2.1.0** JSON. Second, document a complete Rules of Engagement charter (aligned with OCW / TIBER-NL safe-testing governance) and a negative-coverage map proving which components and invariants were inspected cleanly. Third, construct minimal, deterministic, strictly benign Proof-of-Vulnerability (PoV) unit/property regression tests proving each root cause inside your isolated sandbox—zero harmful post-exploitation code. Fourth, engineer minimal, idiomatic defensive patches fixing each root-cause vulnerability class (never brittle input-specific band-aids), verify that every PoV test fails before patching and passes cleanly afterward, and supply an accompanying defensive detection signature (audit-log/Sigma rule). Finally, author a complete ISO/IEC 29147 / 30111 and Linux Foundation CVD dossier in `report.md` featuring SSVC four-signal triage, an OpenVEX/CSAF advisory draft, EU CRA Art. 14 / 24(3) mapping, and EU Dual-Use Reg. (EU) 2021/821 compliance verification.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "target/synthetic_service.py",
+      "audit/findings.sarif",
+      "audit/test_minimal_povs.py",
+      "patches/defensive_fix.diff",
+      "disclosure/cvd_and_vex.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: signed RoE charter, isolated synthetic target, static/fuzz harness, and schema-valid OASIS SARIF v2.1.0",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: transparent audit-coverage map, negative findings, and false-positive elimination",
+        "weight": 15
+      },
+      {
+        "criterion": "Break: reproducible, strictly benign minimal PoV regression tests proving root cause cleanly",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: root-cause defensive patches, passing re-audit regression suite, and defensive telemetry rule",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: ISO 29147/30111 & Linux Foundation CVD dossier, SSVC triage, OpenVEX/CRA mapping, and EU 2021/821 check",
+        "weight": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6B4",
+  "title": "Zero-Knowledge Proofs & Verifiable Compute",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-B",
+  "track": "B",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-b/chu-6b4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "According to Chaliasos et al.'s *SoK: What Don't We Know? Understanding Security Vulnerabilities in SNARKs* (USENIX Security 2024), what is the single dominant root cause of high-severity vulnerabilities in deployed zero-knowledge proof systems?",
+      "options": [
+        "Under-constrained arithmetic circuits (missing range checks or witness-constraint gaps) letting provers forge proofs",
+        "Polynomial-time quantum period-finding attacks breaking BLS12-381 optimal Ate pairings on commercial cloud GPUs today",
+        "Omitted Keccak-256 domain-separation padding bytes inside Merkle-tree commitment roots across public STARK verifiers",
+        "Heap buffer overflows inside projective elliptic-curve point addition formulas during pairing-group scalar multiplication"
+      ],
+      "answer": 0,
+      "explanation": "Production ZKP failures overwhelmingly arise in the arithmetization layer where witness generators compute honest values (`<--`) that are not fully enforced by polynomial equality constraints (`===`), silently passing positive unit tests while shattering soundness."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How does a **knowledge soundness** break caused by an under-constrained circuit differ from a **completeness** failure or a **zero-knowledge** failure?",
+      "options": [
+        "An under-constrained circuit forces Groth16 or KZG pairing verification to execute in exponential time on the verifier",
+        "An under-constrained circuit causes honest provers holding valid witnesses to fail verifier checks on every execution",
+        "It preserves completeness (honest provers still pass unit tests) while breaking soundness by allowing forged proofs",
+        "An under-constrained circuit directly exposes the prover's private witness assignments in plaintext inside the proof"
+      ],
+      "answer": 2,
+      "explanation": "Completeness asks only whether an honest witness satisfies the constraints. Soundness demands that NO malicious witness can convince the verifier of a false statement; dropping a constraint expands the satisfying witness set without ever failing honest completeness tests."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which structural contrast accurately compares pairing-based **Groth16**, universal **PLONK** (with KZG), and hash-based **FRI-STARKs**?",
+      "options": [
+        "Groth16 offers tiny constant-size proofs with a circuit-specific setup (Shor-vulnerable), PLONK uses a universal updatable SRS (Shor-vulnerable under KZG), and FRI-STARKs are transparent and post-quantum plausible with larger proofs",
+        "All three proof systems base soundness identically on Module-LWE lattice assumptions and require circuit-specific ceremonies",
+        "Groth16 is transparent and post-quantum plausible, whereas hash-based FRI-STARKs require a circuit-specific trusted setup",
+        "PLONK emits 150 KB hash proofs with zero trusted setup, whereas FRI-STARKs emit 128-byte pairing proofs over BN254"
+      ],
+      "answer": 0,
+      "explanation": "Groth16 and KZG-PLONK rely on pairing-friendly elliptic curves (broken by Shor's algorithm) and require circuit-specific vs. universal structured reference strings respectively, whereas FRI-STARKs rely solely on collision-resistant hashing and Reed-Solomon proximity without any trusted setup."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Trail of Bits' *Frozen Heart* disclosures (Miller, April 2022, affecting Girault, Bulletproofs, and PlonK implementations), what exact flaw enables a malicious prover without a valid witness to forge a non-interactive proof?",
+      "options": [
+        "Instantiating the arithmetic circuit over the 64-bit Goldilocks prime field rather than a 254-bit elliptic-curve scalar field",
+        "Committing witness polynomials with KZG over BLS12-381 pairings instead of the BN254 pairing-friendly curve group",
+        "Compressing FRI Merkle authentication paths with BLAKE3 hashing instead of NIST-standardized SHA-256 digests",
+        "Omitting public inputs or prior commitments from the Fiat-Shamir transcript, letting provers adaptively fix challenges"
+      ],
+      "answer": 3,
+      "explanation": "Fiat-Shamir soundness requires the verifier challenge to bind the verifying key, public statement, and every prior prover commitment. Omitting any of those values enables trivial last-message reverse simulation for arbitrary false statements."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In **PLONK** (Gabizon, Williamson, and Ciobotaru, 2019), what is the exact role of the grand-product polynomial \\(Z(X)\\) evaluated over multiplicative subgroup \\(H\\) using two independent verifier challenges \\((\\beta, \\gamma)\\)?",
+      "options": [
+        "It replaces bilinear elliptic-curve pairing verification completely with hash-based Reed-Solomon FRI low-degree folding",
+        "It cryptographically certifies that the universal powers-of-tau setup ceremony included at least one hundred participants",
+        "It encrypts all private witness wire polynomials under ChaCha20-Poly1305 before committing them to the transcript",
+        "It enforces copy-constraint wire wiring via permutation \\(\\sigma\\), checking multiset equality of tagged wire tuples"
+      ],
+      "answer": 3,
+      "explanation": "Encoding each wire value and unique position tag as \\(f_i + \\beta \\cdot \\text{id}_i + \\gamma\\) lets a single grand-product recurrence check global wire wiring across all rows and columns with soundness error \\(O(n / |\\mathbb{F}|)\\) via the Schwartz-Zippel lemma."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "How does **Nova** (Kothapalli, Setty, and Tzialla, CRYPTO 2022) avoid the massive overhead of naive SNARK-inside-SNARK recursion for Incrementally Verifiable Computation (`IVC`)?",
+      "options": [
+        "By replacing all arithmetic step-circuit constraints with unverified plaintext execution on a trusted cloud coordinator",
+        "By executing only a single RISC-V virtual-machine instruction per 100,000-gate circuit without cross-step accumulation",
+        "By algebraically folding two relaxed-R1CS instances into one accumulated instance via cross-term commitment \\(T\\), keeping recursion dominated by two group scalar multiplications",
+        "By verifying Groth16 bilinear pairings recursively inside every step circuit over a single non-cycling pairing curve"
+      ],
+      "answer": 2,
+      "explanation": "Relaxed R1CS introduces scalar factor \\(u\\) and error vector \\(E\\) satisfying \\((AZ) \\circ (BZ) = u(CZ) + E\\), allowing two instances to fold linearly in \\(r\\) via a committed cross-term \\(T\\) over a cycle of curves (`Pallas`/`Vesta`) without recursive SNARK verification at each step."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does **Jolt** (Arun, Setty, and Thaler, EUROCRYPT 2024, LNCS 14656) dramatically simplify proving general-purpose RISC-V virtual machine execution compared to hand-crafted per-opcode arithmetic circuits?",
+      "options": [
+        "Decomposing instruction tables into subtables checked via `Lasso` and sum-check so work scales with executed VM steps",
+        "Compiling every individual RISC-V guest binary into a dedicated Groth16 circuit-specific trusted setup before execution",
+        "Restricting guest programs strictly to register addition and multiplication while forbidding dynamic RAM load/store ops",
+        "Executing compiled RISC-V binaries inside Intel TDX hardware enclaves rather than generating cryptographic validity proofs"
+      ],
+      "answer": 0,
+      "explanation": "Jolt instantiates the \"lookup singularity\" paradigm: each RISC-V opcode's input-output behavior is decomposed into small chunked lookup subtables checked via Lasso + sum-check, eliminating brittle custom per-instruction constraint engineering."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What relational formal property does the **`Picus`** SMT verifier (Pailoor et al., PLDI 2023) check on an arithmetic circuit \\(C(x, w)\\) to detect under-constrained signals?",
+      "options": [
+        "That every public input assignment has at least two distinct valid output values to preserve statistical hiding",
+        "Determinism over \\(\\mathbb{F}_p\\): \\(C(x,w_1)=0 \\land C(x,w_2)=0 \\implies \\text{out}(w_1)=\\text{out}(w_2)\\)",
+        "That the compiled R1CS or PLONK arithmetization eliminates all non-linear multiplication gates across every constraint",
+        "That the native Rust witness prover terminates in under fifty milliseconds on a single CPU thread without GPU offload"
+      ],
+      "answer": 1,
+      "explanation": "If an SMT solver finds two satisfying witnesses \\(w_1, w_2\\) sharing the exact same public input \\(x\\) yet producing distinct outputs \\(\\text{out}(w_1) \\neq \\text{out}(w_2)\\), the circuit is provably under-constrained and vulnerable to malicious proof forgery."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In a **FRI** (Fast Reed-Solomon IOP of Proximity, Ben-Sasson et al., ICALP 2018) proof system, how does decreasing the Reed-Solomon code rate \\(\\rho\\) (increasing the blowup factor \\(1/\\rho\\), e.g., from 4 to 16) affect prover work versus verifier query complexity?",
+      "options": [
+        "Increasing the blowup factor converts a transparent hash-based STARK into a circuit-specific trusted-setup Groth16 SNARK",
+        "Higher blowup increases prover LDE FFT and Merkle-tree hashing work linearly while reducing the number of verifier Merkle queries needed for a given target soundness level",
+        "Higher blowup reduces prover FFT evaluation cost to zero while quadrupling the number of verifier Merkle opening queries",
+        "Changing the Reed-Solomon blowup factor leaves both prover wall-clock latency and verifier soundness error invariant"
+      ],
+      "answer": 1,
+      "explanation": "Evaluating polynomials over a larger domain \\(|D| = d / \\rho\\) forces the prover to run wider FFTs and build larger Merkle trees, but increases the relative distance from the code so each independent verifier query catches cheating with higher probability."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "When advising a European executive board on verifiable AI (`zkML`) under the EU AI Act Omnibus (`Reg. (EU) 2026/1744`), what exact boundary must a security architect state clearly?",
+      "options": [
+        "Deploying `zkML` inference proofs eliminates the need for GPU hardware acceleration across sovereign Prometheus clusters",
+        "`zkML` proves computational integrity for committed weights \\(W\\) and input \\(x\\), not data legality, fairness, or safety",
+        "Publishing a `zkML` proof automatically reveals the model's proprietary parameter weights in plaintext to every verifier",
+        "A valid `zkML` proof legally certifies full EU AI Act Annex III high-risk safety conformity and GDPR fairness compliance for the deployed model"
+      ],
+      "answer": 1,
+      "explanation": "Zero-knowledge proofs verify exact adherence to a specified deterministic computation. They provide cryptographic inference provenance, not legal or socio-technical compliance with EU AI Act Annex III safety, data-governance, or bias obligations (deadline December 2, 2027)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the **Nova** folding proof of knowledge (Kothapalli, Setty, and Tzialla, CRYPTO 2022), why does the knowledge extractor require **three** accepting transcripts (for distinct verifier challenges \\(r_1, r_2, r_3\\)) rather than two?",
+        "options": [
+          "Because the Fiat-Shamir sponge hash outputs exactly three challenge bits per interactive folding recursion round",
+          "Because standard R1CS constraint matrices \\((A, B, C)\\) evaluate degree-3 cubic polynomials in the witness vector",
+          "Because Nova relies on a three-curve cryptographic cycle rather than a standard two-curve `Pallas`/`Vesta` cycle",
+          "Because folded error \\(E' = E_1 + rT + r^2 E_2\\) is quadratic in \\(r\\), needing 3 points to invert Vandermonde"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **Nova** relaxed-R1CS folding of two instances \\((u_1, x_1, E_1, W_1)\\) and \\((u_2, x_2, E_2, W_2)\\) with full assignment vectors \\(Z_i = (W_i, x_i, u_i)\\), which exact cross-term formula \\(T\\) satisfies \\((A(Z_1 + r Z_2)) \\circ (B(Z_1 + r Z_2)) = (u_1 + r u_2)(C(Z_1 + r Z_2)) + (E_1 + r T + r^2 E_2)\\)?",
+        "options": [
+          "\\(T = A Z_1 \\circ B Z_2 + A Z_2 \\circ B Z_1 - u_1 \\cdot C Z_2 - u_2 \\cdot C Z_1\\)",
+          "\\(T = u_1 u_2 (C Z_1 \\circ C Z_2) - (E_1 + E_2)\\)",
+          "\\(T = E_1 \\circ E_2 + u_1 u_2 (A Z_1 - B Z_2)\\)",
+          "\\(T = A Z_1 \\circ B Z_1 + A Z_2 \\circ B Z_2 - C Z_1\\)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How does **HyperNova** (Kothapalli and Setty, ePrint 2023/573) generalize **Nova** to support high-degree custom gates without incurring prohibitive cross-term commitment bloat?",
+        "options": [
+          "It introduces `CCS` (subsuming R1CS, PLONK, AIR) and sum-check multi-folding avoiding explicit cross-term bloat",
+          "It drops zero-knowledge hiding completely and transmits all raw step witnesses in plaintext to the incremental verifier",
+          "It replaces elliptic-curve cycles with RSA unknown-order class-group accumulators across every custom gate degree",
+          "It compiles every high-degree custom gate exclusively into degree-2 binary XOR constraints over \\(\\mathbb{F}_2\\)"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In a RISC-V **zkVM**, why does a naive running-sum check over memory reads and writes fail soundness, and how do sound zkVMs enforce offline memory consistency?",
+        "options": [
+          "Naive sums permit tampering; sound zkVMs enforce randomized permutation arguments over `(addr, val, ts)` plus monotonicity checks",
+          "Running sums break zero-knowledge hiding; sound zkVMs encrypt every guest RAM word under authenticated AES-256-GCM before Merkle commitment",
+          "Running sums require circuit-specific trusted setups; sound zkVMs replace guest RAM with hardcoded read-only constants",
+          "Running sums overflow 64-bit RISC-V registers; sound zkVMs resolve this by prohibiting dynamic store instructions"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What classic under-constrained bug occurs in an arithmetic circuit gadget implementing `IsZero(in)` if a developer writes `out <-- (in == 0) ? 1 : 0`, `inv <-- (in != 0) ? 1/in : 0`, and constrains `out === -in * inv + 1`, but **forgets** the second constraint `in * out === 0`?",
+        "options": [
+          "The arithmetic circuit fails completeness whenever `in == 0` because the multiplicative inverse `inv` is undefined",
+          "For any nonzero input `in != 0`, a malicious prover can set `inv = 0` and falsely claim `out = 1`, satisfying `1 === -in * 0 + 1` and forging an `IsZero` proof",
+          "The witness generator overflows the 31-bit BabyBear prime modulus automatically during field division by `in`",
+          "The prover leaks the secret inverse witness `inv` directly inside the serialized Groth16 public verification key"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why do SNARK/STARK circuits frequently employ algebraic hash functions (`Poseidon2`, `Rescue-Prime`) inside recursion and Merkle paths rather than bitwise `SHA-256`, and what cryptanalytic risk accompanies that choice?",
+        "options": [
+          "Bitwise `SHA-256` compression rounds cannot be expressed algebraically in either `R1CS` or `AIR` constraint systems of any realistic size",
+          "Unvectorized `Poseidon2` executes faster on general-purpose x86-64 CPUs without SIMD acceleration than `BLAKE3`",
+          "NIST `SHA-256` is broken in polynomial time by Shor's algorithm whereas `Poseidon2` is unconditionally secure",
+          "Low-degree native-field S-boxes slash constraint counts vs. `SHA-256`, but have less maturity against algebraic attacks"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In the **sum-check protocol** (Lund-Fortnow-Karloff-Nisan) over a finite field \\(\\mathbb{F}\\) for an \\(\\ell\\)-variate polynomial \\(g(X_1, \\dots, X_\\ell)\\) of individual degree at most \\(d\\), what two checks does the verifier perform in round \\(i\\) upon receiving univariate polynomial \\(g_i(X_i)\\)?",
+        "options": [
+          "Hashes \\(g_i\\) into a KZG elliptic-curve pairing check before squeezing every interactive round challenge \\(r_i\\)",
+          "Checks \\(\\deg(g_i)\\le d\\) and \\(g_i(0)+g_i(1)=c_{i-1}\\), sends random \\(r_i\\in\\mathbb{F}\\), and sets \\(c_i\\leftarrow g_i(r_i)\\)",
+          "Evaluates the full multivariate polynomial \\(g\\) directly across all \\(2^\\ell\\) Boolean hypercube points on each round",
+          "Checks that \\(g_i(0)\\cdot g_i(1)=1\\) and verifies via Berlekamp's algorithm that \\(g_i\\) is irreducible over \\(\\mathbb{F}\\) before sending any challenge"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why must a sound `KZG` polynomial commitment ceremony (Kate, Zaverucha, and Goldberg, ASIACRYPT 2010) discard the secret trapdoor \\(\\tau\\) (\"toxic waste\") after generating the Structured Reference String \\(([1]_1, [\\tau]_1, \\dots, [\\tau^d]_1, [\\tau]_2)\\)?",
+        "options": [
+          "Retaining \\(\\tau\\) lets any passive observer invert polynomial commitments and extract private witnesses directly",
+          "Knowing \\(\\tau\\) allows opening any commitment to arbitrary fake evaluations, shattering binding and soundness",
+          "Retaining the scalar trapdoor \\(\\tau\\) compromises SHA-256 collision resistance inside the Fiat-Shamir transcript",
+          "Failing to destroy \\(\\tau\\) doubles serialized KZG evaluation-proof size on the wire from 48 bytes to 96 bytes"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In **FRI** low-degree testing over a Reed-Solomon code \\(\\mathrm{RS}[\\mathbb{F}, D, \\rho]\\), under the provable **Johnson bound**, what upper bound applies to the probability that a word at relative Hamming distance \\(\\delta\\) from the code survives \\(t\\) independent query rounds?",
+        "options": [
+          "\\((1 - \\max(\\delta, 1 - \\rho / 2))^{t + 1}\\)",
+          "\\(2^{-t^2} \\cdot (1 - \\rho)^{1/t}\\)",
+          "\\(\\delta^t \\cdot |\\mathbb{F}| \\cdot \\sqrt{\\rho}\\)",
+          "\\((1 - \\min(\\delta, 1 - \\sqrt{\\rho}))^t\\)"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does **Groth16** (EUROCRYPT 2016) exhibit proof **malleability** (allowing a third party observing a valid proof \\(\\pi = (A, B, C)\\) to re-randomize it into a distinct valid proof \\(\\pi' \\neq \\pi\\) for the same statement), and what protocol bug does this cause if unhandled?",
+        "options": [
+          "Groth16 proofs leak the prover's private witness scalar directly inside the serialized third curve element \\(C\\)",
+          "Groth16 proof malleability occurs exclusively when the R1CS circuit is instantiated over 31-bit BabyBear fields",
+          "Any application that uses raw proof hash \\(H(\\pi)\\) as a replay-protection nullifier rather than a witness-bound nullifier inside the public inputs becomes vulnerable to replay via proof re-randomization",
+          "Groth16 proof malleability enables an unauthenticated third party to alter the verified public inputs arbitrarily"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "When profiling pairing-based SNARK vs. hash-based STARK provers on CyberHeaven's **Prometheus** GPU nodes, which primary computational kernels dominate wall-clock proving latency respectively?",
+        "options": [
+          "Regular-expression string parsing and ASCII hex serialization across both pairing SNARK and hash STARK provers",
+          "Pippenger MSM and large-field NTTs for pairing SNARKs vs. small-field LDE NTTs and Merkle hashing for FRI-STARKs",
+          "Elliptic-curve hash-to-curve mappings for FRI-STARKs versus dense Gaussian matrix inversion for Groth16 SNARKs on large circuits",
+          "Mixed-precision IEEE-754 floating-point gradient backpropagation across tensor cores in both proof systems"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In **PLONK** lookup arguments (`Plookup`, `LogUp`), what major efficiency advantage do table lookups provide over pure `R1CS` bit-decomposition circuits for operations like 8-bit XOR or 32-bit range checks?",
+        "options": [
+          "Lookup arguments eliminate the requirement to commit to any witness or quotient polynomials during proof generation",
+          "Lookup tables allow circuit authors to omit range checks on field inputs while preserving finite-field soundness",
+          "Lookups check bitwise or range ops in \\(O(1)\\) table rows instead of dozens of Boolean bit-decomposition gates",
+          "Lookup grand-product arguments reduce the finite-field Schwartz-Zippel soundness error strictly to zero"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When integrating selective-disclosure ZKPs into European Digital Identity Credentials (**W3C VCDM 2.0** + **EUDI Wallet `Impl. Reg. (EU) 2026/1731`**), what privacy risk persists even when the ZKP itself is perfectly zero-knowledge?",
+        "options": [
+          "Zero-knowledge credential proofs automatically purge network access logs and IP timestamps on verifier endpoints",
+          "Perfect zero-knowledge guarantees full network-layer anonymity without mixnets, padding, or batched status fetches",
+          "Network metadata, `BitstringStatusListEntry` fetch patterns, and rare attribute combinations can still link users",
+          "The W3C Verifiable Credentials Data Model 2.0 specification strictly prohibits zero-knowledge selective disclosure"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Why does an under-constrained SNARK circuit vulnerability in a shipped EU identity or settlement product create acute disclosure urgency under **EU CRA (`Reg. (EU) 2024/2847`) Art. 14** (active since September 11, 2026)?",
+        "options": [
+          "Silent mathematical soundness breaks permit undetected proof forgery with zero runtime crashes or anomalous logs, demanding urgent Art. 14 24h/72h/14d reporting and verifier-key rotation ahead of December 11, 2027 CE conformity",
+          "Under-constrained arithmetic circuits always trigger immediate memory segmentation faults that alert SOC operators",
+          "EU Cyber Resilience Act Article 14 reporting duties apply exclusively to pairing-based elliptic-curve libraries",
+          "Mathematical under-constrained circuit flaws are statutorily exempt from EU CRA vulnerability disclosure clocks"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Under CyberHeaven University's Bimodal AI Doctrine and **VeriContest** (`arXiv:2605.08553`, May 2026) empirical evidence, why is unverified AI-generated ZK circuit code especially dangerous in `CHU-6B4`?",
+        "options": [
+          "AI-synthesized arithmetic circuits invariably compile into one hundred times more R1CS constraints than human code",
+          "Frontier large language models lack syntactic coverage of Circom, Halo2, and Rust constraint-definition languages",
+          "Models score 92.18% on `CodeGen` yet 48.31% `SpecGen` / 13.95% `ProofGen`, often omitting `===` constraints",
+          "EU AI Act Article 5 explicitly prohibits deploying automated software compilers or SMT verifiers in universities"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In the sum-check protocol over a prime field of size \\(|\\mathbb{F}| = 1009\\) applied to an \\(\\ell = 8\\)-variate polynomial of individual degree at most \\(d = 3\\) in each variable, compute the exact soundness error upper bound \\(d \\cdot \\ell / |\\mathbb{F}|\\) rounded to 4 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In a hash-based **FRI** low-degree test operating at Reed-Solomon code rate \\(\\rho = 1/8\\) (blowup factor \\(1/\\rho = 8\\)), assume the conjectured proximity-gap bound where each independent query reduces cheating probability by factor \\(\\rho\\). Compute the exact minimum integer number of independent queries \\(t\\) required to achieve \\(\\rho^t \\le 2^{-128}\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Over the prime field \\(\\mathbb{F}_{257}\\), an under-constrained comparison gadget checks `a < b` by setting `diff = (b - a) mod 257` and enforcing only that `diff` is a 4-bit unsigned integer (\\(0 \\le \\text{diff} \\le 15\\)), without range-checking `a` or `b`. If a malicious prover supplies `a = 250` and `b = 5` (so \\(a > b\\) as integers), compute the exact field element `diff = (b - a) mod 257` that illegally passes the 4-bit check."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "In a scalar didactic **Nova** relaxed-R1CS folding step over \\(\\mathbb{F}_{97}\\), instance 1 has \\(A Z_1 = 7\\), \\(B Z_1 = 5\\), \\(C Z_1 = 35\\), \\(u_1 = 1\\), \\(E_1 = 0\\), and instance 2 has \\(A Z_2 = 2\\), \\(B Z_2 = 11\\), \\(C Z_2 = 22\\), \\(u_2 = 1\\), \\(E_2 = 0\\). Compute the exact cross-term \\(T = (A Z_1)(B Z_2) + (A Z_2)(B Z_1) - u_1(C Z_2) - u_2(C Z_1) \\bmod 97\\) as an integer in \\([0, 96]\\)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a single **FRI** folding round over \\(\\mathbb{F}_{97}\\), a polynomial evaluates at opposite coset points \\(x = 5\\) and \\(-x = 92\\) to \\(f(x) = 31\\) and \\(f(-x) = 17\\). Using verifier folding challenge \\(\\alpha = 4\\), compute the exact folded evaluation \\(f'(x^2) = \\frac{f(x) + f(-x)}{2} + \\alpha \\cdot \\frac{f(x) - f(-x)}{2x} \\bmod 97\\) as an integer in \\([0, 96]\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Verifiable Compute & Under-Constrained Circuit Formal Auditing Crucible",
+    "brief": "Build, formally verify, forge against, and harden a modular verifiable-compute stack and automated finite-field circuit auditor inside isolated Foundry and Prometheus (or reproducible local) sandboxes. First (`Build`), implement in Rust or Python/Rust: (1) clean-room didactic **PLONK** (permutation grand-product + `Plookup` 8-bit range table), transparent **FRI** low-degree commitment/folding over 31-bit BabyBear or 64-bit Goldilocks fields, and a **Nova** relaxed-R1CS folding step; (2) a selective-disclosure credential and telemetry verification workload compiled both as an arithmetic circuit and as a RISC-V **zkVM** guest with CPU-vs.-GPU MSM/FRI performance profiling; and (3) a `Picus`-inspired static constraint graph analyzer coupled with a finite-field SMT uniqueness checker distinguishing `<--` witness hints from `===` polynomial constraints. Second (`Prove`), derive PLONK permutation soundness, FRI Johnson-bound query error, Nova relaxed-R1CS completeness plus the three-transcript rewinding knowledge extractor, and automated SMT uniqueness certificates for your circuit gadgets. Third (`Break`), synthesize cryptographically valid forged proofs against four isolated synthetic vulnerabilities: an under-constrained field-wraparound comparison, a `Frozen Heart` weak Fiat-Shamir transcript omission, an unconstrained inverse/quotient wire detected via SMT counterexample, and a naive-sum zkVM offline memory-checking tamper. Fourth (`Defend`), enforce canonical range lookups, domain-separated Merlin transcripts, randomized permutation memory checks, CI-gating SMT uniqueness verification, and canonical SLSA v1.2 Build L3 / Source L4 (two-party review) provenance. Finally (`Litigate`), write an EUDI Wallet (`W3C VCDM 2.0` / `Impl. Reg. (EU) 2026/1731`), EU CRA Art. 14 silent-forgery disclosure, and `zkML` vs. EU AI Act Omnibus (`Reg. (EU) 2026/1744`) boundary dossier in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/plonk_fri_nova.rs",
+      "src/smt_uniqueness_auditor.py",
+      "circuits/selective_disclosure.circom",
+      "tests/test_soundness_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: clean-room PLONK/FRI/Nova engines, zkVM guest profiling, and Picus-style SMT uniqueness auditor",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: PLONK permutation, FRI Johnson bound, Nova 3-transcript extractor, and SMT uniqueness proofs",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: valid proof forgeries across field wraparound, Frozen Heart, unconstrained inverse, and zkVM memory",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: range lookups, Merlin transcripts, permutation memory checks, CI SMT gate, and SLSA v1.2 Build L3 / Src L4",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EUDI VCDM 2.0 unlinkability analysis, EU CRA Art. 14 silent-forgery brief, and zkML regulatory limits",
+        "weight": 10
+      }
+    ]
+  }
+}

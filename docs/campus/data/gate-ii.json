@@ -1,0 +1,375 @@
+{
+  "code": "GATE-II",
+  "title": "Qualifying Gate II: Integrated Build-Prove-Break-Litigate & 4+1 Honors Gate",
+  "program": "gate",
+  "semester": 4,
+  "discipline": "GATE",
+  "track": null,
+  "ects": 0,
+  "us_ch": 0.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/gates/gate-2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What are the two distinct cumulative scoring thresholds established by CyberHeaven University's Qualifying Gate II (`GATE-II`) at the conclusion of Semester 4?",
+      "options": [
+        "At least 50% for Year 3 and at least 60% for direct Ph.D. admission",
+        "At least 80% for Year 3 and at least 98% for the 4+1 Integrated Honors Fast-Track pathway",
+        "At least 70% to enter Year 3, and at least 85% for the 4+1 Honors Fast-Track",
+        "A 70% pass/fail threshold only, with no honors fast-track pathway or cumulative distinction"
+      ],
+      "answer": 2,
+      "explanation": "Qualifying Gate II acts as both the mandatory Year 2->Year 3 progression barrier (`>= 70%`) and the merit gate (`>= 85%` cumulative across all four parts + viva) for entering the 5-year 4+1 Integrated Honors Fast-Track (`180 + 60 + 60 = 300` distinct ECTS)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under CHU's canonical SLSA v1.2 supply-chain taxonomy assessed in `PRG-211` and `GATE-II`, how are the Build Track and Source Track levels structured?",
+      "options": [
+        "Build Track spans L1–L4 and Source Track spans L0–L2",
+        "Build L0–L3 only; Source L1–L4 with L3 continuous controls and L4 two-party review",
+        "SLSA v1.2 merges Build and Source into a single five-level scale that ends at level five",
+        "Source Track L4 requires only a signed commit from a single developer on an unprotected branch"
+      ],
+      "answer": 1,
+      "explanation": "SLSA v1.2 cleanly separates the Build Track (`L0–L3`, culminating in isolated/tamper-resistant build platforms with non-falsifiable provenance) from the Source Track (`L1–L4`, culminating in Source L3 continuous technical controls and Source L4 two-party review)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is Qualifying Gate II conducted in a `6`-hour air-gapped Tier-0 environment followed by a `30`-minute live two-examiner oral viva defence?",
+      "options": [
+        "To save cloud bandwidth charges during final exam week",
+        "European law forbids students from using Rust compilers online during any summative assessment",
+        "To eliminate the need for any written or code grading rubrics by relying on examiner intuition",
+        "It verifies unassisted cross-disciplinary mastery and defeats AI-assisted impersonation"
+      ],
+      "answer": 3,
+      "explanation": "Tier-0 air-gapped synthesis plus live adversarial two-examiner questioning verifies genuine first-principles command across math, verified code, security engineering, and statutory law."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which dual credential standards power CHU's cryptographic Shadow Transcript issued upon passing Qualifying Gate II?",
+      "options": [
+        "Unsigned PDF emails and legacy XML SOAP tickets stored in the registrar's mail archive",
+        "Blockchain NFTs on proof-of-work networks with no revocation mechanism for withdrawn credentials",
+        "ELM/EDC with Open Badges 3.0 and CLR 2.0 on W3C VCDM 2.0 with BitstringStatusListEntry",
+        "X.509 SSL server certificates issued by commercial web CAs to each graduate's personal website"
+      ],
+      "answer": 2,
+      "explanation": "CHU issues dual-interoperable cryptographic credentials bridging European higher-education standards (ELM/EDC) and global competency ecosystems (OB 3.0 / CLR 2.0) on W3C VCDM 2.0 using privacy-preserving `BitstringStatusListEntry` revocation bitstrings."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In `GATE-II` Part 2 (Prove), a candidate submits a Verus-verified Rust parser that passes `verus` with exit code `0`, yet the examiners catch an `assume(false)` line inside a helper lemma. What is the grading consequence?",
+      "options": [
+        "Full credit is awarded because the verifier's exit code zero is the only grading criterion",
+        "Zero credit on that proof: any assume escape or axiom breaks zero-trust soundness",
+        "A minor 2% style deduction is applied while the candidate keeps Honors eligibility intact",
+        "The parser is automatically certified at Common Criteria EAL7 for its verified components"
+      ],
+      "answer": 1,
+      "explanation": "Zero-trust formal verification requires zero unverified axioms or trust escapes; an `assume(false)` vacuously proves arbitrary postconditions and invalidates the assurance claim."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "During the `GATE-II` Part 4 (Litigate) crisis simulation, a Dutch financial payment-gateway incident is detected at `09:00` and classified as a major ICT-related incident at `11:00`. Under DORA `Del. Reg. (EU) 2025/301` Art. 4(1)(a), what is the exact initial notification deadline?",
+      "options": [
+        "13:00 the next day, which is 28 hours after the 09:00 detection timestamp of the incident",
+        "09:00 three days later (72 hours), mirroring the GDPR Article 33 notification window",
+        "11:00 fourteen days later, after the root-cause analysis has been formally completed",
+        "15:00 the same day: 4h after the 11:00 classification, within 24h of awareness"
+      ],
+      "answer": 3,
+      "explanation": "Under the DORA two-limb rule (`Del. Reg. (EU) 2025/301` Art. 4(1)(a)), the initial notice is due by the earlier of `4` hours after classification (`11:00 + 4h = 15:00`) and `24` hours after awareness (`09:00 + 24h = 09:00 next day`), yielding `15:00` the same day."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does the `GATE-II` steady-state institutional viva capacity audit (`62.7` examiner-hours/year across `67` faculty examiners) ensure that rigorous two-examiner live oral defences remain operationally sustainable?",
+      "options": [
+        "(2*1200+1800)/67 = 62.7 examiner-hours per member, replacing an undercounted estimate",
+        "By replacing human faculty examiners with automated LLM grading bots for every oral defence",
+        "By cancelling all oral exams for B.Sc. students",
+        "By limiting each oral viva to 3 minutes per student so that panels can run in parallel"
+      ],
+      "answer": 0,
+      "explanation": "Edition v1.1 corrected the charter's steady-state viva arithmetic to `(2*1200 + 1800)/67 = 62.7` examiner-hours/year per faculty member, guaranteeing realistic staffing for authentic two-examiner viva panels without examiner burnout."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In `GATE-II` Part 1 (Build) and Part 3 (Break/Defend), why must a zero-trust Kubernetes service combining SPIFFE/SPIRE, Raft-backed `etcd`, and hybrid `X25519MLKEM768` TLS enforce explicit replay/nonce and RBAC boundaries simultaneously?",
+      "options": [
+        "Because Raft consensus automatically encrypts all external HTTP traffic",
+        "Because post-quantum transport confidentiality cannot compensate for over-privileged Kubernetes RBAC, unencrypted `etcd` secrets, or AES-GCM nonce reuse — holistic security requires every layer of the Math-to-Metal stack to hold",
+        "Because ML-KEM-768 disables Kubernetes Pod Security Admission",
+        "Because SPIRE certificates prevent AES-GCM nonce reuse inside application code"
+      ],
+      "answer": 1,
+      "explanation": "`GATE-II` explicitly tests vertical integration: an unassailable PQC handshake still fails if an attacker pivots via permissive RBAC, stolen static tokens, or an unverified binary parser."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does `GATE-II` strictly forbid double-counting overlapping credits inside the 5-Year 4+1 Integrated Honors Fast-Track (`180 + 60 + 60 = 300` ECTS)?",
+      "options": [
+        "To preserve full Bologna-process European Higher Education Area (EHEA) accreditation integrity and exact `2:1` US credit-hour parity (`150` US CH), ensuring every ECTS represents distinct verified student workload",
+        "Because Bologna rules cap combined Bachelor+Master degrees at 120 ECTS total",
+        "Because CHU does not track ECTS credits on its Shadow Transcript",
+        "Because double-counting credits is required only for M.Sc. thesis courses"
+      ],
+      "answer": 0,
+      "explanation": "CHU's 5-Year Integrated Honors Fast-Track requires `300` strictly distinct ECTS (`180` B.Sc. + `60` Honors/Fast-Track + `60` M.Sc., zero double-counting) matching `150` US Credit Hours at the canonical `2:1` ratio."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What happens if a candidate scores `64%` overall on their first `GATE-II` attempt (below the `70%` Year 3 progression threshold)?",
+      "options": [
+        "They receive a structured diagnostic remediation plan targeting deficient competencies (Math/Prove/Build/Break/Litigate) and sit a fresh air-gapped retake examination before advancing to Semester 5",
+        "They automatically progress into the 4+1 Integrated Honors Fast-Track on probation",
+        "They are permanently expelled immediately with zero remediation opportunity",
+        "They bypass Year 3 entirely and repeat Semester 1"
+      ],
+      "answer": 0,
+      "explanation": "CHU pairs strict competency gates (`>= 70%` required before Semester 5) with structured diagnostic remediation and fresh air-gapped retake prompts, maintaining uncompromising standards without arbitrary attrition."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In an integrated `GATE-II` scenario spanning `MTH-211`, `MTH-221`, and `SEC-221`, why does migrating a financial gateway to hybrid `X25519MLKEM768` alongside FIPS 205 (SLH-DSA) and keeping code-based HQC on the crypto-agility roadmap satisfy both Mosca's inequality and mathematical assumption diversity?",
+        "options": [
+          "Hybrid X25519MLKEM768 beats HNDL without one assumption; SLH-DSA and HQC add diversity",
+          "Hybrid X25519MLKEM768 reduces the TLS handshake size below 64 bytes",
+          "HQC and SLH-DSA both rely on integer factorization hardness, so they diversify only the key sizes",
+          "Mosca's inequality applies only to symmetric block ciphers like AES-256 with short key lifetimes"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "During `GATE-II` Part 1/Part 2 synthesis (`PRG-211`, `SYS-211`, `PRG-221`), a team pairs a Verus-verified Rust telemetry parser with a hermetic Nix build producing SLSA v1.2 Build L3 provenance and Source L4 two-party review. Which threat does the Verus proof eliminate that SLSA v1.2 alone does NOT, and vice versa?",
+        "options": [
+          "Both Verus and SLSA v1.2 verify the exact same runtime memory bounds of the compiled binary",
+          "Verus rules out parser bugs in source; SLSA proves the artifact came from reviewed source",
+          "SLSA v1.2 proves termination of Verus loops while Verus signs the X.509 provenance certificates",
+          "Neither mechanism addresses software supply-chain or memory-safety risks in the delivered service"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A `GATE-II` telemetry anomaly detector (`STA-211` + `AIS-221`) runs Benjamini-Hochberg FDR control across 10,000 alerts while deploying an ML classifier hardened with PGD adversarial training and DP-SGD. Why must the defender ALSO run an adaptive white-box evaluation (such as AutoAttack / BPDA) before claiming EU AI Act Article 15 robustness?",
+        "options": [
+          "Benjamini-Hochberg disables GPU gradient backpropagation, so adaptive attacks cannot be mounted",
+          "Non-adaptive PGD can be fooled by obfuscated gradients, hiding AML.T0043 evasion risk",
+          "DP-SGD automatically guarantees infinite l-infinity adversarial robustness for the trained model",
+          "EU AI Act Article 15 prohibits using Benjamini-Hochberg statistics inside detection pipelines"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In `GATE-II` Part 3 (Break/Defend), an isolated synthetic Kubernetes control plane (`SYS-221` + `SEC-211`) runs a 5-node `etcd` cluster and a Rust gateway using SPIRE `15`-minute SVIDs. If a simulated network fault isolates `2` nodes (including the old `etcd` leader) from the other `3` nodes, what is the mathematically correct Raft behavior?",
+        "options": [
+          "Both sides independently commit writes to preserve one hundred percent availability during the split",
+          "All 5 nodes halt permanently until an operator manually wipes the write-ahead logs",
+          "The isolated 2-node leader commits local writes and overwrites the 3-node side after the network heals",
+          "The 3-node majority elects a leader and writes on; the 2-node minority rejects writes"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `GATE-II` Part 4 (Litigate), examiners ask you to align a Dutch medical-device AI vendor's compliance calendar across `2026–2028`. Which chronological sequence is 100% legally accurate?",
+        "options": [
+          "AI Act Annex I (`2 Dec 2027`) precedes Annex III (`2 Aug 2028`) and CRA Art. 14 (`2030`)",
+          "CRA full CE (`2 Aug 2026`) -> AI Act Annex I (`15 Aug 2026`) -> NL Cbw (`2 Dec 2028`)",
+          "AI Act Art. 50 (`2 Aug 2026`) -> NL NIS2 `Cbw` (`15 Aug 2026`) -> CRA Art. 14 reporting (`11 Sep 2026`) -> AI Act Art. 50(2) marking (`2 Dec 2026`) -> AI Act Annex III (`2 Dec 2027`) -> CRA full CE / Art. 24(3) (`11 Dec 2027`) -> AI Act Annex I embedded safety components (`2 Aug 2028`)",
+          "All four EU laws took full effect simultaneously on `1 January 2025`"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "During the `GATE-II` live oral viva, an examiner asks why CHU's Shadow Transcript uses W3C `BitstringStatusListEntry` instead of querying a central university database per verification request. What is the exact privacy-preserving reason?",
+        "options": [
+          "BitstringStatusListEntry embeds the student's plaintext password inside the status URL for verification",
+          "W3C VCDM 2.0 forbids Ed25519 digital signatures, so a central database lookup is required",
+          "Verifiers fetch one bit from a herd-anonymous status list, so CHU cannot see who checks whom",
+          "Bitstrings make credential revocation impossible once issued, so only expiry dates are used"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In `GATE-II` Part 2 (Prove) integrating `SYS-211` and `PRG-221`, why did the seL4 microkernel formal verification prove binary-level / C-level functional correctness and isolation for a small ~10k-SLOC kernel while pushing device drivers and network stacks into unprivileged user-space compartments?",
+        "options": [
+          "C compilers cannot compile device drivers inside user space",
+          "A tiny TCB makes machine-checked proof tractable and confines faulty drivers to user space",
+          "User-space processes run directly in CPU Ring 0 with unrestricted hardware access to all devices",
+          "seL4 eliminates the need for virtual memory MMU page tables by using flat physical addressing"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In an integrated `NET-211` + `SEC-221` satellite-backhaul problem on `GATE-II`, an engineer must protect a CubeSat LEO command link against passive eavesdropping, spoofing, and DNS/routing tampering. Which pairing matches each layer accurately?",
+        "options": [
+          "RF margin and anti-spoofing; AEAD with monotonic nonces; DNSSEC plus DoH/DoT",
+          "DoH encrypts RF physical-layer Doppler shift while DNSSEC stops GNSS jamming on the uplink",
+          "Unauthenticated plaintext telemetry is safe",
+          "AES-GCM with a fixed static zero nonce provides post-quantum replay protection for commands"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In `GATE-II` viva questioning on `PRG-221` (VeriContest `arXiv:2605.08553`), why does the `92.18%` CodeGen vs. `48.31%` SpecGen vs. `13.95%` ProofGen gap directly justify CHU's air-gapped `GATE-II` assessment architecture?",
+        "options": [
+          "LLMs scored 100% on ProofGen and 0% on CodeGen, so verification is already fully automated",
+          "Formal verification has been deprecated in favor of unverified vibe-coding for safety-critical work",
+          "VeriContest proved that unit tests mathematically imply the absence of integer overflows",
+          "LLMs write plausible code but fail on formal specs and proofs, so human mastery matters"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "During `GATE-II` Part 3 (Break/Defend) covering `SEC-211`, why must all vulnerability reproduction and verification remain strictly scoped to the air-gapped synthetic Tartarus sandbox with explicit root-cause patching?",
+        "options": [
+          "Vulnerability root-cause analysis has no relevance to software engineering practice or patching",
+          "Conceptual, defender-framed root-cause analysis on isolated synthetic targets, not weaponization",
+          "Tartarus sandboxes cannot execute Rust binaries, so verification must run on production hosts",
+          "Patching vulnerabilities violates the EU Cyber Resilience Act's rules on frozen firmware releases"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "A candidate on `GATE-II` claims in Part 4 (Litigate) that an AI system used to price commercial automobile insurance falls under EU AI Act Annex III point 5(c). How should the viva examiners evaluate this claim?",
+        "options": [
+          "Cancel the examination because insurance is regulated only by DNSSEC",
+          "Award full marks because all insurance lines are identically listed in Annex III point 5(c)",
+          "Award full marks because the Digital Omnibus added auto insurance to Article 5 bans",
+          "Correct the candidate and deduct precision points: EU AI Act Annex III point 5(c) specifically covers natural-person risk assessment and pricing in LIFE and HEALTH insurance, not general property/auto insurance"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `GATE-II` Part 1/3 synthesis, why is an Open-Source Software foundation that maintains a widely deployed cryptographic library for commercial ecosystems subject to CRA Article 24 (Open-Source Software Steward) rather than full commercial manufacturer CE marking?",
+        "options": [
+          "Because CRA balances ecosystem sustainability with security by imposing tailored Steward duties (cybersecurity policy, vulnerability handling, Art. 24(3) cooperation effective `11 Dec 2027`) on stewards while placing full CE-marking conformity on commercial manufacturers monetizing downstream products",
+          "Because open-source software is exempt from all security policies worldwide",
+          "Because CRA Article 24 applies only to closed-source operating systems",
+          "Because foundations must pay double the commercial CE-marking fines"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When combining `STA-211` causal DAGs with `AIS-221` adversarial evaluation during `GATE-II`, why is conditioning on a collider variable inside a security-incident dataset a fatal analytical mistake?",
+        "options": [
+          "Collider bias occurs only in quantum lattices and never in observational telemetry",
+          "Conditioning on a collider turns an observational log into a randomized controlled trial",
+          "Conditioning on a collider opens a spurious non-causal backdoor path (Berkson's bias), fabricating false correlations between independent root causes and misdirecting defensive controls",
+          "Conditioning on a collider guarantees zero false positives under Benjamini-Hochberg"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What concrete evidence artifact connects all four parts of `GATE-II` (Build -> Prove -> Break/Defend -> Litigate) into a single verifiable audit chain for the 30-minute oral viva?",
+        "options": [
+          "A reproducible, air-gapped dossier linking the hermetic build + SBOM/SLSA provenance, zero-axiom formal proof artifacts, synthetic root-cause patch diffs, and article-cited statutory compliance filings",
+          "A marketing slide deck with zero code or proofs",
+          "An unauthenticated copy of public textbook chapters",
+          "A single unverified shell transcript with all test outputs deleted"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "What minimum cumulative percentage score on Qualifying Gate II (`GATE-II`) is required for eligibility to enter CyberHeaven University's 4+1 Integrated Honors Fast-Track (compared to `70%` for standard Year 3 progression)? Enter the percentage number (without `%`)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "How many total strictly distinct ECTS credits comprise the CHU 5-Year 4+1 Integrated Honors Fast-Track (`180` B.Sc. + `60` Honors/Fast-Track + `60` M.Sc., with zero double-counting)?"
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using CyberHeaven University's primary `2:1` ECTS-to-US-Credit-Hour conversion ratio, how many US Credit Hours correspond to `300` distinct ECTS in the 5-Year Integrated Honors Fast-Track?"
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under CHU's Edition v1.1 corrected steady-state viva capacity model across `67` faculty examiners (`2 * 1200` regular course-viva examiner-hours per year plus `1800` two-examiner Qualifying Gate and M.Sc./thesis panel hours, all divided by `67`), compute the annual oral-viva load per faculty examiner in hours, rounded to one decimal place."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "How many cumulative B.Sc. ECTS credits has a full-time student completed across Semesters 1 through 4 (`30` ECTS per semester) at the point of sitting Qualifying Gate II (`GATE-II`)?"
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A Qualifying Gate II candidate achieves the following section scores: Part 1 Build (`30%` weight) = `88%`, Part 2 Prove (`30%` weight) = `84%`, Part 3 Break/Defend (`15%` weight) = `80%`, and Part 4 Litigate & Viva (`25%` weight) = `92%`. Compute the candidate's weighted composite `GATE-II` percentage score (to one decimal place)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Qualifying Gate II Practice Dossier: Integrated Build-Prove-Break-Defend-Litigate Simulation",
+    "brief": "In this comprehensive Open Campus Qualifying Gate II preparation dossier, you will simulate the full air-gapped 6-hour Build-Prove-Break-Defend-Litigate examination workflow and prepare a structured defense pack for a 30-minute two-examiner oral viva on an isolated synthetic European payment-telemetry service. First (Build), assemble a minimal hermetic Rust telemetry gateway backed by a simulated 5-node Raft state store, SPIFFE/SPIRE short-lived SVID policy, hybrid `X25519MLKEM768` + deterministic AES-GCM transport framing, and a CycloneDX SBOM + canonical SLSA v1.2 manifest (`Build L3` + `Source L3/L4` two-party review). Second (Prove), attach machine-checked Verus invariants proving panic-freedom and non-overflowing frame parsing (zero unverified axioms or `assume` escapes), accompanied by mathematical verifications of Raft quorum intersection (`2f+1`), Mosca HNDL exposure (`X + Y > Z`), and DP-SGD `C/B` sensitivity. Third (Break), run controlled, strictly local synthetic fault and vulnerability audits in your isolated Tartarus sandbox — demonstrating a 2-vs-3 Raft split-brain trace, a bounded Kani counterexample on an injected integer-wrap bug, and an adaptive PGD evasion check on a toy anomaly classifier. Fourth (Defend), apply and verify every patch cleanly, confirm Restricted Kubernetes Pod Security Admission and zero gradient obfuscation, and generate a sample dual Shadow Transcript JSON payload (`ELM/EDC` + `OB 3.0 / CLR 2.0` on W3C VCDM 2.0 with `BitstringStatusListEntry`). Fifth (Litigate), draft an article-accurate regulatory response synchronizing DORA's two-limb rule (`Del. Reg. (EU) 2025/301` Art. 4(1)(a): `4h` from major classification and `<= 24h` from awareness), CRA Art. 14 (`11 Sep 2026`) / CE (`11 Dec 2027`), NL `Cbw` (`15 Aug 2026`), and EU AI Act Digital Omnibus (`Reg. (EU) 2026/1744`: `2 Dec 2027` Annex III / `2 Aug 2028` Annex I), plus a 10-point viva defense brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "verified_service.rs",
+      "sbom_slsa_manifest.json",
+      "regulatory_filing.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: Integrated hermetic Rust gateway, hybrid PQC framing, Raft/SPIRE config, and SLSA v1.2 Build L3/Source L4 SBOM",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: Zero-axiom Verus parser proofs plus verified Raft, Mosca, and DP-SGD mathematical invariants",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: Reproducible local synthetic split-brain, Kani overflow counterexample, and adaptive PGD audit",
+        "weight": 15
+      },
+      {
+        "criterion": "Defend: Verified end-to-end patches, Restricted PSA, and valid W3C VCDM 2.0 / BitstringStatusListEntry mock transcript",
+        "weight": 15
+      },
+      {
+        "criterion": "Litigate: Flawless multi-regime DORA two-limb, CRA, NL Cbw, AI Act Omnibus filing and 2-examiner viva defence brief",
+        "weight": 20
+      }
+    ]
+  }
+}

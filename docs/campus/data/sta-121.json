@@ -1,0 +1,376 @@
+{
+  "code": "STA-121",
+  "title": "Probability, Information Entropy & Adversarial Decision Theory",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "STA",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/sta-121/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why does NIST SP 800-90B mandate conservative lower bounds on **min-entropy** \\(H_\\infty(X) = -\\log_2 \\max_x P(X = x)\\) rather than Shannon entropy \\(H(X)\\) when auditing a cryptographic entropy source?",
+      "options": [
+        "Because SHA-256 only accepts inputs whose min-entropy has been certified, so Shannon-based estimates would let weak seeds pass the conditioning stage unnoticed",
+        "Because Shannon entropy can never exceed 1 bit per byte, which makes it too coarse to distinguish strong and weak byte-oriented noise sources in practice",
+        "Because a distribution can have high Shannon entropy while placing a massive probability spike on a single byte (e.g., \\(P(\\mathrm{0x00}) = 0.5\\)), giving a guessing attacker a 50% single-shot win despite high average uncertainty",
+        "Because min-entropy is always strictly greater than Shannon entropy, so reporting it lets vendors claim more randomness per byte than average-case analysis would allow, easing certification of weak sources and discourage any independent conservative bound"
+      ],
+      "answer": 2,
+      "explanation": "Always \\(0 \\le H_\\infty(X) \\le H(X)\\). A spike distribution placing \\(0.5\\) mass on `0x00` and splitting \\(0.5\\) uniformly over `0x01..0xFF` yields \\(H(X) \\approx 5.0\\) bits/byte yet catastrophic \\(H_\\infty(X) = 1.0\\) bit/byte against a rational guessing adversary."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why must NIST SP 800-90B online health tests—the Repetition Count Test (RCT) and Adaptive Proportion Test (APT)—inspect the **raw noise source** strictly *before* the SHA-256 conditioning component?",
+      "options": [
+        "Because if a broken raw noise source freezes on a constant byte and gets hashed with a counter or state feedback, the post-conditioning output still appears statistically uniform, completely masking total entropy collapse",
+        "Because SHA-256 outputs non-binary characters that the health tests cannot parse, so the tests must observe the pre-hash byte stream instead of digests",
+        "Because RCT and APT cannot run at the high CPU frequencies needed to process conditioned output, so they were designed only for slow raw sensor sampling rates",
+        "Because the conditioning component decreases min-entropy to zero whenever the raw source is slightly biased, which would cause every post-conditioning test to fail spuriously and block production use, so the tests should instead be applied only to the final digest bits"
+      ],
+      "answer": 0,
+      "explanation": "Cryptographic hashing destroys local statistical patterns even on predictable inputs. Running RCT and APT directly on raw physical samples detects stuck or degrading hardware fail-closed before weak entropy enters key generation."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Suppose a compromised hardware TRNG silently switches to outputting `AES-256-CTR(K, counter)` using a fixed key \\(K\\) secretly known to an adversary. What will NIST SP 800-90B and SP 800-22 black-box statistical tests report on a 10 GB sample?",
+      "options": [
+        "They will report zero Shannon entropy on every sampled block, since a deterministic cipher stream is immediately recognized by any frequency-based statistical test",
+        "They will flag a Repetition Count Test failure at byte 16, since the first AES block boundary always produces a repeated pattern that the health test detects",
+        "They will immediately recover the hidden AES key K from the first few megabytes of output by applying the NIST statistical test suite to the ciphertext stream and its counter, because the ciphertext key schedule leaves detectable round-key bias",
+        "They will pass with near-ideal uniform scores, demonstrating that statistical testing checks only for obvious bias/correlation and can NEVER prove cryptographic unpredictability alone"
+      ],
+      "answer": 3,
+      "explanation": "AES-CTR output is computationally indistinguishable from uniform randomness without knowing \\(K\\). Passing statistical batteries is a necessary hygiene check, never a sufficient proof against weak seeds or deterministic backdoors."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does NIST SP 800-90B's Most Common Value (MCV) min-entropy estimator plug the **upper 99% confidence bound** \\(p_u = \\min\\!\\left(1,\\; \\hat{p} + 2.576\\sqrt{\\hat{p}(1-\\hat{p})/(N-1)}\\right)\\) into \\(-\\log_2(p_u)\\) rather than using raw empirical frequency \\(\\hat{p}\\)?",
+      "options": [
+        "To account for finite-sample estimation variance and guarantee a conservative lower bound on \\(H_\\infty\\) rather than underestimating attacker guessing probability",
+        "Because the logarithm of the sample proportion is undefined whenever the proportion is below one, so a corrected upper bound is needed before the estimator can be computed",
+        "Because the sample proportion can be negative for small sample counts, so the estimator adds a margin to guarantee that every logarithm argument is positive",
+        "To artificially inflate the claimed min-entropy so that hardware passes certification faster, even though the attacker's guessing probability is understated"
+      ],
+      "answer": 0,
+      "explanation": "Finite sampling can under-sample the true modal symbol; elevating \\(\\hat{p}\\) to its 99% upper confidence limit \\(p_u\\) produces a safe, conservative lower bound on true min-entropy."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A binary noise source emits exact 50% zeros and 50% ones globally (passing a monobit frequency test perfectly), yet repeats the previous bit with probability \\(0.75\\) (\\(P(X_{t+1} = X_t) = 0.75\\)). Which diagnostic immediately exposes this defect?",
+      "options": [
+        "Applying a larger font size and logarithmic axes to the histogram so that hidden temporal patterns in the output stream become visible to reviewers",
+        "Marginal mean comparison alone, since equal frequencies of zeros and ones already establish independence between adjacent samples in the stream",
+        "Checking that the output length is even and that the byte count is divisible by 16, which exposes any lag-one bias directly during review",
+        "Lag-1 autocorrelation, mutual information \\(I(X_t; X_{t+1}) > 0\\), and the NIST SP 800-90B Markov min-entropy estimator"
+      ],
+      "answer": 3,
+      "explanation": "Uniform marginal frequencies hide temporal dependence completely. Serial transition counts, Markov-chain estimation, and conditional entropy \\(H(X_{t+1} \\mid X_t) < H(X_{t+1})\\) catch sticky bit streams immediately."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What operational failure does the **Base-Rate Fallacy** cause when an IDS with 99% true-positive rate and 0.5% false-positive rate monitors rare attacks occurring at base rate \\(10^{-3}\\)?",
+      "options": [
+        "Zero false positives occur because a 0.5% false-positive rate is close to zero, so almost every raised alert corresponds to a real attack",
+        "Over 83% of raised alerts are false positives (\\(P(\\text{Attack} \\mid \\text{Alert}) \\approx 16.5\\%\\)), overwhelming SOC analysts unless corroborated by independent Bayesian signals",
+        "Bayes' theorem cannot apply when base rates are below 1%, so SOC teams must rely purely on the sensor's reported true-positive rate for triage decisions, because the attack prevalence is simply too small for Bayesian updating to matter",
+        "99% of raised alerts represent confirmed breaches, because the true-positive rate directly measures the share of alerts that are genuine rather than benign"
+      ],
+      "answer": 1,
+      "explanation": "Because benign events outnumber attacks \\(999:1\\), even a tiny 0.5% false-positive rate generates roughly five false alerts for every true positive, drowning unlayered SOC queues."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What does the **Data-Processing Inequality** prove for a Markov chain \\(K \\to Y \\to Z\\) where \\(K\\) is a secret key, \\(Y\\) is a noisy physical side-channel trace, and \\(Z = g(Y)\\) is any deterministic or randomized post-processing of \\(Y\\)?",
+      "options": [
+        "\\(I(K; Z) \\ge I(K; Y)\\): post-processing increases secret leakage",
+        "\\(I(K; Z) \\le I(K; Y)\\): no post-processing of observed telemetry can create new mutual information about \\(K\\) beyond what already exists in \\(Y\\)",
+        "\\(I(K; Z) = 0\\) for every invertible function \\(g\\)",
+        "\\(H(Z) > H(K)\\) always"
+      ],
+      "answer": 1,
+      "explanation": "Signal cleaning or neural post-processing can make existing leakage easier to extract algorithmically, but it can never increase the fundamental information-theoretic mutual information \\(I(K; Y)\\) captured by the sensor."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Under Douglas Hubbard and Richard Seiersen's Bayesian decision theory, when is the **Value of Information (VoI)** of purchasing an additional security audit strictly zero (`0 EUR`)?",
+      "options": [
+        "Whenever the prior probability is strictly between 0.2 and 0.8, since in that range every audit result changes the decision",
+        "Whenever the remaining uncertainty about the vulnerability rate is nonzero, because any ignorance carries a positive information value",
+        "Whenever no plausible outcome of the audit would actually alter the optimal engineering or budget decision",
+        "Whenever the audit costs less than 10,000 EUR, because inexpensive measurements are always worth purchasing regardless of the decision"
+      ],
+      "answer": 2,
+      "explanation": "Measurement creates decision value only when reducing uncertainty can flip a choice and avoid expected regret. If a control is already strictly dominant or budget-locked regardless of the audit score, its VoI is zero."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does a defender guarding two unequal-value servers (\\(V_1 = 12, V_2 = 36\\)) with a single patrol strictly reduce expected loss in a zero-sum game by committing to a **mixed strategy** rather than always guarding the higher-value server \\(V_2\\)?",
+      "options": [
+        "Because pure strategies are illegal in Stackelberg games, so the defender must randomize uniformly across both servers regardless of their relative values, a prohibition that the original security-games literature explicitly states as a modeling assumption",
+        "Because deterministically guarding \\(V_2\\) allows a rational attacker to strike \\(V_1\\) for guaranteed loss \\(12\\), whereas the optimal mixed strategy \\((1/4, 3/4)\\) holds expected loss to \\(9\\)",
+        "Because mixed strategies force the attacker to guard Server 1 instead, which shifts the equilibrium loss onto the defender's patrol schedule",
+        "Because randomization lowers the value of Server 2 to zero whenever the attacker cannot observe the committed patrol probabilities in advance"
+      ],
+      "answer": 1,
+      "explanation": "Deterministic defense hands full predictability to the adversary. Randomizing coverage to make the attacker indifferent across targets strictly beats every pure strategy under minimax optimization."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why is the Kullback-Leibler divergence \\(D_{\\mathrm{KL}}(P \\| Q) = \\sum_x P(x)\\log_2(P(x)/Q(x))\\) nonnegative yet NOT a true mathematical metric?",
+      "options": [
+        "Because Gibbs' inequality guarantees \\(D_{\\mathrm{KL}}(P \\| Q) \\ge 0\\) (zero iff \\(P = Q\\)), yet it is asymmetric (\\(D_{\\mathrm{KL}}(P \\| Q) \\neq D_{\\mathrm{KL}}(Q \\| P)\\)) and violates the triangle inequality",
+        "Because it equals zero for every pair of uniform distributions, which means it cannot separate distinct probability models in practice, since both the numerator and denominator then coincide, flattening the divergence to zero and leaving no way to rank candidate noise models against each other",
+        "Because logarithms are undefined for probabilities in the open interval from zero to one, so the divergence requires clipping before summation",
+        "Because the divergence can take negative values whenever P differs from Q, which violates the non-negativity axiom required of a metric"
+      ],
+      "answer": 0,
+      "explanation": "KL divergence measures directional expected coding overhead (or relative entropy) rather than symmetric geometric distance; symmetric alternatives such as Jensen-Shannon divergence are used when symmetry is needed."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a Beta-Binomial conjugate Bayesian update starting from a uniform prior \\(\\mathrm{Beta}(\\alpha=1, \\beta=1)\\) for an unknown vulnerability rate \\(\\theta\\), observing \\(k = 3\\) vulnerable endpoints out of \\(n = 17\\) independent trials yields which exact posterior distribution?",
+        "options": [
+          "\\(\\mathrm{Beta}(4, 15)\\)",
+          "\\(\\mathrm{Normal}(3/17, 1)\\)",
+          "\\(\\mathrm{Beta}(18, 4)\\)",
+          "\\(\\mathrm{Beta}(3, 17)\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Using the birthday collision approximation \\(P(\\text{collision}) \\approx 1 - \\exp(-q^2 / (2 \\cdot 2^b))\\), why does NIST SP 800-38D cap random 96-bit AES-GCM nonces under a single key at roughly \\(2^{32}\\) invocations?",
+        "options": [
+          "Because 96-bit integers cannot be incremented beyond 2^32 without overflowing the GCM counter, so random generation is mandated only for shorter nonces, which is why vendors recommend deterministic counters in all hardware profiles",
+          "Because birthday collisions cannot occur until q reaches 2^96 queries, so the cap exists only to simplify implementation across hardware vendors",
+          "Because the AES block size is only 32 bits in GCM mode, which makes any nonce longer than 32 bits ambiguous during counter increment",
+          "Because at \\(q \\approx 2^{32}\\), the random nonce collision probability approaches \\(2^{-32}\\), and any single GCM nonce reuse catastrophically leaks the GHASH authentication key"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In David Barber's *Bayesian Reasoning and Machine Learning* (2012/2015), what generalizes standard hard-evidence Bayes conditioning when a sensor provides **uncertain (soft) evidence** expressed as a revised marginal distribution over an observation variable?",
+        "options": [
+          "Markov's inequality",
+          "Jeffrey's rule of conditioning",
+          "Gauss-Jordan elimination",
+          "Montgomery reduction"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "For any discrete random variables \\(X\\) and \\(Y\\), which exact chain-rule identity relates joint entropy \\(H(X, Y)\\), marginal entropy \\(H(X)\\), and conditional entropy \\(H(Y \\mid X)\\)?",
+        "options": [
+          "\\(H(X, Y) = \\max(H(X), H(Y))\\)",
+          "\\(H(X, Y) = H(X) - H(Y \\mid X)\\)",
+          "\\(H(X, Y) = H(X) + H(Y \\mid X)\\)",
+          "\\(H(X, Y) = H(X) \\cdot H(Y \\mid X)\\)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Under **Hoeffding's inequality** for \\(N\\) independent Bernoulli(\\(p\\)) trials with sample mean \\(\\hat{p}\\), how does the required sample size \\(N\\) scale with the bias gap \\(\\varepsilon = |p - 0.5|\\) to maintain fixed Type I/II error bound \\(\\delta\\)?",
+        "options": [
+          "\\(N = \\Theta(\\varepsilon^{-2} \\ln(1/\\delta))\\): halving the bias gap \\(\\varepsilon\\) requires \\(4\\times\\) as many samples",
+          "\\(N = \\Theta(1/\\varepsilon)\\): halving the bias gap only doubles the number of independent samples needed, regardless of the confidence level",
+          "\\(N\\) is completely independent of \\(\\varepsilon\\) because Hoeffding bounds depend only on the confidence parameter \\(\\delta\\) and not the bias",
+          "\\(N = \\Theta(\\log_2(1/\\varepsilon))\\): halving the bias gap needs only one extra sample under the Hoeffding bound for the sample mean"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why does modeling two redundant backup data centers as probabilistically **independent** (\\(P(A \\cap B) = P(A)P(B)\\)) dangerously underestimate catastrophe risk when both run the exact same OS kernel and identity provider?",
+        "options": [
+          "Because independent events always have probability 1, which makes the joint outage probability equal to one rather than the product of the two marginals",
+          "Because shared software monoculture induces strong positive correlation (\\(P(B \\mid A) \\gg P(B)\\)), making joint outage probability orders of magnitude larger than \\(P(A)P(B)\\)",
+          "Because redundancy increases the single-server failure rate by adding more shared components that can fail, which breaks the independence assumption instantly, making the redundancy argument self-defeating in practice for geographically separated sites",
+          "Because independence applies only to discrete distributions, so continuous failure-time models cannot justify multiplying two outage probabilities together"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In an asymmetric Bayesian classification problem where missing a true intrusion costs \\(C_{\\mathrm{FN}} = 1000\\) units while triaging a false alarm costs \\(C_{\\mathrm{FP}} = 1\\) unit (and correct decisions cost \\(0\\)), what is the exact Bayes-optimal posterior threshold \\(p^* = P(\\text{Attack} \\mid x)\\) above which the system should trigger an alert?",
+        "options": [
+          "\\(p^* = 0.5\\)",
+          "\\(p^* = 0.1\\)",
+          "\\(p^* = \\frac{C_{\\mathrm{FP}}}{C_{\\mathrm{FP}} + C_{\\mathrm{FN}}} = \\frac{1}{1001} \\approx 0.001\\)",
+          "\\(p^* = \\frac{C_{\\mathrm{FN}}}{C_{\\mathrm{FP}} + C_{\\mathrm{FN}}} \\approx 0.999\\)"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In a **Stackelberg Security Game** (Tambe, 2011), what distinguishes the strategic timing from a simultaneous-move Nash game?",
+        "options": [
+          "The attacker moves first and announces their exact exploit, after which the defender selects a best-response patrol with full knowledge of the target, turning the defender into the follower who simply observes and reacts to that single announced move",
+          "The defender (leader) commits publicly to a randomized defensive strategy first, and the adversary (follower) observes that mixed strategy before choosing an optimal best-response target",
+          "Neither player can use randomized strategies, which makes the equilibrium a pure-strategy profile computed by simple best-response iteration",
+          "All payoffs must sum to 100, which is why Stackelberg equilibria differ from the Nash equilibria of general-sum simultaneous games in practice"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which exact property characterizes a **memoryless** discrete random variable \\(T \\sim \\mathrm{Geometric}(p)\\) modeling independent brute-force guessing trials with success probability \\(p\\)?",
+        "options": [
+          "Variance equals zero for all p in (0, 1), because the waiting time is deterministic once the success probability is known to the attacker",
+          "\\(P(T > s + t \\mid T > s) = P(T > t)\\): past failed independent guesses do not make the next independent guess more likely to succeed",
+          "Expected trials equal p squared, which makes brute-force search faster as the per-trial success probability decreases toward zero",
+          "Success is guaranteed within 1/p trials, so after that many failed guesses the next guess must succeed with certainty on the following attempt"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In NIST SP 800-90B conditioning design, why does `STA-121`'s Defend phase require at least \\(2\\times\\) conservative raw min-entropy oversampling (\\(n_{\\text{in}} \\cdot H_{\\infty,\\text{est}} \\ge 2 \\cdot n_{\\text{out}}\\)) before emitting an \\(n_{\\text{out}}\\)-bit cryptographic seed?",
+        "options": [
+          "To bypass the online RCT and APT health tests, which cannot be applied to conditioned output and therefore need a safety margin before hashing, which would otherwise reject conditioned data as non-random",
+          "Because SHA-256 outputs twice as many bits as its digest size, so the extra input is required to fill the compression function state",
+          "To guarantee near-full statistical closeness to uniform output via leftover-hash-lemma extraction margins and absorb real-world physical noise degradation",
+          "Because min-entropy doubles automatically when raw samples are concatenated, so oversampling by two would otherwise overstate the entropy credited"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What exact inequality does **Fano's Inequality** establish connecting conditional entropy \\(H(K \\mid O)\\) and the minimum achievable probability of guessing error \\(P_e\\) when recovering a secret \\(K \\in \\mathcal{K}\\) from side-channel observation \\(O\\)?",
+        "options": [
+          "The error probability depends only on the marginal entropy of the observations, not on the conditional entropy of the key given the observations",
+          "Fano's inequality applies only when the key alphabet has exactly two symbols, so larger alphabets need Gibbs' inequality instead for any bound, so higher-order cryptographic alphabets are outside its scope",
+          "Higher conditional entropy \\(H(K \\mid O)\\) strictly lower-bounds the adversary's error probability \\(P_e\\), proving high residual uncertainty protects \\(K\\)",
+          "Higher conditional entropy of the key given the observations guarantees that the guessing error probability equals zero for every deterministic decoder"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In the NIST SP 800-90 trilogy governing cryptographic Random Bit Generators, which exact role belongs to **SP 800-90A**, **SP 800-90B**, and **SP 800-90C** respectively?",
+        "options": [
+          "90A = Deterministic Random Bit Generators (DRBGs), 90B = Entropy Sources & min-entropy/health assessment, 90C = RBG Constructions combining 90A and 90B",
+          "All three documents specify identical chi-squared test batteries, differing only in the minimum sample sizes required for each assurance tier, without distinguishing DRBG design from entropy source assessment",
+          "90A = Post-Quantum KEMs, 90B = Hash Functions, 90C = TLS 1.3 handshake construction guidance for validated cryptographic modules",
+          "90A = Entropy Sources, 90B = DRBGs, 90C = AES-GCM authenticated encryption profiles for random bit generator outputs in modules"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What is Douglas Hubbard's decision-theoretic definition of **measurement** applied across `STA-121` and `GLP-122`?",
+        "options": [
+          "Completing an annual compliance checklist that records which controls were implemented by each business unit during the review period",
+          "Color-coding threats into High, Medium, and Low buckets according to an ordinal risk matrix agreed by management and the board",
+          "Assigning an exact zero-error integer to every asset so that annual loss estimates can be audited without any remaining uncertainty",
+          "A quantitatively expressed reduction of uncertainty based on one or more observations"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "For a discrete random variable \\(X\\) over alphabet \\(\\mathcal{X}\\) of size \\(M\\), what exact ordering always relates min-entropy \\(H_\\infty(X)\\), Shannon entropy \\(H(X)\\), and maximum entropy \\(\\log_2 M\\)?",
+        "options": [
+          "\\(0 \\le H(X) \\le H_\\infty(X) \\le \\log_2 M\\)",
+          "\\(\\log_2 M \\le H_\\infty(X) \\le H(X)\\)",
+          "\\(H_\\infty(X) = H(X) / 2\\) identically",
+          "\\(0 \\le H_\\infty(X) \\le H(X) \\le \\log_2 M\\)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "An intrusion detector has true-positive rate \\(\\mathrm{TPR} = 0.99\\) and false-positive rate \\(\\mathrm{FPR} = 0.005\\) on a stream where true attacks occur at base rate \\(p = 10^{-4}\\) (`0.0001`). Compute the exact posterior probability \\(P(\\text{Attack} \\mid \\text{Alert})\\) expressed as a **percentage** rounded to 2 decimal places (e.g., enter `12.34` for `12.34%`)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A biased byte generator outputs `0x00` with probability \\(0.25\\) and distributes the remaining \\(0.75\\) uniformly across `0x01..0xFF`. Compute its exact **min-entropy** \\(H_\\infty(X) = -\\log_2(\\max_x P(X = x))\\) in bits per byte. Enter the exact number."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the exact Shannon entropy \\(H(X) = -\\sum_x P(x)\\log_2 P(x)\\) in bits for a 4-symbol discrete distribution with probabilities \\((1/2,\\; 1/4,\\; 1/8,\\; 1/8)\\). Enter the exact decimal value."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In NIST SP 800-90B, the Repetition Count Test (RCT) cutoff is \\(C = 1 + \\lceil -\\log_2(\\alpha) / H_{\\text{assessed}} \\rceil\\). For false-positive rate \\(\\alpha = 2^{-20}\\) and assessed min-entropy \\(H_{\\text{assessed}} = 2.0\\) bits per sample, compute the exact integer cutoff \\(C\\)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A binary Markov noise source has uniform marginal \\(P(X_t = 0) = P(X_t = 1) = 0.5\\) and sticky transition probability \\(P(X_{t+1} = X_t) = 0.75\\). Compute the exact mutual information \\(I(X_t; X_{t+1}) = 1 - h_2(0.75)\\) leaked per step in bits, rounded to 3 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In a two-player zero-sum target-defense game, a defender guards either Server A (value \\(10\\)) or Server B (value \\(20\\)), and an attacker strikes one server (loss \\(0\\) if guarded, full server value if unguarded). Compute the defender's optimal minimax expected loss under the unique mixed-strategy equilibrium, rounded to 2 decimal places."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Entropy Forensics & Adversarial RNG Detection Studio",
+    "brief": "Implement, prove, audit, harden, and report on the complete STA-121 Entropy Forensics & Adversarial RNG Detection Studio (`chu-entropy`) directly in standard-library Python or Rust without invoking external black-box NIST validation executables. First, build an integrated statistical diagnostics engine implementing: (1) exact Shannon entropy \\(H\\), empirical min-entropy \\(H_\\infty\\), NIST SP 800-90B Repetition Count Test (RCT), Adaptive Proportion Test (APT), conservative 99% upper-bound Most Common Value (MCV) estimator, and Markov estimator; (2) sequential Beta-Binomial Bayesian bias updating, lag-\\(k\\) autocorrelation, and mutual information \\(I(X_t; X_{t+1})\\); and (3) an asymmetric-cost Bayes threshold optimizer and 2×2 minimax/Stackelberg solver. Second, prove four mathematical theorems in `report.md`: the Shannon-to-min-entropy gap (\\(H_\\infty \\le H\\) with an explicit spike counterexample), the RCT false-alarm probability bound \\(2^{-H(C-1)}\\), Hoeffding sample-size complexity for detecting \\(\\varepsilon\\)-bias, and minimax mixed-strategy dominance. Third, construct and diagnose five synthetic weakened RNG streams inside a local Prometheus-analog harness—subtle \\(0.508\\) bit bias, uniform-marginal sticky Markov chain, periodic stuck-byte burst, high-Shannon/low-min-entropy spike, and a lightly conditioned weak-seed PRNG demonstrating black-box test blindness. Fourth, wire fail-closed pre-conditioning RCT/APT health gates ahead of a SHA-256 extractor enforcing \\(2\\times\\) conservative min-entropy oversampling. Finally, author a FIPS 140-3 / SP 800-90B and EU CRA cryptographic randomness validation brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chu_entropy.py",
+      "src/rng_fixtures.py",
+      "src/bayes_game.py",
+      "tests/test_entropy_forensics.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: from-scratch SP 800-90B RCT/APT/MCV/Markov estimators, Bayesian updater, and minimax/Stackelberg solver",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight derivations of H_inf <= H gap, RCT false-alarm bound, Hoeffding N, and minimax randomization",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: accurate forensic diagnosis across all five synthetic weakened RNG failure modes including statistical illusion",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: fail-closed pre-conditioning RCT/APT gate with 2x conservative H_inf oversampling and hash conditioning",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: FIPS 140-3 / NIST SP 800-90B white-box vs. black-box limits and EU CRA Annex I assurance brief",
+        "weight": 10
+      }
+    ]
+  }
+}

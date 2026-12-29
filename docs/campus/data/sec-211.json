@@ -1,0 +1,382 @@
+{
+  "code": "SEC-211",
+  "title": "Offensive Engineering: Binary, Web & Protocol Exploitation",
+  "program": "bsc",
+  "semester": 3,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-2/sec-211/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In CHU's defender-framed binary analysis labs inside the air-gapped Tartarus range, why does Address Space Layout Randomization (ASLR) reduce crash-to-hijack reliability yet fail to substitute for spatial/temporal memory safety?",
+      "options": [
+        "ASLR disables stack canaries on the same binary, so enabling both defenses makes exploitation easier",
+        "ASLR cannot run on 64-bit Linux kernels, so it provides no protection for modern server workloads",
+        "ASLR is probabilistic; one info leak reveals base offsets without fixing the corruption bug",
+        "ASLR randomizes only the heap base, leaving stack and libraries fixed"
+      ],
+      "answer": 2,
+      "explanation": "ASLR is a probabilistic defense-in-depth mitigation, not memory safety. Any info-leak bug discloses randomized segment offsets, motivating layered CFI, PAC, and memory-safe languages such as Rust."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Consider an asynchronous event-driven toy HTTP/2 multiplexer (conceptually modeling `nginx CVE-2026-123633`-class lifetime defects) where `on_rst_stream()` frees `StreamCtx` while a deferred response timer callback still holds a raw pointer to it. What root-cause bug occurs when the timer fires, and which sanitizer reports it immediately in Tartarus?",
+      "options": [
+        "Heap use-after-free caught by ASan; fix with refcounting plus callback cancellation or Rust ownership",
+        "An OAuth PKCE redirect mismatch that ASan flags when the timer callback validates the authorization code",
+        "A floating-point divide-by-zero in the response timer that UBSan reports as a signaling NaN trap",
+        "A stack buffer overflow in the HPACK header decoder that stack canaries convert into a clean abort"
+      ],
+      "answer": 0,
+      "explanation": "Asynchronous object lifetimes across event callbacks are a classic source of heap UAF in C/C++. Running the synthetic target under `-fsanitize=address` catches the dangling dereference deterministically so defenders can validate a lifetime/ownership patch."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Inspect the synthetic C pattern `int len = parse_hdr(); if (len > MAX_BUF) return -1; memcpy(dst, src, (size_t)len);`. What root-cause bug triggers when an untrusted frame encodes `len = -1`, and what is the clean defensive fix?",
+      "options": [
+        "The compiler automatically clamps (size_t)-1 to zero, so memcpy copies nothing and the check is sufficient",
+        "Signed-to-unsigned conversion turns -1 into SIZE_MAX; use unsigned lengths and checked bounds",
+        "No bug occurs because memcpy itself rejects negative lengths before touching either buffer",
+        "Stack canaries prevent memcpy from running whenever the copied length exceeds the destination capacity"
+      ],
+      "answer": 1,
+      "explanation": "Comparing a signed integer against an upper bound without rejecting negative values permits sign-extension wraparound upon casting to `size_t`. Strictly unsigned types and checked bounds eliminate this entire vulnerability class."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Following Dennis Andriesse (*Practical Binary Analysis*, 2019), what is the core failure mode of **linear-sweep** disassembly compared to **recursive-traversal** disassembly on stripped variable-length x86-64 ELF binaries?",
+      "options": [
+        "Recursive traversal is strictly slower than symbolic execution and therefore never used on stripped binaries",
+        "Linear sweep works only on fixed-width RISC-V instruction sets and rejects variable-length x86-64 encodings",
+        "Linear sweep ignores the .text section entirely and decodes only the dynamic symbol table of the ELF",
+        "Linear sweep desynchronizes on inline data and jump tables; recursive traversal follows control flow"
+      ],
+      "answer": 3,
+      "explanation": "Because x86-64 instructions have variable lengths, encountering embedded data bytes breaks linear-sweep instruction alignment; recursive traversal follows branches and calls accurately while pairing with indirect-target heuristics/DBI for computed jumps."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "How does compiling an ELF binary with **Full RELRO** (`-Wl,-z,relro,-z,now`) harden the `.got.plt` dynamic-linking architecture described in *Practical Binary Analysis*?",
+      "options": [
+        "It replaces the stack with a linked list of heap frames",
+        "It encrypts the ELF header and section table with AES-256 so tooling cannot parse relocation entries",
+        "Full RELRO resolves symbols eagerly and remaps the GOT read-only before main()",
+        "It eliminates all shared libraries from the process image, statically linking every dependency at load"
+      ],
+      "answer": 2,
+      "explanation": "Lazy dynamic binding requires `.got.plt` to remain writable during execution so the resolver can patch function pointers on first call; Full RELRO resolves symbols up front and marks the GOT strictly read-only."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why do **OAuth 2.0 `PKCE` (`S256`)** and **`state` / OIDC `nonce`** remain complementary defenses under **RFC 9700** (*Best Current Practice for OAuth 2.0 Security*) rather than mutually redundant?",
+      "options": [
+        "PKCE encrypts database passwords at rest while state validates the server's TLS certificate chain",
+        "PKCE binds the code to the client instance; state/nonce binds the callback to the browser session",
+        "RFC 9700 deprecated PKCE in favor of wildcard redirect URIs that simplify mobile client registration",
+        "state is used only in HTTP/1.0 flows, because HTTP/2 multiplexing makes callback binding redundant"
+      ],
+      "answer": 1,
+      "explanation": "Each mechanism counters a distinct threat vector: `PKCE` prevents an attacker who intercepts an authorization code from redeeming it, while `state` (or OIDC `nonce`) prevents an attacker from forcing a victim's browser to complete the attacker's own authorization flow."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "According to **RFC 9112** and Michal Zalewski's parser-boundary model (*The Tangled Web*), how must an HTTP reverse proxy and backend defend against request-smuggling desynchronization when an incoming HTTP/1.1 request carries both `Content-Length` and `Transfer-Encoding`?",
+      "options": [
+        "Reject conflicting framing headers fail-closed (400 and close) and avoid lossy downgrades",
+        "Cache the response publicly for 24 hours so the ambiguous framing is resolved",
+        "Prioritize Content-Length on the proxy and Transfer-Encoding on the backend so each hop picks one parser",
+        "Strip the first 16 bytes of the request body and forward the rest with a normalized Content-Length"
+      ],
+      "answer": 0,
+      "explanation": "Request smuggling thrives on framing ambiguity between intermediaries. Strict RFC 9112 rejection of conflicting headers and unambiguous end-to-end framing eliminates the parser differential."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Compare the security invariant enforced by **Control-Flow Integrity (CFI)** against **data-only** memory corruption. Why can a program protected by strict CFI and shadow stacks still suffer privilege escalation if a spatial bounds bug remains unpatched?",
+      "options": [
+        "CFI works only in interpreted Python code",
+        "Shadow stacks protect heap objects instead of return addresses",
+        "Data-only corruption requires disabling ASLR first",
+        "CFI protects code pointers (indirect calls/returns), whereas corrupting a non-control data variable (such as an `is_admin` flag or path string) alters security behavior without ever violating the static control-flow graph"
+      ],
+      "answer": 3,
+      "explanation": "CFI constrains control transfers to valid CFG edges, not data integrity. Eliminating data-only risks requires spatial/temporal memory safety (safe Rust or hardware capabilities like CHERI)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why do **DARPA AIxCC** and CHU's `SEC-211` require a deterministic, non-weaponized sanitizer/assertion **Proof-of-Vulnerability (`PoV`)** harness paired with a minimal source patch rather than remote-code-execution chains?",
+      "options": [
+        "Because SARIF cannot store file line numbers",
+        "Because a minimal sanitizer/assertion PoV objectively and safely proves reachability and enables automated regression verification of the patch without creating dual-use offensive artifacts",
+        "Because sanitizers cannot detect heap bugs",
+        "Because Linux Foundation CVD bans patches"
+      ],
+      "answer": 1,
+      "explanation": "Scientific vulnerability engineering focuses on verifiable root-cause diagnosis, safe reproduction, and regression-free patching inside isolated synthetic testbeds."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under CHU's Adversarial Covenant and **Linux Foundation Coordinated Vulnerability Disclosure (CVD)** guidelines, what is the mandatory workflow if a researcher discovers a critical bug in an authorized open-source project?",
+      "options": [
+        "Report privately to the maintainer/PSIRT with a minimal non-weaponized reproducer and patch guidance, honor the coordinated embargo timeline, and align with EU CRA Art. 14 clocks if active exploitation is observed",
+        "Publish unpatched crash scripts publicly on social media immediately",
+        "Test the flaw against live external production hosts to verify impact",
+        "Sell the flaw to an unauthorized third-party broker"
+      ],
+      "answer": 0,
+      "explanation": "Coordinated disclosure protects downstream users by giving maintainers a structured window to ship and test patches before public technical details emerge; testing unauthorized third-party hosts is strictly forbidden and illegal."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "How does **ARM Pointer Authentication (PAC)** strengthen backward- and forward-edge integrity at the hardware level?",
+        "options": [
+          "PAC signs pointers with a hardware-secret code in unused upper bits and authenticates before use",
+          "By encrypting the entire hard disk with AES-CBC so code pages cannot be modified at rest between boots",
+          "By moving all user-space binaries into Ring 0 where hardware-enforced pointer checks are cheaper to run",
+          "By replacing 64-bit pointers with 16-bit offsets into a signed jump table fixed at link time"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Why does **ARM Memory Tagging Extension (MTE)** provide probabilistic mitigation rather than deterministic mathematical memory safety (unlike safe Rust or CHERI)?",
+        "options": [
+          "MTE works only on stack variables and ignores heap allocations, leaving use-after-free unmitigated",
+          "MTE has 4-bit tags (1/16 collision chance), so it is probabilistic, not airtight",
+          "MTE uses 512-bit tags that cannot fit in pointers, so it relies on a separate shadow table lookup",
+          "MTE disables virtual memory translation, giving deterministic checks but losing process isolation"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In Ghidra binary analysis (Eagle & Nance, *The Ghidra Book*), what architectural role does **P-Code** play?",
+        "options": [
+          "It is a Linux kernel syscall filter language that restricts which ELF sections the loader may map",
+          "It is a network packet capture format that Ghidra uses to import dynamic traffic traces from sensors",
+          "P-Code is a processor-agnostic IR enabling uniform decompilation and data-flow analysis",
+          "It is a compiler optimization flag that strips stack canaries to simplify decompiler output"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In dynamic taint analysis (Andriesse, Ch. 10–11), what is the classic trade-off between propagating taint strictly across **explicit data flows** versus also propagating across **implicit control flows** (branches conditioned on tainted values)?",
+        "options": [
+          "Explicit data-flow propagation is undecidable while implicit propagation is always exact for all binaries",
+          "Dynamic taint analysis requires access to source code and therefore cannot run on stripped binaries",
+          "Explicit-only taint under-taints; naive implicit-flow taint over-taints",
+          "Neither method can track network inputs, so both are limited to file-based and argv-based sources"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why does ThreadSanitizer (`TSan`) excel at diagnosing concurrency defects inside synthetic multi-threaded C/Rust Tartarus servers that AddressSanitizer (`ASan`) misses?",
+        "options": [
+          "TSan automatically patches race conditions at runtime",
+          "ASan finds memory corruption; TSan tracks happens-before to flag data races",
+          "ASan works only on single-core CPUs, so concurrency defects never appear under its instrumentation",
+          "TSan replaces the compiler optimizer with a theorem prover that rules out races statically"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "When auditing a synthetic OAuth 2.0 / OIDC identity gateway inside Tartarus, why does allowing prefix/wildcard matching on `redirect_uri` (instead of exact registered string equality per RFC 9700) create a critical authorization-code leak?",
+        "options": [
+          "Exact string matching is incompatible with PKCE",
+          "Wildcard redirect URIs disable HTTPS encryption on the callback leg of the authorization code flow",
+          "OIDC tokens cannot contain URLs, so every redirect must be matched loosely against a registered prefix",
+          "Wildcard redirect_uri matching lets an open redirect receive the authorization code"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In JWT signature verification inside an API gateway, which two failure modes are prevented by enforcing a strict server-side asymmetric algorithm allow-list (e.g., `EdDSA` or `ES256` only) instead of trusting the untrusted token header's `alg` field?",
+        "options": [
+          "Heap double-free and format-string leaks in the JWT parser's base64 decoding routines on malformed input",
+          "alg:none acceptance and asymmetric-to-symmetric key confusion (HS256 with a public key)",
+          "CSRF against the token endpoint and DNS amplification via oversized signed token responses to spoofed hosts",
+          "TCP SYN flooding and ARP spoofing against the gateway's upstream identity provider connection"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which architectural defense structurally eliminates SQL injection across application data layers (Stuttard & Pinto; McDonald) regardless of input encoding quirks?",
+        "options": [
+          "Parameterized queries separate fixed SQL grammar from bound data values",
+          "Base64-encoding user input inside string concatenation so quote characters never reach the SQL parser",
+          "Blocklisting the word SELECT with a regular expression applied",
+          "Hiding database error messages alone so attackers can no longer infer the schema through responses"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "To harden an internal web-fetch microservice against Server-Side Request Forgery (SSRF) probing cloud metadata (`169.254.169.254`) or private RFC 1918 subnets, which layered defense is architecturally sound?",
+        "options": [
+          "Blocking the literal string localhost in the Python URL parser",
+          "Checking only that the user-supplied URL starts with https:// so plain HTTP metadata endpoints are refused",
+          "Egress allow-lists, connect-time IP checks (anti-rebinding), no redirects, and IMDSv2",
+          "Adding an X-Forwarded-For header to every outbound fetch so the metadata service can authenticate the caller"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under the browser **Same-Origin Policy (SOP)** (Zalewski, *The Tangled Web*), what exact tuple defines a web origin?",
+        "options": [
+          "`(scheme, host, port)`",
+          "`(IP address, user-agent, TLS cipher)`",
+          "`(domain suffix, cookie path)`",
+          "`(HTTP method, Content-Type)`"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does a misconfigured CORS policy returning `Access-Control-Allow-Origin: <reflected Origin>` paired with `Access-Control-Allow-Credentials: true` collapse Same-Origin Policy isolation?",
+        "options": [
+          "It converts all POST requests into GET requests",
+          "It breaks HTML rendering in strict mode",
+          "It disables TLS certificate validation",
+          "It allows any malicious external origin to issue authenticated cross-origin requests carrying the victim's cookies and read sensitive response bodies directly"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why is **SARIF** (Static Analysis Results Interchange Format, OASIS standard) required in CHU's `SEC-211` PoV-to-patch deliverables?",
+        "options": [
+          "It encrypts crash dumps with ML-KEM",
+          "It replaces signed Git commits",
+          "It compiles C code into WebAssembly",
+          "It provides a standardized, machine-readable JSON schema encoding exact source locations, CWE classifications, call traces, and triage state for reproducible CI regression tracking"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What specific defensive lesson does conceptual analysis of security-scanner/parser attack surfaces teach engineers building AV, EDR, or IDS inspection tools?",
+        "options": [
+          "Parsers inspecting untrusted network packets and archive formats run at high privilege on hostile inputs and MUST be memory-safe (or strictly isolated in minimal-privilege sandboxes with strict recursion/decompression bounds)",
+          "Signature databases eliminate all parser bugs",
+          "Security scanners execute as trusted components and never need sandboxing",
+          "Scanners should disable ASLR for faster throughput"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In **EU Dual-Use Regulation (EU) 2021/821** (Annex I replaced November 20, 2026) and CHU's `SEC-211` Safety Scope, why are all binary/protocol exercises restricted exclusively to air-gapped synthetic faculty-authored Tartarus targets with zero attack tooling?",
+        "options": [
+          "Because real binaries cannot be compiled with `-fsanitize=address`",
+          "Because EU law bans teaching memory safety",
+          "To prevent unauthorized harm, uphold legal export-control compliance on dual-use vulnerability research, and keep academic instruction strictly scientific and defender-focused",
+          "Because Tartarus lacks a C compiler"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "ARM Memory Tagging Extension (MTE) assigns a 4-bit random tag (`16` possible tag values) to each 16-byte memory granule. Compute the exact probability of a single random tag collision expressed as a percentage (e.g., enter `12.5` for `12.5%`)."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "In an unchecked unsigned 16-bit integer length calculation (`uint16_t`), a toy binary TLV parser adds header size `17` to payload length `65535` modulo \\(2^{16} = 65536\\) before calling `malloc()`. Compute the exact wrapped allocation size in bytes."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A 64-bit terminator stack canary reserves its lowest byte as a mandatory `0x00` NUL byte to halt string-copy overreads, leaving the remaining 7 bytes uniformly random. How many bits of random entropy remain in the canary? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A toy C parser casts an untrusted 16-bit unsigned wire value `0xFFFF` directly into a two's-complement signed `int16_t` variable. What exact signed integer value does `int16_t` hold?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under **EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14** (active September 11, 2026), within how many hours of becoming aware of an actively exploited vulnerability in a shipped product must the manufacturer submit an early warning via ENISA SRP / `MijnNCSC`? Enter the exact integer (in hours)."
+      },
+      {
+        "id": "e20",
+        "type": "mcq",
+        "prompt": "When refactoring a synthetic C17 binary parser to eliminate integer truncation, bounds overruns, and dangling async callbacks permanently, which combination represents the highest defensive assurance?",
+        "options": [
+          "Adding `sleep(1)` between callbacks and turning off compiler warnings",
+          "Migrating parser logic to safe Rust ownership (or strict checked unsigned arithmetic + atomic refcounting in C), enforcing Full RELRO/PIE/CFI, and keeping every minimal sanitizer PoV permanently in fuzzing regression CI",
+          "Replacing `uint32_t` with signed `short`",
+          "Stripping debug symbols so sanitizers stop printing errors"
+        ]
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Tartarus Synthetic Vulnerability Triage, Sanitizer PoV & Patch Verification Lab",
+    "brief": "Conduct a strictly defender-framed, scientific root-cause triage, patching, and coordinated disclosure exercise exclusively on isolated, synthetic, faculty-style toy programs inside a local sandbox or air-gapped Tartarus container (zero real external software, zero live hosts, and zero attack payloads). First, construct and instrument a compact synthetic \"Tartarus-Vault\" educational testbed containing three deliberately marked toy components: (1) a small toy C17 stream-table and TLV binary parser compiled with `-fsanitize=address,undefined` and hardened build flags (Full RELRO, PIE, stack protector); (2) a synthetic local OAuth 2.0 / OIDC gateway and multi-tenant API prototype in Python or Rust; and (3) an automated triage harness emitting canonical OASIS SARIF JSON reports. Second, document in `report.md` the formal object-lifetime state machine, binary mitigation matrix (`readelf`/`checksec`), and RFC 9700 OAuth/PKCE/state invariants. Third, diagnose three isolated synthetic Break defects seeded in your own toy testbed—an async stream-reset use-after-free, a signed-to-unsigned integer-truncation TLV bug, and an OAuth redirect/audience confusion flaw—producing strictly non-weaponized, deterministic sanitizer or unit-test Proof-of-Vulnerability (`PoV`) reproducers. Fourth, engineer clean defensive patches (atomic reference counting or safe Rust rewrite, checked unsigned arithmetic, exact redirect matching + `PKCE S256` + strict JWT `alg`/`aud` allow-lists) passing 100% of regression and fuzz tests with zero sanitizer hits. Finally, draft a Linux Foundation CVD advisory and an EU CRA Art. 14 (`24h/72h`) notification drill.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/toy_tlv_stream.c",
+      "src/toy_oauth_gateway.py",
+      "triage/pov_regression_tests.py",
+      "triage/findings.sarif.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: instrumented synthetic toy C17/OAuth testbed with sanitizer builds and valid SARIF pipeline",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: stream lifetime state machine, compiler/hardware mitigation matrix, and RFC 9700 invariants",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: deterministic, non-weaponized sanitizer/assertion PoV reproducers isolating all 3 synthetic root causes",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: clean, zero-regression patches passing sanitizer/fuzz checks and strict OAuth/SOP/CORS guards",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Linux Foundation CVD advisory, EU CRA Art. 14 24h/72h drill, and strict ethical scope hygiene",
+        "weight": 15
+      }
+    ]
+  }
+}

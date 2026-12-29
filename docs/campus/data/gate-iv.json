@@ -1,0 +1,377 @@
+{
+  "code": "GATE-IV",
+  "title": "Qualifying Gate IV: Project Phoenix Public Adversarial Defense & Sovereign Oath",
+  "program": "gate",
+  "semester": 8,
+  "discipline": "GATE",
+  "track": null,
+  "ects": 0,
+  "us_ch": 0.0,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/gates/gate-4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What is the credit weight and passing mandate of Qualifying Gate IV (GATE-IV) at the end of Semester 8 of the B.Sc. ASCE?",
+      "options": [
+        "0 ECTS (non-waivable degree-conferral crucible) requiring >= 70% overall AND >= 70% on every individual examination component plus public affirmation of the Sovereign Engineer's Oath",
+        "6 ECTS optional honours module skipped by standard B.Sc. candidates",
+        "10 ECTS weighted solely by the final slide presentation",
+        "0 ECTS compensatory capstone defense allowing a candidate scoring 40% on the Closed Tier 0 Interrogation to graduate whenever their weighted four-component average exceeds 70% without taking the Sovereign Oath"
+      ],
+      "answer": 0,
+      "explanation": "GATE-IV is a 0-ECTS mandatory graduation crucible enforcing non-compensatory >= 70% floors on all four components plus public affirmation of the Sovereign Engineer's Oath."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "How are Stage 3 (Public Adversarial Defense) and Stage 4 (Closed Tier 0 Deep Interrogation) timed and structured on Day 0 of GATE-IV?",
+      "options": [
+        "20-minute public architectural overview followed by zero closed or air-gapped technical verification",
+        "60-min public defense in Moot Court (20+30+10 min) plus individual 20-min closed Tier 0 interrogation in an RF-shielded room",
+        "90-minute collaborative group roundtable in an open seminar room with unrestricted live LLM prompting, smart wearables, and no individual air-gapped technical verification segment",
+        "30-minute pre-recorded project video paired with a 10-minute open-internet multiple-choice comprehension quiz"
+      ],
+      "answer": 1,
+      "explanation": "GATE-IV combines a 60-minute public adversarial defense (20+30+10 min) in the Hague-Style Moot Court with an individual 20-minute strictly air-gapped Tier 0 interrogation inside an RF-shielded chamber."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Under GATE-IV's non-compensatory passing rubric, what happens if a candidate scores 95% on Red-Team Survival, 92% on the CRA Dossier, and 90% on the Public Defense, but fails the 20-minute Closed Tier 0 Deep Interrogation because they cannot explain their own submitted code?",
+      "options": [
+        "They automatically receive a 14-day Conditional Minor Revision.",
+        "They graduate conditionally after paying an administrative fee.",
+        "They receive an automatic GATE-IV Fail (and referral to the Academic Integrity Tribunal if authorship fraud is established); Tier 0 is a hard non-compensatory gate.",
+        "They graduate immediately with Distinction because their weighted four-component composite exceeds 80%, or automatically receive a 14-day Conditional Minor Revision regardless of authorship doubts."
+      ],
+      "answer": 2,
+      "explanation": "Closed Tier 0 is a strict hard gate: zero conditional pass is permitted when personal authorship is in doubt, and inability to defend one's own submitted code/proofs triggers automatic failure and integrity review."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What minimum Closed Tier 0 Interrogation score is required specifically for 4+1 Integrated Honors Fast-Track progression distinction at GATE-IV?",
+      "options": [
+        ">= 80%",
+        ">= 65%",
+        ">= 70%",
+        ">= 60%"
+      ],
+      "answer": 0,
+      "explanation": "While standard B.Sc. graduation requires >= 70% on every component, 4+1 Honors progression distinction additionally requires >= 80% on the Closed Tier 0 Deep Interrogation."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does GATE-IV Stage 4 take place inside a physically isolated, RF-shielded air-gapped chamber with strictly zero wearables, zero network connectivity, and zero external notes?",
+      "options": [
+        "To reduce campus wireless network congestion and conserve electricity during May–June examination windows",
+        "To deploy automated biometric emotion-recognition and voice-stress scoring under EU AI Act Art. 5 while preventing external reviewers from asking statutory compliance questions during Stage 4",
+        "To prevent external national-lab or judicial reviewers from questioning candidates on statutory compliance",
+        "To defeat real-time covert AI coaching via smart glasses, hidden earpieces, or networked wearables while verifying authentic personal mastery of every Tier 1 AI-assisted commit"
+      ],
+      "answer": 3,
+      "explanation": "RF-shielded air-gapped Tier 0 interrogation directly counters covert AI-wearable coaching documented in 2026 integrity research and proves unassisted human ownership of Tier 1 AI-assisted work."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which EU AI Act provision strictly prohibits automated emotion recognition, facial-affect analysis, gaze tracking, or voice-stress scoring anywhere inside GATE-IV public or closed chambers?",
+      "options": [
+        "NIS2 Directive Article 20 mandatory executive cybersecurity training and fiduciary oversight rule",
+        "EU AI Act Article 5 (education emotion-recognition ban)",
+        "EU AI Act Annex VII voluntary self-assessment template for low-risk educational software tools",
+        "EU Cyber Resilience Act Article 24(3) open-source software steward vulnerability-handling obligation"
+      ],
+      "answer": 1,
+      "explanation": "EU AI Act Article 5 permanently bans automated emotion recognition in educational institutions; GATE-IV maintains 100% human examiner decision authority with transparent Day-1 rubrics."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What does the Adversarial Panel release to the candidate at Stage 2 (T - 24 hours before Day 0 of GATE-IV)?",
+      "options": [
+        "High-level anomaly indicators (not full exploit scripts) for any newly uncovered Stage 1 panel finding, enabling an authentic live root-cause triage response during the public defense",
+        "The complete sealed grading rubric key and word-for-word whiteboard solutions for Stage 4 alongside raw external exploitation scripts targeting live networks outside Tartarus containment",
+        "A notice cancelling the public defense if any bug was discovered",
+        "Full weaponized exploit scripts targeting external networks"
+      ],
+      "answer": 0,
+      "explanation": "At T - 24h, Stage 2 releases controlled high-level anomaly indicators mirroring real incident command so the candidate can demonstrate genuine root-cause triage live in Stage 3."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "What exact pair of credentials is issued upon Examination Board ratification of GATE-IV passage and signing of the Sovereign Engineer's Oath?",
+      "options": [
+        "A standalone unsigned PDF graduation certificate emailed without status revocation support paired with a standalone Open Badge replacing Dutch NVAO accreditation and RIO statutory degree registration",
+        "A standalone 1EdTech Open Badge replacing Dutch NVAO accreditation and statutory European degree records",
+        "Statutory ELM/EDC supplement (EQF 6, 240 ECTS) PLUS HSM-signed Open Badges 3.0 / CLR 2.0 on W3C VCDM 2.0 with BitstringStatusListEntry",
+        "An anonymous public blockchain NFT containing zero ECTS metadata or privacy-preserving revocation status"
+      ],
+      "answer": 2,
+      "explanation": "CHU executes Dual Credential Issuance: statutory ELM/EDC degree recognition paired with a hardware-signed Open Badges 3.0 / CLR 2.0 technical portfolio on W3C VCDM 2.0 supporting privacy-preserving BitstringStatusListEntry revocation."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Under GATE-IV's Remediation & Retake Policy, when is a 14-day Conditional Minor Revision permitted?",
+      "options": [
+        "Whenever a candidate fails Closed Tier 0 due to unlogged AI ghostwriting",
+        "Whenever a candidate fails two or more GATE-IV components below 60% or fails the Closed Tier 0 Interrogation due to unlogged AI ghostwriting discovered inside their Git audit trail",
+        "Automatically for every student who misses the Stage 1 freeze deadline",
+        "Only when the candidate scores >= 70% on the Closed Tier 0 Interrogation AND scores 60–69% on at most one of Parts 1–3 for an isolated, remediable gap"
+      ],
+      "answer": 3,
+      "explanation": "Conditional Minor Revision (14 calendar days) requires >= 70% on Closed Tier 0 (confirming authorship) and 60–69% on at most one of Parts 1–3; broader failures require the September retake window."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What happens to a graduate's CHU Shadow Transcript if post-graduation fraud or an egregious violation of the CHU Adversarial Covenant (Sovereign Engineer's Oath) is formally adjudicated by the Examination Board?",
+      "options": [
+        "The university deletes the entire public GitHub release history.",
+        "Employers must call the student directly to ask if they violated the Oath.",
+        "Nothing changes cryptographically because W3C verifiable credentials are immutable once signed, requiring external employers to contact the graduate directly to inquire about Covenant compliance.",
+        "The Examination Board can cryptographically revoke the Shadow Transcript in real time by flipping its privacy-preserving W3C BitstringStatusListEntry revocation bit."
+      ],
+      "answer": 3,
+      "explanation": "W3C BitstringStatusListEntry enables real-time, privacy-preserving revocation checks without issuer tracking, allowing CHU to revoke credentials upon adjudicated fraud or egregious Covenant breaches."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which exact set of prerequisites and corequisites must be verified before a candidate enters Qualifying Gate IV?",
+        "options": [
+          "Prerequisites: FRG-351 and GATE-I only; Corequisites: ELC-4xx-A, AIS-411, and CHU-702 (M.Sc. Thesis) completed concurrently in Semester 8",
+          "Prerequisites: GATE-I (Year 1 Bare-Metal Crucible) only; Corequisites: none required in Semester 8",
+          "Prerequisites: GATE-III and FRG-412; Corequisites: FRG-421, SEC-421, SYS-421, and GLP-421",
+          "Prerequisites: M.Sc. Universal Core CHU-501..504; Corequisites: M.Sc. Thesis / Landmark Artifact CHU-702"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "How is a GATE-IV examination panel composed during Stage 3 (60-minute Public Adversarial Defense) and Stage 5 (Deliberation), and what appeals body governs procedural disputes?",
+        "options": [
+          "An automated LLM evaluation rubric issues binding graduation verdicts subject only to cohort peer voting.",
+          "At least two internal CHU examiners plus an external reviewer score independently before reconciling; procedural appeals go to the CBE.",
+          "A single Project Phoenix thesis advisor evaluates the candidate privately with zero external reviewer participation, issuing a final verdict exempt from institutional Examination Appeals Board review.",
+          "Attending cohort students vote by simple majority during the final 10-minute open-floor questioning segment."
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "When a 2-to-3-student Project Phoenix team defends at GATE-IV, how does the examination enforce strict individual accountability?",
+        "options": [
+          "Team projects are exempt from Tier 0 interrogation because Git history already tracks commits.",
+          "Stage 3 team presentation is shared while members defend disjoint owned modules; Stage 4 Tier 0 is strictly individual against own commits/AI log.",
+          "One elected team spokesperson answers all Stage 3 public and Stage 4 closed questions on behalf of the entire team.",
+          "Teammates enter Stage 4 together inside the RF-shielded chamber so a designated team spokesperson can answer low-level code perturbations while Git commit timestamps verify authorship automatically."
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In Edition v1.1 Erratum a (Institutional Viva Capacity Verification), what two steady-state annual examiner-hour components sum to the exact 4,200 examiner-hours/year workload across CHU's 67 faculty examiners (800 students = 600 B.Sc. + 200 M.Sc.)?",
+        "options": [
+          "3,000 regular semester viva hours plus 600 Qualifying Gate panel hours, totaling 3,600 examiner-hours/year",
+          "1,000 regular semester viva hours plus 2,000 Qualifying Gate panel hours, totaling 3,000 examiner-hours/year",
+          "1,200 regular semester viva hours across all cohorts plus 1,800 single-examiner Qualifying Gate panel hours, totaling 3,000 examiner-hours/year across 67 faculty examiners",
+          "2,400 regular viva hours (35.8 h/yr) + 1,800 two-examiner Gate hours (26.9 h/yr) = 4,200 examiner-hours/year"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "During Stage 3 public cross-examination on SLSA v1.2, an examiner asks how your release pipeline stops a compromised maintainer GitHub session token from smuggling a backdoor into v1.0.0—and which residual threat still demands human defense. What is the strongest technical answer?",
+        "options": [
+          "Hosting binaries on a private server removes all supply-chain risk without provenance attestations.",
+          "SLSA v1.2 Build L3 alone eliminates every repository, insider, and upstream dependency risk automatically, allowing teams to disable two-party Source L4 review and host binaries on private servers.",
+          "Source L3/L4 blocks unilateral repo tampering and Build L3 blocks build injection; colluding insiders and upstream deps still need human/VEX defense.",
+          "Disabling cryptographic two-party review accelerates emergency releases and eliminates insider supply-chain threats automatically."
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which exact four-component weight distribution governs GATE-IV scoring (summing to 100%)?",
+        "options": [
+          "40% 60-Minute Public Adversarial Defense; 30% 20-Minute Closed Tier 0 Interrogation; 20% CRA & Liability Dossier; 10% Independent Red-Team Survival with compensatory averaging across components",
+          "50% Red-Team Survival & Proofs; 20% Statutory Dossier; 15% Public Defense; 15% Closed Tier 0 Interrogation",
+          "25% equally weighted across all four examination components with compensatory averaging down to 50% per part",
+          "35% Red-Team Survival & Proofs; 25% CRA/Liability/CVD Dossier; 20% 60-Min Public Defense; 20% 20-Min Closed Tier 0"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In Stage 3 public questioning, plaintiff's counsel challenges a candidate under Directive (EU) 2024/2853 and EU CRA after a third-party commercial integrator embedded the candidate's non-commercial open-source Project Phoenix code inside a municipal water controller. What distinction must the candidate articulate?",
+        "options": [
+          "Separate commercial manufacturer strict liability & CRA CE/Art. 14 from non-commercial OSS/steward Art. 24(3) duties using SBOM/OpenVEX/CVD records.",
+          "Commercial integrators face zero product liability whenever they use open-source libraries.",
+          "Cite GDPR cookie-consent rules as the sole defense against software product-liability claims.",
+          "Non-commercial open-source student authors automatically incur strict criminal and civil product liability for any downstream commercial embedding, while commercial integrators incur zero CRA duties."
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "How does GATE-IV comply with EU AI Act Digital Omnibus Reg. (EU) 2026/1744 for educational high-risk assessment (Annex III) and transparency (Art. 50)?",
+        "options": [
+          "It defers all EU AI Act transparency disclosures until embedded-product Annex I rules take effect in August 2028.",
+          "It records passive facial-affect confidence metrics during Stage 4 to calibrate closed-room oral scoring.",
+          "It deploys an undisclosed AI grading rubric paired with real-time facial-affect confidence scoring in Stage 4, deferring EU AI Act transparency compliance until Annex I enters force in August 2028.",
+          "Zero Art. 5 emotion recognition, upfront Art. 50 disclosure on optional non-summative tools, and 100% human grading ahead of Annex III (Dec 2, 2027)."
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What occurs if a candidate scores 55% on Part 1 (Red-Team Survival) or fails two components at the June GATE-IV sitting without academic misconduct, and what happens if they subsequently fail the formal retake?",
+        "options": [
+          "No June graduation; supervised summer remediation + 1 full September retake; failing that requires a remediated FRG-421 semester before final appeal.",
+          "Candidates may re-sit the public defense and closed Tier 0 interrogation every 48 hours until passing.",
+          "They automatically graduate in June with a minor transcript footnote, or may re-sit the public defense and Tier 0 interrogation every 48 hours until they clear the 70% threshold without supervised remediation.",
+          "They are permanently expelled after a single technical failure without a September retake opportunity."
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Under Stage 4 (Closed Tier 0 Interrogation), examiners inspect a candidate's signed prompt/agent audit log showing 180 lines of AI-assisted protocol parsing and unit tests. What failure mode—echoing VeriContest's 13.95% ProofGen result—are examiners testing whether the candidate prevented?",
+        "options": [
+          "Signing Foundry Git commits using hardware-backed Ed25519 developer keys inside CI pipelines",
+          "Correlated specification-gaming or tautological tests where an AI model generates buggy parser logic alongside weak tests that miss the exact same edge-case flaw",
+          "Compiling Rust protocol modules in optimized release mode rather than debug mode while signing every Foundry Git commit with hardware-backed cryptographic developer keys",
+          "Using tab indentation instead of four-space indentation inside audited Rust protocol parsers"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "During Stage 3 boardroom-translation questioning (NIS2 Art. 20 / GLP-421 alignment), how should a graduating engineer justify a €750,000 annual operational security budget to a non-technical Supervisory Board?",
+        "options": [
+          "Recite raw compiler assembly dumps for 60 seconds to establish authority.",
+          "Deliver calibrated executive reasoning linking Loss Exceedance Curve tail-risk reduction, marginal risk mitigation per euro, and statutory NIS2 Art. 20 personal board fiduciary duties.",
+          "Present an uncalibrated 5x5 red/yellow/green ordinal risk matrix promising zero future security breaches while reciting raw compiler assembly excerpts to prove technical rigor to non-technical directors.",
+          "Promise zero possible breaches if the requested budget is approved."
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What specific architectural property is a national-lab external reviewer probing in Stage 3 when asking how quickly Project Phoenix recovers if Cloud Provider X or Hardware Vendor Y disappears overnight?",
+        "options": [
+          "Whether the team's slides mention multi-cloud buzzwords",
+          "Whether the candidate purchased commercial multi-cloud marketing insurance from Cloud Provider X and accumulated more than 500 public GitHub stars before tagging Project Phoenix v1.0.0",
+          "Sovereign exit portability (SEC-411) and acyclic cold-start bootstrapping (SYS-421)—exposing hidden circular dependencies on proprietary cloud identity, KMS, or vendor-locked services",
+          "Whether the project repository has more than 500 GitHub stars"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does CHU's Dual Shadow Transcript explicitly separate formal ELM/EDC issuance from 1EdTech Open Badges 3.0 / CLR 2.0 credentials on W3C VCDM 2.0?",
+        "options": [
+          "ELM/EDC gives statutory Dutch WO/EQF 6 recognition (tracking Reg. 2026/1731); Open Badges 3.0 / CLR 2.0 gives HSM-signed proof hashes without false QEAA claims.",
+          "Because the European Learning Model (ELM/EDC) prohibits recording ECTS credit totals on university supplements.",
+          "Because W3C VCDM 2.0 JSON-LD credentials cannot be signed with Ed25519 keys, ELM/EDC prohibits recording ECTS totals, and Open Badges 3.0 requires publishing graduates' private home addresses in clear text.",
+          "Because Open Badges 3.0 requires publishing students' private home addresses in clear text."
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which timing window captures Stage 1 (Frozen Release & Panel Audit) of GATE-IV prior to Day 0?",
+        "options": [
+          "T - 14 days to T - 3 days before Day 0, giving the Adversarial Panel time to perform an independent clean-room Foundry rebuild and unannounced Tartarus attack probes",
+          "Week 1 of Semester 7 prior to preliminary Project Phoenix specification and architecture design",
+          "T - 2 hours to T - 0 hours on the morning of Day 0, immediately prior to entering the Hague-Style Moot Court, with panel verification deferred until six months after graduation",
+          "Six months after June graduation once external employers verify open-source repository adoption"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "How does GATE-IV's Living Syllabus Frontier Layer (volatile_pct) remain bounded under CHU's 18% Living Syllabus Rule?",
+        "options": [
+          "volatile_pct is 30% (strictly <= 35%), permitting annual rotation of the Sovereign Engineer's Oath, removal of Closed Tier 0 interrogation on demand, and substitution of written tests for Moot Court.",
+          "volatile_pct is 20%, permitting annual removal of the Closed Tier 0 Interrogation upon faculty committee vote.",
+          "volatile_pct is 12% (<= 18%, verified 2026-12-29), locking the 3-part structure, floors, and Tier 0 while refreshing statutory/credential profiles.",
+          "volatile_pct is 50%, allowing written multiple-choice tests to replace Hague-Style Moot Court cross-examination."
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Under Edition v1.1 Erratum a (steady-state 800 students and 67 faculty examiners), regular semester vivas require 2,400 examiner-hours/year and two-examiner Qualifying Gate panels require 1,800 examiner-hours/year. Compute the exact total annual viva load per examiner in hours, rounded to one decimal place."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the total combined live Day-0 interrogation duration in minutes for an individual GATE-IV candidate across Stage 3 (Public Adversarial Defense) and Stage 4 (Closed Tier 0 Deep Interrogation)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "How many calendar days are granted to submit verified fixes under a GATE-IV Conditional Minor Revision when a candidate achieves >= 70% on the Closed Tier 0 Interrogation and 60–69% on at most one of Parts 1–3?"
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under GATE-IV's official four-component rubric (35% Red-Team Survival & Proof Integrity, 25% CRA/Liability/CVD Dossier, 20% 60-Min Public Defense, 20% 20-Min Closed Tier 0 Interrogation), a candidate earns scores of 86, 82, 85, and 90 respectively. Compute the exact weighted composite percentage score (e.g., 84.2)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "CHU's Dual Shadow Transcript embeds a W3C VCDM 2.0 BitstringStatusListEntry revocation bitstring supporting 131,072 (2^17) individual credential status bits (1 bit per credential). Compute the exact uncompressed size of this bitstring in kilobytes (where 1 KB = 1,024 bytes)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "GATE-IV Masterwork Adversarial Defense Pack, Tier 0 Audit Binder & Dual Credential Manifest",
+    "brief": "Prepare a complete Qualifying Gate IV (GATE-IV) graduation defense dossier consolidating your 21-ECTS Project Phoenix v1.0.0 artifact (FRG-412 + FRG-421) for public adversarial cross-examination in the Hague-Style Moot Court and air-gapped Tier 0 personal-mastery verification. Lock an immutable clean-room Foundry Stage 1 release bundle containing SLSA v1.2 Build L3 and Source L4 attestations, complete zero-stub machine-checked formal proofs, and verified SEC-421 Critical/High closure records. Document your live Stage 2 anomaly-triage playbook proving how your system preserves core formal safety invariants under an isolated Tartarus red-team stress event (strictly authorized, synthetic range only, zero external targets). Compile your individually owned Tier 0 Deep Interrogation binder mapping your own Git commits, TCB boundary assumptions, and signed Tier 1 AI prompt-audit verification logs so you can trace unmarked code and proof perturbations cold without devices or AI. Deliver the courtroom-ready EU CRA, Directive (EU) 2024/2853 product-liability, NIS2 Art. 20 board brief, EU AI Act Omnibus (Reg. (EU) 2026/1744), EU 2021/821 Dual-Use ICP, and Linux Foundation CVD dossier alongside a verifiable Dual Credential Issuance manifest pairing ELM/EDC (240 ECTS, EQF Level 6) with an HSM-signed Open Badges 3.0 / CLR 2.0 Shadow Transcript on W3C VCDM 2.0 using BitstringStatusListEntry revocation and the Sovereign Engineer's Oath.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "stage1/clean-room-lock-and-proof-manifest.json",
+      "stage4/individual-tier0-ownership-and-ai-audit-index.md",
+      "credentials/dual-shadow-transcript-vcdm2-manifest.json"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Independent Adversarial Red-Team Survival, Clean-Room Rebuild & Proof Integrity",
+        "weight": 35
+      },
+      {
+        "criterion": "CRA, Product Liability (2024/2853), Dual-Use ICP & Coordinated Disclosure Dossier",
+        "weight": 25
+      },
+      {
+        "criterion": "60-Minute Public Adversarial Defense Readiness & Multi-Domain Fluency",
+        "weight": 20
+      },
+      {
+        "criterion": "20-Minute Closed Tier 0 Personal Authorship Trace, Oath & Dual Credential Hygiene",
+        "weight": 20
+      }
+    ]
+  }
+}

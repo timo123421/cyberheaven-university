@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6E2",
+  "title": "Zero-Day Triage & Automated PoV Validation",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What key operational lesson emerged from the DARPA AI Cyber Challenge (AIxCC) August 2025 Final Competition (`54/63` vulnerabilities found, `43/63` patched, `~$152` average compute cost per task)?",
+      "options": [
+        "Autonomous systems now find and patch every vulnerability without human review, so PSIRT triage capacity is no longer a concern for maintainers of open-source libraries",
+        "Discovery now scales cheaply, so PSIRTs need deterministic PoV replay, deduplication, and patch verification to keep up",
+        "Fuzzing was shown to be ineffective on C and Java targets, so the competition's success came entirely from static analysis of commit histories and issue trackers",
+        "Compute cost per task exceeded the value of each finding, so the main lesson was that automated discovery is economically unsustainable without commercial bug bounties"
+      ],
+      "answer": 1,
+      "explanation": "DARPA AIxCC demonstrated that automated agents can find dozens of genuine vulnerabilities at low unit cost, shifting the primary security bottleneck from discovery to high-signal triage, deduplication, slop rejection, and rigorous patch validation."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does naive top-3 stack-frame hashing frequently fail as a sole crash-deduplication strategy in automated vulnerability triage pipelines?",
+      "options": [
+        "Stack traces cannot be captured when AddressSanitizer is enabled, so hashing must rely on the crashing input bytes instead, which collapse equal bugs into one bucket",
+        "Hashing three function names takes exponential CPU time in the depth of the call graph, so production pipelines can only hash the single innermost frame",
+        "Shared wrapper frames over-merge distinct root causes, while different call paths into one bug over-split it",
+        "Stack hashing works only for interpreted languages"
+      ],
+      "answer": 2,
+      "explanation": "Common helper functions (`abort`, `memcpy`, custom allocators) cause unrelated bugs to collide into one bucket (over-merging), while one underlying bug reachable through multiple dispatch paths creates many separate buckets (over-splitting). Patch-equivalence and normalized root-cause slicing mitigate both errors."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Suppose an automated patching agent resolves a heap buffer-overflow PoV by adding an overfitted guard `if (input_len == 47 && input[0] == 0x41) return -1;`. Why does a naive replay harness mistakenly mark this patch as valid, and what defensive check catches it?",
+      "options": [
+        "The naive harness compiles the patch without a C compiler, so a simple git diff review catches the overfitting before any replay is attempted",
+        "Overfitted patches always fail checksum validation of the binary, so the replay harness rejects them automatically without any additional fuzzing step",
+        "The naive check replays only the exact PoV bytes; a post-patch micro-fuzzing burst seeded from the PoV exposes the unfixed root cause",
+        "AddressSanitizer automatically rejects any conditional that compares the input length with a constant, so the patch is flagged at compile time"
+      ],
+      "answer": 2,
+      "explanation": "A band-aid check suppresses the literal PoV input without repairing the underlying invariant. Running a short post-patch differential fuzzing burst seeded with the original PoV (plus semantic AST/patch review) quickly finds adjacent crashing inputs through the same bug."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which bug class is **MemorySanitizer (MSan)** specifically designed to detect that **AddressSanitizer (ASan)** does NOT detect?",
+      "options": [
+        "Heap buffer overflows past an allocated chunk boundary",
+        "Reads of uninitialized memory that influence control flow or external side effects",
+        "Use-after-free on a freed heap object, which MSan tracks through a quarantine list that ASan does not maintain",
+        "Stack buffer overflows across a local array redzone, which MSan detects by shadowing every function frame with canaries"
+      ],
+      "answer": 1,
+      "explanation": "ASan tracks spatial bounds and allocation liveness (detecting OOB and UAF), whereas MSan tracks bit-level initialization shadow memory to catch uninitialized-memory reads; because sanitizers use incompatible shadow-memory layouts, ASan, MSan, and TSan are built in separate targets rather than combined in one binary."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In an automated triage intake pipeline consuming **OASIS SARIF 2.1.0** reports, what is the primary security benefit of requiring structured SARIF physical locations (`artifactLocation`, `region`) and `ruleId` fields alongside a candidate PoV?",
+      "options": [
+        "SARIF 2.1.0 cryptographically proves that a patch introduces zero regressions, so downstream replay of the PoV becomes unnecessary for accepted reports",
+        "SARIF files execute natively inside the Linux kernel without a container, so the triage pipeline can replay them with no sandbox overhead at all",
+        "SARIF replaces the compiler and the sanitizer runtime",
+        "Structured locations and rule IDs can be cross-checked against symbol tables and sanitizer frames to filter hallucinated reports"
+      ],
+      "answer": 3,
+      "explanation": "Cross-referencing structured SARIF locations and rule IDs against live repository AST/symbol tables and reproducible dynamic sanitizer traces catches invented file names, dead code paths, and unexecuted claims before wasting human triage hours."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why does CMU SEI's **Stakeholder-Specific Vulnerability Categorization (SSVC)** decision tree often produce better emergency-triage actions than sorting strictly by a bare CVSS v3/v4 base score such as `9.8`?",
+      "options": [
+        "SSVC combines exploitation status, automatability, technical impact, and mission criticality into actions such as Track, Attend, and Act",
+        "SSVC ignores whether a vulnerability is already exploited and ranks only by the network attack vector",
+        "SSVC assigns every vulnerability the same numeric score of 10.0 and then sorts by vendor name, which removes subjectivity from emergency triage",
+        "CVSS base scores are prohibited under EU law, so SSVC is the only legally permitted way to prioritize vulnerability remediation in European organizations"
+      ],
+      "answer": 0,
+      "explanation": "A `9.8` base score on an unreachable internal test tool demands less immediate disruption than a `7.5` actively exploited flaw on an internet-exposed safety-critical gateway. SSVC encodes exploitation state, exposure, and mission impact transparently into actionable decisions."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a hermetic PoV replay sandbox inside Tartarus, why must every submitted artifact execute under strict cgroup memory caps, wall-clock timeouts, read-only root filesystems, and bounded decompression limits?",
+      "options": [
+        "To stop hostile or malformed submissions such as decompression bombs from exhausting the queue or escaping containment",
+        "To increase the wall-clock time of legitimate unit tests so that flaky concurrency bugs have more opportunity to manifest during replay in the sandbox",
+        "To let the sandboxed binary contact external threat-intelligence APIs during replay",
+        "Because Linux containers cannot run without disabling AddressSanitizer redzones"
+      ],
+      "answer": 0,
+      "explanation": "Untrusted external triage filings may intentionally or accidentally trigger pathological CPU/memory exhaustion (e.g., zip bombs, catastrophic regex backtracking). Strict cgroup, timeout, and zero-egress envelopes protect triage pipeline availability and integrity."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In a purple-team detection feedback loop, suppose a verified zero-day PoV in a safety-critical component cannot be patched for 14 days due to mandatory recertification. What is the correct interim defensive action?",
+      "options": [
+        "Delete the PoV and suppress the ticket until certification completes",
+        "Derive and validate a compensating detection or mitigation rule on Tartarus playback telemetry while measuring benign false positives",
+        "Publish uncoordinated technical details immediately to pressure the vendor",
+        "Disable all logging on the affected component to save CPU cycles"
+      ],
+      "answer": 1,
+      "explanation": "When immediate patching is constrained by safety certification, verified PoV telemetry inside an isolated Tartarus replica allows defenders to engineer and benchmark high-precision compensating detections/mitigations with low false-positive rates until the permanent patch deploys."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "When triaging an unknown suspect binary artifact inside an isolated Tartarus analysis sandbox, what containment and verification invariants must hold BEFORE execution?",
+      "options": [
+        "Enable the shared host clipboard and direct outbound internet access through the corporate DNS resolver, so the sample can fetch its second stage normally",
+        "Run the artifact directly on a maintainer workstation with elevated privileges and a live network connection",
+        "Share the raw artifact publicly before checking whether it contains customer data",
+        "Zero-egress isolation, an immutable snapshot to roll back, deterministic telemetry capture, and hashed chain-of-custody artifacts"
+      ],
+      "answer": 3,
+      "explanation": "Safe behavioral triage requires complete network containment (zero real egress), immutable snapshot restoration between runs, cryptographic hashing of input/output artifacts, and structured host/network telemetry collection for YARA/Sigma signature derivation."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 14 (active since September 11, 2026), what distinguishes a triaged vulnerability that triggers mandatory 24-hour CSIRT / ENISA SRP notification from routine Coordinated Vulnerability Disclosure (CVD)?",
+      "options": [
+        "Article 14's 24-hour clock starts when the manufacturer becomes aware of an actively exploited vulnerability in a covered product",
+        "Any bug with a CVSS base score above 5.0 triggers the 24-hour report regardless of exploitation",
+        "Only memory-safety bugs in interpreted languages trigger Article 14",
+        "Article 14 applies only after December 11, 2027, when full conformity assessment begins, so earlier exploited bugs are handled by voluntary reporting only"
+      ],
+      "answer": 0,
+      "explanation": "CRA Article 14 entered into force on September 11, 2026 and mandates `24h` early warning, `72h` vulnerability notification, and a final report within `14` days of a corrective measure specifically for actively exploited vulnerabilities (and severe incidents impacting product security), whereas unexploited private findings follow standard CVD workflows."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In an AIxCC-inspired triage architecture (`Atlantis` / `Buttercup` pattern), what strict architectural rule prevents an LLM triage assistant from corrupting the ground-truth ticket state with fabricated findings?",
+        "options": [
+          "Let the model mark a ticket VERIFIED_POV whenever its self-reported confidence exceeds 90 percent, because calibrated confidence is a reliable proxy for reproduction",
+          "Raise the sampling temperature to 1.5 during triage classification",
+          "Promotion to VERIFIED_POV requires hermetic sanitizer reproduction, verified symbol grounding, and reproducible exit telemetry",
+          "Remove stack-trace parsing and have the model summarize raw hex dumps only, which keeps symbol names from biasing the classification"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Two distinct PoV inputs produce different top-4 stack frames because they enter a vulnerable parser through two different API wrappers, yet applying Patch `P` eliminates crashes for BOTH inputs simultaneously without altering unrelated behavior. What deduplication principle correctly merges them?",
+        "options": [
+          "Exact MD5 hashing of the raw input byte blobs",
+          "Discarding whichever PoV has the larger file size, because the smaller input is always the canonical representative of the bug class",
+          "Patch-equivalence (fix-based) clustering with root-cause fault-site localization",
+          "Sorting submissions by timestamp and merging every crash reported within the same hour, regardless of the sanitizer report or faulting function"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which sanitizer pair is best suited to catch (i) signed integer overflow / misaligned pointer dereference and (ii) concurrent data races across threads in C/C++ triage benchmarks?",
+        "options": [
+          "UBSan for undefined behavior such as signed overflow or misalignment, and TSan for concurrent data races",
+          "ASan for data races and MSan for signed integer overflow, since AddressSanitizer instruments every memory access for ordering violations between threads",
+          "TSan for uninitialized stack reads and UBSan for heap use-after-free",
+          "Ghidra P-Code for live thread scheduling and Valgrind for compile-time syntax errors, which together replace both undefined-behavior and race checks"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why can AddressSanitizer (ASan), MemorySanitizer (MSan), and ThreadSanitizer (TSan) generally NOT be linked together into a single combined native C/C++ executable?",
+        "options": [
+          "They require separate operating systems because each runtime depends on a different kernel scheduler",
+          "C compilers forbid more than one -fsanitize flag on any command line",
+          "Only Java targets support runtime sanitizers, so native C and C++ binaries must rely on static analysis alone for every one of these bug classes",
+          "Each runtime reserves overlapping shadow-memory mappings and distinct allocator hooks that conflict in one address space"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "A triage pipeline evaluates crash-deduplication clustering against a labeled ground-truth corpus of `60` crashes stemming from `4` real root causes. Why is the **Adjusted Rand Index (ARI)** preferred over raw unadjusted accuracy when grading cluster quality?",
+        "options": [
+          "ARI always equals 1.0 when every crash is placed in its own singleton cluster, so it rewards over-splitting as the ideal clustering strategy",
+          "ARI ignores false merges completely and measures only the number of clusters, so it cannot penalize over-merging of unrelated root causes",
+          "ARI requires zero ground-truth labels and is computed from the stack-hash entropy alone, which makes it cheaper than precision or recall",
+          "ARI corrects for chance agreement and penalizes both over-splitting and over-merging regardless of cluster label permutation"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **OASIS SARIF 2.1.0**, which combination of fields most cleanly links a static-analysis alert to a dynamic PoV crash trace during automated cross-verification?",
+        "options": [
+          "runs[*].results[*].ruleId, physicalLocation (artifactLocation.uri plus region.startLine), and codeFlows or stacks matching the sanitizer trace",
+          "The CWE identifier and CVSS vector of the finding together with the reporter's name",
+          "The analyzer name and tool version recorded in the run driver with no location data",
+          "The artifact hash of the build output and the SHA of the commit that was scanned"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What is the exact operational role of **EPSS (Exploit Prediction Scoring System)** when combined with CISA KEV and SSVC inside an enterprise vulnerability-triage pipeline?",
+        "options": [
+          "EPSS estimates the probability of exploitation within 30 days, complementing CISA KEV facts and SSVC mission context",
+          "EPSS replaces patch testing by proving whether a vulnerability is formally unreachable",
+          "EPSS computes the exact financial fine under NIS2 Article 34 for each unpatched CVE, which makes it the primary input to board risk decisions",
+          "EPSS guarantees zero false negatives for novel zero-day bugs lacking CVE identifiers, because it scores source code directly rather than public data"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "An open-source project receives a surge of plausible-sounding, syntactically valid bug reports generated by unverified external AI bots (\"LLM slop\"). Which intake gate eliminates the highest fraction of slop at lowest maintainer cost?",
+        "options": [
+          "Require reporters to sign a contributor agreement before any report is accepted",
+          "Rate-limit each reporter to one report per week regardless of report quality",
+          "Require an automated hermetic sanitizer replay that reproduces a verified crash against a pinned commit before paging a maintainer",
+          "Ask the reporter's LLM to attest that the report was reviewed by a human"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "When validating a candidate patch for a synthetic memory-corruption bug, why must the triage verifier run BOTH (a) the full functional unit-test suite AND (b) PoV replay + post-patch differential micro-fuzzing?",
+        "options": [
+          "Unit tests automatically verify EU Dual-Use export compliance of the patch, while micro-fuzzing is needed only to measure the compile time of the build",
+          "Micro-fuzzing compiles the C code faster than make, so it acts as an optimization of the functional suite rather than as an independent correctness check",
+          "Sanitizers disable assertions whenever unit tests run, so a second pass with fuzzing is required to restore the checks that the first pass suppressed",
+          "A patch that deletes the feature breaks function while a PoV-only block leaves the root cause, so both checks are needed"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "How should a deterministic triage harness verify a submitted PoV for a flaky concurrency data race that triggers only rarely under default OS scheduling?",
+        "options": [
+          "Run the binary once and immediately reject the report if it exits cleanly",
+          "Disable all CPU caches so threads run strictly sequentially on one core",
+          "Use TSan happens-before detection with controlled scheduling and an explicit N-trial statistical bound",
+          "Replace TSan with string matching on source comments that mention locks"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 24(3)** (taking effect December 11, 2027), how do vulnerability-handling duties for an **Open-Source Software Steward** compare to those of a commercial product manufacturer?",
+        "options": [
+          "OSS Stewards face identical CE conformity-marking and fine regimes as commercial manufacturers, so foundations must certify every hosted project",
+          "OSS Stewards carry a lightweight cybersecurity and CVD policy and cooperation duty, distinct from full CE conformity",
+          "OSS Stewards are prohibited from publishing security advisories or OpenVEX documents, because disclosure is reserved for commercial manufacturers",
+          "Individual unpaid open-source contributors face strict criminal liability for every sanitizer crash"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CHU-6E2`'s Litigate phase, why must a Tier 1 AI-assisted triage pipeline retain signed prompt logs, deterministic replay digests, and explicit human reviewer sign-off before emitting an EU CRA Article 14 filing?",
+        "options": [
+          "ENISA's Single Reporting Platform accepts filings only as raw model prompt transcripts",
+          "Legal responsibility for filings stays with humans and organizations, so auditable provenance and human verification are required",
+          "Signed prompt logs double the execution speed of libFuzzer by caching sanitizer results",
+          "Human reviewers are prohibited from inspecting sanitizer stack traces"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When using **Jazzer** to validate synthetic Java/JVM PoVs in a multi-language triage sandbox, what class of defects can Jazzer's bug detectors catch beyond native memory corruption?",
+        "options": [
+          "Only hardware pointer bugs in x86-64 System Management Mode, because Jazzer instruments firmware through the JVM's native interface for SMM handlers",
+          "JVM-level invariant failures such as unsafe deserialization, path traversal, injection sinks, regex DoS, and runtime assertions",
+          "Physical radio-frequency jamming on LTE basebands, which Jazzer detects by sampling spectrum analyzers attached to the fuzzing host over USB",
+          "Missing TLS root certificates in hardware security modules, which Jazzer flags by comparing trust stores across every machine in the cluster"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Suppose a triage verifier receives a PoV whose ASan log reports a heap-buffer-overflow at `parser.c:142`, while the submitted SARIF report claims an integer underflow at `net.c:88` (a file that does not even exist in the pinned commit). What deterministic verdict must the groundedness checker assign?",
+        "options": [
+          "Flag the SARIF metadata as ungrounded and keep only the verified sanitizer trace at parser.c:142 for reclassification",
+          "Mark the report VERIFIED_POV with automatic SSVC Act escalation, because the sanitizer crash alone proves that the SARIF claim is correct",
+          "Automatically edit parser.c to rename it net.c so that the SARIF location matches",
+          "Ignore the sanitizer crash because the SARIF file was malformed"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In a defensive behavioral-triage workflow using YARA rules inside Tartarus, why must every newly authored YARA rule derived from a verified zero-day artifact be benchmarked against a large cleanware/benign corpus before deployment to production EDR sensors?",
+        "options": [
+          "To ensure the rule matches only compiled Rust binaries",
+          "To bound false positives so generic byte patterns do not flood analysts or quarantine benign enterprise software",
+          "Because YARA cannot scan files smaller than 1 MiB, so benign corpora are needed to supply enough data for the engine to evaluate patterns",
+          "Because cleanware benchmarking automatically patches the underlying vulnerability"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "An automated crash-deduplication engine evaluated on a labeled synthetic benchmark achieves `45` True Positives (`TP = 45`), `5` False Positives (`FP = 5`), and `15` False Negatives (`FN = 15`). Compute its exact **F1 score**, \\(F_1 = \\frac{2 \\cdot \\mathrm{TP}}{2 \\cdot \\mathrm{TP} + \\mathrm{FP} + \\mathrm{FN}}\\), as a decimal rounded to `4` decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A flaky synthetic concurrency PoV triggers a crash independently with probability \\(p = 0.05\\) on each execution run. What is the **minimum integer number of independent replay runs \\(N\\)** required so that the probability of observing at least one crash is at least `95%` (i.e., \\(1 - (1 - 0.05)^N \\ge 0.95\\))? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In an AIxCC-style triage economics calculation, a defensive Cyber Reasoning System executes `60` isolated benchmark tasks at an average compute and local inference cost of `USD 150` per task, yielding `45` distinct verified, regression-free patches. Compute the amortized cost in **USD per verified patch**. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "An open-source PSIRT intake queue receives `1,000` automated vulnerability reports, of which `20` are genuine root-cause defects and `980` are ungrounded LLM-generated false positives. A deterministic pre-filter passes `95%` of genuine defects (sensitivity `0.95`) and incorrectly passes `5%` of false positives (false-positive rate `0.05`). Compute the **precision** (positive predictive value) of reports passing the pre-filter, expressed as a **percentage** rounded to `2` decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 14** (active since September 11, 2026), after submitting the 24-hour early warning and 72-hour vulnerability notification for an actively exploited vulnerability, within how many maximum **days** after a corrective or mitigating measure becomes available must the manufacturer submit the final report? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hermetic PoV Triage, Anti-Slop Deduplication & Patch-Verification Pipeline",
+    "brief": "Engineer, formally evaluate, stress-test, harden, and legally document a complete **Automated Zero-Day Triage & Proof-of-Vulnerability (PoV) Validation Pipeline** inside an isolated local container or synthetic Tartarus/Prometheus sandbox. First (Build), implement four modular components: (1) an OASIS SARIF 2.1.0 intake and schema validator; (2) a hermetic, networkless sanitizer replay runner supporting ASan/UBSan/TSan (or Jazzer) with strict cgroup memory/CPU envelopes; (3) a trace-aware root-cause deduplicator paired with a deterministic SSVC decision tree and strictly grounded local-model summarization; and (4) a patch and defensive-telemetry verifier confirming PoV neutralization and unit-test retention. Second (Prove), verify determinism across `N = 50` repeated single-threaded replays (`0%` nondeterminism), report Precision, Recall, F1, and Adjusted Rand Index (ARI) on a labeled synthetic crash suite, and enforce deterministic anti-hallucination assertions blocking unverified claims from reaching `VERIFIED_POV`. Third (Break), inject four adversarial stress-test suites: duplicate crash storms (60 crashes across 4 root causes), 50 plausible LLM-slop SARIF reports citing invalid paths, 30 overfitted or regression-inducing patches, and decompression/timeout DoS traps. Fourth (Defend), add `60s` post-patch micro-fuzzing seeded from each PoV to catch band-aid patches, AST/symbol-table grounding checks, strict decompression bounds, and verified Tartarus detection rules with benign false-positive measurements. Fifth (Litigate), generate EU CRA Art. 14 (`24h/72h/14d`) escalation templates, OpenVEX assertions, and a complete Tier 1 human sign-off audit trail in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/sarif_intake.py",
+      "src/hermetic_replay.py",
+      "src/dedup_ssvc.py",
+      "src/patch_verifier.py",
+      "tests/test_triage_adversarial.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: schema-valid SARIF 2.1.0 intake, hermetic sanitizer sandbox, deduplicator, SSVC scorer, and patch verifier",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: N=50 replay determinism, Precision/Recall/F1/ARI metrics, and deterministic anti-hallucination invariants",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible evaluation against crash storms, LLM slop, band-aid patches, and resource-exhaustion traps",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: post-patch micro-fuzzing, symbol grounding, cgroup/decompression hardening, and validated detection rules",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Art. 14 escalation package, OpenVEX output, and auditable Tier 1 human sign-off dossier",
+        "weight": 10
+      }
+    ]
+  }
+}

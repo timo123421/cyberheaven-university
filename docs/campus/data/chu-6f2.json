@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F2",
+  "title": "International Cyber Diplomacy & Sanctions",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-f/chu-6f2/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Which description best captures the difference between treating sovereignty as a binding rule (the position associated with Tallinn Manual 2.0, Rule 4) and treating it only as a principle?",
+      "options": [
+        "The rule view limits sovereignty to physical territory while the principle view extends it to data",
+        "Under the rule view only operations causing physical damage breach sovereignty and the principle view agrees",
+        "The principle view treats sovereignty as customary law",
+        "As a rule it can itself be breached by an operation; as a principle it only guides State conduct"
+      ],
+      "answer": 3,
+      "explanation": "Tallinn Manual 2.0 Rule 4 states that a State must not conduct cyber operations violating the sovereignty of another State. Several States, including the Netherlands and France, endorse sovereignty as a rule, while a few treat it as a principle that does not independently prohibit below-threshold operations."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why can EU autonomous cyber sanctions under Council Decision (CFSP) 2019/797 be deployed faster and with less legal risk than countermeasures against another State's networks?",
+      "options": [
+        "Sanctions are countermeasures that need no unanimity because they only affect listed persons",
+        "Sanctions are lawful restrictive measures adopted by unanimity",
+        "Sanctions require a prior ruling of the Security Council before the Council of the EU may list anyone",
+        "Sanctions are adopted by qualified majority since foreign policy decisions follow the ordinary procedure"
+      ],
+      "answer": 1,
+      "explanation": "Restrictive measures are targeted listings (asset freezes, travel bans) and remain subject to judicial review by the EU courts. Countermeasures involve conduct that would otherwise be unlawful and thus carry stricter legal preconditions."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A natural person listed under Council Decision (CFSP) 2019/797 petitions the General Court, arguing the listing rests on undisclosed intelligence. Which principle drives the court's review?",
+      "options": [
+        "Effective judicial protection: the Council needs a solid factual basis",
+        "Review is limited to formal competence since the General Court cannot assess evidence in CFSP files",
+        "The Council need only show a political interest",
+        "Review extends only to the legal base because the factual assessment belongs to the Member States"
+      ],
+      "answer": 0,
+      "explanation": "EU courts examine whether the statement of reasons rests on a sufficiently solid factual basis. This is why sanctions packages need corroborated multi-source evidence rather than a single vendor report."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Under ILC Articles on State Responsibility, Article 8, when is conduct of a private group attributable to a State?",
+      "options": [
+        "When the State merely tolerates the group on its territory and does not prosecute it",
+        "When the group's members are nationals of the State and act for private financial gain",
+        "When the group uses infrastructure located in the State's territory for the operation",
+        "When it acts on the State instructions or under its direction or control"
+      ],
+      "answer": 3,
+      "explanation": "The Nicaragua case applied an effective control test, while Tadic considered overall control in a different context. A ransomware gang merely tolerated on a State's territory is not attributable on territory alone; due diligence duties may still arise."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does the EU usually issue joint diplomatic statements condemning malicious cyber activity while leaving formal legal and political attribution to individual Member States?",
+      "options": [
+        "The EU holds exclusive competence to attribute but delegates announcements to Member States for convenience",
+        "Attribution is a sovereign decision; the EU coordinates positions and sanctions but lacks its own attribution authority",
+        "Attribution requires a unanimous Council decision under Article 29 TEU before any Member State may speak",
+        "The treaties prohibit Member States from attributing operations without prior approval from the Commission"
+      ],
+      "answer": 1,
+      "explanation": "Intelligence and attribution capacity sit with Member State services. The Union acts through coordination, signaling, and listings, which is why corroboration and shared evidence standards matter."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Which feature distinguishes the Stuxnet operation from NotPetya when applying the scale and effects analysis of Tallinn Manual 2.0 to the use-of-force threshold?",
+      "options": [
+        "Stuxnet spread to civilian networks worldwide",
+        "Both caused physical destruction of critical infrastructure",
+        "Stuxnet caused physical destruction while NotPetya caused broad economic harm",
+        "Stuxnet counts as a use of force because it was covert while NotPetya was overt and therefore lawful"
+      ],
+      "answer": 2,
+      "explanation": "Schmitt's factors (severity, immediacy, directness, invasiveness, measurability, military character, State involvement, and presumptive legality) help compare operations that differ in physical versus economic harm."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Among the 11 voluntary norms of responsible State behavior endorsed through the UN GGE process, what does the norm on emergency response teams provide?",
+      "options": [
+        "States must give their CSIRTs immunity from domestic prosecution when they investigate abroad",
+        "States should not harm authorized CSIRTs or use their own for malicious activity",
+        "States should share all incident data with the UN so that CSIRTs can be monitored for neutrality",
+        "States should place critical infrastructure CSIRTs under military command during an armed conflict"
+      ],
+      "answer": 1,
+      "explanation": "The CSIRT norm protects the technical incident-response community, which is the backbone of cross-border defensive cooperation. Its violation would erode the trust that collective defense needs."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "A European manufacturer suffers a ransomware outage from an actor newly designated under EU and US sanctions lists. What is the key legal risk of paying the ransom?",
+      "options": [
+        "Paying may violate the ban on funding a listed person",
+        "Payment is lawful whenever the victim acted under duress and reports it afterwards to the police",
+        "Sanctions bind only financial institutions",
+        "Payment is prohibited only if the ransom exceeds the monetary threshold in the EU sanctions regulation"
+      ],
+      "answer": 0,
+      "explanation": "Making funds available to a listed person is prohibited. Strict-liability style exposure means governance must include sanctions screening of any negotiator and payee."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why do many strategic scholars argue deterrence by denial matters more than deterrence by punishment against persistent below-threshold state activity?",
+      "options": [
+        "Retaliation scales easily against below-threshold activity",
+        "Denial is ineffective because adversaries always reach their goals regardless of defender resilience",
+        "Persistent below-threshold activity rarely justifies credible retaliation",
+        "Punishment works best because adversaries respond only to cost imposition on their leadership"
+      ],
+      "answer": 2,
+      "explanation": "The Invisible Front argues that grey-zone activity exploits the gap between peace and war. Resilience, rapid attribution signalling, and coalition measures target the adversary's expected gain."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Drawing on research into national-level collaborative threat intelligence, which barrier commonly stalls real-time cross-border sharing?",
+      "options": [
+        "Differing legal bases, trust, classification, and data-protection rules",
+        "National CSIRTs lack any technical capacity to process indicators received from foreign teams",
+        "The EU prohibits sharing of indicators between Member States without a Commission decision",
+        "Indicators are classified as personal data in every case"
+      ],
+      "answer": 0,
+      "explanation": "Sharing across borders depends on trust brokerage, legal clarity, and agreed handling markings. ECOSSIAN-style architectures try to resolve these frictions by tiered sanitized exchange."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A skeptical Member State threatens to block Council unanimity unless the harboring State has first received due-diligence notice and attribution confidence is corroborated. Which response best fits the Defend phase?",
+        "options": [
+          "Proceed by qualified majority and let the objecting State record its dissent in the minutes",
+          "Replace the sanctions with a public attribution statement by the High Representative alone",
+          "Postpone the listing until the harboring State has prosecuted the operators in its own courts",
+          "Notify the harboring State, corroborate the evidence, and pair sanctions with advisories"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What does the due-diligence principle (Tallinn Manual 2.0, Rule 6) require of a State from whose territory a harmful cyber operation is launched?",
+        "options": [
+          "To prevent every private cyber operation from leaving its territory at any time",
+          "To take feasible measures to end continuing harmful operations once it knows of them",
+          "To compensate the victim State in full for any harm caused by non-State actors",
+          "To attribute the operation publicly within 72 hours of learning of the harm"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which element must the Statement of Reasons for a listing under Council Decision (CFSP) 2019/797 contain to survive annulment review?",
+        "options": [
+          "A general description of the threat actor group and its past campaigns without individual facts",
+          "A political assessment of the risk posed by the State that hosts the person concerned",
+          "Specific, individual, corroborated facts linking the person or entity to the activity",
+          "A classified summary shared with Member States but not disclosed to the court or the person"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "A counsel for a listed shell-company director attacks the evidence annex as hearsay derived from a single-vendor threat report. What is the strongest repair?",
+        "options": [
+          "Multi-source corroboration, CSIRT validation, and Berkeley Protocol preservation",
+          "Add a second report from the same vendor to show that its findings are consistent over time",
+          "Rely on the confidence level stated by the vendor and remove contested items from the annex",
+          "Replace technical evidence with a political declaration signed by the High Representative"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which statement correctly separates retorsion from a countermeasure?",
+        "options": [
+          "Retorsion is otherwise unlawful but excused while a countermeasure is unfriendly but lawful",
+          "Both are otherwise unlawful acts but retorsion needs Security Council authorization",
+          "Both are lawful at all times but countermeasures may only be used against non-State actors",
+          "Retorsion is lawful but unfriendly; a countermeasure is otherwise unlawful and strictly conditioned"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "An adversary answers an EU listing with a disinformation campaign claiming the sanctions target civilian software developers. Which Defend response is best?",
+        "options": [
+          "Release transparent factual advisories without overclaiming legal attribution certainty",
+          "Announce legal attribution with maximum certainty to maintain credibility with the public",
+          "Withhold all technical detail from the public to avoid amplifying the adversary narrative",
+          "Respond with a counter-campaign that mirrors the adversary's messaging in the same channels"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What is the main weakness of relying on a single commercial threat report as the sole basis for a political attribution statement?",
+        "options": [
+          "It can carry vendor bias, blind spots, and false-flag exposure, and is hard to defend in court",
+          "Vendor reports are inadmissible before EU courts because private parties cannot provide evidence",
+          "A single report is sufficient because vendors have unique telemetry that governments cannot match",
+          "Single reports are acceptable if the vendor is established in a Member State of the Union"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under the ILC Articles, what is a necessary condition for a lawful countermeasure?",
+        "options": [
+          "It must be equivalent to the original wrongful act and be directed at the same sector",
+          "It may be taken without notice as soon as the injured State has attributed the act internally",
+          "It must be proportionate and aim to induce compliance, after notice",
+          "It must be authorized in advance by a competent international body such as the Security Council"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which technical-diplomatic mechanism supports operational cooperation between national CSIRTs and the EU level during a large cross-border incident?",
+        "options": [
+          "ENISA alone coordinates operational response",
+          "EU-CyCLONe and the CSIRTs network coordinate management of large-scale incidents",
+          "The Cooperation Group coordinates live operational response across all Member States",
+          "The European Cybersecurity Competence Centre manages operational response during incidents"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "An actor compromises a municipal server in a third country to host payloads. How should the diplomatic team treat that State?",
+        "options": [
+          "As a co-responsible State that must be named in the public attribution statement",
+          "As a possible victim and partner, with discreet notification and no public blame without evidence",
+          "As an adversary proxy whose infrastructure may be disrupted without prior notice",
+          "As a neutral State with no role in the response until the investigation is final"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why is the phrase presumptive legality among Schmitt's factors relevant to cyber operations such as espionage?",
+        "options": [
+          "Espionage is always an unlawful intervention so the factor points toward a use of force",
+          "Operations that are presumptively legal cannot cause physical damage",
+          "Espionage is not generally prohibited by international law as such",
+          "Presumptive legality applies only to operations authorized by the Security Council"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What is the correct reading of the EU principle that sanctions packages can be paired with defensive measures?",
+        "options": [
+          "Sanctions replace technical defense because they remove the adversary's access to infrastructure",
+          "Sanctions signal consequences, while advisories and CSIRT coordination reduce the adversary success",
+          "Technical defense replaces sanctions because only technical measures can change adversary behavior",
+          "Sanctions and defense conflict because advisories reveal intelligence sources to the adversary"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "A ransomware syndicate operates openly inside State X, which neither directs it nor prosecutes it. What legal avenue is realistic for victim States?",
+        "options": [
+          "Attribute the operations to State X under Article 8 since it tolerates the operators",
+          "Use proportionate countermeasures against State X infrastructure to compel prosecution",
+          "Invoke due diligence and pursue cooperation, indictments, and targeted sanctions",
+          "Treat the toleration as an armed attack allowing self-defense under Article 51"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In an escalation model, why must a coalition keep credible de-escalation off-ramps?",
+        "options": [
+          "Credible exits limit spillover and let the adversary stop without losing face",
+          "Exits let the coalition suspend sanctions as soon as the adversary starts negotiating",
+          "Exits ensure that unanimity requirements are met for every future restrictive measure",
+          "Exits remove the need for evidence because the adversary is free to stop at any time"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which statement about public attribution confidence is consistent with good practice?",
+        "options": [
+          "State maximum confidence so that political decision makers can act without delay",
+          "State only the political conclusion because technical details are classified",
+          "State confidence as a single percentage score derived from the vendor's assessment",
+          "State calibrated confidence and its basis, apart from political judgment"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Michael Schmitt's scale and effects analysis (Tallinn Manual 2.0) lists a fixed set of factors for judging whether a cyber operation is a use of force: severity, immediacy, directness, invasiveness, measurability, military character, State involvement, and presumptive legality. How many factors are there? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A sanctions annex contains 50 factual assertions. Initially 18 of them are supported by at least two independent sources. After evidentiary fortification, 40 of the 50 are supported by at least two independent sources. By how many percentage points did the multi-source share rise? Enter the number rounded to one decimal place."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "How many voluntary norms of responsible State behavior in cyberspace were included in the 2015 UN GGE report recommendations (labelled (a) through (k))? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A coalition assesses six independent evidence lines, each of which survives adversarial challenge with probability 0.8. What is the probability that at least four of the six survive? Give the answer as a percentage rounded to two decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A retorsion timeline needs 4 days of technical corroboration, 7 days of Council working-group drafting, and 5 days of diplomatic notification, all in sequence. What is the total elapsed time in days? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sanctions Dossier, Tallinn Legal Assessment & Escalation Playbook",
+    "brief": "Prepare, stress-test, defend, and argue a complete cyber-diplomacy package against a synthetic State-linked campaign that hits European hospitals through a harboring State. All facts are synthetic, and all work runs inside the Moot Court and Aegis Commons sandboxes. First (Build), deliver three artifacts: a Tallinn Manual 2.0 assessment covering sovereignty, intervention, due diligence, and the use-of-force threshold; an EU sanctions dossier under Council Decision (CFSP) 2019/797 with a Statement of Reasons, scoping, and humanitarian carve-outs; and an escalation and CSIRT-diplomacy playbook with confidence-building steps. Second (Prove), audit each factual assertion against EU General Court evidentiary standards, check unanimity and legal-base consistency, and model adversary counter-moves across three payoff matrices. Third (Break), face an annulment motion, a unanimity holdout, and a retaliatory disinformation campaign. Fourth (Defend), fortify evidence with multi-source corroboration, issue due-diligence notice, and release a factual advisory. Fifth (Litigate), argue the listing before a simulated General Court and an inter-State arbitration bench.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "dossier/tallinn_assessment.md",
+      "dossier/statement_of_reasons.md",
+      "playbook/escalation_matrix.yaml",
+      "tests/test_evidence_audit.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: Tallinn assessment, CFSP 2019/797 dossier, and escalation playbook",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: evidentiary audit, unanimity and legal-base check, and escalation stability analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: structured handling of annulment motion, holdout, and hybrid counter-pressure",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: corroboration, due-diligence notice, and transparent advisory",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: oral advocacy before sanctions-review and arbitration benches",
+        "weight": 15
+      }
+    ]
+  }
+}

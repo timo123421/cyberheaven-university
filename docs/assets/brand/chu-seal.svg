@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Official Seal of CyberHeaven University">
+  <defs>
+    <radialGradient id="seal-bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1C2541"/>
+      <stop offset="72%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#070C1D"/>
+    </radialGradient>
+    <linearGradient id="seal-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDCE56"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B4690E"/>
+    </linearGradient>
+    <linearGradient id="seal-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#68DEF4"/>
+      <stop offset="100%" stop-color="#00B4D8"/>
+    </linearGradient>
+    <!-- Circular text paths -->
+    <path id="chu-arc-top" d="M 52,200 A 148,148 0 1,1 348,200" fill="none"/>
+    <path id="chu-arc-bot" d="M 46,200 A 154,154 0 0,0 354,200" fill="none"/>
+  </defs>
+
+  <g transform="scale(0.5)">
+  <!-- Outer scalloped security guilloche perimeter (24-point rosette) -->
+  <g id="seal-perimeter">
+    <circle cx="200" cy="200" r="192" fill="#0B132B" stroke="url(#seal-gold)" stroke-width="3.2"/>
+    <circle cx="200" cy="200" r="185" fill="none" stroke="url(#seal-gold)" stroke-width="1.2" stroke-dasharray="6,4"/>
+    <circle cx="200" cy="200" r="176" fill="url(#seal-bg)" stroke="url(#seal-gold)" stroke-width="2.2"/>
+    <circle cx="200" cy="200" r="130" fill="none" stroke="url(#seal-gold)" stroke-width="1.8"/>
+    <circle cx="200" cy="200" r="124" fill="none" stroke="#00B4D8" stroke-opacity="0.55" stroke-width="1.1"/>
+  </g>
+
+  <!-- Fine radial drafting ticks in outer band -->
+  <g id="seal-ticks" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1">
+    <line x1="200" y1="24" x2="200" y2="33"/>
+    <line x1="200" y1="367" x2="200" y2="376"/>
+    <line x1="24" y1="200" x2="33" y2="200"/>
+    <line x1="367" y1="200" x2="376" y2="200"/>
+    <line x1="75.5" y1="75.5" x2="82" y2="82"/>
+    <line x1="324.5" y1="75.5" x2="318" y2="82"/>
+    <line x1="75.5" y1="324.5" x2="82" y2="318"/>
+    <line x1="324.5" y1="324.5" x2="318" y2="318"/>
+  </g>
+
+  <!-- Official Institutional Seal Inscriptions -->
+  <g id="seal-inscriptions" font-family="Georgia, 'Times New Roman', serif" font-weight="700" fill="url(#seal-gold)">
+    <text font-size="22" letter-spacing="4.8">
+      <textPath href="#chu-arc-top" startOffset="50%" text-anchor="middle">CYBERHEAVEN UNIVERSITY</textPath>
+    </text>
+    <text font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2" fill="#CBD5E1">
+      <textPath href="#chu-arc-bot" startOffset="50%" text-anchor="middle">OPEN CURRICULUM  •  VERIFIABLE ASSURANCE  •  MMXXVII</textPath>
+    </text>
+    <!-- Separator diamond stars at 9 o'clock and 3 o'clock -->
+    <polygon points="44,200 49,195 54,200 49,205" fill="#F59E0B"/>
+    <polygon points="346,200 351,195 356,200 351,205" fill="#F59E0B"/>
+  </g>
+
+  <!-- Inner Core Field: Concentric Astrolabe & Five-Phase Nodal Ring -->
+  <g id="seal-emblem">
+    <circle cx="200" cy="200" r="108" fill="#0B132B" stroke="#00B4D8" stroke-opacity="0.35" stroke-width="1"/>
+    <!-- Subtle octagonal geometric containment lattice -->
+    <polygon points="200,98 272,128 302,200 272,272 200,302 128,272 98,200 128,128" fill="none" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="1.2"/>
+    <polygon points="200,114 274.5,157 274.5,243 200,286 125.5,243 125.5,157" fill="#131D3A" stroke="url(#seal-teal)" stroke-width="3"/>
+    <polygon points="200,126 264,163 264,237 200,274 136,237 136,163" fill="#0B132B" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.1"/>
+
+    <!-- Isometric lattice facet lines -->
+    <polyline points="136,163 200,200 264,163" fill="none" stroke="#00B4D8" stroke-width="2.2" stroke-opacity="0.9"/>
+    <polyline points="136,237 200,200 264,237" fill="none" stroke="#00B4D8" stroke-width="1.6" stroke-opacity="0.5"/>
+    <line x1="200" y1="126" x2="200" y2="274" stroke="#00B4D8" stroke-width="1.8" stroke-opacity="0.75"/>
+
+    <!-- Central Golden Proof-Keystone Octahedron -->
+    <polygon points="200,158 234,200 200,242 166,200" fill="url(#seal-gold)" stroke="#0B132B" stroke-width="2.2"/>
+    <polygon points="200,171 222,200 200,229 178,200" fill="#0B132B" fill-opacity="0.35" stroke="#FFF3CC" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="6.5" fill="#FFF3CC"/>
+
+    <!-- Five-Phase Loop Nodes (Build, Prove, Break, Defend, Litigate) -->
+    <circle cx="200" cy="108" r="4.2" fill="#F59E0B" stroke="#0B132B" stroke-width="1.2"/>
+    <circle cx="287.5" cy="171.6" r="4.2" fill="#00B4D8" stroke="#0B132B" stroke-width="1.2"/>
+    <circle cx="254.1" cy="274.4" r="4.2" fill="#00B4D8" stroke="#0B132B" stroke-width="1.2"/>
+    <circle cx="145.9" cy="274.4" r="4.2" fill="#00B4D8" stroke="#0B132B" stroke-width="1.2"/>
+    <circle cx="112.5" cy="171.6" r="4.2" fill="#00B4D8" stroke="#0B132B" stroke-width="1.2"/>
+  </g>
+  </g>
+</svg>

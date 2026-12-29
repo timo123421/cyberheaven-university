@@ -1,0 +1,306 @@
+site_name: CyberHeaven University (CHU) — Edition v1.1
+site_description: >-
+  Founding Curriculum-as-Code Monorepo & Open Campus for CyberHeaven University:
+  B.Sc. ASCE (240 ECTS), M.Sc. FCAD (120 ECTS), 5-Year Integrated Honors (300 ECTS),
+  and HeavenForge Labs.
+site_url: https://timo123421.github.io/cyberheaven-university/
+repo_url: https://github.com/timo123421/cyberheaven-university
+repo_name: timo123421/cyberheaven-university
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/brand/chu-logo.svg
+  favicon: assets/brand/favicon.svg
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+markdown_extensions:
+  - meta
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - stylesheets/chu.css
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/campus.js
+  - javascripts/verify.js
+
+extra:
+  giscus:
+    enabled: false
+    repo: timo123421/cyberheaven-university
+    repo_id: ""
+    category: "Q&A"
+    category_id: ""
+    mapping: pathname
+    theme: preferred_color_scheme
+
+exclude_docs: |
+  charter/source/**
+  framework/**
+  assets/images/_pipeline/**
+  assets/images/manifest.json
+  **/__pycache__/**
+
+nav:
+  - Home: index.md
+
+  - Programs:
+      - B.Sc. ASCE (240 ECTS): programs/bsc.md
+      - M.Sc. FCAD (120 ECTS): programs/msc.md
+      - 5-Year Integrated Honors (4+1): programs/honors-4plus1.md
+      - Optional ABET EAC Physics Track (+16 ECTS): programs/eac-track.md
+
+  - Open Campus:
+      - campus/index.md
+      - All 115 Course Assessments: campus/courses/index.md
+      - Student Dashboard: campus/dashboard.md
+      - Verify Certificate: campus/verify.md
+      - Honor Code & Attribution: campus/honor-code.md
+      - Open Campus FAQ: campus/faq.md
+
+  - Charter & Institution:
+      - Founding Charter:
+          - Founding Charter (English v1.1): charter/v1.1-en.md
+          - Errata & 2026-12-29 Verification Matrix: charter/errata-and-verification.md
+          - v1.0 to v1.1 Renumbering Crosswalk: charter/v1.0-to-v1.1-crosswalk.md
+      - Governance & Faculty:
+          - Five-Body Governance Architecture: institution/governance.md
+          - Adversarial Ethics Covenant & CVD: institution/ethics-covenant.md
+          - Four-Tier Faculty Model (35/30/20/15): institution/faculty-model.md
+          - 18% Living Syllabus Rule: institution/living-syllabus.md
+      - Accreditation:
+          - institution/accreditation/index.md
+          - NVAO LEO ho Dossier (Draft): institution/accreditation/nvao-leo-ho-dossier.md
+          - Draft OER (WHW Art. 7.13): institution/accreditation/oer-draft.md
+          - ABET CAC & Optional EAC Analysis: institution/accreditation/abet-cac-eac.md
+          - ECSF, NICE v2.2.0, CS2023 & EUCC Crosswalk: institution/accreditation/frameworks-crosswalk.md
+      - Assessment & Shadow Transcript:
+          - assessment/index.md
+          - Dual Shadow Transcript (ELM/EDC + OB3): assessment/shadow-transcript.md
+          - Viva Capacity Model (62.7 h/yr): assessment/viva-capacity.md
+      - Strategy & Public Goods:
+          - 10-University Global Benchmarking: institution/benchmarking.md
+          - 2027–2031 Launch Roadmap: institution/roadmap-2027-2031.md
+          - Open-Source Public Goods: institution/public-goods.md
+
+  - HeavenForge Labs:
+      - heavenforge/index.md
+      - 1. Tartarus Tier-4 Cyber Range: heavenforge/tartarus.md
+      - 2. Silicon, Photonics & Side-Channel Lab: heavenforge/silicon-photonics.md
+      - 3. OT/ICS & Autonomous Mobility Micro-Twin: heavenforge/ot-ics-mobility.md
+      - 4. RF, 5G/6G & Orbital Ground Station: heavenforge/rf-orbital.md
+      - 5. Prometheus Sovereign AI & Fuzzing Cluster: heavenforge/prometheus-ai.md
+      - 6. Aegis Commons 24/7 Live SOC: heavenforge/aegis-soc.md
+      - 7. Formal Verification & SLSA v1.2 Foundry: heavenforge/formal-foundry.md
+      - 8. Hague-Style Moot Court & War Room: heavenforge/moot-court.md
+      - Dual-Use Export Compliance (EU 2021/821): heavenforge/export-compliance.md
+
+  - Labs:
+      - labs/index.md
+      - 10 Verified Runnable Python Labs: labs/python-labs.md
+      - Formal & Rust Source-Only Stacks: labs/formal-and-rust-sources.md
+      - Tartarus-Lite IaC & Hermetic Nix: labs/tartarus-lite-iac.md
+
+  - B.Sc. ASCE:
+      - Year 1 (Semesters 1–2):
+          - "MTH-111: Discrete Structures, Proof & Symbolic Logic": bsc/year-1/mth-111.md
+          - "MTH-112: Linear Algebra for Crypto, ML & Signals": bsc/year-1/mth-112.md
+          - "PRG-111: Algorithmic Thinking & Memory-Centric Data Structures": bsc/year-1/prg-111.md
+          - "SYS-111: From Transistors to Processes": bsc/year-1/sys-111.md
+          - "SEC-111: Adversarial Foundations & Threat Modeling": bsc/year-1/sec-111.md
+          - "GLP-111: Cyber Law, Ethics, Epistemology & Technical Writing": bsc/year-1/glp-111.md
+          - "MTH-121: Number Theory, Abstract Algebra & Applied Crypto Math": bsc/year-1/mth-121.md
+          - "STA-121: Probability, Information Entropy & Adversarial Decision Theory": bsc/year-1/sta-121.md
+          - "PRG-121: C, Assembly, Linkers & Compiler Internals": bsc/year-1/prg-121.md
+          - "PRG-122: Memory-Safe Systems Programming in Rust": bsc/year-1/prg-122.md
+          - "NET-121: Packet-to-Backbone Networking & Modern Protocols": bsc/year-1/net-121.md
+          - "GLP-122: Economics of Security, Risk Quantification & Incentives": bsc/year-1/glp-122.md
+      - Year 2 (Semesters 3–4):
+          - "MTH-211: Computability, Complexity Theory & Information Theory": bsc/year-2/mth-211.md
+          - "STA-211: Statistical Inference, Anomaly Detection & Causal Analysis": bsc/year-2/sta-211.md
+          - "PRG-211: Secure Software Architecture, Testing & Reproducible Builds": bsc/year-2/prg-211.md
+          - "SYS-211: Operating System Kernels, Isolation & Microkernels": bsc/year-2/sys-211.md
+          - "NET-211: Wireless, RF, 5G/6G Core & Non-Terrestrial Networks": bsc/year-2/net-211.md
+          - "SEC-211: Offensive Engineering: Binary, Web & Protocol Exploitation": bsc/year-2/sec-211.md
+          - "MTH-221: Lattice Cryptography, Coding Theory & Quantum Threat Math": bsc/year-2/mth-221.md
+          - "PRG-221: Formal Verification: Theorem Provers & Verified Rust": bsc/year-2/prg-221.md
+          - "SYS-221: Distributed Systems, Cloud Control Planes & Zero-Trust": bsc/year-2/sys-221.md
+          - "SEC-221: Applied Cryptography, PQC Migration & Protocol Proofs": bsc/year-2/sec-221.md
+          - "AIS-221: Machine Learning Foundations & Adversarial AI": bsc/year-2/ais-221.md
+          - "GLP-221: EU & Global Cyber Regulation (CRA, NIS2/Cbw, DORA, AI Act)": bsc/year-2/glp-221.md
+      - Year 3 (Semesters 5–6):
+          - "FRG-251: Summer Forge I: Operational Residency / OSS Hardening": bsc/year-3/frg-251.md
+          - "STA-311: Stochastic Processes, Extreme Value & Tail-Risk Modeling": bsc/year-3/sta-311.md
+          - "SYS-311: Trusted Hardware, Confidential Computing & Attestation": bsc/year-3/sys-311.md
+          - "SEC-311: Live Red/Blue/Purple Operations & Detection Engineering": bsc/year-3/sec-311.md
+          - "SEC-312: Digital Forensics, Incident Response & Threat Intelligence": bsc/year-3/sec-312.md
+          - "AIS-311: Agentic AI Security & Cyber Reasoning Systems (CRS)": bsc/year-3/ais-311.md
+          - "PRG-321: Verified Compilers, Sandboxing & WebAssembly Runtimes": bsc/year-3/prg-321.md
+          - "SYS-321: Silicon Security, Side-Channels & CHERI Compartments": bsc/year-3/sys-321.md
+          - "SYS-322: Cyber-Physical Systems: OT/ICS, Mobility & Space Security": bsc/year-3/sys-322.md
+          - "SEC-321: Software Supply Chain Security, Provenance & SLSA v1.2": bsc/year-3/sec-321.md
+          - "SEC-322: Privacy-Enhancing Technologies & High-Assurance Evaluation": bsc/year-3/sec-322.md
+          - "GLP-321: Geopolitics, Dual-Use Controls & Epistemic Security": bsc/year-3/glp-321.md
+      - Year 4 (Semesters 7–8):
+          - "FRG-351: Summer Forge II: Frontier Engineering / National-Lab": bsc/year-4/frg-351.md
+          - "SEC-411: Sovereign & Enterprise Security Architecture": bsc/year-4/sec-411.md
+          - "AIS-411: Autonomous Defense, Guardrails & Multi-Agent Governance": bsc/year-4/ais-411.md
+          - "GLP-411: Crisis Command, Cyber Litigation & Hague-Style Moot Court": bsc/year-4/glp-411.md
+          - "ELC-4xx-A: Technical Concentration Elective Slot I": bsc/year-4/elc-4xx-a.md
+          - "FRG-412: Project Phoenix I: Threat Proof, Formal Spec & Architecture": bsc/year-4/frg-412.md
+          - "SEC-421: Independent Adversarial Audit & Coordinated Disclosure": bsc/year-4/sec-421.md
+          - "SYS-421: Chaos Engineering, SRE & Cyber Resilience Operations": bsc/year-4/sys-421.md
+          - "GLP-421: Boardroom Governance, Cyber Liability & Capstone Ethics": bsc/year-4/glp-421.md
+          - "ELC-4xx-B: Technical Concentration Elective Slot II": bsc/year-4/elc-4xx-b.md
+          - "FRG-421: Project Phoenix II: Hardening, Open Release & Defense": bsc/year-4/frg-421.md
+      - Qualifying Gates (I–IV):
+          - "GATE-I: Bare-Metal, Algorithms & Proof Crucible": bsc/gates/gate-1.md
+          - "GATE-II: Build-Prove-Break-Litigate & 4+1 Honors Gate": bsc/gates/gate-2.md
+          - "GATE-III: 48-Hour Full-Stack Tartarus Crisis Crucible": bsc/gates/gate-3.md
+          - "GATE-IV: Project Phoenix Public Defense & Sovereign Oath": bsc/gates/gate-4.md
+      - Technical Electives (ELC-401..412):
+          - "ELC-401: Quantum Networking, QKD & PQC Embedded Constraints": bsc/electives/elc-401.md
+          - "ELC-402: Kernel & Hypervisor Vulnerability Research & Mitigation": bsc/electives/elc-402.md
+          - "ELC-403: Advanced Rust Formal Verification (Verus, Aeneas, Charon)": bsc/electives/elc-403.md
+          - "ELC-404: GPU, TPU & AI-Accelerator Architecture Security": bsc/electives/elc-404.md
+          - "ELC-405: Smart-Contract, DeFi, MEV & Cryptoeconomic Security": bsc/electives/elc-405.md
+          - "ELC-406: Bio-Cybersecurity, Genomic Privacy & Medical Devices": bsc/electives/elc-406.md
+          - "ELC-407: Maritime, Aviation & Rail Cyber-Physical Defense": bsc/electives/elc-407.md
+          - "ELC-408: Anonymity Networks, Mixnets & Anti-Censorship Systems": bsc/electives/elc-408.md
+          - "ELC-409: Subsea Cables, ISP Core Defense & Anycast DDoS": bsc/electives/elc-409.md
+          - "ELC-410: Malware Research, Threat Actor Reversing & Emulation": bsc/electives/elc-410.md
+          - "ELC-411: Usable Privacy, UX Engineering & Human-Subjects Research": bsc/electives/elc-411.md
+          - "ELC-412: Open-Source Silicon Tape-Out Studio": bsc/electives/elc-412.md
+      - Optional ABET EAC Physics (+16 ECTS):
+          - "PHY-131: Calculus-Based Mechanics & Waves": bsc/eac/phy-131.md
+          - "PHY-231: Electromagnetism & Circuits": bsc/eac/phy-231.md
+          - "PHY-331: Semiconductor & Photonics Lab": bsc/eac/phy-331.md
+
+  - M.Sc. FCAD:
+      - Pre-Term Diagnostic Bridge:
+          - "CHU-500: Pre-Term Diagnostic Bridge (0 ECTS)": msc/bridge/chu-500.md
+      - Universal Core (20 ECTS):
+          - "CHU-501: Frontier Threat Calculus & Geopolitics": msc/core/chu-501.md
+          - "CHU-502: Formal Assurance & Specification Science": msc/core/chu-502.md
+          - "CHU-503: Autonomous Cyber Systems & Evaluation": msc/core/chu-503.md
+          - "CHU-504: Research Methods, Ethics & Dual-Use Governance": msc/core/chu-504.md
+      - "Track A: Autonomous AI & CRS":
+          - msc/tracks/track-a/index.md
+          - "CHU-6A1: Advanced Fuzzing & Symbolic Execution": msc/tracks/track-a/chu-6a1.md
+          - "CHU-6A2: Multi-Agent CRS Architecture": msc/tracks/track-a/chu-6a2.md
+          - "CHU-6A3: Runtime Policy & ACS/AgBOM Enforcement": msc/tracks/track-a/chu-6a3.md
+          - "CHU-6A4: Benchmark Design & Anti-Contamination": msc/tracks/track-a/chu-6a4.md
+          - "CHU-6A5: Mechanistic Interpretability for Attack Detection": msc/tracks/track-a/chu-6a5.md
+          - "CHU-6A6: Autonomous Patch Verification": msc/tracks/track-a/chu-6a6.md
+      - "Track B: PQC & PETs":
+          - msc/tracks/track-b/index.md
+          - "CHU-6B1: Advanced Lattice & Code-Based Cryptography": msc/tracks/track-b/chu-6b1.md
+          - "CHU-6B2: Constant-Time Hardware/Software Cryptography": msc/tracks/track-b/chu-6b2.md
+          - "CHU-6B3: Threshold & MPC Protocols": msc/tracks/track-b/chu-6b3.md
+          - "CHU-6B4: Zero-Knowledge Proofs & Verifiable Compute": msc/tracks/track-b/chu-6b4.md
+          - "CHU-6B5: Differential Privacy for LLMs": msc/tracks/track-b/chu-6b5.md
+          - "CHU-6B6: Cryptographic Standardization & Migration Studies": msc/tracks/track-b/chu-6b6.md
+      - "Track C: Silicon, CPS & Space":
+          - msc/tracks/track-c/index.md
+          - "CHU-6C1: Microarchitectural & Optical Fault Injection": msc/tracks/track-c/chu-6c1.md
+          - "CHU-6C2: CHERI/CHERIoT Pure-Capability OS Porting": msc/tracks/track-c/chu-6c2.md
+          - "CHU-6C3: Confidential GPU & Rack-Scale Architecture": msc/tracks/track-c/chu-6c3.md
+          - "CHU-6C4: Industrial Control & Energy Grid Security (IEC 62443)": msc/tracks/track-c/chu-6c4.md
+          - "CHU-6C5: Automotive & Avionics Safety-Security Co-Design": msc/tracks/track-c/chu-6c5.md
+          - "CHU-6C6: 6G Non-Terrestrial & Orbital Networks": msc/tracks/track-c/chu-6c6.md
+      - "Track D: Formal Verification & OS":
+          - msc/tracks/track-d/index.md
+          - "CHU-6D1: Machine-Checked OS Verification (seL4)": msc/tracks/track-d/chu-6d1.md
+          - "CHU-6D2: RefinedRust 2, Verus & Lean 4 Backends": msc/tracks/track-d/chu-6d2.md
+          - "CHU-6D3: Hypervisor & TEE Model Checking": msc/tracks/track-d/chu-6d3.md
+          - "CHU-6D4: Verified Compilers & LLVM Soundness": msc/tracks/track-d/chu-6d4.md
+          - "CHU-6D5: Agentic Proof Generation": msc/tracks/track-d/chu-6d5.md
+          - "CHU-6D6: Rocq 9.3 Metaprogramming": msc/tracks/track-d/chu-6d6.md
+      - "Track E: Offensive Research & Supply Chain":
+          - msc/tracks/track-e/index.md
+          - "CHU-6E1: Kernel, Browser & Baseband Vulnerability Research": msc/tracks/track-e/chu-6e1.md
+          - "CHU-6E2: Zero-Day Triage & Automated PoV Validation": msc/tracks/track-e/chu-6e2.md
+          - "CHU-6E3: Firmware Reverse Engineering": msc/tracks/track-e/chu-6e3.md
+          - "CHU-6E4: State-Actor CTI & Campaign Attribution": msc/tracks/track-e/chu-6e4.md
+          - "CHU-6E5: SLSA v1.2 Ecosystem Hardening": msc/tracks/track-e/chu-6e5.md
+          - "CHU-6E6: Dual-Use & Responsible Disclosure Architecture": msc/tracks/track-e/chu-6e6.md
+      - "Track F: Resilience, Law & Crisis":
+          - msc/tracks/track-f/index.md
+          - "CHU-6F1: Comparative Cyber Law": msc/tracks/track-f/chu-6f1.md
+          - "CHU-6F2: International Cyber Diplomacy & Sanctions": msc/tracks/track-f/chu-6f2.md
+          - "CHU-6F3: Cyber Insurance & Supply-Chain Shocks": msc/tracks/track-f/chu-6f3.md
+          - "CHU-6F4: Epistemic Warfare & C2PA Provenance": msc/tracks/track-f/chu-6f4.md
+          - "CHU-6F5: Crisis Communication & Director Liability": msc/tracks/track-f/chu-6f5.md
+          - "CHU-6F6: AI Compliance Audit of High-Risk Systems": msc/tracks/track-f/chu-6f6.md
+      - Cross-Track Seminars (20 ECTS):
+          - "CHU-6S1: Paper Replication & Artifact Evaluation": msc/seminars/chu-6s1.md
+          - "CHU-6S2: Security Economics & Mechanism Design": msc/seminars/chu-6s2.md
+          - "CHU-6S3: Usable Security & Human Factors Research": msc/seminars/chu-6s3.md
+          - "CHU-6S4: AI Governance & Frontier Evals": msc/seminars/chu-6s4.md
+          - "CHU-6S5: Systems Security Reading Group": msc/seminars/chu-6s5.md
+          - "CHU-6S6: Cryptographic Standardization Practicum": msc/seminars/chu-6s6.md
+      - Residency & Thesis (50 ECTS):
+          - "CHU-701: Graduate Residency / Lab Rotation (20 ECTS)": msc/capstone/chu-701.md
+          - "CHU-702: M.Sc. Thesis / Landmark Artifact & Defense (30 ECTS)": msc/capstone/chu-702.md
+
+  - Course Catalog:
+      - catalog/index.md
+      - B.Sc. ASCE (47 Units + Gates): catalog/bsc-catalog.md
+      - Electives & EAC Physics: catalog/electives-eac-catalog.md
+      - M.Sc. FCAD (49 Units): catalog/msc-catalog.md
+      - Prerequisite DAGs: catalog/prerequisite-dags.md
+
+  - Verification & Assets:
+      - Validation Report: verification/report.md
+      - Visual Style Guide: assets/style-guide.md

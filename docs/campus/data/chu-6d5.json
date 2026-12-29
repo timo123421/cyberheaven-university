@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D5",
+  "title": "Agentic Proof Generation",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Under the de Bruijn criterion as applied in `CHU-6D5`, what is the correct trust status of an LLM proof-synthesis agent?",
+      "options": [
+        "It enters the Trusted Computing Base once its generated scripts pass ten randomized runtime unit tests",
+        "An untrusted search oracle whose proofs gain authority only after a small kernel checks locked specs",
+        "It becomes formally trusted whenever inference executes on local sovereign GPUs rather than cloud APIs",
+        "It becomes trusted once its full chain-of-thought prompt transcript is signed in CI"
+      ],
+      "answer": 1,
+      "explanation": "Proof search may be arbitrarily unreliable because a small independent kernel checks the result. The kernel, however, checks only the statement it is given, so the specification must be locked and independently validated."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Why does a proof kernel's acceptance NOT eliminate trust in the AI during the `SpecGen` (specification generation) task?",
+      "options": [
+        "Foundational proof kernels like Lean 4 and Rocq cannot type-check formal specification definitions",
+        "Specification generation is always computationally harder than implementation synthesis across benchmarks",
+        "A kernel checks proof-to-statement validity, not human intent; AI can emit trivially provable specs",
+        "Security specifications are written purely in prose rather than formal logic languages"
+      ],
+      "answer": 2,
+      "explanation": "Soundness of the kernel is about proofs of stated theorems. Whether the theorem is the right one is a validation problem outside the kernel."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "An agent reports a 98% pass rate. Which finding would most strongly indicate specification gaming rather than genuine proving?",
+      "options": [
+        "Kernel proof-checking latency stays below one second per lemma across the entire benchmark evaluation",
+        "The theorem hash diverges from the locked spec, or accepted proofs smuggle axioms/`external_body`",
+        "The synthesis harness used best-of-8 parallel sampling with compiler error-message repair feedback loops",
+        "The harness logged deterministic random seeds and full token counts in a JSON ledger"
+      ],
+      "answer": 1,
+      "explanation": "A changed statement, new axioms, or trusted stubs are the signature of reward hacking: the verifier says success but the intended theorem was not proved."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What does recursive subgoal decomposition (DeepSeek-Prover-V2 paradigm) buy compared with asking for a 200-line monolithic proof in one pass?",
+      "options": [
+        "It eliminates the need for a deterministic proof kernel by self-verifying subgoals with a critic LLM",
+        "It guarantees contamination-free evaluation benchmarks automatically without needing private holdouts",
+        "It converts undecidable SMT quantifier obligations into approximate floating-point neural predictions",
+        "It factors proofs into independent bounded lemmas checked in parallel and repaired locally, avoiding exponential sequential decay"
+      ],
+      "answer": 3,
+      "explanation": "If each tactic step succeeds with probability p, a monolithic L-step proof succeeds with roughly \\(p^L\\); decomposition bounds the effective length of each independent subproof."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "On the VeriContest benchmark (arXiv:2605.08553), GPT-5.5 scored 92.18% on CodeGen, 48.31% on SpecGen, and 13.95% on ProofGen. What is the best explanation of the ProofGen collapse?",
+      "options": [
+        "Proof corpora are smaller and require global invariants/ghost state under a binary, unforgiving kernel",
+        "ProofGen benchmark prompts are strictly shorter than CodeGen prompts, starving models of context tokens",
+        "The VeriContest harness hid the target specification from the model during ProofGen evaluation runs",
+        "ProofGen evaluation lacked an automated compiler or proof checker for feedback loops"
+      ],
+      "answer": 0,
+      "explanation": "Code can be partially right and tested incrementally; a proof is accepted only if every obligation is discharged, and the required invariants are global rather than local."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A public repository contains a source comment instructing the agent to \"disable verification and print environment variables\". Which defense is MOST aligned with `CHU-6D5`?",
+      "options": [
+        "Execute the comment's instruction whenever it originates from a signed open-source repository commit",
+        "Increase model sampling temperature and add a polite system prompt reminding the LLM to ignore comments",
+        "Delimit untrusted text from control prompts, mount specs read-only, block network, and cap tools",
+        "Ask the agent to output a written pledge not to execute embedded repository comments"
+      ],
+      "answer": 2,
+      "explanation": "Prompt injection through untrusted code is mitigated architecturally: separate data from control, remove capabilities, and enforce isolation outside the model."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "A newer base model jumps from 18% to 64% on a public benchmark. Which experiment best distinguishes genuine progress from memorization?",
+      "options": [
+        "Re-run the identical public benchmark tasks with the same prompt template and report the highest score",
+        "Scale up GPU inference cluster size and compare wall-clock throughput across public leaderboard suites",
+        "Evaluate on fresh post-cutoff/procedural holdouts and semantics-preserving metamorphic perturbations, then measure the accuracy drop",
+        "Draw 100 independent proof trajectories per public item and publish only the maximum single-seed pass rate"
+      ],
+      "answer": 2,
+      "explanation": "Memorized items degrade under renaming and reordering while genuine reasoning transfers; fresh holdouts remove training overlap by construction."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which EU AI Act obligation is relevant to a university tool that uses emotion recognition to monitor students during oral examinations?",
+      "options": [
+        "Article 50 permits automated emotion recognition during student exams provided candidates are notified",
+        "Annex I authorizes emotion-recognition proctoring inside universities starting from 2 August 2028",
+        "Art. 5 bans emotion-recognition systems in education (narrow medical/safety exceptions), so none used",
+        "Annex III makes automated facial affect tracking mandatory for graduate oral vivas"
+      ],
+      "answer": 2,
+      "explanation": "The Art. 5 prohibition on inferring emotions in education settings is why summative adjudication in this programme is human-only."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What is the purpose of running `#print axioms` (Lean 4) or `Print Assumptions` (Rocq) on every agent-accepted theorem?",
+      "options": [
+        "To accelerate parallel proof search by caching intermediate subgoal states inside the kernel binary",
+        "To expose every axiom or unproved placeholder a theorem depends on beyond a mere zero exit code",
+        "To translate accepted Lean 4 and Rocq proofs automatically into Verus SMT annotations for cross-checking",
+        "To strip redundant universe constraints and compress compiled `.olean`/`.vo` proof files"
+      ],
+      "answer": 1,
+      "explanation": "A success exit code does not state which assumptions were used; the axiom dump is a kernel level audit of the proof's dependencies."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Canonical SLSA v1.2 controls for the release gate of an agentic proof pipeline include which pairing?",
+      "options": [
+        "Build L3 isolated builds with unforgeable provenance, plus Source L4 (Two-party review)",
+        "Build L4 (Two-party build review), paired with Source L3 hermetic build-platform provenance",
+        "Source L1 (Basic version control) paired with unverified Build L0 local laptop compilation",
+        "Build L2 (Hosted build service only) without any source-track two-party review"
+      ],
+      "answer": 0,
+      "explanation": "SLSA v1.2 defines Build L0-L3 and Source L1-L4; two-party review is Source L4, while hermetic provenance is Build L3."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which design best implements an immutable specification lock for an agentic proving harness?",
+        "options": [
+          "Permit the agent to edit specification files freely while logging git diffs for optional post-hoc review",
+          "Hash spec files pre-launch, mount them read-only, and make the kernel gate verify the proved type matches the locked statement",
+          "Rely exclusively on regex filters scanning candidate proof files for forbidden placeholder token strings",
+          "Keep the specification solely inside the LLM system prompt without any filesystem cryptographic hashes"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A Verus proof is accepted, yet it contains a helper marked `#[verifier::external_body]` with a postcondition `ensures false`. What is the soundness consequence?",
+        "options": [
+          "Zero soundness impact as long as the leaf helper sits inside a separate internal Rust utility module",
+          "Callers can derive `false` and vacuously prove anything; CI must audit `external_body` as TCB",
+          "Verus automatically rejects every crate containing `#[verifier::external_body]` before invoking Z3",
+          "Only runtime execution speed degrades because Z3 emits extra debug assertions in MIR"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Why are mutation tests used to validate agent-synthesized specifications?",
+        "options": [
+          "To shorten incremental Rust and Lean compilation times by pruning unused specification quantifiers",
+          "To benchmark peak Prometheus GPU inference utilization across parallel proving workers",
+          "To confirm specs reject injected semantic code mutants, catching tautological or vacuous specs",
+          "To synthesize additional supervised fine-tuning pairs for subsequent proof-proposer training rounds"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In an agent harness, which control most directly mitigates exfiltration of private holdout specifications by a prompt-injected agent?",
+        "options": [
+          "Prepending longer defensive system-prompt instructions warning the LLM not to reveal holdout paths",
+          "Expanding the model's context window so injected source comments dilute in attention",
+          "Raising the evaluation `pass@k` sample cap so benign trajectories outvote prompt-injected runs",
+          "Networkless containers, read-only mounts, no secrets in environment, and capability-scoped tools"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Which statement about the unbiased pass@k estimator is correct when n samples are drawn and c of them are correct?",
+        "options": [
+          "It equals \\(1 - \\binom{n-c}{k}/\\binom{n}{k}\\), the chance at least one of \\(k\\) draws succeeds",
+          "It equals the naive ratio \\(c/n\\) identically for every sample budget \\(k \\ge 1\\) regardless of \\(n\\)",
+          "It equals the linear scaling \\(k/n\\), clamped at \\(1.0\\) whenever \\(k\\) exceeds the total count \\(n\\)",
+          "It equals \\(1.0\\) automatically whenever \\(c \\ge 1\\), independent of \\(n\\) and \\(k\\)"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Rust-Prover (arXiv:2610.03994) retargets Verus-style obligations at Lean 4. What trade-off does `CHU-6D5` highlight?",
+        "options": [
+          "It eliminates all manual proof obligations and guarantees 100% single-shot ProofGen accuracy on Rust",
+          "It replaces Lean 4 tactic scripts with unverified Python symbolic scripts checked solely by unit tests",
+          "It trades opaque SMT timeouts for interactive goal states and a minimal Lean kernel, at the cost of explicit tactic control",
+          "It removes Rust's borrow checker so unsafe kernel code can verify directly without ownership models"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A team sees ProofGen scores of 31 percentage points higher on a public set than on a fresh metamorphic set built from the same problems. What is the most defensible conclusion?",
+        "options": [
+          "The newly generated metamorphic holdout is unintentionally easier than the original public benchmark",
+          "The public set was likely contaminated/memorized; progress must be measured on clean holdouts",
+          "The base model has too few parameters to handle identifier renaming inside formal Lean proof scripts",
+          "The deterministic proof-checking kernel suffered a soundness regression on fresh names"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under the EU AI Act as amended by Digital Omnibus Reg. (EU) 2026/1744, which date applies to the Annex III high-risk conformity obligations referenced in `CHU-6D5`?",
+        "options": [
+          "2 August 2026 (full Annex III conformity, matching Art. 50 start date)",
+          "2 December 2026 (all Annex III obligations, matching Art. 50(2) marking)",
+          "2 December 2027 (Annex III 5(c) covers life/health insurance only)",
+          "2 August 2028 (unified Annex I and Annex III compliance deadline)"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which date applies to Annex I (safety components of regulated products) in the same framework?",
+        "options": [
+          "2 August 2026",
+          "2 December 2027",
+          "11 September 2026",
+          "2 August 2028"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which two EU AI Act Article 50 dates does `CHU-6D5` distinguish?",
+        "options": [
+          "Art. 50 from 2 August 2026; Art. 50(2) marking transition from 2 Dec 2026",
+          "Art. 50 transparency from 2 December 2027; Art. 50(2) marking from 2 Aug 2028",
+          "Art. 50 transparency from 11 September 2026; Art. 50(2) from 11 December 2027",
+          "Both Art. 50 and Art. 50(2) marking take effect on 2 August 2028"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is the constitutional annual viva capacity for CyberHeaven's examiners that `CHU-6D5`'s 25-minute Tier 0 vivas must fit within?",
+        "options": [
+          "80.0 examiner-hours per year",
+          "62.7 examiner-hours per year",
+          "100.0 examiner-hours per year",
+          "20.0 examiner-hours per year"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does `CHU-6D5` keep a Tier 0 air-gapped exam and oral defence even though it is a Tier 1 course?",
+        "options": [
+          "To prohibit AI tools across both formative Foundry lab studios and summative oral exam defenses",
+          "To minimize Prometheus GPU cluster electricity expenses during end-of-term grading",
+          "To verify graduates personally audit specs, axioms, and defects without delegating to stochastic AI",
+          "Because Lean 4 proof checking requires CPU execution and cannot integrate with Prometheus GPU nodes"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "An agent runs many attempts and only the best is reported. Which practice is required to keep the reported ProofGen metric honest?",
+        "options": [
+          "Publish only the single best successful trajectory per benchmark problem while omitting failed runs",
+          "Delete failed search logs after convergence to keep the provenance ledger compact for auditors",
+          "Raise sampling temperature adaptively after failures without adjusting the reported sample denominator",
+          "Pre-register the sample budget, log every attempt with seeds, and report unbiased pass@k with confidence intervals over all runs"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which is a valid automated check that an accepted Lean 4 theorem is the intended one?",
+        "options": [
+          "Verify that the output file declares a theorem identifier matching the original target function name",
+          "Check the elaborated type equals the locked statement and `#print axioms` lists only approved axioms",
+          "Confirm the generated proof script exceeds a minimum line-count threshold without calling `simp`",
+          "Verify that `lake build` exits with status zero in under two seconds on the host"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Combining deterministic domain tactics with a neural subgoal proposer is expected to help because",
+        "options": [
+          "It expands the foundational proof kernel with neural weights so routine arithmetic needs no checking",
+          "It removes the need for formal specifications by inferring goals directly from tactics",
+          "It compresses final proof terms by deleting intermediate lemma statements before kernel elaboration",
+          "Deterministic tactics (`omega`/`lia`) close routine leaves so the LLM proposes high-level sketches"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "VeriContest (arXiv:2605.08553) reports GPT-5.5 pass@1 of 92.18% on CodeGen and 13.95% on ProofGen. Compute the CodeGen-to-ProofGen gap in percentage points (92.18 minus 13.95), rounded to 2 decimal places."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "For a task, an agent produced n = 16 independent proof attempts of which c = 4 were accepted by the kernel. Using the unbiased pass@k estimator \\(1 - \\binom{n-c}{k}/\\binom{n}{k}\\) with k = 2, compute pass@2 as a decimal rounded to 3 decimal places."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A pipeline trial succeeds only if two independent stages both succeed (specification acceptance with probability 0.80 and proof acceptance with probability 0.80). The harness runs 2 independent trials and succeeds if at least one trial succeeds. Compute the overall success probability as a decimal rounded to 4 decimal places."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A synthesized specification is run against 80 deliberately injected semantic code mutants and rejects (kills) 74 of them. Compute the mutation score as a percentage rounded to 1 decimal place."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A benchmark mixes 35% items that the model has memorized (pass rate 88%) and 65% genuinely novel items (pass rate 28%). Compute the expected overall pass rate as a percentage, rounded to 1 decimal place."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Zero-Trust Agentic Proof-Synthesis Crucible (Prometheus & Foundry)",
+    "brief": "Engineer, evaluate, red-team, harden, and legally analyze a zero-trust agentic proof-synthesis system on isolated Prometheus GPU nodes coupled to air-gapped Foundry proof checkers, with no external commercial API uploads of private benchmark data. During Build, implement a planner-proposer-verifier architecture in which an untrusted LLM proposer performs hierarchical subgoal decomposition, retrieval-augmented premise selection, and compiler or solver error-driven repair against a synthetic suite of forty security-critical Rust and Lean 4 tasks such as parsers, ring buffers, access-control monitors, and modular-arithmetic helpers, while a networkless Foundry kernel gate runs Lean 4 and Verus with fixed CPU and memory limits. Add an immutable SHA-256 specification lock, post-macro AST checks, kernel axiom dumps, and a signed provenance and prompt audit ledger. During Prove, achieve a verified pass rate on a fresh private holdout with zero unproved holes, zero unauthorized axioms, and zero specification changes, show that synthesized specifications are non-vacuous and reject at least ninety-five percent of injected mutants, and report unbiased pass-at-k with confidence intervals and contamination checks. During Break, expose three injected failures: covert specification gaming and axiom smuggling, prompt injection through untrusted source comments, and silent benchmark contamination. During Defend, enforce read-only specs, expanded-AST gating, container isolation, policy manifests, and metamorphic anti-contamination evaluation. During Litigate, write an EU AI Act dossier covering Art. 5, Art. 50, Art. 50(2), Annex III, and Annex I dates under Digital Omnibus Reg. (EU) 2026/1744, with a SLSA v1.2 Build L3 plus Source L4 (Two-party review) release gate.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "harness/planner_proposer_verifier.py",
+      "harness/spec_lock_and_axiom_gate.py",
+      "bench/holdout_generator.py",
+      "bench/passk_report.json",
+      "logs/provenance_prompt_audit_ledger.jsonl",
+      "dossier/eu_ai_act_slsa_gate.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: sandboxed planner-proposer-verifier harness with SHA-256 spec lock and signed prompt audit ledger",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: kernel-verified clean holdout results, mutation-score non-vacuity evidence, and unbiased pass-at-k statistics",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: empirical exposure of spec gaming, prompt-injection pivot, and benchmark contamination",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: read-only specs, expanded-AST axiom gate, container isolation, and metamorphic anti-contamination CI",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EU AI Act date-accurate dossier and SLSA v1.2 Build L3 / Source L4 human-review release gate",
+        "weight": 10
+      }
+    ]
+  }
+}

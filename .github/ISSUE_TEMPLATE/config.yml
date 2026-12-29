@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Course Q&A & Study Discussions"
+    url: https://github.com/timo123421/cyberheaven-university/discussions
+    about: "Ask conceptual questions, discuss Signature Labs, or request clarification on any CHU course."
+  - name: "CyberHeaven Open Campus Portal"
+    url: https://timo123421.github.io/cyberheaven-university/campus/
+    about: "Browse all 115 courses, run interactive practice quizzes, view your progress dashboard, or verify a certificate."

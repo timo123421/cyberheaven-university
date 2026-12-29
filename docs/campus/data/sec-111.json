@@ -1,0 +1,382 @@
+{
+  "code": "SEC-111",
+  "title": "Adversarial Foundations & Threat Modeling",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "SEC",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/sec-111/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why can an architecture NOT naively enforce Bell-LaPadula (\"no read up, no write down\") and Biba (\"no read down, no write up\") simultaneously over the exact same single linear hierarchy of security labels?",
+      "options": [
+        "Because Bell-LaPadula governs only physical perimeter firewalls whereas Biba governs only the application-layer session tokens of end users",
+        "Because enforcing both over identical labels forbids both reading and writing across any two distinct levels, isolating every tier completely",
+        "Because Clark-Wilson well-formed transactions mandate that no confidentiality label may ever be compared against an integrity label at runtime",
+        "Because Biba forbids reading data at the same level, which would break every reflexive access check over one shared lattice"
+      ],
+      "answer": 1,
+      "explanation": "Under identical linear labels, Bell-LaPadula allows reads only downward and writes only upward, while Biba allows reads only upward and writes only downward; their intersection blocks all cross-level communication, motivating separate confidentiality/integrity lattices or Clark-Wilson transformation procedures."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In STRIDE, *Repudiation* is treated as a security threat mitigated by immutable signed audit logs, whereas in KU Leuven's **LINDDUN** privacy threat modeling framework, *Non-Repudiation* is classified as a privacy threat. Why does this tension arise?",
+      "options": [
+        "LINDDUN excludes authentication threats entirely, so Repudiation has no counterpart and signed audit logs remain strictly beneficial for privacy",
+        "STRIDE applies only to encrypted databases while LINDDUN covers plaintext stores, so non-repudiation controls never overlap between the frameworks",
+        "Non-repudiation signatures automatically leak the symmetric session keys that protect the audit log, giving data subjects no deniability over identities and leaving every co-tenant able to forge replayed audit entries",
+        "Cryptographic non-repudiation strips data subjects of plausible deniability, proving indisputably to third parties that a specific user performed a sensitive action"
+      ],
+      "answer": 3,
+      "explanation": "In whistleblowing, voting, or health-credential workflows, indelible cryptographic proof tying an individual to an action harms privacy; resolving STRIDE-vs-LINDDUN tension requires selective disclosure, unlinkable credentials, or decoupled audit architectures."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "An edge API gateway terminates TLS, authenticates users, and forwards an unsigned HTTP header `X-User-Id` to an internal microservice that also accepts direct connections from a shared internal analytics container. Which exact architectural failure occurs?",
+      "options": [
+        "A pure algorithmic-complexity flaw, because the gateway forwards unsigned headers that force quadratic hashing inside the internal service routing tables",
+        "Compiler dead-store elimination removing the header-validation buffer wipe before the unsigned X-User-Id value is passed to the internal service",
+        "A confused-deputy / missing trust-boundary authentication flaw (STRIDE Spoofing and Elevation of Privilege) caused by relying on implicit network trust",
+        "A cryptographic birthday-bound collision, because the unsigned X-User-Id header shares a short truncated identifier space with other tenants"
+      ],
+      "answer": 2,
+      "explanation": "Because the internal microservice trusts `X-User-Id` without verifying cryptographic identity (mTLS or signed short-lived tokens) and lacks strict network isolation from the analytics container, any compromised peer on the internal subnet can spoof arbitrary user identities."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What core mathematical flaw do Douglas Hubbard and Richard Seiersen demonstrate in standard 5×5 qualitative \"Red/Yellow/Green\" ordinal risk heat-maps?",
+      "options": [
+        "Range compression and rank reversals: logarithmic or unequal ordinal buckets routinely assign a lower risk color to a catastrophic tail event than to a frequent minor nuisance",
+        "Matrices cannot represent probabilities because a 5×5 grid has only 25 discrete cells, which is too few to encode a continuous loss distribution accurately",
+        "Ordinal labels systematically overestimate financial losses by roughly a factor of ten because color bands are anchored to worst-case scenarios rather than expected value when the underlying loss distribution is heavy-tailed and sparse",
+        "Heat-maps violate the Law of Large Numbers because each cell aggregates only a single observation, making any residual-risk ranking statistically meaningless"
+      ],
+      "answer": 0,
+      "explanation": "Multiplying arbitrary ordinal integers compresses orders-of-magnitude differences in expected loss and reverses rational prioritization; calibrated probabilistic ranges (\"one-for-one substitution\") eliminate heat-map distortions."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In Adam Shostack's Four-Question Framework for threat modeling, which exact four questions structure every engineering design review?",
+      "options": [
+        "What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?",
+        "Plan? Build? Deploy? Monitor? These are the four stages of a continuous delivery pipeline applied to every design review",
+        "Is TLS enabled? Are passwords hashed? Is a WAF deployed? Did the compliance team sign the checklist off?",
+        "Who built it? How much did it cost? Is the server patched? Which team owns the production deployment today?"
+      ],
+      "answer": 0,
+      "explanation": "Shostack's Four-Question Framework anchors scoping (DFDs), structured elicitation (STRIDE/LINDDUN), architectural mitigation, and continuous validation (\"Did we do a good enough job?\")."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In an AND/OR attack tree, how does blocking an **OR-node** differ mathematically from blocking an **AND-node** when computing a minimal defensive cut-set?",
+      "options": [
+        "Both node types require cutting every leaf in the tree",
+        "Blocking an OR-node requires cutting ANY ONE child, while blocking an AND-node requires cutting ALL children",
+        "Blocking an OR-node requires cutting ALL children, while blocking an AND-node requires cutting ANY ONE child",
+        "Only AND-nodes can appear at the root of an attack tree"
+      ],
+      "answer": 2,
+      "explanation": "An adversary succeeds at an OR-node by completing any single alternative branch, so defense must sever all branches; an AND-node requires all prerequisites to hold, so breaking the cheapest single prerequisite invalidates the node."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does caching a user's authorization privileges exclusively at login for a 24-hour session violate Saltzer and Schroeder's principle of **Complete Mediation**?",
+      "options": [
+        "Because subsequent resource requests skip re-checking authoritative access policy, leaving a revocation window where a terminated or downgraded user retains access",
+        "Because Complete Mediation forbids transporting session cookies over HTTPS and requires every single request to carry a fresh password instead",
+        "Because 24-hour sessions exceed the maximum lifetime that Saltzer and Schroeder allow for any cached credential, regardless of revocation latency",
+        "Because caching authorization decisions violates open design by hiding the policy from reviewers, even when every cache entry is revalidated per request and exposes authorization state to client-side tampering of cached tokens"
+      ],
+      "answer": 0,
+      "explanation": "Complete Mediation requires validating every access to every object against current policy; long-lived unrevoked cached grants create stale-authorization exposure unless bounded by short token lifetimes or active revocation checks."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Drawing on the CERT empirical study of insider IT sabotage, fraud, and IP theft, which canonical **SLSA v1.2** Source Track control directly counters unilateral malicious backdoor injection by a privileged engineer?",
+      "options": [
+        "Perimeter web application firewalls that inspect inbound HTTP payloads and block malicious requests before they reach any protected branch",
+        "SLSA v1.2 Source L4 (Two-party review) requiring independent trusted review on protected branches alongside isolated Build L3 builders",
+        "SLSA v1.2 Build L1 provenance generation alone, since unsigned provenance already prevents any insider from pushing malicious source changes",
+        "Mandatory password complexity and 90-day expiration rotation applied uniformly to every maintainer account with push access to the repository"
+      ],
+      "answer": 1,
+      "explanation": "Perimeter controls do not stop trusted insiders with commit rights; canonical SLSA v1.2 retains **Source L4 (\"Two-party review\")** specifically to prevent unilateral insider code tampering on protected branches, paired with Build L3 isolated builds."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does **PASTA** (Process for Attack Simulation and Threat Analysis) primarily contrast with component-focused **STRIDE-per-element** threat modeling?",
+      "options": [
+        "PASTA forbids drawing any Data Flow Diagrams and instead relies exclusively on attack-tree enumeration prepared by an external red team",
+        "PASTA is a seven-stage, risk-centric methodology that starts from business objectives and impact alignment before technical decomposition, threat intelligence, and residual-risk analysis",
+        "PASTA ignores system architecture completely and begins directly with penetration-test findings, whereas STRIDE-per-element requires full component decomposition first and then derives its threat scenarios solely from public CVE feeds",
+        "STRIDE is exclusively a privacy compliance framework mandated by GDPR, whereas PASTA addresses only confidentiality threats to databases and backups"
+      ],
+      "answer": 1,
+      "explanation": "UcedaVélez and Morana's PASTA connects enterprise business impact and threat intelligence to architectural weaknesses, complementing Shostack's engineering-centric STRIDE elicitation."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "When an organization integrates an LLM summarization microservice into a multi-tenant health platform and grants the model's tool-calling service account `SELECT *` across all tenants, what fundamental trust-boundary violation enables indirect prompt injection data exfiltration?",
+      "options": [
+        "Choosing Rust instead of C for the API gateway, which removes memory safety guarantees and makes tenant isolation impossible by construction",
+        "Missing TLS 1.3 cipher suites on the outbound DNS resolver, which lets the model exfiltrate patient notes through unencrypted lookups",
+        "Insufficient GPU VRAM for the transformer weights, which forces the service to spill patient data into shared swap across all tenants and also because quantized model weights cannot be isolated per tenant at all",
+        "Untrusted user-supplied data (patient notes) crosses into the agent's control plane while the tool executor operates with over-privileged cross-tenant ambient authority"
+      ],
+      "answer": 3,
+      "explanation": "Mixing untrusted data and instructions inside an agent holding ambient cross-tenant database privileges creates a classic confused deputy (OWASP LLM Excessive Agency / Agentic ASI), remediated via strict per-user scoped capability delegation and least-privilege queries."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which six security attributes constitute the **Parkerian Hexad**, expanding upon the classical CIA triad?",
+        "options": [
+          "Identification, Authentication, Authorization, Auditing, Accounting, Archiving",
+          "Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation, exactly as enumerated in the classical STRIDE mnemonic for threat classification",
+          "Confidentiality, Integrity, Availability, Possession/Control, Authenticity, and Utility",
+          "Linking, Identifying, Non-Repudiation, Detecting, Disclosure, Unawareness"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In the **Clark-Wilson** commercial integrity model, how are Constrained Data Items (CDIs) protected against unauthorized or inconsistent modification?",
+        "options": [
+          "By prohibiting every write operation originating from lower clearance tiers, enforcing a strict no-write-down lattice over all constrained data items while denying write access to administrators and auditors alike",
+          "By allowing modification strictly through audited Well-Formed Transformation Procedures (TPs), verified by Integrity Verification Procedures (IVPs) under Separation of Duties",
+          "By encrypting every CDI under one shared global symmetric key so that only holders of that key can read or modify any data item",
+          "By marking all files read-only at boot and requiring a reboot with a signed image before any data item may be legitimately changed"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In Data Flow Diagram (DFD) validation during `SEC-111`'s Prove phase, what constitutes a \"shadow flow\"?",
+        "options": [
+          "A firewall deny rule that blocks egress traffic from a documented container, which therefore never appears on the architectural diagram and is therefore excluded from validation entirely",
+          "A read-only audit log written to append-only storage that is documented in the DFD but never exercised during the Prove phase run",
+          "An encrypted TLS 1.3 connection documented on the Level-1 DFD whose certificate chain was validated against the pinned internal CA",
+          "An active runtime network socket, debug port, or inter-container data path observed in live configs that was omitted from the architectural DFD"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which LINDDUN privacy threat category describes an adversary's ability to determine *that* a specific data subject is using a sensitive service (e.g., an oncology portal) without learning the payload content or exact identity?",
+        "options": [
+          "Repudiation",
+          "Non-compliance",
+          "Unawareness",
+          "Detecting"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Loren Kohnfelder's *Designing Secure Software* (2022), why does \"explicit epistemology of trust\" reject implicit assumptions like \"the internal VPC is trusted\"?",
+        "options": [
+          "Because trust boundaries exist only between external browsers and CDNs, so internal services never require separate authentication or authorization",
+          "Because Kohnfelder recommends disabling authentication inside Kubernetes clusters to reduce latency once the perimeter has been hardened",
+          "Because implicit trust assumptions hide unvalidated blast-radius paths when any single internal host, sidecar, or dependency is compromised",
+          "Because internal VPCs cannot route IPv4 traffic between availability zones, so only explicit service-to-service TLS tunnels remain trustworthy"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Which Saltzer and Schroeder design principle states that security mechanisms MUST NOT rely on the secrecy of the algorithm or implementation design (mirroring Kerckhoffs's principle)?",
+        "options": [
+          "Economy of Mechanism",
+          "Psychological Acceptability",
+          "Fail-Safe Defaults",
+          "Open Design"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What exact distinction separates **object-capability isolation** from conventional Ambient Authority / Access Control Lists (ACLs)?",
+        "options": [
+          "Capabilities require a root password to be supplied on every function call, so authority is re-verified interactively for each invocation and are revoked automatically when the process exits",
+          "Object capabilities operate exclusively at Layer 2 Ethernet switches, where they replace VLAN tags as the primary isolation mechanism",
+          "Capabilities bundle unforgeable resource designation and permission together, eliminating ambient authority and neutralizing confused-deputy attacks",
+          "ACLs cannot be stored in relational databases, so ambient authority arises only when policies are kept in flat configuration files"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does an architecture suffer a privacy breach under LINDDUN *Linking* and *Identifying* when it strips explicit user names from telemetry logs while leaving exact timestamps, IP prefixes, and device screen resolutions intact?",
+        "options": [
+          "Because combinations of retained quasi-identifiers uniquely correlate records across sessions and re-identify individuals when joined with auxiliary datasets",
+          "Because GDPR Art. 25 applies only to plaintext email addresses, so pseudonymous timestamps and device fingerprints fall outside privacy-by-design duties even when auxiliary datasets are unavailable to adversaries",
+          "Because stripping explicit user names increases log storage cost, which forces operators to retain longer raw histories that incidentally expose identity",
+          "Because all timestamps are encrypted with AES-128 before storage, so correlation fails and the breach arises solely from key management"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In MITRE Engenuity's Center for Threat-Informed Defense (CTID) methodology, what is the core purpose of mapping architectural controls and telemetry against live MITRE ATT&CK and MITRE ATLAS v2026.10 techniques?",
+        "options": [
+          "To prove mathematically that zero exploitable vulnerabilities remain in the codebase once every mapped ATT&CK technique has an associated alert and then certify the software for regulatory release",
+          "To systematically quantify defensive prevention and detection coverage against observed adversary behaviors and expose unmonitored telemetry blind spots",
+          "To generate offensive exploitation scripts automatically from each technique so that detections can be validated against real intrusions",
+          "To replace all formal access-control models with compliance questionnaires that auditors can complete without inspecting telemetry data"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "When an internal worker service accepts user-supplied webhook callback URLs and fetches them over HTTP without strict egress allow-listing and IP-range filtering, which classic STRIDE boundary failure occurs?",
+        "options": [
+          "Server-Side Request Forgery (SSRF) enabling Information Disclosure and internal trust-boundary pivoting into metadata services or private subnets",
+          "SQL injection inside the TLS certificate chain, caused by embedding unescaped URL parameters in the callback signature verification step whenever callback payloads exceed four kibibytes in size",
+          "Clock-glitch hardware fault injection against the worker CPU, triggered by repeated webhook delivery at sub-microsecond intervals",
+          "An integer-division timing side channel in the URL parser that leaks the callback hostname length to external observers"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under EU privacy and product-security law, which statutory obligation directly links `SEC-111`'s LINDDUN privacy threat modeling to mandatory architectural engineering?",
+        "options": [
+          "RFC 4271 BGP path selection",
+          "EU Dual-Use Regulation Art. 1",
+          "GDPR Article 25 (Data Protection by Design and by Default)",
+          "DORA Art. 4 financial liquidity ratios"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847), on what exact date does full CE marking conformity (including mandatory Annex I cybersecurity risk assessments and Art. 24(3) OSS steward obligations) take effect?",
+        "options": [
+          "January 17, 2025",
+          "December 11, 2027",
+          "August 2, 2028",
+          "September 11, 2026"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Why does Saltzer and Schroeder's principle of **Psychological Acceptability** matter directly to human-layer social-engineering defense?",
+        "options": [
+          "Because authentication prompts should never ask for hardware passkeys, since possession factors are inherently incompatible with usability goals",
+          "Because cryptographic protocols should be hidden from auditors so that attackers cannot read the published mechanisms and plan targeted bypasses",
+          "Because security awareness posters replace multi-factor authentication completely once staff have been trained on phishing indicators each quarter and eliminate the need for any security-aware user behavior",
+          "Because overly cumbersome or friction-heavy security controls push users toward unsafe workarounds and shadow IT, increasing real-world attack exposure"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In Bruce Schneier's foundational thesis (*Secrets and Lies*), why is security characterized as a continuous socio-technical **process** rather than a static purchased **product**?",
+        "options": [
+          "Because threat actors adapt, configurations drift, dependencies age, and human-organizational incentives evolve continuously around technical controls",
+          "Because cryptographic algorithms are formally invalidated every 24 hours, so purchased products cannot keep any lasting assurance guarantee and require recertification of every control each day",
+          "Because software firewalls cannot run on Linux hosts, which makes every purchased appliance incompatible with modern server operating systems",
+          "Because formal verification cannot analyze state machines, so organizations must substitute periodic manual process audits for assurance"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which statement accurately reflects MITRE ATLAS v2026.10 curriculum-CI hygiene enforced across CyberHeaven University?",
+        "options": [
+          "Legacy IDs `AML.T0019` and `AML.T0024.002` remain mandatory primary references for every curriculum page regardless of the ATLAS release",
+          "Only live, active ATLAS v2026.10 techniques and mitigations may be cited, preventing silent reference rot from removed STIX IDs",
+          "ATLAS publishes updates only once every five years, so curriculum pages must pin the 2021 snapshot until the next major release",
+          "MITRE ATLAS covers only classical BGP routing attacks, so ML-specific techniques must be cited from a separate NIST taxonomy"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Consider an AND/OR attack tree whose root goal is an **OR** of two attack branches: Branch 1 is an **AND** of Leaf A (mitigation cost `12` units) and Leaf B (mitigation cost `8` units); Branch 2 is an **OR** of Leaf C (mitigation cost `5` units) and Leaf D (mitigation cost `7` units). Compute the exact minimum total mitigation cost required to block the root goal completely. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "To illustrate 5×5 ordinal risk-matrix rank reversal, compare Threat X (annual probability \\(p = 0.01\\), loss \\(L = 10{,}000{,}000\\) EUR) against Threat Y (annual probability \\(p = 0.50\\), loss \\(L = 4{,}000\\) EUR). Compute the exact ratio of Expected Annual Loss \\(E[L_X] / E[L_Y]\\). Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A Bell-LaPadula mandatory access-control system defines \\(4\\) hierarchical clearance levels and \\(3\\) independent need-to-know compartments (any subset of compartments is valid). Compute the exact total number of distinct security labels in the product lattice. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14 (active since September 11, 2026), within how many hours of becoming aware of an actively exploited vulnerability must a manufacturer submit an early warning via the ENISA Single Reporting Platform / CSIRT? Enter the exact integer number of hours."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "MITRE ATLAS v2026.10 (format v6.1.0, October 28, 2026) catalogs \\(129\\) techniques and \\(92\\) sub-techniques. Compute the exact combined total of techniques plus sub-techniques. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Full-Stack Tartarus Architectural Threat-Model & Boundary Audit",
+    "brief": "Conduct a complete, end-to-end SEC-111 architectural security and privacy audit on a synthetic 5-service multi-tier digital twin (edge reverse proxy, OAuth/session identity service, REST API gateway, internal worker queue, PostgreSQL store, and auxiliary AI-summarization microservice) strictly inside an isolated local or Tartarus sandbox. First, build verified Level-0 and Level-1 Data Flow Diagrams reconciled line-by-line against declarative service manifests and network rules, paired with a deduplicated tri-lens threat catalog applying Shostack's STRIDE-per-interaction, KU Leuven's LINDDUN privacy threat trees, and CERT insider-threat system-dynamics modeling, plus quantitative AND/OR attack trees targeting bulk PII disclosure and audit-log tampering. Second, prove four architectural invariants in `report.md`: zero shadow flows between manifests and DFD, minimal vertex/edge cut-set sufficiency on the attack graph, complete mediation with fail-closed authorization, and non-ordinal risk prioritization avoiding 5×5 heat-map rank reversals. Third, execute non-destructive synthetic Break verification uncovering three seeded architectural flaws (an unmodeled internal debug/cache flow, a confused-deputy header or over-privileged AI service account, and quasi-identifier log linkage). Fourth, implement hardened manifests enforcing mTLS or signed internal tokens, least-privilege scoped database roles, pseudonymization, SLSA v1.2 Source L4 two-party approval rules, and executable boundary regression tests. Finally, deliver an EU CRA Annex I risk-assessment and GDPR Art. 25 privacy-by-design dossier.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "architecture/dfd_and_attack_trees.md",
+      "architecture/threat_catalog.yaml",
+      "hardened/network_and_iam_policies.yaml",
+      "tests/test_boundary_invariants.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: verified Level-0/1 DFDs, complete tri-lens STRIDE/LINDDUN/insider catalog, and AND/OR attack trees",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: zero shadow flows, formal minimal cut-set proof, complete mediation check, and non-ordinal prioritization",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible non-destructive discovery of unmodeled flow, confused deputy, and privacy linkage",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: hardened trust-boundary manifests, least-privilege roles, SLSA Source L4 controls, and automated boundary tests",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: EU CRA Annex I cybersecurity risk dossier, GDPR Art. 25 alignment, and CHU Adversarial Covenant compliance",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "code": "PRG-121",
+  "title": "C, Assembly, Linkers & Compiler Internals",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "PRG",
+  "track": null,
+  "ects": 6,
+  "us_ch": 3.0,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/prg-121/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Consider `bool safe_add(int a, int b) { if (a + b < a) return false; return true; }` where `b > 0`. Why is GCC or Clang at `-O2` legally permitted by ISO C to compile the entire function down to `mov eax, 1; ret`, silently erasing the security check?",
+      "options": [
+        "Because `-O2` disables every `if` statement whose condition depends on signed arithmetic, since conditional branches are always replaced by branchless selects at that optimization level and the guard disappears",
+        "Because `bool` cannot hold the value `false` in C23 when it is returned from a function that also performs integer additions on its arguments",
+        "Because 32-bit signed integers never wrap on x86-64 CPUs, so the processor guarantees that the comparison against the original operand is always true",
+        "Because signed integer overflow is Undefined Behavior in ISO C, allowing the optimizer to assume `a + b >= a` always holds when `b > 0` and optimize the branch away"
+      ],
+      "answer": 3,
+      "explanation": "The ISO C abstract machine permits compilers to assume Undefined Behavior never happens on any valid execution path. Checking signed overflow safely requires C23 `<stdckdint.h>` (`ckd_add`) or non-overflowing pre-checks (`a > INT_MAX - b`)."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A C function holds a local cryptographic key `uint8_t key[32]`, calls `memset(key, 0, 32)`, and immediately returns. Why does `-O2` frequently emit zero instructions for `memset()`, and how does ISO C23 solve this cleanly?",
+      "options": [
+        "`memset()` cannot write to stack arrays under the as-if rule, so C23 adds `malloc_zero()` for any key material that must be erased before a function returns to its caller",
+        "`memset()` is deprecated in C23 because it triggers strict aliasing violations on byte arrays, so every conforming compiler must reject calls that target local stack key buffers",
+        "Under the as-if rule, writing to a dead object whose bytes are never read again is eliminated via Dead-Store Elimination; ISO C23 introduces `memset_explicit()` which compilers cannot elide",
+        "Only arrays of 64 bytes or more can be wiped by `memset()`; smaller stack buffers are always elided by the optimizer whatever the standard says about observable behavior of the program, a claim the standard repeats only for volatile qualifiers"
+      ],
+      "answer": 2,
+      "explanation": "Because `key` goes out of scope immediately after `memset`, optimizing compilers legally drop the write as unobservable. `memset_explicit()` (C23) or `explicit_bzero()` enforces a mandatory observable wipe of sensitive stack/heap bytes."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does AddressSanitizer (`ASan`) fail to detect an intra-struct buffer overflow from `name[16]` into `is_admin` inside `struct Session { char name[16]; int is_admin; };`?",
+      "options": [
+        "ASan only tracks 64-bit integer divisions and pointer arithmetic on heap allocations, so no instrumentation exists for stores that stay inside a single object boundary on the stack",
+        "C guarantees deterministic binary struct-field offsets (`offsetof`) across translation units, so ASan cannot inject poisoned redzone padding *between* struct fields without breaking the C ABI",
+        "ASan ignores `char` arrays smaller than 64 bytes because shadow memory granularity requires aligned 64-byte slots, so small fields inside structs are never poisoned or checked at all",
+        "ASan cannot instrument stack variables at all in C, because the compiler places locals in registers and spills them without the redzone padding that sanitizer instrumentation requires on every optimization level above -O0"
+      ],
+      "answer": 1,
+      "explanation": "ASan places shadow-memory redzones *around* separate objects, not *inside* structs whose field offsets are ABI-fixed; catching intra-object overflows requires per-field compiler bounds checks (`-fchu-harden`) or hardware CHERI sub-object bounds."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What exact security difference separates **Partial RELRO** (`-Wl,-z,relro`) from **Full RELRO** (`-Wl,-z,relro,-z,now`) in ELF64 dynamic binaries?",
+      "options": [
+        "Full RELRO marks `.text` writable so that JIT compilers and self-modifying loaders can patch instructions after the dynamic linker has finished its relocation processing at startup, an incorrect belief that conflates RELRO with W^X enforcement on pages",
+        "Partial RELRO leaves `.got.plt` writable at runtime for lazy dynamic binding, whereas Full RELRO resolves all external symbols eagerly at load time (`DF_BIND_NOW`) and marks the entire GOT read-only before `main()`",
+        "Partial RELRO strips DWARF debug symbols and section names from the binary so that attackers lose the symbol table needed to locate GOT entries and therefore cannot overwrite them",
+        "Partial RELRO disables ASLR completely for the data segment, which makes `.got.plt` addresses predictable, whereas Full RELRO restores randomization of that segment at load time"
+      ],
+      "answer": 1,
+      "explanation": "Lazy binding requires `ld.so` to patch `.got.plt` on first external function call, leaving a writable function-pointer target; Full RELRO trades slightly higher startup resolution time for immutable GOT entries."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does compiling a Linux binary without `-fPIE -pie` (`ET_EXEC` instead of `ET_DYN`) undermine operating-system ASLR even when `kernel.randomize_va_space = 2` is enabled?",
+      "options": [
+        "Non-PIE binaries automatically disable stack canaries and the `NX` bit as soon as the kernel maps them at a fixed address, so memory protections silently vanish for the whole process",
+        "ASLR randomizes only non-PIE binaries because the kernel loader refuses to relocate position-independent images, so enabling PIE would reduce rather than increase address entropy",
+        "Non-PIE `ET_EXEC` binaries hardcode fixed virtual load addresses (e.g., `0x400000`) for `.text` and globals, preventing the loader from randomizing the main executable's base address",
+        "Non-PIE binaries cannot call libc functions through the PLT, which forces every library call to be statically linked at fixed addresses and therefore removes all load-time randomization"
+      ],
+      "answer": 2,
+      "explanation": "Without position-independent `RIP`-relative addressing (`PIE` / `ET_DYN`), the kernel must map the main executable at its fixed linked virtual address, handing attackers predictable code locations despite randomized stack, heap, and shared libraries."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why did enforcing non-executable stacks and heaps (`NX` / `W^X`) fail by itself to prevent arbitrary control-flow hijacking in memory-unsafe C binaries, and how do hardware **Intel CET Shadow Stacks** counter that gap conceptually?",
+      "options": [
+        "Because `NX` cannot protect 64-bit stacks on modern x86-64 hardware; Intel CET therefore encrypts every byte of RAM so that injected shellcode becomes unreadable to the processor",
+        "Because Shadow Stacks replace the need for bounds checking in C by detecting every out-of-bounds write before it reaches memory, making memory-safe languages unnecessary for new code, which is why vendors recommended dropping DEP after CET shipped in silicon",
+        "Because code-reuse (return-oriented) techniques chain existing executable instruction sequences ending in `ret`; hardware Shadow Stacks store an isolated hardware-protected copy of return addresses verified on every `ret`",
+        "Because `NX` disables virtual memory entirely for protected segments; CET therefore re-enables paging for those regions so that return addresses can be located by the hardware"
+      ],
+      "answer": 2,
+      "explanation": "Code reuse executes strictly from already-executable `.text` segments without injecting new code. Hardware Shadow Stacks (`CET`) and Pointer Authentication (`ARM PAC`) validate control transfers back against tamper-protected return metadata."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why does casting `float *f = (float *)&my_uint32; float x = *f;` invoke Undefined Behavior in ISO C, and what strictly conforming zero-overhead pattern replaces it?",
+      "options": [
+        "Because `float` requires a `volatile` qualification whenever it aliases an integer object, and the compiler cannot reason about the access without that qualifier in strictly conforming code, and no aliasing rule of ISO C could ever apply to it",
+        "Because C forbids pointers to floating-point variables, so any `float *` is ill-formed and the cast would be rejected at compile time by every conforming implementation of ISO C",
+        "Because `float` is 8 bytes on x86-64, so the cast reads past the end of the `uint32_t` object; the portable pattern is to store the value in an `int64_t` variable and convert it",
+        "Because accessing a `uint32_t` object through an incompatible `float *` violates strict aliasing (effective-type rules); `memcpy(&x, &my_uint32, sizeof(x))` is strictly defined and optimizes to a single register move"
+      ],
+      "answer": 3,
+      "explanation": "ISO C strict aliasing allows optimizers to assume `uint32_t *` and `float *` never alias, permitting load/store reordering. `memcpy` uses character-type copying (explicitly permitted by the standard) and compiles down to a single `movd` instruction at `-O1`/`-O2`."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In Dennis Andriesse's *Practical Binary Analysis* (2019), what classic blind spot affects **linear-sweep** disassembly (`objdump -d`) vs. **recursive-traversal** disassembly?",
+      "options": [
+        "Linear sweep can be desynchronized by inline data bytes embedded in `.text`, whereas recursive traversal follows control-flow edges accurately yet can miss functions reached solely via computed indirect jumps/function pointers",
+        "Linear sweep cannot read ELF64 section headers, so it must scan raw bytes from offset zero, whereas recursive traversal cannot follow direct `call` instructions and therefore misses every callee",
+        "Both algorithms produce identical byte-for-byte control-flow graphs on every stripped binary, so tool selection affects only speed and never the recovered set of functions or basic blocks",
+        "Recursive traversal works only on Python bytecode and interpreted language runtimes, so native ELF64 analysis must always rely on linear sweep and cannot follow control-flow edges between blocks"
+      ],
+      "answer": 0,
+      "explanation": "Variable-length x86-64 encodings cause linear sweeps to misdecode jump tables or inline data as instructions; recursive traversal avoids inline data but requires indirect-target recovery (e.g., Ghidra P-Code data-flow analysis) for function tables."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In Ken Thompson's Turing Award lecture *Reflections on Trusting Trust* (1984), what enduring software supply-chain lesson directly motivates `PRG-121`'s toolchain assurance dossier?",
+      "options": [
+        "Source code written in C is always trustworthy once it has been formatted consistently and reviewed by two maintainers, regardless of which compiler binary translates it into an executable",
+        "Reproducible builds eliminate all memory-safety bugs in the resulting binaries because identical inputs guarantee that no latent defect can be introduced between two independent compilations",
+        "Linkers cannot insert symbols into ELF binaries, so the only place where a backdoor could enter the toolchain is the source tree itself, which can be reviewed line by line by humans",
+        "A compromised compiler binary can self-reproduce a hidden backdoor into both compiled applications and future compiler builds even when zero malicious lines appear in source code"
+      ],
+      "answer": 3,
+      "explanation": "Compilers and linkers sit inside every program's Trusted Computing Base (TCB), motivating diverse double-compiling, hermetic builds, SLSA v1.2 Build L3 isolation, and Source L4 two-party review."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Why does dereferencing `(&a[0] + 4)` invoke Undefined Behavior under ISO C **pointer provenance** rules even if two stack arrays `int a[4], b[4];` happen to sit contiguously so the numeric address `&a[4]` equals `&b[0]`?",
+      "options": [
+        "Because the one-past-the-end pointer `&a[4]` retains provenance strictly tied to object `a` and may never be dereferenced to access a separate object `b`, enabling provenance-based alias optimizations",
+        "Because arrays of length 4 cannot be allocated on the stack in ISO C, so the dereference touches an invalid object whose bounds the compiler cannot establish at translation time",
+        "Because pointer addition advances by 1 byte instead of `sizeof(int)` for arrays of automatic storage duration, so `&a[0] + 4` lands in the middle of the first element and not past the array",
+        "Because x86-64 hardware traps any pointer comparison between two distinct arrays, so the access faults in the memory management unit rather than being an optimizer-visible Undefined Behavior"
+      ],
+      "answer": 0,
+      "explanation": "C pointers are not mere integers—they carry allocation provenance. Optimizers legally assume writes via a pointer derived from `a` cannot modify distinct object `b`."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In an ELF64 executable, what exact architectural distinction separates **Section Headers** from **Program Headers (Segments)**?",
+        "options": [
+          "Program headers are used only by debuggers during post-mortem analysis, whereas section headers are the structures required by the Linux kernel loader to map segments into a new process",
+          "Sections and segments are always one-to-one identical in size and permissions, so stripping section headers from a binary would necessarily change how the kernel loader maps it into memory",
+          "Section headers exist only in RISC-V binaries, because x86-64 ELF64 executables describe their entire memory layout through program headers and never carry any link-time section metadata at all, which is why a stripped RISC-V loader needs no further segment table to map executables",
+          "Program headers (`PT_LOAD`, `PT_GNU_STACK`, `PT_GNU_RELRO`) describe the runtime memory layout required by the OS loader and `ld.so`, whereas section headers serve link-time and static analysis (and can be stripped from runtime executables)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What exact flag set in an ELF64 binary's `PT_GNU_STACK` program header confirms that the kernel will map the process stack strictly **non-executable (`NX`)**?",
+        "options": [
+          "`PF_W` alone",
+          "`PF_X` alone",
+          "`PF_R | PF_W | PF_X`",
+          "`PF_R | PF_W` (no `PF_X` execute bit)"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How does a GCC/Clang stack-smashing protector (`-fstack-protector-strong`) detect a linear stack buffer overflow before returning from a function?",
+        "options": [
+          "By placing a per-process random guard value (loaded from TLS `fs:0x28` on x86-64 Linux) between local buffers and saved `rbp`/return address, and aborting via `__stack_chk_fail` if the canary changed before `ret`",
+          "By converting all local arrays into heap allocations at function entry and freeing them at exit, so a linear overflow can no longer reach the saved return address on the stack frame",
+          "By encrypting the entire stack frame with AES-GCM using a per-thread key held in a control register, so any overwritten byte fails authentication when the frame is restored at `ret`",
+          "By disabling function calls altogether inside protected translation units, replacing them with inlined bodies so that no return address ever needs to be stored on the process stack at all, which removes every return address from the frame"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which exact security mitigation does the compiler flag `-ftrivial-auto-var-init=zero` provide in modern C/C++ builds?",
+        "options": [
+          "It automatically zero-initializes uninitialized local stack variables at function entry, eliminating uninitialized-stack information leaks and nondeterministic UB branches",
+          "It forces Full RELRO in the dynamic linker for every shared object loaded by the process, so lazy binding is disabled and the GOT becomes read-only before any constructor runs on startup",
+          "It replaces all `int` variables with 128-bit integers so that arithmetic overflow becomes impossible in practice and uninitialized values cannot influence the control flow of the program",
+          "It prevents all heap use-after-free bugs by zeroing freed chunks and quarantining their addresses permanently so that no stale pointer can ever alias a newly allocated object later on"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `PRG-121`'s `chucc` mini-compiler, why must array-index expressions with potential side effects (e.g., `arr[compute_idx(x)]`) be evaluated exactly *once* into a temporary virtual register before emitting `-fchu-harden` bounds checks?",
+        "options": [
+          "Because calling a function invalidates the `.rodata` segment that holds the bounds table, so the second call would read stale limits and compare the index against the wrong array length",
+          "Because bounds checks only work on constant indices known at compile time, so any index produced by a function call must be materialized into a temporary before any check can be emitted",
+          "Evaluating `compute_idx(x)` twice (once for bounds check and once for address scaling) duplicates side effects, breaks C semantics, and risks TOCTOU index mismatch if the second call returns a larger value",
+          "Because x86-64 registers cannot hold return values from functions across a basic-block boundary, so the compiler must spill the result into a temporary slot before using it in an address, which is true only on 32-bit ABIs"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In **Ghidra**, what is the exact architectural role of **P-Code**?",
+        "options": [
+          "A dynamic linker replacement for `ld.so` that rewrites relocation records at load time so that decompiled functions can be patched without recompiling the original binary executable",
+          "A Python web framework for hosting ELF binaries inside a browser, which lets analysts share disassembly sessions and annotate control-flow graphs collaboratively in real time online",
+          "An architecture-neutral Register Transfer Language (RTL) intermediate representation lifted from machine instructions (x86-64, ARM, RISC-V, etc.) so decompilation and data-flow analyses work uniformly across ISAs",
+          "An Intel CET hardware instruction that validates shadow-stack return addresses so that decompiled code can be compared against the processor's control-flow enforcement state during analysis, executed by the CPU instead of a decompiler"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Why does x86-64 Intel CET Indirect Branch Tracking (IBT) insert `ENDBR64` instructions at valid indirect-call and jump targets?",
+        "options": [
+          "To bypass `W^X` page permissions so that just-in-time compilers can place executable code in pages that were previously marked writable by the loader during program startup",
+          "To enforce forward-edge Control-Flow Integrity in hardware: any indirect `call` or `jmp` landing on an instruction other than `ENDBR64` immediately raises a hardware Control Protection Fault (`#CP`)",
+          "To flush the L1 instruction cache before every loop iteration so that self-modifying code cannot leave stale instructions behind inside the pipeline after a branch target changes",
+          "To speed up floating-point division by pre-decoding the divisor in the front end of the processor, which removes the need for microcode assists on denormal operands in tight loops, an effect unrelated to branch tracking"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "During compilation of `a.c` and `b.c` into an executable, what exact work does the **static linker (`ld`)** perform on unresolved external symbol references in `a.o`?",
+        "options": [
+          "Symbol resolution (matching undefined symbol table entries in `a.o` to definitions in `b.o` or archives) and relocation patching (updating placeholder offsets in `.text`/`.data` using `.rela.*` records)",
+          "Dynamic runtime ASLR randomization of every loaded segment, which assigns new base addresses to `.text` and `.data` each time the executable image is started by the loader, relocating every symbol again at each process start via the kernel",
+          "Hardware register allocation across translation units, which decides which virtual registers of the intermediate representation are kept in physical CPU registers at runtime",
+          "It lexes the original C source files again to build a second token stream, then diffs both lexer outputs to confirm that preprocessing was deterministic across object files"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What exact root cause creates a classic C **format-string vulnerability** when user input `buf` is passed directly as `printf(buf)` instead of `printf(\"%s\", buf)`?",
+        "options": [
+          "`printf` cannot print strings longer than 16 bytes, so any longer attacker-supplied buffer silently truncates and leaves the remaining bytes interpreted as part of the format string",
+          "`printf` ignores the null terminator `\\0` when the argument is the first parameter, so it keeps reading adjacent heap memory until a newline character happens to terminate the output, which makes the output unbounded in practice",
+          "`printf` always allocates its output buffer on the heap without checking for `NULL`, so an attacker who exhausts memory can redirect the allocation into a controlled region of memory",
+          "`printf` interprets attacker-supplied conversion specifiers (`%x`, `%p`, `%s`, `%n`) in `buf` as instructions to read arbitrary ABI registers/stack slots or write byte counts to memory"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does `chucc` use a **Three-Address Code (TAC)** Control-Flow Graph (CFG) middle-end rather than emitting raw x86-64 assembly directly while parsing tokens?",
+        "options": [
+          "Decoupling frontend syntax from backend ISA enables clean liveness analysis, constant folding, bounds-check instrumentation, and retargeting to both x86-64 and RV64 without duplicating parsing logic",
+          "Because x86-64 instructions always require three memory operands, so the compiler needs a three-address intermediate form before it can legally select any machine instruction at all, unrelated to any IR design consideration",
+          "Because TAC automatically guarantees zero integer overflows without instrumentation, so the backend can omit every runtime arithmetic check that a direct assembly emitter would need",
+          "Because recursive-descent parsers cannot build abstract syntax trees for nested expressions, so tokens must be linearized into three-address instructions as soon as they are read"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Under System V AMD64 ABI, what is the **128-byte Red Zone** below `rsp`, and when MUST a compiler NOT rely on it?",
+        "options": [
+          "A guard page that triggers `SIGSEGV` on any read below the stack pointer, intended to catch stack underflows before a kernel interrupt handler can overwrite the live user frame",
+          "An ASan heap quarantine buffer that delays reuse of freed chunks for 128 bytes worth of allocations, which exposes use-after-free reads in sanitizer builds of user programs",
+          "A 128-byte scratch area below `rsp` safe for leaf functions in user space without adjusting `rsp`, which MUST NOT be relied upon across child function calls or inside OS kernel/interrupt code",
+          "The dynamic linker's `.got.plt` table region that stores 128 bytes of resolved function pointers, which the loader marks read-only after the first lazy binding completes at runtime, a structure that holds no stack data"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Which ISO C23 header standardizes type-generic checked integer arithmetic macros (`ckd_add`, `ckd_sub`, `ckd_mul`) that return a Boolean overflow indicator without invoking Undefined Behavior?",
+        "options": [
+          "`<setjmp.h>`",
+          "`<signal.h>`",
+          "`<math.h>`",
+          "`<stdckdint.h>`"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What happens to a `.init_array` function pointer entry inside an ELF64 binary during Linux process startup?",
+        "options": [
+          "It stores read-only floating-point constants that the loader maps into the `.rodata` segment so that the math library can locate rounding tables before `main()` starts running",
+          "The dynamic loader / C runtime invokes every constructor function listed in `.init_array` *before* `main()` begins executing",
+          "It is ignored unless the program was compiled with `-g`, because the loader consults debug information to decide which constructor entries are safe to invoke at startup",
+          "It executes only after `main()` returns normally, which is why destructor arrays and constructor arrays are interchangeable in the dynamic linker's startup sequence on Linux"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In `PRG-121`'s `-fchu-harden` backend pass, how does checking the hardware overflow flag (`jo ud2` after signed `add`) defeat silent wrap-around bugs?",
+        "options": [
+          "It automatically promotes 64-bit integers to arbitrary-precision BigInts whenever the overflow flag is set, so wrapped sizes can never reach a later allocation call in the program",
+          "Whenever two's-complement addition overflows signed bounds, the CPU sets `OF = 1` and jumps immediately to an illegal-instruction trap (`ud2`), failing closed instead of continuing with wrapped sizes",
+          "It disables stack-pointer alignment for the faulting function so that the following `ud2` trap handler can pop its saved registers from a predictable frame layout on the stack",
+          "It rounds overflowing integers to zero silently and resumes execution at the next instruction, which hides the wrapped value from later allocation sizes without terminating the process, a semantic the hardware flag never has"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "Under standard 64-bit System V AMD64 natural alignment rules (`uint8_t` align 1, `uint16_t` align 2, `uint64_t` align 8), compute `sizeof(struct S)` in bytes for `struct S { uint8_t a; uint64_t b; uint16_t c; };` (including internal and trailing struct padding). Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "AddressSanitizer (`ASan`) uses a 1:8 shadow-memory mapping (`(addr >> 3) + offset`) where every 8 bytes of application memory map to 1 byte of shadow memory. How many MiB of shadow memory are required to cover a 64 MiB application heap region? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under the System V AMD64 ABI, what minimum byte alignment must the stack pointer `rsp` satisfy immediately *before* executing a `call` instruction? Enter the exact integer number of bytes."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Under the System V AMD64 calling convention, how many integer or pointer function arguments are passed in general-purpose CPU registers before spilling additional integer/pointer arguments onto the stack? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under System V AMD64 natural alignment, compute `offsetof(struct Auth, role)` in bytes for `struct Auth { char buf[20]; uint64_t role; };`. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "In unsigned 16-bit C arithmetic (`uint16_t`), compute the exact wrapped result of `(uint16_t)(65530U + 20U)`. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hardened CHU-C Mini-Compiler & Sanitizer-Gap Crucible",
+    "brief": "Build, verify, audit, harden, and report on the complete PRG-121 Hardened `CHU-C` Mini-Compiler (`chucc`) inside an isolated local or Foundry environment in strict ISO C17/C23 with zero external parser generators. First, build an end-to-end compiler for the typed `CHU-C` C-subset (64-bit integers, fixed arrays, structs, pointers, functions, `if`/`while`/`return`): a hand-written lexer and recursive-descent parser emitting a typed AST, scoped static type checker with definite-assignment checking, CFG-structured Three-Address Code (TAC) IR with constant folding and side-effect-preserving `chu_wipe()` zeroization barriers, and a System V AMD64 (or RV64) assembly backend linked into `PIE`, `NX`-stack, `Full RELRO` ELF64 executables, plus a companion ELF64 static inspector tool. Second, prove four toolchain invariants in `report.md`: 16-byte System V ABI alignment and callee-save preservation, ELF64 `PIE + NX + Full RELRO` verification, zero dead-store elision on `chu_wipe()` verified via `objdump`, and complete `-fchu-harden` overflow-trap emission. Third, construct synthetic Break programs demonstrating standard AddressSanitizer's intra-struct overflow blind spot (`struct Session { char name[16]; int is_admin; }`), `-O2` signed-overflow UB check erasure in GCC/Clang, and ELF hardening misconfigurations. Fourth, patch `chucc -fchu-harden` to emit per-field intra-struct array-member bounds checks, trap-on-overflow arithmetic, and stack auto-zeroization, validated cleanly across a 50-program differential test suite. Finally, author a Ken Thompson toolchain-trust, SLSA v1.2 Build L3 / Source L4, and EU CRA C-to-Rust migration governance brief.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/chucc_frontend.c",
+      "src/chucc_ir_codegen.c",
+      "src/elf64_inspect.c",
+      "tests/run_differential_suite.sh"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: working CHU-C mini-compiler (AST, type check, TAC IR, x86-64/RV64 backend) and ELF64 inspector",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: ABI alignment/callee-save proof, ELF PIE/NX/Full-RELRO audit, objdump wipe preservation, and overflow traps",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible demos of ASan intra-struct gap, -O2 UB check erasure, and linker hardening audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: per-field intra-struct bounds codegen, fail-closed overflow traps, zero-init, and 50-test differential pass",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Ken Thompson toolchain-trust analysis, SLSA v1.2 Build L3 / Source L4, and EU CRA transition brief",
+        "weight": 10
+      }
+    ]
+  }
+}

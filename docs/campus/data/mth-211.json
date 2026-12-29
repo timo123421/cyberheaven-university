@@ -1,0 +1,376 @@
+{
+  "code": "MTH-211",
+  "title": "Computability, Complexity Theory & Information Theory",
+  "program": "bsc",
+  "semester": 3,
+  "discipline": "MTH",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-2/mth-211/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What does Rice's Theorem prove about deciding whether an arbitrary compiled Turing-complete binary \\(P\\) can ever execute a forbidden privilege-escalation instruction on some input?",
+      "options": [
+        "It becomes decidable once all symbolic debug symbols are stripped",
+        "It is solvable in polynomial time if the binary is statically linked",
+        "Undecidable, since reachability is a non-trivial semantic property of \\(P\\)",
+        "It is \\(\\mathbf{NP}\\)-complete, remaining decidable in finite time by encoding the binary's control-flow graph into a bounded SAT instance"
+      ],
+      "answer": 2,
+      "explanation": "Rice's Theorem states that every non-trivial semantic property of Turing-machine behaviors is undecidable. Because some programs reach the forbidden instruction and others do not, no algorithm can be simultaneously sound, complete, and always terminating for arbitrary binaries."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "To prove that a security decision problem \\(L\\) (such as general binary Syndrome Decoding) is \\(\\mathbf{NP}\\)-hard, which polynomial-time Karp reduction direction is mathematically valid?",
+      "options": [
+        "Reduce \\(L \\le_p \\mathrm{3\\text{-}SAT}\\)",
+        "Reduce \\(L \\le_p A_{\\mathrm{TM}}\\)",
+        "Show that \\(L\\) has at least one hard input instance of length 64",
+        "Reduce \\(\\mathrm{3\\text{-}SAT} \\le_p L\\)"
+      ],
+      "answer": 3,
+      "explanation": "Reducing a known \\(\\mathbf{NP}\\)-hard problem such as \\(\\mathrm{3\\text{-}SAT}\\) to \\(L\\) (\\(\\mathrm{3\\text{-}SAT} \\le_p L\\)) proves that any polynomial-time solver for \\(L\\) would immediately solve \\(\\mathrm{3\\text{-}SAT}\\) in \\(\\mathbf{P}\\), establishing \\(\\mathbf{NP}\\)-hardness of \\(L\\). Reversing the direction only shows \\(L \\in \\mathbf{NP}\\)."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why is \\(\\mathbf{NP}\\)-completeness of a problem alone insufficient to guarantee its suitability as a cryptographic hardness assumption?",
+      "options": [
+        "Because \\(\\mathbf{NP}\\)-complete decision problems rely on deterministic reductions that violate Shannon's Source Coding bound on key lengths",
+        "Cryptography needs average-case hardness over key distributions, not worst-case hardness",
+        "Because all \\(\\mathbf{NP}\\)-complete problems are solvable in \\(\\mathbf{BQP}\\)",
+        "Because \\(\\mathbf{NP}\\)-complete problems cannot be verified in polynomial time"
+      ],
+      "answer": 1,
+      "explanation": "Cryptographic keys must be hard to break on typical randomly generated instances (average-case hardness), not merely on contrived worst-case instances; an \\(\\mathbf{NP}\\)-complete problem can still be easy on almost all random inputs."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "For any linear \\([n, k, d]_q\\) error-correcting code over \\(\\mathbb{F}_q\\), what exact trade-off is enforced by the Singleton bound?",
+      "options": [
+        "\\(d \\le n - k + 1\\)",
+        "\\(d \\ge n + k - 1\\)",
+        "\\(n \\cdot d \\le q^k\\)",
+        "\\(k \\le \\log_2(d)\\)"
+      ],
+      "answer": 0,
+      "explanation": "Deleting \\(d - 1\\) coordinates from all \\(q^k\\) codewords must leave all projected vectors distinct, so \\(q^k \\le q^{n - (d - 1)}\\), which directly yields \\(d \\le n - k + 1\\). Codes achieving equality (such as Reed-Solomon codes) are Maximum Distance Separable (MDS)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why did NIST select Hamming Quasi-Cyclic (HQC) on March 11, 2025 (`NIST IR 8545`) as a standardized post-quantum backup alongside FIPS 203 (ML-KEM)?",
+      "options": [
+        "Because ML-KEM was broken by a classical polynomial-time attack in 2025",
+        "To add code-based Quasi-Cyclic Syndrome Decoding diversity independent of lattices",
+        "Because HQC requires quantum hardware to execute decryption",
+        "Because HQC achieves smaller public keys, faster decapsulation, and shorter ciphertexts than both X25519 and ML-KEM-768 at Category 1"
+      ],
+      "answer": 1,
+      "explanation": "HQC rests on coding-theoretic Quasi-Cyclic Syndrome Decoding over \\(\\mathbb{F}_2[x]/(x^n - 1)\\) rather than Module-LWE lattices, providing structural mathematical diversity against an unforeseen breakthrough in lattice cryptanalysis."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is a Decryption Failure Rate (DFR) of \\(10^{-6}\\) acceptable in wireless telecom error correction yet catastrophic for an IND-CCA2 code-based KEM such as HQC?",
+      "options": [
+        "Because every single decoding failure deterministically leaks the complete private parity-check matrix directly inside the error syndrome",
+        "Because Reed-Solomon decoders cannot execute when DFR is nonzero",
+        "Because \\(10^{-6}\\) exceeds the Singleton bound for binary codes",
+        "Active chosen-ciphertext reaction attacks correlate failures with the sparse secret"
+      ],
+      "answer": 3,
+      "explanation": "In reaction attacks (Guo-Johansson-Stankovski class), observing whether specific structured error patterns cause decryption failures leaks statistical weight information about the secret polynomials \\((x, y)\\); hence HQC parameters target \\(\\mathrm{DFR} \\le 2^{-\\lambda}\\)."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Consider a defective 256-bit key generator that outputs the all-zero key with probability \\(1/2\\) and a uniformly random nonzero 256-bit key with probability \\(1/2\\). Why does min-entropy \\(H_\\infty(X)\\) expose this flaw whereas Shannon entropy \\(H(X)\\) hides it?",
+      "options": [
+        "\\(H(X) = 0\\) bits while \\(H_\\infty(X) = 256\\) bits",
+        "Because min-entropy integrates across the full tail distribution while ignoring the single highest-probability spike in discrete key spaces",
+        "\\(H(X) \\approx 129\\) bits hides the \\(50\\%\\) weak key, whereas \\(H_\\infty(X) = 1\\) bit exposes it",
+        "Shannon entropy is undefined for discrete distributions"
+      ],
+      "answer": 2,
+      "explanation": "Shannon entropy averages surprisal across the tail (\\(H \\approx 0.5 \\cdot 1 + 0.5 \\cdot 257 = 129\\) bits), whereas min-entropy \\(H_\\infty(X) = -\\log_2(\\max_x P(X=x)) = 1\\) bit directly measures worst-case optimal single-guess predictability."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Given secret key \\(K\\), noisy physical side-channel trace \\(T\\), and any deterministic post-processing function \\(Z = f(T)\\) forming a Markov chain \\(K \\to T \\to Z\\), what does the Data Processing Inequality guarantee?",
+      "options": [
+        "\\(I(K; Z) \\le I(K; T)\\)",
+        "\\(I(K; Z) \\ge I(K; T)\\)",
+        "\\(I(K; Z) = 0\\) for every nonlinear function \\(f\\)",
+        "\\(H(K \\mid Z) \\le H(K \\mid T)\\)"
+      ],
+      "answer": 0,
+      "explanation": "The Data Processing Inequality proves that no local post-processing of an observation \\(T\\) can ever increase mutual information about \\(K\\): \\(I(K; f(T)) \\le I(K; T)\\)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why does compressing attacker-controlled input concatenated with a secret cookie prior to stream encryption (CRIME/BREACH class) leak the secret despite a semantically secure cipher?",
+      "options": [
+        "Huffman coding reverses the order of bits in the cipher key",
+        "Ciphertext length leaks compression ratios, lowering \\(H(\\text{secret} \\mid \\mathrm{len}(C))\\)",
+        "Compression breaks the Kraft-McMillan inequality",
+        "Because compressing arbitrary ASCII payloads prior to XOR stream encryption triggers predictable keystream nonce collisions on repeated headers"
+      ],
+      "answer": 1,
+      "explanation": "Standard encryption hides ciphertext contents but not ciphertext length. Adaptive guesses that share substrings with the secret compress shorter, creating a length side channel that reduces \\(H(\\text{secret} \\mid \\mathrm{len}(C))\\) byte-by-byte."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What core epistemic warning did Claude Shannon articulate in his 1956 editorial *The Bandwagon* that directly governs CHU's evaluation of cybersecurity claims?",
+      "options": [
+        "Entropy and capacity theorems fail when applied outside their probabilistic assumptions",
+        "Information-theoretic channel bounds apply strictly to continuous analog telephone lines and cannot model discrete binary error-correcting codes",
+        "All complexity classes collapse if mutual information is nonzero",
+        "Boolean algebra is unrelated to electrical switching circuits"
+      ],
+      "answer": 0,
+      "explanation": "Shannon cautioned against uncritically slapping information-theoretic vocabulary onto problems without verifying stationarity, independence, and channel models—mirroring modern audits of overstated \"entropy malware scores\" or impossible \"100% perfect AI detector\" vendor claims."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Why can a sound static verifier such as Verus or a compiler type checker exist and prove real safety properties despite Rice's Theorem?",
+        "options": [
+          "Because Rice's Theorem applies only to finite-state automata",
+          "Because Rust programs are not Turing-complete",
+          "They trade completeness for soundness via user invariants or restricted fragments",
+          "Because modern SMT solvers decide the Halting Problem over finite-word machine arithmetic in worst-case exponential time for arbitrary binaries"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which regular-expression engine behavior turns naive backtracking matchers into a Regular Expression Denial-of-Service (ReDoS) vector, whereas Thompson NFA/DFA simulation remains safe?",
+        "options": [
+          "Deterministic finite-automaton simulation incurs exponential runtime in the input length \\(m\\) whenever nested quantifiers appear in a regular expression",
+          "Backtracking explores \\(O(2^m)\\) ambiguous paths, whereas Thompson NFA runs in \\(O(|R|m)\\)",
+          "Context-free grammars cannot contain Kleene stars",
+          "Regular languages are strictly undecidable"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "How did Claude Shannon's 1938 work (*A Symbolic Analysis of Relay and Switching Circuits*) establish the historical Math-to-Metal link underlying digital hardware and circuit complexity?",
+        "options": [
+          "It mapped two-valued Boolean algebra isomorphically onto relay switching circuits",
+          "By proving the unsolvability of the Post Correspondence Problem",
+          "By inventing public-key lattice encryption",
+          "By proving \\(\\mathbf{P} \\neq \\mathbf{NP}\\) through physical propagation-delay lower bounds on bounded-depth series-parallel relay networks"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which complexity-class inclusion chain is unconditionally proven in standard structural complexity theory?",
+        "options": [
+          "\\(\\mathbf{BQP} \\subseteq \\mathbf{L}\\)",
+          "\\(\\mathbf{NP} \\subseteq \\mathbf{BPP}\\)",
+          "\\(\\mathbf{PSPACE} \\subseteq \\mathbf{NP} \\subseteq \\mathbf{P}\\)",
+          "\\(\\mathbf{P} \\subseteq \\mathbf{NP} \\subseteq \\mathbf{PSPACE}\\)"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Berlekamp, McEliece, and van Tilborg (1978), what complexity result was established for the general binary Syndrome Decoding decision problem (given \\(H \\in \\mathbb{F}_2^{r \\times n}\\), syndrome \\(s\\), and weight bound \\(w\\), decide if \\(\\exists e\\) with \\(\\mathrm{wt}(e) \\le w\\) and \\(He^T = s\\))?",
+        "options": [
+          "It lies in \\(\\mathbf{L}\\) (logarithmic space)",
+          "It is undecidable",
+          "It is \\(\\mathbf{NP}\\)-complete",
+          "It is solvable in \\(O(n \\log n)\\) time via Gaussian elimination"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "How does HQC achieve ultra-low Decryption Failure Rate (\\(\\mathrm{DFR} \\le 2^{-\\lambda}\\)) efficiently without requiring impractically large single-layer block lengths?",
+        "options": [
+          "By replacing binary Hamming-weight error vectors with continuous floating-point discrete Gaussian sampling over cyclotomic polynomial rings",
+          "Concatenating a shortened Reed-Solomon outer code with a duplicated Reed-Muller inner code",
+          "By running RSA-CRT inside the syndrome decoder",
+          "By using uncoded plaintext repetition only"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "What inequality relates a prefix-free binary code's codeword lengths \\(\\ell_1, \\dots, \\ell_m\\) under the Kraft-McMillan theorem?",
+        "options": [
+          "\\(\\prod_{i=1}^m \\ell_i \\le 2^m\\)",
+          "\\(\\sum_{i=1}^m 2^{-\\ell_i} \\le 1\\)",
+          "\\(\\sum_{i=1}^m \\ell_i = \\log_2 m\\)",
+          "\\(\\sum_{i=1}^m 2^{\\ell_i} \\le 1\\)"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In Fano's Inequality for estimating a discrete secret key \\(K \\in \\mathcal{K}\\) from side-channel observations \\(T\\) with error probability \\(P_e = \\Pr[\\hat{K} \\neq K]\\), which inequality lower-bounds key recovery difficulty?",
+        "options": [
+          "\\(H(K \\mid T) \\le H_2(P_e) + P_e \\log_2(|\\mathcal{K}| - 1)\\)",
+          "\\(I(K; T) \\le 0\\) whenever \\(P_e > 0\\)",
+          "\\(H(K \\mid T) \\ge \\log_2(|\\mathcal{K}|) + P_e\\)",
+          "\\(P_e = 1 - 2^{-H(K)}\\) identically for every channel"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which fundamental property distinguishes Kullback-Leibler divergence \\(D_{\\mathrm{KL}}(P \\| Q)\\) from a true mathematical metric?",
+        "options": [
+          "It satisfies \\(D_{\\mathrm{KL}} \\ge 0\\), but is asymmetric and violates the triangle inequality",
+          "\\(D_{\\mathrm{KL}}(P \\| P) = 1\\) for uniform \\(P\\)",
+          "It is well-defined exclusively when both \\(P\\) and \\(Q\\) are continuous multivariate Gaussian distributions with strictly positive-definite covariances",
+          "\\(D_{\\mathrm{KL}}(P \\| Q)\\) can be strictly negative for discrete distributions"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Why does an adversary who crafts perturbed test inputs outside the training distribution break classical PAC / VC-dimension generalization bounds (Mitchell)?",
+        "options": [
+          "Because VC dimension applies only to Turing-undecidable languages",
+          "Because the Vapnik-Chervonenkis dimension becomes infinite for every binary classifier whenever continuous floating-point features are normalized",
+          "Adversarial test inputs break the i.i.d. train-test distribution assumption of PAC bounds",
+          "Because PAC learning forbids empirical risk minimization"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does a naive telemetry aggregator that answers \\(k = 500\\) independent counting queries using fixed per-query Laplace noise \\(\\mathrm{Lap}(\\Delta f / \\varepsilon)\\) without a privacy-budget accountant fail its claimed \\(\\varepsilon\\)-differential privacy guarantee?",
+        "options": [
+          "Laplace noise has infinite mean",
+          "Because adding independent zero-mean Laplace noise across repeated telemetry queries violates the Data Processing Inequality and amplifies mutual information",
+          "Differential privacy forbids numeric counting queries",
+          "Sequential composition accumulates privacy loss across repeated queries (\\(k\\varepsilon\\) or \\(O(\\sqrt{k})\\varepsilon\\))"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "What does Savitch's Theorem prove about deterministic versus nondeterministic space complexity for space-constructible \\(f(n) \\ge \\log n\\)?",
+        "options": [
+          "\\(\\mathrm{NSPACE}(f(n)) \\subseteq \\mathrm{DSPACE}(f(n)^2)\\), implying \\(\\mathbf{NPSPACE} = \\mathbf{PSPACE}\\)",
+          "\\(\\mathbf{NP} = \\mathbf{coNP}\\)",
+          "\\(\\mathbf{L} = \\mathbf{PSPACE}\\)",
+          "\\(\\mathrm{NSPACE}(f(n)) = \\mathrm{DTIME}(f(n))\\)"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In CHU's Living Syllabus benchmark comparing DARPA AIxCC (August 2025) against VeriContest (May 2026), what fundamental theoretical boundary explains why heuristic fuzzing + LLM CRS pipelines find many bugs (`54/63` synthetic) while LLM proof generation collapses to `13.95%`?",
+        "options": [
+          "Dynamic fuzzing is formally undecidable over finite execution budgets whereas proof checking in dependent type theory is strictly \\(\\mathbf{NP}\\)-hard",
+          "Crashing inputs are semi-decidable witnesses, while universal bug-absence needs inductive proofs",
+          "DARPA AIxCC evaluated only regular languages",
+          "VeriContest banned Rust compilers during evaluation"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What is the exact polynomial ring over which HQC's quasi-cyclic codes operate for prime block length \\(n\\)?",
+        "options": [
+          "\\(\\mathbb{Z}_{3329}[x]/(x^{256} + 1)\\)",
+          "\\(\\mathbb{R}[x]/(x^n + 1)\\)",
+          "\\(\\mathbb{F}_{257}[x]/(x^n)\\)",
+          "\\(\\mathbb{F}_2[x]/(x^n - 1)\\)"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "By the Singleton bound \\(d \\le n - k + 1\\), what is the maximum possible minimum distance \\(d\\) of any linear \\([n = 31, k = 19]\\) error-correcting code? Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "Using the binary Hamming (sphere-packing) bound \\(2^r \\ge k + r + 1\\) for single-error correcting codes (\\(d = 3\\)), what is the minimum integer number of parity-check bits \\(r\\) required to protect \\(k = 11\\) message bits? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the exact Shannon entropy \\(H(X) = -\\sum_i p_i \\log_2 p_i\\) (in bits) of a discrete source with symbol probabilities \\((1/2, 1/4, 1/8, 1/8)\\). Enter the exact decimal value."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A biased cryptographic key distribution emits one fixed weak key with probability \\(1/8\\) and distributes the remaining probability mass uniformly over \\(2^{128} - 1\\) other keys. Compute its exact min-entropy \\(H_\\infty(X) = -\\log_2(\\max_x p_x)\\) in bits."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute the Shannon channel capacity \\(C = 1 - H_2(p)\\) (in bits per channel use) of a Binary Symmetric Channel with crossover probability \\(p = 0.25\\), rounded to 4 decimal places."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Under basic sequential composition of differential privacy, an analyst runs \\(15\\) independent queries against a private database where each query satisfies \\((0.2, 10^{-5})\\)-DP. Compute the exact total basic-composition privacy parameter \\(\\varepsilon_{\\mathrm{total}}\\)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Foundry Coding-Theory, Undecidability & Information-Leakage Crucible",
+    "brief": "Build, prove, break, harden, and audit the complete MTH-211 Foundry Coding-Theory and Information-Leakage Crucible in an isolated local or synthetic Foundry workspace using zero third-party coding-theory or cryptography packages. First, engineer three clean modules in Rust or Python: (1) a didactic concatenated error-correcting code over \\(\\mathbb{F}_2[x]/(x^n - 1)\\) combining a shortened Reed-Solomon outer code over \\(\\mathbb{F}_{2^8}\\) with a duplicated Reed-Muller inner code (modeling HQC's decoding architecture) plus a constant-weight error sampler; (2) an empirical information-theoretic auditor computing Shannon entropy \\(H(X)\\), min-entropy \\(H_\\infty(X)\\), KL divergence, mutual information \\(I(K; T)\\), and Fano error lower bounds on synthetic noisy traces; and (3) a toy register-machine abstract interval analyzer illustrating sound over-approximation alongside undecidable witness programs. Second, present formal written proofs in `report.md` establishing Rice's Theorem for vulnerability reachability, the Singleton and Hamming bounds for your built code, a DFR tail bound, and the Data Processing / Fano side-channel lower bound. Third, reproduce three synthetic Break scenarios on toy parameters: an under-provisioned high-DFR reaction oracle, a CRIME-class compression length-oracle leak, and an unbudgeted Laplace differential-privacy composition leak. Fourth, deploy verified defenses (recalibrated DFR parameters, zero-leak fixed framing, and a hard-halting Rényi Differential Privacy budget accountant) verified by automated unit tests. Finally, author a Shannon *Bandwagon*-inspired expert technical brief dismantling an impossible commercial \"100% zero-FP/zero-FN AI detector\" claim alongside a NIST IR 8545 HQC portfolio-diversity justification.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/concat_code.py",
+      "src/info_auditor.py",
+      "src/dp_accountant.py",
+      "tests/test_crucible.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: working concatenated RM/RS code, entropy/MI/Fano auditor, and toy analyzer with clean tests",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: rigorous Rice reduction, Singleton/Hamming bounds, DFR tail bound, and Fano/DPI proof",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible synthetic high-DFR reaction, compression length-oracle, and DP composition demos",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: recalibrated DFR/framing fixes and halting RDP privacy-budget accountant passing stress tests",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: Shannon Bandwagon epistemic audit and NIST IR 8545 code-based diversity technical brief",
+        "weight": 10
+      }
+    ]
+  }
+}

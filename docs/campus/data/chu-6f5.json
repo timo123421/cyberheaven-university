@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6F5",
+  "title": "Crisis Communication & Director Liability",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-F",
+  "track": "F",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../msc/tracks/track-f/chu-6f5/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A board member argues that hiring a CISO and buying cyber insurance insulates the management body from personal liability. What does NIS2 Article 20 say?",
+      "options": [
+        "Management bodies are liable only for intentional breaches and not for negligent oversight",
+        "Liability attaches to the entity only and never to individual members of the board",
+        "Management bodies must approve oversee and train and can be held liable despite insurance",
+        "Article 20 requires approval only and leaves training to the CISO function"
+      ],
+      "answer": 2,
+      "explanation": "Article 20 places accountability on the management body for approval, oversight, and training. Delegation of tasks does not delegate the legal responsibility."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "What protection does NIS2 Article 23(1) give an entity that notifies an incident?",
+      "options": [
+        "Honest early warnings do not create increased liability",
+        "Early warnings create liability only if they are filed after the 24-hour deadline",
+        "The safe harbor covers any filing including knowingly incomplete or misleading statements",
+        "The safe harbor applies only to the final report and not to the early warning"
+      ],
+      "answer": 0,
+      "explanation": "The safe harbor supports early, honest reporting with incomplete facts. It is not a license to mislead."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "A financial entity classifies an incident as major. Which reading of the DORA initial notification rule (Del. Reg. (EU) 2025/301) is correct?",
+      "options": [
+        "4 hours after classification and 24 hours from awareness at most",
+        "24 hours after classification with a 4-hour cap from awareness",
+        "72 hours after classification with a 24-hour cap from awareness",
+        "4 hours after awareness with no outer limit if classification is delayed"
+      ],
+      "answer": 0,
+      "explanation": "Both limbs apply. The 24-hour awareness limit caps the clock even when classification is late."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Which NIS2 and Dutch Cbw incident reporting sequence applies to a significant incident?",
+      "options": [
+        "4-hour early warning 24-hour notification final report in one week",
+        "24-hour early warning 72-hour notification final report in 14 days",
+        "72-hour early warning one-week notification final report in three months",
+        "24-hour early warning, 72-hour notification, final report in one month"
+      ],
+      "answer": 3,
+      "explanation": "NIS2 Article 23 sets 24 hours, 72 hours, and one month. The Dutch Cbw transposes this and reporting runs through the national channel such as MijnNCSC."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why must the incident fact ledger separate Confirmed, Suspected, and Unknown facts?",
+      "options": [
+        "It allows each statement to be tailored to its audience without cross-checking",
+        "It keeps regulator and press statements consistent and free of unverified claims",
+        "It replaces legal review of statements before they are published",
+        "It records only confirmed facts and removes suspected items from internal discussion"
+      ],
+      "answer": 1,
+      "explanation": "A single ledger prevents contradictions across filings and protects directors from misleading statements."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "A forensic report is circulated widely to managers and the insurance broker. Why might this weaken legal privilege?",
+      "options": [
+        "Sharing with the insurer always preserves privilege through common interest",
+        "Privilege attaches automatically to any report that mentions litigation",
+        "Wide circulation can weaken privilege",
+        "Privilege is lost only if the report is shared outside the entity's own group"
+      ],
+      "answer": 2,
+      "explanation": "Privilege depends on purpose, retention structure, and confidentiality. Splitting factual remediation advisories from legal analysis helps."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "The CFO suggests paying EUR 2 million through an anonymous negotiator because it is cheaper than recovery. What must happen before any such decision?",
+      "options": [
+        "Screen for sanctions involve counsel and authorities and document the decision",
+        "Obtain the insurer's consent and let the negotiator carry out the payment",
+        "Pay through a third country intermediary to avoid sanctions screening",
+        "Delegate the decision to the CFO because it is a financial matter"
+      ],
+      "answer": 0,
+      "explanation": "Payment may breach sanctions rules and does not guarantee recovery or non-publication."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Forensic logs show a senior engineer with root and backup credentials deleted snapshot policies. What is the correct immediate containment principle from insider-threat research?",
+      "options": [
+        "Disable the engineer's account immediately without preserving logs to stop damage",
+        "Revoke access under dual custody preserve evidence involve legal and recover out of band",
+        "Wait for the end of the incident so that the insider does not disrupt recovery",
+        "Reassign the engineer to the recovery team to keep close supervision"
+      ],
+      "answer": 1,
+      "explanation": "Insider sabotage patterns call for controlled privilege revocation and evidence preservation."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why is an exhausted commander awake for 40 hours a legal and operational risk?",
+      "options": [
+        "Fatigue affects only technical staff so command roles need no rotation",
+        "Continuous presence of the CISO guarantees consistent regulator filings",
+        "Rotation causes loss of context so commanders should stay on duty throughout",
+        "Fatigue impairs judgment and filings"
+      ],
+      "answer": 3,
+      "explanation": "Humane shift rules protect decision quality and reduce the chance of misstatements."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "How can a tabletop exercise prove value to a supervisor?",
+      "options": [
+        "A signed attendance sheet and a summary of the scenario injects",
+        "Measurable before-and-after metrics",
+        "Participant satisfaction scores collected after the exercise",
+        "A list of lessons learned without owners or deadlines"
+      ],
+      "answer": 1,
+      "explanation": "Measurable improvement is credible evidence of effective oversight."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Which pre-incident document set best evidences compliance with NIS2 Article 20?",
+        "options": [
+          "A cyber policy signed by the CISO after the incident began",
+          "The insurer's confirmation of coverage for the organization",
+          "An audit report prepared by the external forensic firm",
+          "Board approval training logs and oversight minutes"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "What is a risk of promising we have no evidence that data was accessed early in an incident?",
+        "options": [
+          "It may prove false if the investigation is incomplete",
+          "It breaches the NIS2 duty to report within 24 hours",
+          "It is prohibited because only regulators may comment on incidents",
+          "It is advisable because early denial reduces market reaction"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Under the CRA, when does Article 14 apply to a product manufacturer in the crisis scenario?",
+        "options": [
+          "When any vulnerability is discovered in a product regardless of exploitation",
+          "When an actively exploited product flaw is found: 24h 72h and 14-day steps",
+          "When a service provider suffers an incident with a one-month final report",
+          "When a product is placed on the market for the first time"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Which communication approach best supports a hostile press question you cannot yet answer?",
+        "options": [
+          "State what is confirmed what is being checked and when the next update will come",
+          "Say that the matter is under investigation and decline further comment",
+          "Give the most likely explanation so the press has a clear message",
+          "Promise that no customer data was affected until evidence shows otherwise"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What role does the Gold, Silver, and Bronze command structure serve?",
+        "options": [
+          "It assigns the roles of legal counsel communications and technical lead",
+          "It separates strategic tactical and operational roles",
+          "It ranks incidents by severity as gold silver and bronze levels",
+          "It defines three shifts that rotate across the day"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why should recovery rely on immutable backups with dual-party deletion controls?",
+        "options": [
+          "Backups stay readable by every administrator for faster restores",
+          "Backups are encrypted with a key held by the cloud provider",
+          "No single administrator can destroy every recovery point",
+          "Backups are stored in the same account as production for convenience"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Which regime requires notification to the data protection authority within 72 hours of becoming aware of a personal data breach, where feasible?",
+        "options": [
+          "GDPR Article 34 notification to the supervisory authority",
+          "NIS2 Article 23 notification to the data protection authority",
+          "GDPR Article 33 notification to the supervisory authority",
+          "GDPR Article 83 notification to the supervisory authority"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Under NIS2, which sanction may supervisors impose related to individuals in management?",
+        "options": [
+          "Mandatory removal of the entire management body upon any major incident",
+          "Temporary bans on managerial functions in addition to fines",
+          "Criminal prosecution of directors in every case of late notification",
+          "Personal fines paid by directors only and no other measures"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What is the best structure for the three-minute pitch to an audit committee for immutable recovery investment?",
+        "options": [
+          "Frame it as quantified risk reduction in business terms",
+          "Emphasize the technical architecture of the immutable storage layer",
+          "Cite the regulator's expectation and the penalty for non-compliance",
+          "Compare the budget with competitors' security spending"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "Which factor most improves a lights-out drill?",
+        "options": [
+          "Offline playbooks out-of-band contact trees and rehearsed roles",
+          "A larger incident channel on the corporate collaboration platform",
+          "Remote access to documents through the corporate VPN",
+          "A single crisis phone number held by the CISO"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which statement about insurance panels is accurate?",
+        "options": [
+          "The insurer controls the investigation once it appoints the panel",
+          "Panel counsel may share findings with the insurer without restriction",
+          "The entity must keep control of privilege conflicts and statutory duties",
+          "Using the panel replaces the need for independent legal advice"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why might a Dutch supervisor ask for clarification on cross-border spillover?",
+        "options": [
+          "The supervisor wishes to assess the entity's insurance coverage",
+          "The supervisor needs the information for its annual report",
+          "The supervisor must decide whether to impose fines before the final report",
+          "Incidents may have cross-border effects"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What should a shift handoff include?",
+        "options": [
+          "The full chat history of the previous shift for the incoming team to read",
+          "Confirmed facts open actions pending deadlines and pending decisions",
+          "A summary of the root cause as the previous shift understands it",
+          "Names of staff who made errors during the previous shift"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What distinguishes a good post-incident review?",
+        "options": [
+          "A summary of the incident for the regulator without internal detail",
+          "A list of individual performance observations for HR",
+          "A technical report limited to the failed controls",
+          "A blameless timeline with root causes and owners"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which approach best handles a conflicting instruction from a panicking commercial VP to issue an immediate denial?",
+        "options": [
+          "Gold approves the denial after the legal team reviews the wording",
+          "Silver issues the denial because it holds the technical facts",
+          "Gold uses the fact ledger and issues a holding line until facts are confirmed",
+          "Gold issues a partial denial limited to customer data"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A financial entity classifies an ICT incident as major 5 hours after becoming aware of it. Applying the two-limb DORA rule, by how many hours after awareness must the initial notification be submitted at the latest? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A crisis lasts 48 hours. Each commander must receive 14 hours of protected sleep in that period under the humane shift rule. How many hours remain available for duty per commander? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "At hour 18 after awareness of a significant NIS2 incident, how many hours remain until the 72-hour incident notification deadline? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "GDPR Article 83(5) sets the upper fine tier at EUR 20,000,000 or 4% of total worldwide annual turnover of the preceding financial year, whichever is higher. For an undertaking with turnover of EUR 1,500,000,000, what is the maximum fine in EUR millions? Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "Across tabletop iterations the time to produce a verified 24-hour draft filing fell from 6.5 hours to 2.0 hours. What is the percentage reduction, rounded to two decimal places?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Executive Crisis Command, Director-Defense Pack & Live Moot Court Drill",
+    "brief": "Build, prove, stress, harden, and litigate an executive crisis command suite for a synthetic Dutch energy and logistics operator subject to NIS2 and the Cbw, using only fictional data and running inside the Aegis Commons War Room and Moot Court. First (Build), prepare a pre-incident board proof pack for NIS2 Article 20, an offline Gold, Silver, Bronze command and multi-clock filing kit with a Confirmed, Suspected, Unknown fact ledger, and an insider-containment and cold-start recovery playbook. Second (Prove), run a 30-minute lights-out drill, audit the board file against Articles 20 and 21, and test that every draft statement traces to the confirmed ledger. Third (Break), play a 24-hour scenario with blackout, extortion demand, insider sabotage, press leak, regulator summons, and fatigue. Fourth (Defend), audit the clock and narrative record, add immutable backups with dual custody, and formalize shift rotation. Fifth (Litigate), defend directors in a supervisory inquiry and face a hostile press panel without breaching privilege, sanctions law, or factual accuracy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "pack/board_proof_pack.md",
+      "kit/command_and_clock_kit.md",
+      "ledger/fact_ledger.yaml",
+      "tests/test_fact_to_statement_trace.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: board proof pack, command and filing kit, and insider-recovery playbook",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: lights-out drill, Article 20 completeness audit, and statement traceability",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: handling of the 24-hour crisis scenario with humane shift limits",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: clock audit, immutable recovery, and rotation controls",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: director defense and press panel performance",
+        "weight": 15
+      }
+    ]
+  }
+}

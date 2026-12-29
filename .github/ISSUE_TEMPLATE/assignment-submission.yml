@@ -1,0 +1,42 @@
+name: "Open Campus — Assignment Submission"
+description: "Submit your public GitHub repository containing the course Signature Lab deliverables and five-phase report."
+title: "[ASSIGNMENT] "
+labels: ["assignment-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a **public GitHub repository owned by your own GitHub account** containing all required deliverables (including `README.md` and `report.md` with all five sections: `## Build`, `## Prove`, `## Break`, `## Defend`, `## Litigate`).
+        Your course certificate is issued automatically once both your exam is passed and your assignment is accepted.
+  - type: input
+    id: course_code
+    attributes:
+      label: "Course Code"
+      description: "Exact canonical CHU v1.1 course code (for example, MTH-121, PRG-211, CHU-6B1)."
+      placeholder: "MTH-121"
+    validations:
+      required: true
+  - type: input
+    id: full_name
+    attributes:
+      label: "Full Name"
+      description: "Name as it should appear on your completion certificate (maximum 80 characters). Optional if already recorded from a prior exam submission."
+      placeholder: "Ada Lovelace"
+    validations:
+      required: false
+  - type: input
+    id: repo_url
+    attributes:
+      label: "Public GitHub Repository URL"
+      description: "Must be a public GitHub repository owned by your GitHub username (https://github.com/<your-username>/<repo>)."
+      placeholder: "https://github.com/your-username/chu-mth-121-lab"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "Public Verification Consent"
+      description: "Required to publish your verifiable certificate record and verification badge."
+      options:
+        - label: "I understand my certificate name and GitHub username will be published on a public verification record"
+          required: true

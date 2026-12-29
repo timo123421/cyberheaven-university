@@ -1,0 +1,388 @@
+{
+  "code": "GLP-111",
+  "title": "Cyber Law, Ethics, Epistemology & Technical Writing",
+  "program": "bsc",
+  "semester": 1,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 3,
+  "us_ch": 1.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/glp-111/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "A security student discovers an unauthenticated public staging database, downloads 10,000 customer records \"to prove severity,\" and emails the organization three weeks later. Under Dutch Criminal Code **Art. 138ab Sr** (*computervredebreuk*) and the Dutch Public Prosecution Service (OM) Coordinated Vulnerability Disclosure guideline, which two boundaries did the student breach?",
+      "options": [
+        "Few boundaries apply, because academic curiosity and responsible-disclosure intent together provide blanket immunity from any criminal liability",
+        "Encryption key length and BGP prefix filtering, because the statutory test turns on the technical sophistication of the database protection",
+        "Proportionality/subsidiarity (exfiltrating 10,000 records far exceeds minimal proof-of-concept) and prompt, non-disruptive notification",
+        "Only copyright and database-right law, because accessing an unauthenticated endpoint carries no criminal liability under the Budapest Convention"
+      ],
+      "answer": 2,
+      "explanation": "Dutch CVD policy shields good-faith reporting only when actions stay strictly proportionate and subsidiary (stopping at minimal proof, never bulk-downloading personal data) and the finding is reported promptly without public harm."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In Richards J. Heuer Jr.'s **Analysis of Competing Hypotheses (ACH)** (*Psychology of Intelligence Analysis*, 1999), why is a hypothesis with 10 \"consistent\" clues often weaker than a rival hypothesis with 5 consistent clues and zero \"inconsistent\" clues?",
+      "options": [
+        "Because weak, non-diagnostic evidence fits many competing hypotheses simultaneously, whereas verified *inconsistent* (disconfirming) evidence eliminates false hypotheses decisively",
+        "Because ACH always selects whichever hypothesis has the fewest evidence rows in the matrix, regardless of whether those clues are diagnostic or merely consistent",
+        "Because confirmation bias guarantees that the first hypothesis formulated is correct, so additional consistent clues merely restate it without any evidential weight",
+        "Because ACH deliberately ignores all evidence collected after Day 1 of an investigation, which means late consistent clues are never counted against rival hypotheses and therefore never reconsiders hypotheses once the matrix is first drafted"
+      ],
+      "answer": 0,
+      "explanation": "Heuer operationalizes Popperian falsification: ranking hypotheses by their *fewest inconsistencies* and checking diagnosticity prevents analysts from \"satisficing\" on an early pet theory supported only by ambiguous clues."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What key empirical pattern did the Dutch Ministry of Justice **WODC Cahier 2022-8** study (van Uden & van den Eeden, 2022) report regarding the first two years of statutory lawful hacking powers (**Art. 126nba / 126uba / 126zpa Sv**)?",
+      "options": [
+        "No judicial authorization from an Examining Magistrate (`Rechter-Commissaris`) was required for any order, because the power was classified as a routine administrative measure outside criminal procedure, a finding the researchers highlighted as the main weakness of the regime",
+        "The power was used almost exclusively for routine copyright enforcement against public file-sharing websites, with only a handful of orders touching encrypted communications devices",
+        "The vast majority of orders targeted encrypted smartphones in serious organized-crime investigations (where wiretaps failed subsidiarity), exposing strict technical-tool certification (`Keuringsdienst`) and DIGIT capacity bottlenecks",
+        "All zero-day exploits discovered during investigations were immediately published on social media and vendor mailing lists, which removed the need for any independent technical certification"
+      ],
+      "answer": 2,
+      "explanation": "WODC Cahier 2022-8 documented that ubiquitous end-to-end encrypted mobile devices drove lawful-hacking orders predominantly toward serious organized crime, overseen by multi-layer checks (OM, *Rechter-Commissaris*, CTC, *Keuringsdienst*, and IJenV)."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What core epistemological warning did Claude Shannon issue in his classic 1956 editorial *\"The Bandwagon\"* (*IRE Transactions on Information Theory*)?",
+      "options": [
+        "That information theory cannot be applied to digital communication channels because discrete symbols lack the continuous noise assumptions that Shannon originally required, a warning aimed mainly at coding theorists and cryptographers of that era",
+        "That cryptography should never use binary entropy measures because key randomness is better expressed in analog signal-to-noise ratios",
+        "That uncritically transplanting rigorous mathematical frameworks and buzzwords into domains where their underlying assumptions do not hold produces shallow hype rather than science",
+        "That engineering papers should never contain equations because mathematical notation hides practical limitations from reviewers outside the field"
+      ],
+      "answer": 2,
+      "explanation": "Shannon cautioned against trendy overselling of formal terminology without operational definitions, testable assumptions, and empirical validation—a core pillar of `GLP-111` anti-hype auditing."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "In Bruce Schneier's *Liars and Outliers* (2012), what are the **four societal trust mechanisms** that keep defectors and free-riders in check across human and digital systems?",
+      "options": [
+        "Firewalls, antivirus engines, SIEM correlation platforms, and encryption, applied in layers across every managed endpoint",
+        "Moral pressure, reputational pressure, institutional/legal systems, and technical security systems",
+        "Planning, collection, processing, and dissemination, which together form the standard intelligence cycle for threat reporting",
+        "Confidentiality, integrity, availability, and non-repudiation, which together define the classic information security objectives"
+      ],
+      "answer": 1,
+      "explanation": "Schneier demonstrates that technical security systems alone cannot scale societal trust; they must interact coherently with moral norms, reputation, and enforceable institutional law (such as CRA product liability and OSS stewardship)."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "An employer proposes continuous webcam emotion-recognition monitoring of remote software engineers to \"flag stressed insiders.\" Beyond failing ECHR Art. 8 proportionality, which binding **EU AI Act (Reg. (EU) 2024/1689)** provision directly prohibits this practice?",
+      "options": [
+        "Article 24 open-source license exemption covering internally developed monitoring tools below a revenue threshold",
+        "Article 5 prohibition on emotion recognition in workplace and educational institutions",
+        "Article 50 watermarking transition applicable to synthetic content labelling duties once the transition period ends",
+        "Annex I medical-device conformity assessment, because stress detection is classified as a health measurement"
+      ],
+      "answer": 1,
+      "explanation": "EU AI Act Article 5 explicitly bans emotion-recognition AI systems in workplace and educational environments (outside narrow medical/safety exceptions), reinforcing ECHR Art. 8 necessity and proportionality safeguards."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "What psychological phenomenon explains why repeating a false crisis rumor verbatim in bold type inside an organization's own debunking memo can inadvertently *increase* belief in the falsehood?",
+      "options": [
+        "Miller's 7 ± 2 working-memory overflow, because bold type adds so many visual chunks that readers can no longer encode the rumor at all, a limit that applies to any bolded headline regardless of its content",
+        "The Bystander Effect, because each reader assumes that some other colleague will correct the misinformation in the memo",
+        "The Base-Rate Fallacy, because readers underweight how rarely crisis rumors turn out to be true when they see them repeated",
+        "The Illusory-Truth Effect (processing fluency from repeated exposure increases perceived truth), motivating prebunking/inoculation and fact-first framing"
+      ],
+      "answer": 3,
+      "explanation": "Behavioral disinformation research (Lewandowsky, Ecker & Cook 2017) shows that familiar statements feel truer simply because they are easier to process; effective crisis writing leads with verified facts and provenance rather than amplifying myths."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "In `GLP-111` precision technical writing, why is the sentence *\"Firewall log #7 shows an outbound TLS flow at 02:14 UTC, proving the insider exfiltrated the customer schema\"* epistemically defective?",
+      "options": [
+        "Because it conflates a primary verified network observation (an outbound TLS flow) with an unproven causal inference (insider schema exfiltration) lacking endpoint/payload corroboration",
+        "Because technical briefs must avoid citing individual log entry numbers, since doing so overstates the precision of the underlying telemetry source, as that practice would reveal confidential infrastructure details to the court",
+        "Because TLS traffic can never carry database schemas, so any claim linking an encrypted flow to schema theft is physically impossible",
+        "Because UTC timestamps are inadmissible in European courts, which require every incident time to be recorded in the local civil time zone"
+      ],
+      "answer": 0,
+      "explanation": "Rigorous technical-legal prose strictly separates verified primary artifacts from testable hypotheses and stated assumptions so judges and incident commanders can assess exact evidentiary weight."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What does Lisanne Bainbridge's classic *Ironies of Automation* (1983)—echoed in contemporary 2026 discussions of *epistemic bifurcation*—warn about uncritical reliance on automated or AI-assisted systems?",
+      "options": [
+        "Automation completely eliminates all human operator errors, so continued manual practice becomes unnecessary and operator attention can be reassigned to other tasks",
+        "Automated systems always fail louder than manual processes, which makes every failure immediately visible to operators without special monitoring",
+        "Humans gain sharper formal proof skills when delegating every step to an LLM, since freed attention is reinvested in higher-order reasoning",
+        "Automating routine cognitive tasks degrades human manual skill and situational vigilance precisely when operators are suddenly needed to detect subtle failures or intervene in novel edge cases"
+      ],
+      "answer": 3,
+      "explanation": "Cognitive atrophy and automation complacency undermine human verification capacity, directly motivating CyberHeaven University's Tier 0 foundational mastery doctrine and mandatory human-verification audit trails in Tier 1 courses."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What does Heuer's **\"Myth of More Information\"** demonstrate experimentally about intelligence and incident analysts who receive ever-larger volumes of noisy telemetry?",
+      "options": [
+        "Analysts refuse to reach any conclusion when given more than seven logs, so additional telemetry only delays response without changing judgment",
+        "More information automatically eliminates mirror-imaging bias because wider evidence coverage cancels the analyst's cultural assumptions",
+        "Analytical accuracy increases linearly with every additional megabyte of logs reviewed, so larger telemetry volumes always improve the final judgment",
+        "Analyst *confidence* rises sharply as more data arrives even after *accuracy* plateaus early, creating dangerous overconfidence"
+      ],
+      "answer": 3,
+      "explanation": "Heuer cites empirical studies showing that beyond a small core of diagnostic variables, extra redundant data primarily inflates subjective confidence without improving decision accuracy."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "Under **ECHR Article 8** (Right to respect for private and family life), which three cumulative criteria must any state or public-authority interference with communications privacy satisfy to be lawful?",
+        "options": [
+          "In accordance with the law, pursuing a legitimate aim, and necessary and proportionate in a democratic society",
+          "Fast, inexpensive, and technically automated, so long as the interference is applied uniformly to every resident of the member state",
+          "Published anonymously, retroactively ratified by the legislature, and limited strictly to non-citizens located outside the territory",
+          "Approved by a software vendor, encrypted with TLS 1.3, and logged in JSON for later review by an internal compliance office"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In the **Council of Europe Budapest Convention on Cybercrime (ETS No. 185)**, what is the defining legal threshold separating lawful system interaction from criminal illegal access under Article 2?",
+        "options": [
+          "Intentional access to the whole or any part of a computer system **without right** (unauthorized access, often conditioned by domestic law on infringing security measures)",
+          "Using a command-line terminal instead of a graphical browser to reach a system, since any scripted interaction is presumed to be without right",
+          "Executing cryptographic hashing locally on data that was lawfully obtained, because computation on retained material is itself an unauthorized interference, regardless of whether any security measure was circumvented in the process",
+          "Reading any publicly accessible open-source repository without registering an account, because bulk retrieval of public data constitutes illegal access"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In the Dutch statutory lawful-hacking oversight chain evaluated by **WODC Cahier 2022-8**, which specialized body independently inspects and certifies the integrity and safety of technical intrusion tools prior to operational deployment?",
+        "options": [
+          "Private bug-bounty brokers contracted by the investigating service to certify exploit reliability before the Examining Magistrate authorizes deployment, which also publishes every certified exploit to the open market afterwards",
+          "The Technical Inspection Service (*Keuringsdienst* / technical certification mechanism alongside judicial authorization by the *Rechter-Commissaris* and post-hoc review by IJenV)",
+          "The Dutch Data Protection Authority (AP), which approves every technical tool before it may be used against a suspect device or network",
+          "The European Central Bank, which supervises the integrity of any technical instrument that touches financial or payment infrastructure"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "What is the central policy tension adjudicated inside a **Vulnerability Equities Process (VEP)**?",
+        "options": [
+          "Choosing between Python and Rust for enterprise backends based on memory-safety guarantees versus the availability of mature developer tooling",
+          "Deciding whether to comply with GDPR or ignore it when a breach investigation requires cross-border transfers of personal data to a third country, with the Commission arbitrating the outcome in every individual vulnerability case across all member states",
+          "Setting corporate stock-option vesting schedules for CISOs so that long-term incentives remain aligned with defensive disclosure obligations",
+          "Weighing the systemic defensive benefit of disclosing a newly found zero-day vulnerability for patching against narrow, time-bounded retention for authorized national-security or law-enforcement operations"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In Richards Heuer's ACH methodology, what is the exact purpose of the **sensitivity check** performed after ranking hypotheses by inconsistency counts?",
+        "options": [
+          "Averaging all team members' independent guesses without discussion so the group converges on a single probability for the leading hypothesis, which removes the need for evidence-level scrutiny",
+          "Encrypting the ACH matrix with RSA-2048 so that rival analysts cannot reorder hypotheses once the inconsistency counts are published",
+          "Deleting any evidence row that contradicts the analyst's favorite theory so that the final ranking remains internally consistent",
+          "Identifying the 2–3 keystone pieces of evidence or assumptions whose falsification, forgery, or clock skew would overturn the leading conclusion"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "What cognitive bias does **mirror-imaging** describe in cybersecurity attribution and strategic threat analysis?",
+        "options": [
+          "Comparing two memory dumps side by side to detect mirrored allocation patterns that indicate a duplicated or cloned implant process",
+          "Unconsciously assuming that foreign or criminal adversaries share the analyst's own institutional values, rationality constraints, and cost-benefit priorities",
+          "Forgetting to verify disk-image SHA-256 hashes before analysis, which causes duplicated evidence to appear as two independent artifacts",
+          "Overestimating hardware clock precision when correlating events, which produces a mirrored timeline that reverses the order of cause and effect, even after NTP synchronization against a trusted stratum-1 source"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "Under the **EU AI Act (Reg. (EU) 2024/1689)** as amended by the **Digital Omnibus Regulation (EU) 2026/1744**, when did **Article 50** AI transparency obligations become active and when does **Annex III** high-risk conformity apply?",
+        "options": [
+          "Article 50 active January 1, 2024; Annex III conformity due August 2, 2026 under the original text of Regulation (EU) 2024/1689",
+          "Both Article 50 and Annex III postponed indefinitely to 2035 pending a Commission review of the underlying risk classification system",
+          "Article 50 applies only to military autonomous weapons, while Annex III covers all civilian AI deployments from December 2, 2027",
+          "Article 50 active August 2, 2026 (Art. 50(2) watermark transition ended December 2, 2026); Annex III conformity due December 2, 2027"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does the **C2PA** content-credentials standard (v2.2/2.3/2.5) NOT solve epistemic security by itself when combating disinformation?",
+        "options": [
+          "Because C2PA cryptographically attests **provenance** (origin and edit history), NOT **ground-truth veracity**—a signed authentic recording or signed press release can still state a falsehood",
+          "Because C2PA cannot sign PNG or MP4 files, so provenance manifests can only be embedded in proprietary raw camera formats",
+          "Because C2PA violates EU AI Act Article 50, which prohibits attaching any cryptographic metadata to synthetic or edited media",
+          "Because C2PA prohibits public-key signatures, relying instead on shared-secret MACs that every verifier must hold in order to validate a manifest, which makes the standard unusable for any public-facing newsroom workflow"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which four binding commitments anchor the **CHU Adversarial Covenant** signed by every CyberHeaven University student in Semester 1?",
+        "options": [
+          "Complete anonymity on exams, unlimited external scanning of educational domains, and delegation of liability to LLM vendors",
+          "Only compliance with US federal law without EU statutory oversight, plus voluntary disclosure to any vendor that requests it afterwards",
+          "Zero unauthorized access outside HeavenForge, mandatory Linux Foundation CVD compliance, pre-screening under EU Dual-Use Reg. (EU) 2021/821, and personal human accountability for all AI/CRS tool actions",
+          "Mandatory public release of all zero-days within 1 hour, zero encryption use, open Wi-Fi exams, and AI-only grading"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Helen Nissenbaum's framework of **Contextual Integrity** (*Privacy in Context*, 2009), when does a data flow constitute a privacy violation?",
+        "options": [
+          "Whenever information flows breach entrenched context-specific informational norms governing actors, attributes, and transmission principles—even if the data was previously shared in another context",
+          "Only when a financial loss exceeds 100,000 EUR, because informational norms are defined by quantifiable economic harm to the data subject",
+          "Whenever any metadata is stored in an encrypted database, since retention of data about individuals is itself a context-independent violation, because Nissenbaum treats encryption at rest as a legal presumption of misuse in every setting",
+          "Only when personal data is published in cleartext on the public web, because private disclosures cannot violate contextual norms"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In a Moot Court hearing, opposing counsel uncovers a minor arithmetic inaccuracy in one auxiliary footnote of your brief that does not affect your core ACH disconfirmation proof. What is the gold-standard advocacy response?",
+        "options": [
+          "Deny the error aggressively and accuse the bench of bias, arguing that opposing counsel is misusing a trivial footnote to distract from the merits",
+          "Refuse to answer judicial questions about the footnote on the ground that it lies outside the scope of the core argument",
+          "Concede the narrow footnote transparently, correct it on the record, and pivot cleanly back to why the core statutory and disconfirmatory evidence remains undisturbed",
+          "Abandon the entire legal argument immediately and request leave to resubmit a new brief after the hearing concludes"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "On what date did the Dutch NIS2 transposition—the **Cyberbeveiligingswet (Cbw)**—enter into force?",
+        "options": [
+          "March 1, 2019",
+          "August 15, 2026",
+          "January 17, 2025",
+          "December 11, 2027"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Under **EU Dual-Use Regulation (EU) 2021/821** (whose Annex I control list was fully replaced on November 20, 2026), what does **Intangible Technology Transfer (ITT)** mean in a university research context?",
+        "options": [
+          "Purchasing commercial off-the-shelf laptops that contain controlled cryptographic components for personal use by staff while traveling abroad, a purely commercial purchase that the regulation never reaches at all",
+          "Publishing peer-reviewed fundamental mathematics in open journals so that foreign researchers can read the results freely",
+          "Electronic transmission (email, cloud repos, video instruction) of controlled technical assistance or non-public controlled technology across EU borders",
+          "Shipping physical servers across customs borders only, since the regulation covers tangible items but never electronic transfers"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What exact statutory timing rule governs initial major-incident notifications by EU financial entities under **DORA** (**Commission Delegated Regulation (EU) 2025/301**, Article 4(1)(a))?",
+        "options": [
+          "Within 14 days of remediation only, since early notification is discretionary until the root cause analysis is complete",
+          "Within 4 hours from classifying the incident as major AND no later than 24 hours from becoming aware of the incident",
+          "Strictly within 4 hours from initial detection regardless of classification, with no outer cap on the overall clock",
+          "Within 72 hours of notifying external media or the first affected customer, whichever event occurs earlier"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In Bruce Schneier's *Data and Goliath* (2015), why is ubiquitous bulk metadata collection often *more* intrusive and analytically powerful for mass surveillance than targeted payload interception?",
+        "options": [
+          "Metadata contains full cryptographic private keys for every endpoint, so analysts can decrypt any message body retroactively at population scale, a technical impossibility that nonetheless underpins the metadata argument in the book",
+          "Metadata is exempt from ECHR Art. 8 and GDPR because only message content, not traffic data, is classified as personal data",
+          "Metadata is structured, easy to index and graph-analyze at population scale, and reveals intimate behavioral patterns, associations, and routines even when message bodies are encrypted",
+          "Metadata is always stored exclusively in plaintext paper archives, which makes it simpler to search than encrypted digital message bodies"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "Why does `GLP-111` classify every empirical assertion in a legal-technical dossier as `[Primary Verified]`, `[Secondary Reported]`, `[Inferred Hypothesis]`, or `[Explicit Assumption]`?",
+        "options": [
+          "To inflate document word counts so that dossiers meet the minimum length required for admission into the court record",
+          "To satisfy HTML5 schema syntax requirements so that automated validators can render the evidence tables inside the moot court portal, a goal that the dossier format was designed around from the beginning",
+          "Because secondary sources are never allowed in academic bibliographies, so every claim must be traced to a primary log or deleted",
+          "To enforce source-integrity traceability, prevent hallucinated secondary claims from masquerading as primary logs, and enable rapid judicial verification"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Under EU Cyber Resilience Act (Reg. (EU) 2024/2847) Article 14, within how many hours of becoming aware of an actively exploited vulnerability must a manufacturer submit the full **vulnerability notification** (following the 24-hour early warning)? Enter the exact integer number of hours."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "A structured Analysis of Competing Hypotheses (ACH) matrix evaluates \\(4\\) mutually exclusive incident hypotheses across \\(14\\) distinct dated evidentiary artifacts. How many hypothesis-evidence evaluation cells exist in the complete ACH matrix? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Under DORA Delegated Regulation (EU) 2025/301 Article 4(1)(a), a financial entity becomes aware of an incident at \\(t = 0\\) and classifies it as major at \\(t = 22\\) hours. The initial notification is due within 4 hours from classification as major and no later than 24 hours from becoming aware, whichever limb binds first. How many hours after classification does the binding deadline fall? Enter the exact integer number of hours."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "At CyberHeaven University's steady state (`800` students, `67` examiners, `4,200` total annual examiner-hours combining `2,400` regular viva hours and `1,800` two-examiner Gate panel hours), compute the canonical annual oral-assessment load in examiner-hours per examiner per year, rounded to 1 decimal place."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hague-Style Statutory & Epistemic Moot Court Crucible",
+    "brief": "Complete the GLP-111 Hague-Style Statutory & Epistemic Moot Court Crucible on a fictional Dutch/EU cyber-incident and good-faith security research dispute (involving a researcher who discovered an exposed telemetry endpoint on a fictional regional water utility, ambiguous multi-source log timelines, and a contested state lawful-hacking request under Art. 126nba Sv). First, build a crisp evidentiary and legal-technical dossier (`<= 2,500` words) containing: (1) an 8-step Richards Heuer Analysis of Competing Hypotheses (ACH) matrix evaluating four competing causation hypotheses across 14 dated synthetic artifacts scored strictly by consistency/inconsistency and diagnosticity; (2) a statutory legal brief applying Dutch Art. 138ab Sr, Dutch OM CVD proportionality/subsidiarity criteria, ECHR Art. 8, and WODC Cahier 2022-8 multi-layer oversight norms (OM, *Rechter-Commissaris*, CTC, *Keuringsdienst*, IJenV); and (3) a complete claim-evidence traceability table tagging every claim as `[Primary Verified]`, `[Secondary Reported]`, `[Inferred Hypothesis]`, or `[Explicit Assumption]`. Second, prove the soundness of your reasoning via an ACH keystone sensitivity analysis, point-by-point statutory element coverage, and cognitive-bias debiasing checklist. Third, perform adversarial Break cross-examination of a rival dossier exposing timestamp drift, confirmation bias, proportionality boundary crossings, and a seeded hallucinated citation. Fourth, issue a clean versioned rejoinder and updated ACH table. Finally, author a 600-word judicial opinion specifying technical logging and disclosure architectures aligned with EU CRA Art. 14 and Dutch Cbw/NIS2.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "dossier/ach_matrix.csv",
+      "dossier/statutory_brief.md",
+      "dossier/claim_traceability.md",
+      "dossier/judicial_opinion.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: rigorous 4x14 ACH matrix, Dutch/EU statutory brief (138ab Sr, CVD, ECHR 8, 126nba Sv), and claim-evidence table",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: ACH keystone disconfirmation sensitivity proof, complete statutory element mapping, and bias audit",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: adversarial deconstruction exposing confirmation bias, proportionality violations, and synthetic citation trap",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: disciplined rejoinder conceding narrow flaws transparently while fortifying core disconfirmatory proof",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: bench-ready judicial synthesis linking technical logging/disclosure design to EU CRA, NL Cbw/NIS2, and AI Act",
+        "weight": 15
+      }
+    ]
+  }
+}

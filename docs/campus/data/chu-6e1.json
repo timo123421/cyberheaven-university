@@ -1,0 +1,383 @@
+{
+  "code": "CHU-6E1",
+  "title": "Kernel, Browser & Baseband Vulnerability Research",
+  "program": "msc",
+  "semester": 1,
+  "discipline": "MSC-E",
+  "track": "E",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-e/chu-6e1/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "Why did migrating a Linux kernel IPC driver such as `rust_binder` to Rust fail to eliminate every kernel defect class, as illustrated by concurrency bug `CVE-2025-68260`?",
+      "options": [
+        "Rust's borrow checker also proves deadlock freedom and lock ordering across threads, so the CVE must have come from a faulty C compiler rather than from the driver logic",
+        "Safe Rust eliminates spatial and temporal memory unsafety in safe code, but logic errors, lock-ordering mistakes, and violated `unsafe` FFI invariants remain possible",
+        "The Rust-for-Linux abstractions deliberately disable the borrow checker inside kernel crates",
+        "Memory-safe languages remove all concurrency and logic flaws by construction, so the CVE can only be attributed to a hardware fault in the interconnect and not to the driver"
+      ],
+      "answer": 1,
+      "explanation": "Rust's ownership and borrow checker prevent spatial out-of-bounds accesses and temporal use-after-free bugs in safe Rust, yet incorrect concurrency state transitions, lock-ordering errors, or broken preconditions across `unsafe` C/Rust FFI boundaries (such as linked-list manipulation under concurrent teardown) still require formal invariant verification."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In a synthetic kernel `ioctl` handler that reads a length field from user-mapped memory once to check bounds and then reads the same user-mapped pointer a second time to copy bytes into a kernel buffer, what exact vulnerability class occurs?",
+      "options": [
+        "Double-fetch (Time-of-Check to Time-of-Use / TOCTOU) race condition",
+        "A signed-versus-unsigned integer promotion error in the length comparison",
+        "A stale-TLB translation fault caused by the handler failing to flush the page-table entry for the user buffer between the first and second reads",
+        "A heap spray condition in which repeated allocations of the same size class let the handler's second read land on attacker-chosen kernel memory"
+      ],
+      "answer": 0,
+      "explanation": "Reading untrusted user memory twice allows a concurrent user-space thread to modify the value between validation and use. Defensive kernel code copies the entire header once into private kernel stack/heap memory (`copy_from_user`) and validates only that local immutable snapshot."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Why does mandatory OS kernel code signing alone fail to prevent Bring-Your-Own-Vulnerable-Driver (BYOVD) abuse such as the historical `CVE-2021-21551` (`DBUtil`) and `CVE-2024-21338` classes?",
+      "options": [
+        "Kernel loaders never verify signatures on driver images, so unsigned and signed drivers load through the same path and signing carries no security meaning at all",
+        "Signed drivers are always sandboxed in user mode by the loader",
+        "Signature checks run only once at installation time and are never repeated, so the attack works solely against drivers whose publisher key was already revoked",
+        "A legitimate Authenticode or kernel signature attests only to publisher provenance at signing time, not to the absence of flawed privileged `ioctl` interfaces"
+      ],
+      "answer": 3,
+      "explanation": "Valid code signatures prove publisher identity and file integrity, not security correctness. Defensive architectures therefore layer vulnerable-driver blocklists, HVCI/VBS memory integrity, minimal privileged attack surfaces, and telemetry-driven driver auditing."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "In Chromium-style Site Isolation, what is the primary security invariant maintained even if a sandboxed renderer process is compromised by a hypothetical JIT type-confusion defect?",
+      "options": [
+        "Cross-origin web sites live in separate OS processes, and the privileged browser broker enforces origin-scoped IPC policies and `seccomp-bpf` boundaries",
+        "Every renderer runs in the same address space as the broker but with read-only mappings, so a compromised JIT can read origin data yet never modify browser state",
+        "Site Isolation encrypts each origin's heap with a distinct hardware key, so even a compromised renderer can only read ciphertext belonging to other origins",
+        "The JIT compiler is disabled for all cross-origin frames, which removes the need for a privileged broker to validate any inter-process messages at all"
+      ],
+      "answer": 0,
+      "explanation": "Site Isolation separates distinct web origins into distinct sandboxed OS processes so that compromising one renderer does not grant direct address-space access to credentials, cookies, or DOM state belonging to other origins; the broker validates IPC requests independently."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why can an off-by-one or edge-case defect in a speculative JIT compiler's integer range analysis (for example mishandling `-0`, `NaN`, or signed integer wrap) lead directly to memory corruption?",
+      "options": [
+        "The range analyzer writes the inferred interval into the array header, so an incorrect interval directly overwrites the length field in the heap object itself",
+        "Integer range analysis changes the order in which garbage collection runs, so edge-case values such as negative zero trigger premature object finalization",
+        "The analysis marks all arithmetic as saturating at 2^31",
+        "The optimizer may unsoundly eliminate a required array bounds check based on a false value-range proof"
+      ],
+      "answer": 3,
+      "explanation": "Speculative optimizing compilers rely on static/profiled abstract-interpretation bounds to elide runtime bounds checks. If the abstract interval fails to cover an actual runtime value (such as negative zero or an overflow corner case), the generated machine code omits a necessary guard and permits out-of-bounds memory access."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "What is the \"security-scanner attack surface paradox\" highlighted in architectural audits of legacy antivirus and endpoint-detection engines?",
+      "options": [
+        "Complex memory-unsafe file parsers running with kernel or root privilege make the inspection engine itself a high-value target",
+        "Scanners must disable file-type detection to stay fast, which lets a malicious archive pass unexamined, so the paradox is a detection gap and not an attack surface",
+        "Because scanners hash every file with SHA-256, collisions in the scanning engine let crafted files impersonate trusted binaries inside the kernel allowlist",
+        "Security engines run entirely in the cloud"
+      ],
+      "answer": 0,
+      "explanation": "Parsing hostile, arbitrarily nested file formats (PE, ELF, archives, scripts) in C/C++ with highest OS privileges expands the privileged trusted computing base. Modern defensive designs isolate parsers in unprivileged, memory-safe (Rust), sandboxed worker processes."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How do full-system baseband rehosting frameworks such as FirmWire enable scalable, isolated defensive analysis of cellular baseband firmware?",
+      "options": [
+        "FirmWire transmits crafted LTE signaling over licensed spectrum to a lab base station, using the handset's real radio to reproduce each crash on live networks",
+        "It converts the baseband firmware into portable Java bytecode and runs it on the application processor",
+        "It emulates baseband processors and peripheral state in an isolated sandbox so coverage-guided fuzzing and triage run without live radio",
+        "It patches the baseband in place on retail phones through a debug bootloader"
+      ],
+      "answer": 2,
+      "explanation": "Baseband chips run proprietary RTOS images tightly coupled to custom radio peripherals. FirmWire models hardware peripherals and injects synthetic signaling frames inside an isolated emulator, enabling repeatable fuzzing and sanitizer-like diagnostics without live RF transmission or commercial network risk."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why was shipping a memory-safe Rust DNS parser inside production smartphone baseband firmware (such as the Pixel 10 milestone studied in `CHU-6E1`) an architectural engineering challenge rather than a trivial drop-in swap?",
+      "options": [
+        "Rust's standard library cannot be linked on any ARM core",
+        "Baseband code needs no_std, hard real-time latency, bounded allocation, and carefully audited C/RTOS FFI boundaries",
+        "DNS messages inside the baseband are protected by lattice-based encryption",
+        "Baseband firmware is dynamically linked against a POSIX userland"
+      ],
+      "answer": 1,
+      "explanation": "Baseband RTOS firmware operates without a standard OS runtime (`no_std`), under hard real-time timing constraints and tight SRAM budgets, requiring panic-free, bounded-memory Rust code bridged cleanly across legacy C RTOS task interfaces."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "Why do vulnerability auditors write automated static-slicing rules against Ghidra's P-Code intermediate representation (IR) instead of matching raw x86-64 or ARM64 disassembly strings?",
+      "options": [
+        "P-Code reconstructs the original C source including variable names and comments, so rules written against it match developer intent rather than machine behavior",
+        "P-Code normalizes diverse ISA instruction semantics, side effects, and flags into an architecture-independent SSA register-transfer representation",
+        "P-Code removes every conditional branch by if-conversion, which makes control-flow-sensitive checks unnecessary and keeps slicing rules trivially sound",
+        "Raw ARM64 and x86-64 listings cannot be parsed by any scripting API, so P-Code is the only textual form that Ghidra can expose to automation at all"
+      ],
+      "answer": 1,
+      "explanation": "Translating x86-64, ARM64, MIPS, and RISC-V binaries into Ghidra's SLEIGH-derived P-Code exposes explicit dataflow and implicit flag updates in Static Single Assignment (SSA) form, allowing one defensive taint/slicing rule to audit multiple architectures cleanly."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Under CHU's Track E Ethics Covenant and EU Dual-Use Regulation `(EU) 2021/821` (including the November 20, 2026 Annex I update), what cleanly separates a permitted academic root-cause PoV from prohibited offensive material?",
+      "options": [
+        "Because the proof-of-vulnerability input is only a few bytes long, it falls below the minimum size at which Annex I controls on intrusion software can ever apply",
+        "Publishing any crash trigger is automatically exempt as basic scientific research, so the covenant only restricts transfer of compiled commercial products",
+        "Restricting work to synthetic targets, minimal sanitizer crash triggers, and verified patches or detection rules",
+        "A reproducer is acceptable whenever the researcher states an educational purpose in the file header, regardless of the target system or whether a patch exists"
+      ],
+      "answer": 2,
+      "explanation": "`CHU-6E1` strictly confines analysis to synthetic QEMU/Tartarus stacks and requires minimal non-operational sanitizer crash triggers paired with root-cause invariants, safe-code patches, and responsible disclosure screening—never functional attack material or real-world targets."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In a Linux kernel driver using hardware Supervisor Mode Access Prevention (SMAP) on x86-64 or Privileged Access Never (PAN) on ARM64, what protection does SMAP/PAN provide against a kernel double-fetch (TOCTOU) vulnerability?",
+        "options": [
+          "SMAP/PAN encrypts user pages with a per-process key",
+          "SMAP/PAN stops direct kernel dereferences of user pointers, but not a double-fetch made through two separate copy_from_user calls",
+          "SMAP/PAN marks the user buffer read-only for the duration of the syscall, which makes any concurrent modification from another thread fault immediately",
+          "SMAP/PAN prevents the kernel from reading user memory entirely"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "Which concurrency defect pattern best explains how a Rust kernel module invoking `unsafe` intrusive linked-list primitives can still suffer a memory-corruption crash under concurrent teardown?",
+        "options": [
+          "Safe Rust forbids sharing intrusive list nodes between threads, so the crash must arise from a compiler bug in the lock primitives rather than from the driver logic",
+          "Kernel Rust modules run without the borrow checker whenever they hold a spinlock",
+          "The Rust allocator in the kernel never frees memory",
+          "Unsafe code leaves aliasing and lifetime proofs to the programmer, so an early unlock or concurrent unlink can create dangling pointers"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "During `CHU-6E1`'s Prove phase for a synthetic kernel IPC module written in C + Rust FFI, which pair of artifacts directly proves absence of AB-BA deadlocks and FFI memory errors?",
+        "options": [
+          "A fuzzing corpus of one million inputs combined with a statement that no crashes were found during the last overnight run of the sanitizer-enabled build",
+          "A table of CPU cache sizes and a benchmark of IPC latency under load, showing that the module meets its performance budget on the QEMU target",
+          "A strict acyclic lock-ordering partial-order graph plus explicit `// SAFETY:` precondition contracts checked at every FFI entry point",
+          "A signed driver certificate chain and a vulnerable-driver blocklist entry demonstrating that the module's publisher is trusted by the operating system loader"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In a two-process browser architecture, a sandboxed renderer process sends an IPC message requesting file metadata to the privileged browser broker. Which defensive validation rule must the broker enforce?",
+        "options": [
+          "Re-validate every handle and length in the broker against its own per-process origin lock instead of trusting the renderer's claims",
+          "Accept the origin string and file handle named in the renderer's message",
+          "Cache the first validation result per renderer and skip re-checking later messages",
+          "Forward the request to the kernel unchanged and rely on seccomp-bpf in the renderer alone to reject any path outside the allowed directory"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "How does Clang/LLVM forward-edge Control Flow Integrity (CFI) mitigate indirect-call hijacking in hardened C/C++ browser or kernel components?",
+        "options": [
+          "It encrypts return addresses with a per-process key at function entry and decrypts them on return",
+          "It places a random canary value between local buffers and saved registers and aborts the process whenever the canary differs at function exit",
+          "It randomizes the load address of every shared library at each launch so that attackers cannot predict where a valid indirect-call target resides",
+          "It checks that each indirect call target is a valid function with the exact expected signature, using compiler-built jump tables"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "When evaluating a synthetic kernel allocator under `KASAN` vs. `KCSAN` in QEMU/Tartarus, what distinct defect class does `KCSAN` detect that `KASAN` is NOT designed to find?",
+        "options": [
+          "Out-of-bounds reads beyond the end of a slab object",
+          "Data races involving concurrent unsynchronized memory accesses (at least one write) across threads",
+          "Use-after-free of freed slab objects, which KCSAN catches by quarantining freed memory and checking every later access against the quarantine list",
+          "Stack buffer overflows in single-threaded parsing loops, which KCSAN detects by instrumenting every function prologue with a fixed canary comparison"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "In a synthetic 3GPP-inspired Type-Length-Value (TLV) baseband parser, what single parsing invariant prevents both stack exhaustion and infinite-loop denial of service on maliciously nested frames?",
+        "options": [
+          "Allocating a buffer sized by the outer length field and trusting inner lengths without comparison, since the allocator guarantees that nested elements cannot exceed it",
+          "Enforcing strict monotonic cursor advancement on every decoded element, explicit remaining-slice length bounds, and a hard compile-time maximum nesting depth",
+          "Recursively descending into each nested container until the heap is exhausted, relying on the operating system to terminate the process once memory runs out",
+          "Widening every 16-bit length to a 32-bit signed integer before use"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Why does Windows Hypervisor-Protected Code Integrity (HVCI / VBS) materially raise the bar against kernel-level code injection compared to traditional single-kernel driver signing?",
+        "options": [
+          "HVCI encrypts each kernel driver image at rest and decrypts it into executable memory only after the publisher's certificate is checked against a cloud service",
+          "HVCI replaces the kernel with a microkernel that loads every driver in user mode",
+          "HVCI moves code-integrity enforcement and W^X page permissions into a hypervisor-protected virtual trust level (VTL 1)",
+          "HVCI disables loading of any driver signed before a fixed cutoff date"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "In a synthetic bytecode optimizer performing range-based bounds-check elimination, suppose variable `idx` is proven to satisfy \\(0 \\le \\text{idx} < N\\) before an array access `arr[idx]`, where `arr.len() == N`. Under which condition does eliminating the runtime bounds check become UNSOUND?",
+        "options": [
+          "When the index variable is declared as a 32-bit unsigned integer, because unsigned values can never be proven to lie below the array length by the optimizer",
+          "When an intervening side-effecting callback or concurrent mutation can shrink `arr.len()` below `N` before the access executes",
+          "When the array is allocated on the stack instead of the heap, since stack objects have no length field and the optimizer therefore cannot reason about bounds",
+          "When the loop executes more than 256 iterations, because range analysis is only sound for short loops and widens to the full integer range afterward"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In ARMv8.5-A Memory Tagging Extension (MTE) deployed in synchronous (`SYNC`) mode, what happens immediately when a pointer's 4-bit logical tag fails to match the 4-bit allocation tag of the target 16-byte memory granule?",
+        "options": [
+          "The CPU records the mismatch in a status register and lets the access complete, so the fault is reported to software only at the next context switch",
+          "The allocator automatically retags the whole heap with fresh random tags and retries the access, so the program continues without any visible fault",
+          "The hardware raises an immediate synchronous tag-check fault exception before the corrupt access completes",
+          "The hardware silently clears the tag bits of the pointer and performs the access untagged, trading detection for compatibility with legacy code"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why is `seccomp-bpf` filtering alone insufficient to express deep semantic path or origin policies without a cooperating broker process?",
+        "options": [
+          "Classic seccomp-bpf filters see only register arguments and cannot safely dereference user pointers that another thread could change",
+          "seccomp-bpf can only filter syscalls by process ID and not by number, so a broker is required to translate each syscall into a process-level policy",
+          "Classic seccomp-bpf programs are limited to 16 instructions, which is too short to express any argument check, so a broker must implement them in user space",
+          "seccomp-bpf filters run after the kernel has completed the syscall, so they can log violations but never block them without a cooperating broker"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In `CHU-6E1`, a synthetic C function copies `hdr->len` bytes into a fixed `64`-byte stack buffer `uint8_t dst[64]` without verifying `hdr->len <= sizeof(dst)`. Which defensive refactoring in safe Rust structurally eliminates this defect class?",
+        "options": [
+          "Replace memcpy with a hand-written byte loop in C that copies until a zero byte is found",
+          "Declare the destination as a Rust Vec and call unsafe set_len with the untrusted length before copying, which resizes the buffer to fit any input",
+          "Use checked slice access and bounded copy_from_slice into a fixed [u8; 64] only after verifying len <= dst.len()",
+          "Wrap the original C function in a Rust extern block and call it unchanged, because a Rust call site makes the callee's stack buffer memory safe"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "When constructing a defensive `CHU-6E1` Litigate-phase advisory for a newly discovered bug in an actively shipped EU connected product after September 11, 2026, which statutory regime imposes a 24-hour early warning and 72-hour vulnerability notification if active exploitation is observed?",
+        "options": [
+          "EU Cyber Resilience Act (`Reg. (EU) 2024/2847`) Article 14 via the ENISA Single Reporting Platform",
+          "EU AI Act Article 50(2), which requires providers of generative systems to report any exploited vulnerability in model weights to ENISA within twenty-four hours",
+          "NIS2 Article 20, which obliges the management body to notify the supervisor within seventy-two hours whenever a manufacturer's product is exploited in the field",
+          "EU Dual-Use Regulation 2021/821, whose Annex I update of 20 November 2026 requires exporters to file a vulnerability notice with customs once exploitation is observed"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "In Ghidra P-Code static analysis of a stripped binary protocol parser, why is backward dataflow slicing from a sink (such as a length argument to `memcpy`) combined with path-sensitivity filtering?",
+        "options": [
+          "To prune unreachable or properly guarded paths where a dominating branch already enforces `len <= buf_size`, sharply reducing false-positive audit noise",
+          "To rewrite the stripped binary into signed kernel-driver form so that the sink can be executed under HVCI protection without losing its original control flow",
+          "To guarantee that every function in the binary is proven free of integer overflow, which removes the need for any manual inspection of flagged sinks",
+          "To reduce the number of instructions that QEMU must emulate, since pruned paths are physically deleted from the firmware image before it is rehosted"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "In the historical Lazarus BYOVD case analyzed in `CHU-6E1` (Kálnai, ESET 2022, `CVE-2021-21551`), what defensive detection lesson generalizes beyond blocking a single driver SHA-256 hash?",
+        "options": [
+          "Hash-based blocklists of known vulnerable drivers are sufficient on their own",
+          "Disabling user-mode logging prevents a loaded vulnerable driver from initializing its device object, so logging controls are the primary mitigation",
+          "Drivers loaded from a temporary directory are automatically isolated by browser Site Isolation, which makes behavioral telemetry unnecessary for this class",
+          "Combine signed-driver allowlisting and HVCI with telemetry on unusual driver loads, kernel read/write primitives, and EDR callback tampering"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "On a 64-bit system using 4-level paging (`48`-bit canonical user virtual addresses), a process stack base is randomized across virtual-address bits `12` through `39` inclusive (`28` randomized bits). An information-disclosure bug leaks bits `0` through `15` inclusive of a stack pointer (revealing `4` of the randomized bits: bits `12..15`), and a legacy memory-layout constraint fixes bits `36` through `39` inclusive (`4` additional randomized bits). How many bits of stack-base ASLR entropy remain unknown? Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "In an ARM64 `64`-bit pointer layout (bits `0` through `63`) configured with `48`-bit virtual addresses (bits `0..47`), bit `55` reserved as the user/kernel TTBR selector, and Top Byte Ignore (TBI) occupying bits `56..63`, how many bits (bits `48..54` inclusive) remain available to store a Pointer Authentication Code (PAC) tag? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In a toy synthetic baseband TLV parser, an allocation calculation computes `16 + 24 * n` using unsigned 16-bit modular arithmetic (`uint16_t`, wrapping at \\(2^{16} = 65536\\)), where `16` is the fixed header size and each record is `24` bytes. What is the smallest positive integer number of records \\(n\\) for which `16 + 24 * n` overflows `uint16_t` (i.e., reaches or exceeds `65536`)? Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A defensive sanitizer fuzzing harness inside Tartarus runs at `2,500` executions per second per core across `8` parallel worker cores. How many **minutes** are required to execute a regression corpus of \\(1.5 \\times 10^7\\) mutated inputs? Enter the exact decimal value (rounded to 2 decimal places)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "ARMv8.5-A Memory Tagging Extension (MTE) assigns a `4`-bit allocation tag (`16` possible tag values, `0..15`). Suppose a synthetic memory-safety test performs `2` independent out-of-bounds accesses against `2` distinct heap allocations whose `4`-bit tags are each drawn independently and uniformly at random from all `16` values. What is the probability (expressed as a **percentage** rounded to `2` decimal places) that **at least one** of the `2` accesses triggers an MTE tag-mismatch fault?"
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Tri-Boundary Vulnerability Research & Defensive Hardening Studio",
+    "brief": "Construct, prove, audit, harden, and legally document a compact, strictly isolated **Tri-Boundary Reference Stack** inside a local QEMU or synthetic Tartarus environment—zero real-world targets and zero operational attack payloads are permitted. First (Build), implement three deliberately scoped synthetic components compiled with full debug symbols and sanitizers (`ASan`, `UBSan`, `KASAN`, `KCSAN`): (1) a minimal synthetic kernel IPC broker in C + Rust FFI with reference-counted session objects; (2) a two-process toy browser IPC broker paired with a miniature typed bytecode optimizer running inside a `seccomp-bpf`-sandboxed worker; and (3) a synthetic bare-metal RTOS TLV/DNS frame decoder running under QEMU emulation. Second (Prove), deliver a lock-ordering partial-order graph proving absence of AB-BA deadlocks, explicit `// SAFETY:` FFI contracts, soundness pre/post-conditions for optimizer bounds-check elimination, a `seccomp-bpf` allowlist audit, and a total bounded parser grammar. Third (Break), apply headless Ghidra P-Code static slicing and coverage-guided fuzzing to locate at least three distinct root-cause defects across the three boundaries, producing strictly non-operational minimal sanitizer crash reproducers and forensic invariant-failure traces. Fourth (Defend), refactor vulnerable C parsers into safe, bounded Rust, enable Clang CFI and tightened `seccomp-bpf` rules, implement synthetic driver-policy integrity checks modeling HVCI/blocklists, and verify zero crashes across `>= 10^6` regression inputs per boundary. Fifth (Litigate), compile a Linux Foundation CVD advisory, an EU CRA Art. 14 screening memo, and an EU Dual-Use `(EU) 2021/821` classification note in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/kernel_ipc/",
+      "src/browser_opt/",
+      "src/baseband_tlv/",
+      "scripts/ghidra_pcode_slice.py",
+      "tests/test_regression_sanitizers.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: reproducible tri-boundary synthetic stack instrumented with ASan/UBSan/KASAN/KCSAN",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: rigorous lock-ordering graph, FFI safety contracts, optimizer soundness, and total grammar proof",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: headless Ghidra P-Code slicing and strictly minimal sanitizer-only root-cause crash diagnostics",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: safe Rust refactoring, CFI/seccomp/HVCI hardening, and >=10^6-input zero-crash regression evidence",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: Linux Foundation CVD advisory, EU CRA Art. 14 applicability memo, and EU 2021/821 dual-use screening",
+        "weight": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "code": "CHU-6D4",
+  "title": "Verified Compilers & LLVM Soundness",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-D",
+  "track": "D",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-d/chu-6d4/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In CompCert-style verification, a compiler pass is proved with a *forward simulation* from source to target. Which additional property of the target language lets a forward simulation be converted into the *backward simulation* that security engineers actually need (every behavior of the compiled program is a behavior permitted by the source)?",
+      "options": [
+        "The target language must be nondeterministic so every source step matches multiple distinct target transitions",
+        "The target must be determinate (deterministic and receptive), matching each behavior uniquely",
+        "The target language must omit a structured memory model so pointers reduce to flat integers",
+        "The target language must be strictly typed with zero observable external I/O events"
+      ],
+      "answer": 1,
+      "explanation": "Forward simulation is easier to prove pass by pass, but the end-to-end guarantee required for security is backward: every compiled behavior must be allowed by the source. When the target semantics is determinate, forward simulation implies backward simulation."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A naive \"star\" simulation lets one source step be matched by zero target steps. Why can this make a compiler pass unsound, and what restores soundness?",
+      "options": [
+        "Zero-step matching can drop diverging loops; a strictly decreasing well-founded measure restores it",
+        "Zero-step matching forces slower assembly instruction scheduling; expanding the stack frame fixes it",
+        "Zero-step matching blocks graph-coloring register allocation; reserving extra spill slots restores it",
+        "Zero-step matching fails only on big-endian targets; explicit byte swapping fixes it"
+      ],
+      "answer": 0,
+      "explanation": "Without a decreasing measure, infinitely many source steps may be matched by no target steps, so a source infinite loop silently vanishes. A well-founded measure bounds consecutive stuttering steps and preserves divergence."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "In LLVM IR, `undef` and `poison` differ. Which statement is correct?",
+      "options": [
+        "`poison` yields an independent random bit pattern at each read, while `undef` represents deferred UB",
+        "`undef` and `poison` are exact aliases in LLVM IR semantics, and `freeze` compiles to a pure no-op",
+        "`undef` may yield different bits per use, whereas `poison` is deferred UB propagating through ops until `freeze` fixes one value",
+        "`poison` is generated exclusively by IEEE 754 floating-point NaNs and never by integer `nsw`/`nuw` flags"
+      ],
+      "answer": 2,
+      "explanation": "`undef` can be observed as different values at different uses; `poison` propagates and becomes immediate UB if it reaches a side effect or branch. `freeze` stops propagation by selecting one consistent arbitrary value."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "Why does CompCert's memory model use `(block, offset)` pairs instead of a flat byte array?",
+      "options": [
+        "It compresses 64-bit hardware memory addresses into compact 16-bit register pairs inside assembly",
+        "It allows the backend optimizer to ignore struct alignment and endianness completely",
+        "It enforces bounded loop execution statically so every compiled C function is guaranteed to halt",
+        "Distinct blocks give each allocation provenance for sound alias reasoning and memory injections"
+      ],
+      "answer": 3,
+      "explanation": "Block-offset provenance prevents arithmetic on one allocation from silently reaching another, which is what lets verified optimizations reason about aliasing; memory injections relate source and target block layouts."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "A cryptographic routine calls `memset(secret, 0, 32)` on a local buffer just before returning. Why may an optimizing compiler legally delete that call?",
+      "options": [
+        "Because `memset` is an unstandardized POSIX extension excluded from ISO C abstract machine semantics",
+        "The buffer is dead afterward, so dead-store elimination removes it unless volatile/explicit zeroization",
+        "Because LLVM lowers every fixed-length `memset` into a secret-dependent branch loop that dead-code drops",
+        "Because both C11 and Rust prohibit writing zero bytes into local stack frames on exit"
+      ],
+      "answer": 1,
+      "explanation": "Dead-store elimination is semantics-preserving in the abstract machine because nobody reads the buffer again. Secret scrubbing therefore needs explicit_bzero, volatile writes, or language-level secret-erasure primitives."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "CompCert's standard correctness theorem is stated over I/O event traces. Why does that alone NOT prevent a compiler from re-introducing a KyberSlash-style timing leak?",
+      "options": [
+        "Because CompCert targets strictly 8-bit microcontrollers lacking hardware integer division units",
+        "Because CompCert's observable I/O event traces already embed secret wall-clock timestamps",
+        "Because CompCert's simulation theorem prohibits hardware integer division instructions across all RTL passes",
+        "I/O traces omit branches, addresses, and operand timing; constant-time needs leakage hyperproperties"
+      ],
+      "answer": 3,
+      "explanation": "Two programs with identical I/O traces may have different leakage traces. Constant-time preservation is a hyperproperty over leakage observations and must be proved over a semantics that exposes them."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "How does Alive2 differ from verifying an optimization pass once for all programs, as in a CompCert pass proof?",
+      "options": [
+        "Alive2 SMT-checks bounded per-compilation refinement per function instead of proving a pass globally",
+        "Alive2 proves every LLVM IR optimization pass universally sound across all inputs inside Isabelle/HOL",
+        "Alive2 validates x86 assembly syntax post-codegen and does not model LLVM `undef` or `poison` values",
+        "Alive2 replaces the Clang C/C++ parser frontend with a verified Rust AST builder"
+      ],
+      "answer": 0,
+      "explanation": "Translation validation checks each concrete source/target pair (bounded for loops and memory) with an SMT solver, trading universal guarantees for low proof cost on heuristic passes."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why can classical constant-time code (no secret-dependent branches or addresses under sequential execution) still leak under speculative execution (Spectre v1)?",
+      "options": [
+        "Because out-of-order speculative execution disables hardware L1 data caches during branch rollback",
+        "Mispredicted bounds checks transiently execute secret-indexed loads whose cache effects survive rollback",
+        "Because classical constant-time C routines always compile into variable-latency hardware division opcodes",
+        "Because speculative execution dynamically rewrites ELF binary instructions at load time"
+      ],
+      "answer": 1,
+      "explanation": "Architectural rollback does not undo microarchitectural cache state. Spectector-style speculative noninterference models mispredicted paths and checks leakage against the non-speculative trace."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How does CakeML's bootstrapped compiler further shrink the TCB compared with a CompCert binary obtained by extraction to OCaml?",
+      "options": [
+        "CakeML eliminates interactive theorem proving completely by validating every pass via bounded fuzzing",
+        "CakeML trusts the extracted OCaml runtime more heavily than CompCert in exchange for faster compilation",
+        "CakeML verifies compilation down to machine code and bootstraps its binary in HOL4, removing unverified extraction and OCaml toolchain",
+        "CakeML compiles strictly flat assembly instructions without supporting higher-order functional code"
+      ],
+      "answer": 2,
+      "explanation": "CompCert as shipped relies on Rocq extraction and the OCaml compiler to produce its binary; CakeML proves its own compilation and bootstraps the executable in HOL4."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "An LLVM pass rewrites `(a + b) - b` to `a` and drops the `nsw` flag on the original add. Why is this class of rewrite checked with `freeze` and definedness guards in `CHU-6D4`?",
+      "options": [
+        "Because LLVM's `freeze` instruction forces arbitrary odd signed integers to round down to even values",
+        "Because removing `nsw` or `nuw` flags always introduces immediate undefined behavior on valid inputs",
+        "Because arithmetic rewrites dropping `nsw` are unconditionally sound across all IR passes",
+        "Flag edits and hoisting shift poison/UB; refinement requires the target be at least as defined"
+      ],
+      "answer": 3,
+      "explanation": "Refinement requires the target to be no more undefined than the source. Changing `nsw`/`nuw` or hoisting a trapping expression alters the poison/UB behavior and must be justified by preconditions or `freeze`."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In LLVM IR, a source function computes `%r = add nsw i8 %x, %x` and a candidate optimization replaces it with `%r = shl i8 %x, 1` (without flags). Which refinement statement is correct?",
+        "options": [
+          "Valid refinement: target is defined wherever source is defined and yields the same value there",
+          "Invalid refinement because bit-shifting left by 1 bit never matches two's-complement self-addition",
+          "Invalid refinement because `add nsw i8 %x, %x` produces zero poison cases across all 256 byte values",
+          "Undecidable because Alive2 cannot bit-blast 8-bit LLVM `i8` arithmetic into SMT"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A pass replaces `x + x` by `2 * x` where `x` is `undef`. Why is this refinement hazard discussed in `CHU-6D4`?",
+        "options": [
+          "Because `2 * x` always evaluates to an odd unsigned integer whenever `x` holds an uninitialized register",
+          "Because `undef` can differ at each read (`x + x` can be odd while `2 * x` is always even), breaking refinement unless `x` is frozen",
+          "Because the LLVM IR verifier rejects `undef` operands inside integer addition before optimization runs",
+          "Because integer addition `x + x` fails commutativity inside LLVM's SSA instruction combiner pass"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "Which compiler-introduced change breaks the constant-time property of a verified multiply-shift Barrett reduction for `q = 3329` while preserving functional equivalence?",
+        "options": [
+          "Promoting intermediate 32-bit Barrett products into 64-bit general-purpose registers without branching",
+          "Renaming a local temporary variable inside the SSA IR prior to register allocation",
+          "Reordering two data-independent constant-time additions across adjacent non-aliasing virtual registers",
+          "Replacing multiply-shift with a hardware `udiv`/`idiv` instruction whose latency varies with secrets"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "In CompCert, a validated register allocator is implemented as an untrusted graph-colouring oracle followed by a verified checker. What is the principal engineering advantage?",
+        "options": [
+          "The oracle may use any fast heuristic, while only the small validator needs a soundness proof",
+          "The validator may safely skip corner cases because the graph-coloring oracle is already proven exact",
+          "Translation validation eliminates formal soundness proofs for both the oracle and the checking pass",
+          "Only the heuristic graph-coloring oracle remains inside CompCert's formal TCB"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "What does the memory-injection invariant in a CompCert-style pass guarantee when two pointer comparisons `p1 == p2` are merged?",
+        "options": [
+          "That every non-null source pointer compiles to a zero-offset base address inside the target binary",
+          "That the optimizer may merge arbitrary stack allocations into one flat buffer freely",
+          "Distinct source blocks stay distinct under injection, so folding `p1 == p2` preserves its result",
+          "That target virtual memory is strictly larger than source memory across all compiled translation units"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In `CHU-6D4`'s Jasmin workflow, what does the `jasmin-ct` check establish about a constant-time modular-reduction kernel?",
+        "options": [
+          "That the modular-reduction kernel satisfies full functional algebraic equivalence on all 64-bit inputs",
+          "That the compiled x86-64 assembly kernel contains zero conditional move instructions",
+          "That the cryptographic reduction executes strictly inside IEEE 754 floating-point vector registers",
+          "Control flow and memory addresses do not depend on secrets (secret-independent leakage traces)"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A forward simulation diagram for a pass shows each source step matched by one or more target steps with identical observable events and a preserved state relation. Which auxiliary condition must also be proved so that source initial states map to target initial states and final states agree on results?",
+        "options": [
+          "Proof that the Rocq forward-simulation tactic script terminates in under five seconds on Foundry CI",
+          "Initial-state matching, final-state result preservation, and target safety when source is safe",
+          "Proof that the optimized target CFG emits strictly fewer machine instructions than the source CFG",
+          "Proof that the optimization pass leaves stack-frame byte layouts completely identical"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "An engineer hoists `sdiv i32 %a, %b` out of a guarded branch `if (b != 0)`. Why is this unsound without extra justification?",
+        "options": [
+          "Because signed integer division `sdiv` is undefined across all 32-bit `i32` types in modern LLVM IR",
+          "Because conditional branch instructions cannot be hoisted or simplified inside SSA form",
+          "The hoisted division runs when `b == 0`, introducing immediate UB absent from the original source",
+          "Because Alive2 refuses to encode signed `sdiv` instructions into SMT bitvector refinement queries"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why is NIST IR 8547 relevant to the `Litigate` phase of `CHU-6D4`?",
+        "options": [
+          "It specifies the universe-polymorphism hierarchy and extraction directives for Rocq 9.3.0 compiler proofs",
+          "It mandates specific Clang and LLVM `-O2` optimization flags for cryptographic libraries across Europe",
+          "It prohibits using formal compiler verification tools on symmetric block ciphers after 2030",
+          "It sets the PQC transition timeline (deprecated after 2030, disallowed after 2035), so compiler regressions in PQC code impact compliance"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "A pointer is cast to an integer, offset so that it lands in a neighbouring allocation, and cast back. Which statement about LLVM-style provenance is correct?",
+        "options": [
+          "Pointer provenance is irrelevant in LLVM because IR semantics models RAM purely as a flat byte array",
+          "Integer-to-pointer round trips are always defined whenever the numeric address lands inside valid RAM",
+          "Alias analysis may assume the cast pointer cannot alias the neighbor, miscompiling byte arithmetic",
+          "LLVM backends must preserve every pointer-integer round trip bit-for-bit without folding"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Which SLSA v1.2 statement should the Foundry toolchain policy use for a change to compiler flags or a compiler upgrade that requires independent human approval?",
+        "options": [
+          "SLSA v1.2 Build L4 (Two-party hermetic builds)",
+          "SLSA v1.2 Source L4 (Two-party review)",
+          "SLSA v1.2 Source L2 (Version history only)",
+          "SLSA v1.2 Build L0 (No provenance)"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under the EU Cyber Resilience Act (Reg. (EU) 2024/2847), from which date does Article 14 require manufacturers to report actively exploited vulnerabilities in a shipped compiler-built product, and when does full CE conformity (Art. 24(3)) apply?",
+        "options": [
+          "Art. 14 from 11 September 2026; CE conformity from 11 December 2027",
+          "Art. 14 reporting from 11 December 2027; CE conformity from 11 September 2026",
+          "Both Art. 14 reporting and CE conformity begin together on 2 August 2026",
+          "Art. 14 from 15 August 2026; CE conformity from 2 December 2027"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "In Vellvm / VIR, why are interaction trees used to give semantics to LLVM IR?",
+        "options": [
+          "They compile LLVM IR semantics directly into native x86-64 binaries faster than hand-written C++ code",
+          "They eliminate the need for Rocq or interactive proof assistants by discharging equivalence via fuzzing",
+          "They replace static single-assignment (SSA) registers with an untyped stack-machine representation",
+          "They provide compositional, executable coinductive semantics handling memory, UB, and I/O modularly for optimization equivalence proofs"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A Break-team pass merges `ptr1 == ptr2` across two distinct allocation blocks without preserving block-offset provenance. Why does a naive concrete unit-test suite often fail to detect it?",
+        "options": [
+          "Because concrete C unit-test harnesses cannot invoke pointer comparisons across separate heap objects",
+          "Concrete test layouts may never hit cases where abstract provenance and folded comparisons diverge",
+          "Because provenance-blind pointer folding manifests exclusively on 8-bit microcontrollers",
+          "Because standard C unit tests execute automatically inside Alive2's symbolic SMT verifier at build time"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Which phrase correctly summarizes the relation between functional refinement and constant-time security in `CHU-6D4`?",
+        "options": [
+          "Functional refinement over observable I/O traces automatically guarantees constant-time security on all passes",
+          "Proving constant-time leakage independence automatically implies functional correctness",
+          "Functional refinement is insufficient; constant-time is a leakage-trace hyperproperty proved explicitly",
+          "Constant-time leakage preservation applies only to bytecode interpreters and not optimizing compilers"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A Barrett-style constant-time reduction for the FIPS 203 modulus \\(q = 3329\\) replaces \\(\\lfloor x / q \\rfloor\\) by \\(\\lfloor (x \\cdot M) / 2^{26} \\rfloor\\). Compute the smallest positive integer \\(M\\) such that \\(M \\cdot 3329 \\ge 2^{26}\\), that is \\(M = \\lceil 2^{26} / 3329 \\rceil\\). Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Using \\(q = 3329\\), \\(M = 20159\\), and shift \\(k = 26\\), compute the Barrett quotient estimate \\(\\hat{t} = \\lfloor (x \\cdot M) / 2^{26} \\rfloor\\) for the input \\(x = 1000000\\), then compute the remainder \\(r = x - \\hat{t} \\cdot q\\). Enter the exact integer \\(r\\)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "In LLVM IR, the instruction `add nsw i8 95, %b` yields `poison` when the exact signed sum overflows the signed 8-bit range \\([-128, 127]\\). Compute the smallest signed 8-bit integer \\(b \\in [-128, 127]\\) for which this instruction yields `poison`. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A register allocator for the synthetic compiler has six virtual registers \\(v_1\\)..\\(v_6\\) with interference edges: \\(v_1v_2, v_1v_3, v_1v_4, v_2v_3, v_2v_4, v_3v_4, v_5v_6, v_5v_1, v_5v_2, v_6v_1, v_6v_2\\). Compute the minimum number of physical registers (the chromatic number of the interference graph) needed to colour it with no spills. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "For the 6-bit LLVM integer type `i6`, the instruction `shl nuw i6 %x, 2` yields `poison` whenever a non-zero bit is shifted out, that is, when the unsigned value \\(x \\cdot 4\\) exceeds \\(63\\). Over all \\(64\\) possible unsigned inputs \\(x \\in [0, 63]\\), count how many inputs yield `poison`. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "The Verified Compiler Pass & Constant-Time Cryptography Crucible (Rocq 9.3.0, Alive2 & Jasmin)",
+    "brief": "Construct, prove, fault-audit, harden, and document a synthetic verified optimizing compiler pass and constant-time cryptographic kernel inside an isolated HeavenForge Foundry sandbox with pinned Rocq 9.3.0, CompCert, LLVM, Alive2, and Jasmin toolchains. During Build, implement an optimization pass over a formalized RTL/SSA intermediate representation that combines algebraic strength reduction, dead-code elimination, and a constant-time-safe division replacement mapping the floor of x divided by q to a multiply-shift sequence for the FIPS 203 modulus q equals 3329, alongside a companion LLVM IR pass harness and a constant-time modular-reduction and conditional-swap kernel written in C and in Jasmin, with hermetic disassembly and leakage-trace telemetry. During Prove, machine-check a forward-simulation theorem in Rocq for the pass with identical observable event traces and preserved memory injections, verify the LLVM transformation under Alive2 with zero SMT counterexamples across undef, poison, and nsw/nuw cases, and show that the Jasmin kernel has secret-independent control flow and memory addresses with no variable-time division instruction in emitted assembly. During Break, expose three injected defects on pedagogical binaries only: an unsound poison hoisting or flag-dropping rewrite, a dead-store elimination of key zeroization or a branch or udiv reintroduced into a constant-time mask, and a provenance-blind pointer-comparison merge. During Defend, repair each with freeze barriers and definedness preconditions, compiler-opaque zeroization, verified Barrett lowering, and restored block-offset invariants, then replay everything cleanly in Foundry CI. During Litigate, deliver a toolchain-qualification dossier covering EU CRA Art. 14, NIST IR 8547, and a SLSA v1.2 Build L3 plus Source L4 (Two-party review) policy.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "rocq/PassSimulation.v",
+      "llvm/pass_harness/alive2_checks.ll",
+      "crypto/barrett_ct.jazz",
+      "crypto/cswap_ct.c",
+      "ci/disassembly_leakage_audit.py",
+      "ci/toolchain_provenance_policy.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 900,
+    "rubric": [
+      {
+        "criterion": "Build: verified RTL/SSA optimization pass, LLVM harness, and constant-time Jasmin/C kernels with hermetic telemetry",
+        "weight": 20
+      },
+      {
+        "criterion": "Prove: Rocq forward simulation with memory injections, Alive2 refinement checks, and constant-time leakage-trace preservation",
+        "weight": 30
+      },
+      {
+        "criterion": "Break: reproducible Alive2, disassembly, and Rocq counter-model witnesses for all three injected defects",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: freeze guards, opaque zeroization, verified Barrett lowering, provenance invariants, and clean Foundry CI replay",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: EU CRA and NIST IR 8547 toolchain dossier with SLSA v1.2 Build L3 / Source L4 provenance policy",
+        "weight": 10
+      }
+    ]
+  }
+}

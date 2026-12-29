@@ -1,0 +1,382 @@
+{
+  "code": "CHU-6C6",
+  "title": "6G Non-Terrestrial & Orbital Networks",
+  "program": "msc",
+  "semester": 2,
+  "discipline": "MSC-C",
+  "track": "C",
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../msc/tracks/track-c/chu-6c6/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "How does **3GPP Release 19** (regenerative NTN payloads placing a gNB base station onboard the satellite) fundamentally shift the **3GPP TS 33.501** trust boundary compared to **Release 17/18** transparent payloads?",
+      "options": [
+        "Release 19 disables Access Stratum encryption on LEO downlinks to compensate for Ka-band Doppler jitter",
+        "Rel-17/18 bent-pipe relays kept `AS` on the ground; Rel-19 terminates `AS` and stores `$K_{gNB}$` on radiation-stressed orbital hardware",
+        "Release 17/18 already deployed the complete 5G Core AUSF and UDM databases inside every transparent CubeSat",
+        "Release 19 replaces 5G-AKA mutual authentication with unauthenticated 2G GSM A5/1 ciphering over space links"
+      ],
+      "answer": 1,
+      "explanation": "Moving the gNB into orbit places Access Stratum key material (`$K_{gNB}$`), radio scheduling, and inter-satellite link routing on spacecraft exposed to firmware flaws, radiation SEUs, and remote interception—while NAS credentials (`$K_{AMF}$`/`$K_{NAS}$`) stay anchored in the terrestrial core."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "In a CubeSat On-Board Computer (OBC) implementing **CCSDS 355.0-B Space Data Link Security (SDLS)** with AES-256-GCM, why is storing the 32-bit frame sequence counter purely in volatile RAM catastrophic after a radiation Single-Event Upset (SEU) watchdog reboot?",
+      "options": [
+        "RAM resets reuse AES-GCM `(key, IV)` nonces, leaking plaintext XORs and exposing the GHASH auth key",
+        "Storing the frame counter in volatile RAM doubles the orbital Ka-band radial Doppler shift after reboots",
+        "CCSDS 355.0-B Space Data Link Security forbids AES-256-GCM on LEO links and mandates unauthenticated frames",
+        "AES-256-GCM hardware cores reject any telecommand whose 32-bit sequence counter is below 1000"
+      ],
+      "answer": 0,
+      "explanation": "Nonce reuse in AES-GCM destroys both confidentiality and integrity instantaneously. Flight software must store a monotonic boot-epoch counter in radiation-tolerant NVM/FRAM occupying the upper IV bits (or ratchet keys per epoch) incremented strictly before first key use."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "How does **5G Standalone (SA)** protect permanent subscriber identities (`SUPI`) against passive over-the-air IMSI catchers, and how can a rogue base station still attempt to defeat this protection?",
+      "options": [
+        "5G SA broadcasts `SUPI` in cleartext but hops carrier frequencies every microsecond to prevent decoding",
+        "5G SA omits subscriber authentication during initial attachment until handover completes",
+        "5G SA uses Galileo OSNMA delayed TESLA keys to encrypt permanent `SUPI` identifiers over signaling channels",
+        "`SUCI` encrypts `SUPI` via ECIES, yet rogue cells try 2G/3G/4G downgrades or null-scheme (`Profile 0`)"
+      ],
+      "answer": 3,
+      "explanation": "SUCI public-key concealment defeats passive 5G IMSI catching, but legacy 2G/3G/4G downgrade paths and null-scheme profiles remain active threats unless UE and core policies enforce strict non-null SUCI and anti-downgrade rules."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What headline empirical finding did Willbold et al. (*Space Odyssey*, IEEE S&P 2023) uncover when auditing real-world operational satellite firmware?",
+      "options": [
+        "Satellite On-Board Computers are immune to memory corruption because radiation scrubs stack overflows",
+        "Commodity Software-Defined Radios lack sensitivity to demodulate UHF or S-band downlinks",
+        "All audited commercial satellites ran formally verified seL4 microkernels paired with CCSDS 355.0-B SDLS",
+        "Operational firmware frequently lacked telecommand authentication, access control, and memory isolation"
+      ],
+      "answer": 3,
+      "explanation": "*Space Odyssey* demonstrated empirically that commodity SDRs have shattered orbital obscurity and that real satellite flight software often omits authenticated telecommand verification and bus compartmentalization."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does cryptographic **Galileo OSNMA** (Open Service Navigation Message Authentication, built on a TESLA delayed-key-disclosure chain) alone NOT defeat a **meaconing** attack against a naive GNSS timing receiver?",
+      "options": [
+        "Meaconing records and replays genuine signed RF signals with delay, shifting timing without forging bits",
+        "Because Galileo OSNMA authenticates navigation subframes with weak 40-bit DES keys vulnerable to SDR replay",
+        "Because OSNMA broadcasts TESLA authentication keys in cleartext prior to transmitting the signed nav data",
+        "Because Galileo OSNMA signs legacy GPS L1 C/A ephemerides exclusively and skips Galileo"
+      ],
+      "answer": 0,
+      "explanation": "Cryptographic message authentication proves origin and integrity of the bits, not physical time-of-flight freshness. Defending against meaconing requires pairing OSNMA with tight local oscillator holdover checks, Doppler/kinematic consistency, multi-constellation cross-checks, and antenna angle-of-arrival / nulling."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In Liyanage et al. (*A Comprehensive Guide to 5G Security*, 2018), what distinguishes **physical-layer security** (such as wiretap channels, artificial noise, and massive-MIMO beamforming spatial secrecy) from upper-layer 3GPP TS 33.501 cryptography?",
+      "options": [
+        "Physical-layer security operates strictly over shielded coaxial Ethernet cables and excludes wireless RF",
+        "Physical-layer security runs inside Kubernetes NFV containers protecting SBA JSON headers",
+        "It uses RF propagation and beamforming nulling to degrade eavesdropper SNR alongside upper-layer crypto",
+        "Physical-layer wiretap coding eliminates AES and ML-KEM completely so 6G links need zero symmetric keys"
+      ],
+      "answer": 2,
+      "explanation": "Beamforming spatial secrecy and wiretap-channel coding strengthen resilience at the RF layer (especially against passive wide-beam eavesdropping and jamming) as a defense-in-depth complement to upper-layer authenticated encryption."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "When an emergency-response **URLLC** NTN network slice shares virtualized **ETSI NFV / Cloud-RAN** infrastructure with commercial consumer **eMBB** broadband traffic, which pair of isolation controls prevents consumer signaling floods from starving emergency telemetry?",
+      "options": [
+        "Sharing one unauthenticated AMF signaling queue across all slices to minimize container orchestration lag",
+        "Disabling 5G-AKA mutual authentication on the URLLC emergency slice to save handover CPU",
+        "Per-slice AMF/UPF control planes, hardware CPU/QoS quotas, SBA mTLS/OAuth2, and verified VNF isolation",
+        "Falling back automatically to unencrypted 2G GSM circuit-switched voice whenever eMBB traffic spikes"
+      ],
+      "answer": 2,
+      "explanation": "Multi-tenant SDN/NFV slicing requires both control-plane separation (preventing shared handover-signaling exhaustion) and hypervisor/container resource isolation so commercial traffic cannot degrade safety-critical slices."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why are GEO and LEO satellite downlinks uniquely exposed to **\"harvest-now, decrypt-later\"** quantum adversaries compared to terrestrial buried fiber, and how does **NIST IR 8547** shape a satellite launching in 2028 with a 10-year mission?",
+      "options": [
+        "Quantum algorithms cannot decrypt recorded RF downlinks because orbital Doppler shifts randomize ciphertext",
+        "Wide RF footprints permit passive recording, and a 2028–2038 mission spans NIST IR 8547 (2030/2035), needing AES-256 + hybrid ML-KEM",
+        "NIST IR 8547 formally exempts commercial and civil orbital satellites from PQC transition until 2060",
+        "Terrestrial buried optical fiber cannot run AES-256 link encryption, making satellite links inherently safer"
+      ],
+      "answer": 1,
+      "explanation": "Once launched, orbital hardware cannot be easily swapped on-site. Satellites operating past 2035 must ship with quantum-resilient symmetric root hierarchies or hybrid PQC key agreement to defeat passive downlink harvesting."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "In `CHU-6C6`'s **RF/5G-6G & Orbital Ground Station Lab**, what strict physical containment and legal compliance boundary governs all adversarial jamming, rogue-gNB, and GNSS-spoofing exercises?",
+      "options": [
+        "Adversarial 5G downgrade tests may legally radiate up to 10 mW toward commercial towers during off-peak hours",
+        "Adversarial RF stays strictly in cabled attenuators or Faraday chambers; rooftop stays RX-only/licensed",
+        "National RF spectrum licensing statutes apply only to Ka-band transmitters above 100 GHz",
+        "Students may transmit low-power GNSS spoofing frames from rooftop antennas on weekends with notice"
+      ],
+      "answer": 1,
+      "explanation": "Unlicensed RF jamming or spoofing of public cellular or GNSS safety-of-life bands is strictly illegal and hazardous. Every adversarial RF lab executes exclusively inside verified cabled or Faraday-anechoic containment."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Which federal risk-management publication specifically maps NIST Cybersecurity Framework (CSF) risk controls to commercial satellite orbital and ground-segment operations (TT&C command spoofing, telemetry tampering, and link resilience)?",
+      "options": [
+        "NIST SP 800-82 Rev. 3 (*Guide to Operational Technology (OT) Security*, 2023)",
+        "IETF RFC 7748 (*Elliptic Curves for Security: Curve25519 and Curve448*)",
+        "NIST IR 8270 (*Cybersecurity for Commercial Satellite Operations*)",
+        "NIST FIPS 205 (*Stateless Hash-Based Digital Signature Standard: SLH-DSA*)"
+      ],
+      "answer": 2,
+      "explanation": "NIST IR 8270 (July 2023) establishes the foundational risk-management baseline specifically tailored to commercial space vehicle, RF link, and ground-station cybersecurity."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In the **3GPP TS 33.501** 5G security key hierarchy, which exact derivation chain correctly orders keys from the permanent subscriber credential \\(K\\) down to the radio-access base station key?",
+        "options": [
+          "\\(K \\to (CK, IK) \\to K_{AUSF} \\to K_{SEAF} \\to K_{AMF} \\to K_{gNB}\\)",
+          "\\(K \\to (CK, IK) \\to K_{NAS} \\to K_{AUSF} \\to K_{SEAF} \\to K_{gNB}\\)",
+          "\\(K \\to (CK, IK) \\to K_{SDLS} \\to K_{SEAF} \\to K_{AUSF} \\to K_{AMF}\\)",
+          "\\(K \\to (CK, IK) \\to K_{gNB} \\to K_{AMF} \\to K_{SEAF} \\to K_{AUSF}\\)"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In Liyanage et al. (2018) and Sauter (2021), which exact security vulnerability of **2G GSM** enabled classic false base stations (IMSI catchers) and was structurally resolved by **3G UMTS** and **4G/5G AKA**?",
+        "options": [
+          "2G GSM relied on Galileo OSNMA delayed TESLA timestamps that failed indoors without satellite lock",
+          "2G GSM mandated 256-bit elliptic-curve signatures too slow for legacy handset SIM chips",
+          "2G GSM used one-way auth (network checks UE, not vice versa), whereas 3G/4G/5G enforce mutual AKA",
+          "2G GSM transmitted all voice paging bursts over unencrypted Ka-band bent-pipe satellite transponders"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "In a 3GPP Release 19 regenerative NTN architecture where an onboard orbital gNB is compromised via a flight-software defect, why does proper 3GPP TS 33.501 NAS/AS key separation prevent the compromised satellite from decrypting Non-Access Stratum (NAS) control messages or pivoting into unrelated terrestrial core slices?",
+        "options": [
+          "`$K_{NAS}$` stays in the terrestrial core (`$K_{AMF}$`), never on the gNB, while SBA mTLS isolates slices",
+          "Because 3GPP TS 33.501 transmits all Non-Access Stratum control messages unencrypted over UHF beacons",
+          "Because every regenerative satellite in a LEO constellation shares one identical static `$K_{gNB}$` root session key",
+          "Because Release 19 regenerative orbital gNBs lack IP routing stacks to reach core networks"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "During a synthetic CubeSat RF Lab exercise, a defender observes on the SDR monitor a sudden `+8 dB` wideband noise-floor rise simultaneous with an incoming CCSDS Telecommand (`TC`) frame whose sequence counter lags the OBC's current counter by `4`. What is the exact diagnosis and required OBC response?",
+        "options": [
+          "Normal LEO-to-GEO orbital handover artifact; reset the OBC NVM boot-epoch counter to zero and accept the frame",
+          "Benign solar-flare noise spike; accept the lagging TC frame in clear mode to preserve spacecraft ground lock",
+          "Scheduled Galileo OSNMA TESLA key disclosure; overwrite the OBC bootloader immediately using the frame payload",
+          "Concurrent synthetic jamming + replayed TC frame; reject via SDLS anti-replay, log \\(C/N_0\\) anomaly, and keep authenticated mode only"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "Why must CubeSat flight software implementing CCSDS 355.0-B SDLS eliminate unauthenticated \"clear-mode debug bypass\" telecommand handlers prior to launch?",
+        "options": [
+          "Because clear-mode telecommand parsers consume excessive AES-256-GCM hardware LUT area on flight FPGAs",
+          "Any unauthenticated fallback lets an SDR attacker bypass SDLS via forged clear commands (*Space Odyssey*)",
+          "Because unencrypted clear-mode frames cannot survive Ka-band LEO radial Doppler shifts",
+          "Because CCSDS 355.0-B mandates encrypting routine telemetry while leaving emergency orbital thruster commands clear"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "In a ground-to-orbit mission control architecture hardening high-consequence CubeSat commands (such as thruster burns, re-keying, or de-orbit commands), which operational and provenance control pair mirrors **SLSA v1.2 `Source L4`** discipline?",
+        "options": [
+          "Split-custody HSM two-party command approval plus SLSA v1.2 Build L3 builds and Source L4 review",
+          "Embedding rotating ground-operator command passphrases inside unencrypted UHF spacecraft telemetry beacons",
+          "SLSA v1.2 Build L4 hermetic pipelines paired with automated single-operator self-approval of orbit scripts",
+          "Executing single-operator unauthenticated Python telecommand scripts from a station laptop"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How do high LEO orbital velocities (`~7.6 km/s`) and frequent 5–10 minute beam/satellite handovers challenge integrating post-quantum **FIPS 203 ML-KEM** into 6G NTN radio links?",
+        "options": [
+          "Larger PQC keys (`~1–1.5 KB`) + tight beam handovers favor pre-computed keys and epoch/ISL amortization",
+          "Lattice LWE rounding errors in ML-KEM fail mathematically whenever radial Doppler exceeds 10 kHz in orbit",
+          "FIPS 203 ML-KEM polynomial arithmetic cannot compile onto radiation-hardened RISC-V or ARM",
+          "3GPP Release 18 formally prohibited post-quantum key encapsulation across all non-terrestrial bands"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "In **Akyildiz and Vuran's** *Wireless Sensor Networks* (2010) applied to constrained IoT-over-NTN endpoints and CubeSat swarms, what characterizes a **Sybil attack** on distributed routing or consensus protocols?",
+        "options": [
+          "Downgrading CCSDS link-layer authenticated encryption from AES-256-GCM to unverified ChaCha20 streams",
+          "One malicious node forging multiple identities to subvert routing or voting unless device-rooted creds stop it",
+          "Saturating CubeSat photovoltaic arrays optically using a high-power ground laser pointer",
+          "Inflating terrestrial TCP congestion windows artificially to starve high-RTT satellite ground gateway ingress buffers"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Why does 3GPP Release 17/18 **TR 33.700-28** require minimal normative modifications to **TS 33.501** for transparent NTN payloads while still flagging satellite coverage information and signaling exposure?",
+        "options": [
+          "Because Release 17/18 transparent satellites relay Wi-Fi frames rather than 3GPP 5G New Radio channels",
+          "5G-AKA and NAS/AS still end at terrestrial gateways, though wide beams expand passive/location exposure",
+          "Because bent-pipe RF transponders are physically immune to uplink wideband noise jamming",
+          "Because Release 17 transparent satellites terminate `$K_{NAS}$` onboard while delegating `$K_{gNB}$` groundside"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In **heterogeneous 5G–WiFi / 5G–LiFi / NTN interworking** (Liyanage et al., 2018), what is the primary cryptographic challenge during seamless cross-domain roaming of mobile IoT fleets?",
+        "options": [
+          "Running full Internet BGP routing tables directly inside constrained IoT subscriber SIM applets",
+          "Translating IPv6 packet headers into analog FM voice channels across LEO feeder stations",
+          "Preventing indoor optical LiFi access points from leaking high-frequency signals through concrete bulkheads",
+          "Preserving identity privacy, fast mutual re-auth, and forward-secret session keys across access domains"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "In **Pavur et al.** (*A Tale of Sea and Sky*, IEEE S&P 2020), what widespread real-world operational vulnerability was empirically documented across commercial maritime VSAT satellite broadband links?",
+        "options": [
+          "Forged Galileo OSNMA TESLA chain signatures allowing arbitrary GPS position spoofing on cargo vessels",
+          "Misaligned orbital quantum key distribution lasers dropping cryptographic link rates on oil tankers",
+          "Kernel memory corruption inside Intel TDX SEAM modules hosted aboard commercial maritime ship servers",
+          "Unencrypted DVB-S/VSAT link frames letting passive eavesdroppers in the broad downlink footprint intercept ship/enterprise traffic via cheap dishes"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "In **Zhang's** *Network Function Virtualization: Concepts and Applicability in 5G Networks* (2018), which architectural component orchestrates VNF/CNF lifecycle and resource isolation—and thus becomes a high-value control-plane target inside a 5G/6G NTN core?",
+        "options": [
+          "The subscriber UE SIM cryptographic bootloader and ECIES key store",
+          "The CCSDS 355.0-B AES-GCM non-volatile epoch counter controller",
+          "The rooftop parabolic antenna pedestal driver",
+          "The ETSI NFV Management and Orchestration (**MANO**) stack"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "How does **3GPP Release 20** extend **TS 33.501** toward **6G Space-Air-Ground Integrated Networks (SAGIN)**?",
+        "options": [
+          "By decommissioning all terrestrial cellular gNBs in favor of geostationary transparent satellite relays",
+          "By mandating unencrypted store-and-forward orbital relays to cut inter-beam handover RTT",
+          "Security clauses for AI/ML beam/positioning orchestration and multi-orbit zero-trust credentials",
+          "By reverting 6G satellite cores to legacy 3G UMTS authentication vectors for low-power IoT compatibility"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "Which European statutory obligations apply to a European telecom NTN gateway or space ground-station operator (essential entity) and commercial ground-station/UE equipment vendors as of December 2026?",
+        "options": [
+          "Voluntary ITU amateur-radio coordination guidelines apply exclusively to commercial European satellite ground operators",
+          "EU AI Act Article 5 prohibits LEO constellations while EU NIS2 exempts both space and telecommunications sectors",
+          "EU NIS2 / Dutch Cbw (Aug 15, 2026: 24h/72h/1m) for operators, EU CRA (Art. 14 Sep 11, 2026; CE Dec 11, 2027) for vendors, and EU Dual-Use 2021/821",
+          "Only DORA 4h/24h incident notification applies to European ground stations, replacing CRA and export-control rules"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "During an orbital SEU fault simulation (`CHU-6C1` + `CHU-6C6` synthesis), how should a hardened CubeSat OBC combine Error-Correcting Memory (EDAC), sparse Hamming-distance state machines, and authenticated safe-mode recovery?",
+        "options": [
+          "Zero out all AES-256-GCM frame counters in NVM after every single-bit EDAC memory scrub cycle completes",
+          "Scrub single-bit SEUs via EDAC, trap multi-bit upsets via sparse FSM, and enter SDLS-authenticated safe mode",
+          "Disable hardware watchdog timers in LEO orbit so single-event upsets never force reboots",
+          "Allow any multi-bit radiation memory flip to halt the OBC permanently rather than attempting authenticated recovery"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "A LEO 6G-NTN satellite orbits at velocity \\(v = 7500\\text{ m/s}\\) and transmits at Ka-band carrier frequency \\(f_c = 20.0\\text{ GHz}\\) (\\(2.0 \\times 10^{10}\\text{ Hz}\\)). Using speed of light \\(c = 3.0 \\times 10^8\\text{ m/s}\\), compute the exact maximum radial Doppler frequency shift \\(\\Delta f = (v / c) \\cdot f_c\\) in **kHz**. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "A LEO satellite is at slant range \\(d = 900\\text{ km}\\) (\\(9.0 \\times 10^5\\text{ m}\\)) from a terrestrial NTN gateway. Using \\(c = 3.0 \\times 10^8\\text{ m/s}\\), compute the exact **round-trip** speed-of-light propagation delay \\(2d / c\\) in **milliseconds** (to 1 decimal place)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Using the Friis link budget equation \\(P_r = P_t + G_t + G_r - L_{\\text{FSPL}} - L_{\\text{atm}}\\) (all in dB/dBm), compute the exact received power \\(P_r\\) in **dBm** given transmit power \\(P_t = 30\\text{ dBm}\\), transmit antenna gain \\(G_t = 12\\text{ dBi}\\), ground receive antenna gain \\(G_r = 28\\text{ dBi}\\), free-space path loss \\(L_{\\text{FSPL}} = 165\\text{ dB}\\), and atmospheric attenuation \\(L_{\\text{atm}} = 3\\text{ dB}\\). Enter the exact signed integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A CubeSat CCSDS 355.0-B SDLS AES-256-GCM implementation partitions its 96-bit IV into an upper 16-bit monotonic NVM boot-epoch counter and a lower 80-bit per-epoch frame counter. Compute the exact total number of distinct boot epochs (\\(2^{16}\\)) the OBC can survive before exhausting the 16-bit epoch field. Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "During a 480-second LEO orbital pass, a user terminal traverses \\(12\\) consecutive spot beams, executing exactly \\(11\\) inter-beam handovers. If each beam handover incurs \\(40\\text{ ms}\\) of authenticated key-refresh (\\(K_{gNB}^*\\)) and signaling overhead, compute the exact total handover-authentication overhead across the pass in **milliseconds**. Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Hardened 6G-NTN & CubeSat Mission Stack: CCSDS SDLS, Regenerative Key Containment & Shielded RF/PNT Monitor",
+    "brief": "Design, formally analyze, simulate, and harden an end-to-end 6G Non-Terrestrial Network (NTN) and CubeSat Mission Stack strictly inside an isolated software-emulated RF/channel simulator or cabled Faraday-chamber testbed (zero unlicensed over-the-air transmissions and zero interaction with live satellites or public cellular/GNSS bands). First, implement three coupled modules in Rust or Python: (1) a CCSDS 355.0-B Space Data Link Security (SDLS) Telecommand/Telemetry engine using AES-256-GCM with a persistent monotonic NVM boot-epoch IV counter, 64-bit anti-replay window, two-party signed authorization for high-consequence commands, and zero clear-mode fallback; (2) an emulated 3GPP Release 19 regenerative NTN link/core simulator incorporating LEO Doppler (`+-500 kHz`), `30 ms` RTT, strict 3GPP TS 33.501 NAS/AS key separation (`K_AMF` vs. onboard `K_gNB`), non-null SUCI anti-downgrade policy, and a prototype hybrid ML-KEM (`FIPS 203`) ISL key-refresh routine; and (3) a passive SDR/IQ telemetry and PNT anomaly monitor verifying synthetic Galileo OSNMA TESLA chains alongside \\(C/N_0\\), Doppler linearity, and local oscillator holdover checks. Second, prove AES-GCM nonce uniqueness across SEU reboots over a 7-year mission, prove onboard regenerative-gNB compromise containment, and bound Doppler/handover latency plus meaconing detection residuals. Third, execute a synthetic Break suite simulating SEU reboot telecommand replay, legacy clear-mode injection, cabled rogue-cell `NEA0` downgrade, synthetic GNSS meaconing, and slice handover floods. Fourth, patch all defects with monotonic NVM epoch enforcement, strict anti-downgrade policies, per-slice quotas, and SLSA v1.2 Build L3 / Source L4 provenance. Finally, author a NIST IR 8270 risk profile, EU NIS2 / Dutch Cbw telecom incident notification, and EU Dual-Use Reg. (EU) 2021/821 export screening memo in `report.md`.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "src/ccsds_sdls_obc.py",
+      "src/ntn_regen_core_sim.py",
+      "src/rf_osnma_monitor.py",
+      "tests/test_orbital_ntn_security.py"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 1000,
+    "rubric": [
+      {
+        "criterion": "Build: CCSDS 355.0-B SDLS OBC with epoch NVM, emulated Rel-19 NTN core/ISL, and Galileo OSNMA + RF IDS monitor",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: 7-year SEU-reboot nonce-safety proof, regenerative-gNB NAS/AS containment, and Doppler/meaconing bounds",
+        "weight": 20
+      },
+      {
+        "criterion": "Break: reproducible synthetic tests covering reboot replay, clear-mode bypass, rogue-cell downgrade, meaconing, and slice DoS",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: monotonic epoch persistence, zero clear-mode fallback, strict anti-downgrade, and SLSA v1.2 Build L3 / Source L4",
+        "weight": 25
+      },
+      {
+        "criterion": "Litigate: NIST IR 8270 risk profile, EU NIS2/Cbw incident notification, spectrum safety compliance, and EU 2021/821 memo",
+        "weight": 10
+      }
+    ]
+  }
+}

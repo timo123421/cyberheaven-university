@@ -1,0 +1,376 @@
+{
+  "code": "PRG-122",
+  "title": "Memory-Safe Systems Programming in Rust",
+  "program": "bsc",
+  "semester": 2,
+  "discipline": "PRG",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0",
+  "course_page": "../../../bsc/year-1/prg-122/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "In December 2025, mainline Linux recorded its first official Rust CVE, **`CVE-2025-68260`** (a concurrent data race in the `rust_binder` driver's `Node::release` path). Why did Rust's borrow checker NOT reject this race at compile time?",
+      "options": [
+        "Because the bug occurred inside an `unsafe` block manipulating raw intrusive linked-list pointers (`death_list`) after prematurely dropping a mutex guard while a second thread executed `unsafe` `death_list.remove(self)`",
+        "Because Safe Rust permits unsynchronized shared mutable references across threads, so the race could have occurred equally well in any safe driver code, an assumption that the Rust for Linux maintainers explicitly rejected when reviewing the original patch",
+        "Because `CVE-2025-68260` was authored in x86-64 assembly inside the Binder subsystem rather than in Rust, and was only wrapped by a Rust shim afterwards",
+        "Because Rust does not check concurrency invariants on Linux kernels, since the kernel crate disables the `Send` and `Sync` auto traits for drivers"
+      ],
+      "answer": 0,
+      "explanation": "Safe Rust enforces data-race freedom statically via `Send`/`Sync`, but raw pointers inside `unsafe` escape borrow checking, shifting synchronization proof responsibility onto the author. `CVE-2025-68260` proved that memory-safe languages still require formal `unsafe` auditing and lock-scope discipline."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "A C caller invokes your Rust FFI entry point `chu_parse_frame(const uint8_t *ptr, size_t len)` passing `(NULL, 0)` to represent an empty payload. Why is calling `std::slice::from_raw_parts(ptr, len)` immediate Undefined Behavior in Rust even though zero bytes are ever dereferenced?",
+      "options": [
+        "Because Rust references and slices carry a strict non-null validity invariant (enabling niche optimization for `Option<&[u8]>`), so forming a slice from a null pointer is instant UB regardless of length",
+        "Because `size_t` is a signed integer on Linux, so passing a zero length alongside a null pointer produces a negative extent that the slice constructor rejects, which the Rust standard library documents as a fatal error",
+        "Because Rust slices cannot have length zero, so an empty payload must always be represented by a one-byte dummy allocation before crossing the FFI boundary",
+        "Because FFI pointers must always be allocated with `Box::new` on the Rust side, so any pointer received from a C caller is invalid for slice construction"
+      ],
+      "answer": 0,
+      "explanation": "`std::slice::from_raw_parts` requires a non-null, properly aligned pointer even when `len == 0` (e.g., `NonNull::dangling()`). FFI airlocks MUST explicitly guard `if ptr.is_null() || len == 0` before constructing a Rust slice."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "Which exact standard-library Rust type is **`Send`**, yet **NOT `Sync`**?",
+      "options": [
+        "`Rc<u64>`",
+        "`Arc<Mutex<u64>>`",
+        "`Cell<u64>` (or `RefCell<u64>`)",
+        "`AtomicU64`"
+      ],
+      "answer": 2,
+      "explanation": "`Cell<T>` and `RefCell<T>` can safely transfer whole ownership to another thread (`Send`), but unsynchronized interior mutability forbids sharing `&Cell<T>` concurrently across threads (`!Sync`). By contrast, `Rc<T>` is neither `Send` nor `Sync`, while `AtomicU64` is both."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "What exact equivalence links Rust's concurrency marker traits `Send` and `Sync` for any type `T`?",
+      "options": [
+        "`T: Sync` if and only if `T: Copy`",
+        "`T: Sync` if and only if `&T: Send`",
+        "`T: Send` if and only if `&mut T: Copy`",
+        "`Send` and `Sync` are identical aliases"
+      ],
+      "answer": 1,
+      "explanation": "A type `T` is `Sync` precisely when it is safe for multiple threads to hold shared immutable references `&T` concurrently—which is formally equivalent to `&T` being safely transferable across threads (`&T: Send`)."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "Why does creating two simultaneous `&mut u32` mutable references aliasing the exact same memory address inside an `unsafe` block trigger immediate Undefined Behavior under Rust's Stacked Borrows / Tree Borrows models—even in a single-threaded program?",
+      "options": [
+        "Because Rust does not support pointers on single-core CPUs, so aliasing mutable references only triggers hardware faults on multi-core targets",
+        "Because Rust emits LLVM `noalias` guarantees for `&mut T`, letting the optimizer reorder or cache loads/stores assuming strict exclusivity; simultaneous `&mut` aliases break optimizer soundness",
+        "Because `&mut u32` is automatically moved onto the heap when it is created inside an `unsafe` block, so two aliases would point to different allocations, a behavior that only occurs on 32-bit targets in release builds",
+        "Because 32-bit integers cannot be mutated twice within one function without an intervening `volatile` write that publishes the first value to memory"
+      ],
+      "answer": 1,
+      "explanation": "Aliasing XOR mutability is a fundamental semantic invariant relied on by LLVM codegen, not merely a multi-threading lock. Violating `&mut` exclusivity causes silent miscompilation and is caught dynamically by Miri."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "In a lock-free single-producer single-consumer (SPSC) ring buffer (Mara Bos, *Rust Atomics and Locks*), the producer writes payload data into `buf[tail]` and publishes the updated index with `tail_idx.store(next, Ordering::Relaxed)`. Why can this silently read stale garbage on ARM64 or RISC-V even if tests passed on x86-64?",
+      "options": [
+        "Because `Relaxed` imposes no happens-before memory ordering, allowing weakly ordered ARM64/RISC-V CPUs to make the `tail_idx` store visible before the payload write (hidden by x86-64 TSO); `Release`/`Acquire` pairing is required",
+        "Because ARM64 lacks atomic instructions altogether, so every atomic store compiles to a lock-protected sequence in which `Relaxed` omits the required unlock",
+        "Because x86-64 disables CPU caches for atomics, so `Relaxed` accesses always go to main memory and the publication order is decided by the memory bus alone",
+        "Because `Ordering::Relaxed` corrupts 64-bit integers into 32-bit values on weakly ordered CPUs, so the published index becomes truncated before the consumer reads it, which only affects code compiled with link-time optimization on mobile targets today"
+      ],
+      "answer": 0,
+      "explanation": "x86-64's Total Store Order (TSO) accidentally masks missing store-release / load-acquire synchronization that breaks immediately on weakly ordered ARM64 and RISC-V pipelines."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "Why must memory allocated by Rust (`Box::into_raw` or `Vec`) NEVER be released by calling C's `free(ptr)` across an FFI boundary (even on Linux glibc)?",
+      "options": [
+        "Because Rust disables heap freeing whenever an `extern \"C\"` function is present in the crate, so every call to `free` would be silently ignored by the runtime, which is why the Rust standard library documents `free` as forbidden on all platforms",
+        "Because `Box` allocates strictly on the thread stack, so a pointer obtained from `Box::into_raw` refers to a frame that is invalid after the function returns",
+        "Because Rust may use a distinct global allocator (`jemalloc`, `mimalloc`, or size/alignment-keyed metadata) incompatible with C's heap; every FFI allocation must be freed by a matching destructor exported by the allocating side",
+        "Because C's `free()` cannot accept 64-bit pointers on platforms where Rust's `usize` is wider than the C `size_t` type used internally by the allocator"
+      ],
+      "answer": 2,
+      "explanation": "Cross-allocator frees corrupt heap metadata immediately; safe FFI designs pair every constructor (`chu_new_*`) with an explicit exported destructor (`chu_free_*`) on the same side of the ABI boundary."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Why is `&'a mut T` **invariant** in `T` (rather than covariant like `&'a T`) in Rust's subtyping and variance rules?",
+      "options": [
+        "Because covariance applies only to `unsafe` raw pointers, so every safe reference type must be made invariant to prevent mixing safe and unsafe provenance",
+        "Because if `&mut T` were covariant in `T`, a `&mut &'static str` could coerce to `&mut &'short str`, letting a caller store a short-lived stack reference into a `'static` slot and create a dangling pointer",
+        "Because mutable references have no lifetimes of their own and inherit the lifetime of their referent, so variance is not defined for them at all in the language, so variance is determined by the borrow checker pass rather than the type system",
+        "To prevent callers from taking mutable references to strings, which would otherwise let them overwrite the UTF-8 invariant of the underlying buffer in safe code"
+      ],
+      "answer": 1,
+      "explanation": "Invariance in `T` for `&mut T` prevents unsound lifetime shortening via writes into a longer-lived reference slot—an essential soundness invariant proved in RustBelt (Jung et al., POPL 2018)."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "What happens if a Rust function declared `extern \"C\"` panics and attempts to unwind across the C FFI boundary without a `std::panic::catch_unwind` fence?",
+      "options": [
+        "The Rust compiler silently retries the C function after the panic is detected, so the unwinding completes on the second attempt without any abort or undefined behavior",
+        "The stack pointer resets to zero cleanly and execution resumes at the C caller, which observes the panic as an ordinary non-zero return value from the callee",
+        "C automatically catches the Rust panic inside a `try/catch` block that the compiler inserts around every foreign call, converting it into a standard error code, a mechanism that the Itanium C++ ABI guarantees only for functions compiled with `-fexceptions`",
+        "Unwinding across a non-unwinding `extern \"C\"` ABI boundary triggers process abort (or Undefined Behavior on older ABIs), so defensive FFI entry points enforce panic-free logic plus `catch_unwind` returning a clean C error code"
+      ],
+      "answer": 3,
+      "explanation": "C has no Rust unwinding runtime semantics; defensive FFI airlocks prevent remote DoS crashes or UB by eliminating panics in core parsers and catching any residual unwind at the `extern \"C\"` boundary."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "Even when a Rust parser crate enforces `#![forbid(unsafe_code)]`, which severe vulnerability classes can STILL occur inside 100% Safe Rust if not explicitly engineered out?",
+      "options": [
+        "Stack buffer overflows and raw dangling pointer dereferences, because bounds and lifetime checks are disabled once `forbid(unsafe_code)` is added to the crate root, which is why `forbid(unsafe_code)` is considered insufficient for production audits",
+        "Unsynchronized data races on safe `&mut` slices, because Rust only prevents races on `Arc` and cannot track aliasing of mutable slices across thread boundaries",
+        "Zero vulnerabilities of any kind are possible in Safe Rust, so the memory-safety guarantee extends to logic, availability, and cryptographic misuse bugs too",
+        "Release-mode integer wrap-around (`CWE-190`), panic-induced remote DoS (`unwrap()`), algorithmic infinite loops (e.g., DNS compression loops, `CWE-400`), deadlocks, and authorization logic bugs"
+      ],
+      "answer": 3,
+      "explanation": "Safe Rust guarantees spatial/temporal memory safety and data-race freedom, NOT logic correctness, termination, panic-freedom, or arithmetic overflow safety in release builds (where wrapping occurs unless `checked_*` arithmetic is used)."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "In Rust's formal soundness model (RustBelt, POPL 2018), what exact property defines a **sound** safe abstraction encapsulating an internal `unsafe` block?",
+        "options": [
+          "No possible caller written strictly in Safe Rust (`#![forbid(unsafe_code)]`) can invoke the module's public API in any order or with any valid arguments to trigger Undefined Behavior",
+          "The `unsafe` block contains fewer than 50 lines, which is small enough for a single reviewer to audit all safety obligations in one sitting",
+          "The code compiles without warnings under `cargo check` and `clippy`, which together prove that no hidden unsafe operations remain in the module and fuzzed for twenty-four hours with no crashes observed",
+          "The module passes 10 unit tests on x86-64 and the same tests run under Miri without any reported violation of the aliasing model"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "In **Tree Borrows** (Villani, Hostert, Dreyer, and Jung, PLDI 2025 Distinguished Paper), what major improvement over Stacked Borrows was demonstrated across 30,000 Rust crates?",
+        "options": [
+          "Tree Borrows adds a tracing garbage collector to `no_std` binaries so that dangling references cannot be dereferenced after their referent is freed, while rejecting valid crates",
+          "Replacing a linear borrow stack with a tree-based state machine preserves compiler optimizations while rejecting 54% fewer valid real-world crate test cases",
+          "Tree Borrows disables LLVM `noalias` completely, trading optimization power for a simpler model that accepts every program the compiler ever accepted",
+          "Tree Borrows removes the borrow checker from Safe Rust and enforces aliasing rules only at runtime through instrumented reference counters"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "What exact milestone occurred for Rust in the Linux kernel in **December 2025** (Tokyo Linux Kernel Maintainers Summit; Miguel Ojeda's December 13, 2025 patch)?",
+        "options": [
+          "Rust was removed from the mainline Linux kernel permanently after maintainers concluded that its toolchain requirements were too costly to sustain across all distributions and Rust 1.80 was frozen as the permanent kernel toolchain",
+          "Maintainers formally concluded the mainline Rust experiment (in mainline since v6.1), transitioning Rust to permanent mainline status—while noting it is not yet compiled by default in every build",
+          "Linux prohibited `unsafe` blocks inside kernel drivers, requiring every Rust driver to be written entirely in Safe Rust with C shims for hardware access",
+          "All C drivers in Linux were automatically rewritten in Rust by a compiler-assisted translation tool, completing the memory-safety migration of the entire kernel"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why is `Pin<P>` required in Rust before polling a self-referential `async` state machine or pinned intrusive buffer?",
+        "options": [
+          "To make a type implement `Copy` automatically so the async state machine can be duplicated freely between executor threads without ownership transfer",
+          "To encrypt heap pointers against ASLR leaks, so an attacker who observes a future cannot infer the address of the surrounding allocation",
+          "To bypass `Send` bounds across threads, so futures containing non-thread-safe references can be polled from any executor worker without compile errors",
+          "To guarantee at the type level that the pointee's memory address will not move before `Drop`, preventing internal self-pointers from dangling"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "In `PRG-122`'s type-state security pattern for a cryptographic handshake (`Init -> Handshaked -> Authenticated -> Closed`), how does Rust enforce protocol ordering at compile time with zero runtime overhead?",
+        "options": [
+          "By spawning a separate OS process per handshake state, so the kernel enforces ordering through process boundaries and signals instead of compile-time type checks and a signal handler that kills the offending child when an out-of-order message arrives",
+          "By using global `static mut` flags that record the current phase, which the borrow checker verifies through exclusive access at every function entry",
+          "By consuming the previous state by value (`self`, move semantics) and returning the next distinct state type (often using zero-sized `PhantomData` markers), making out-of-order or replay calls compile-time type errors",
+          "By storing an integer phase tag in the session struct and checking it with `assert!` at runtime, so out-of-order calls panic instead of returning a type error"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Why must `chu-wire-ffi` check `len <= isize::MAX as usize` before calling `std::slice::from_raw_parts(ptr, len)`?",
+        "options": [
+          "Because Miri cannot simulate arrays over 100 bytes, so larger allocations must be rejected before they are passed to the slice constructor for validation, which would also break the 32-bit ARM ports",
+          "Because `usize` is always smaller than `isize` on 64-bit targets, so a length above `isize::MAX` would overflow the signed counter used by bounds checks",
+          "Because TCP packets cannot exceed 1,500 bytes on Ethernet, so any longer length indicates a malformed frame that the parser must reject before slicing",
+          "Because Rust slices and LLVM `GEP inbounds` pointer arithmetic require total byte span not to exceed `isize::MAX`, otherwise forming the slice is immediate Undefined Behavior"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "How does `chu-wire-parse` guarantee \\(O(n)\\) worst-case parsing time and zero infinite loops when decoding binary DNS-style label compression pointers?",
+        "options": [
+          "By wrapping the entire parser in an OS timeout signal handler that aborts the process when decoding exceeds a few milliseconds, bounding the worst case and the visited offsets are logged to syslog for later forensic review by operators",
+          "By enforcing strict forward-only or bounded visited-offset / hop ceilings (e.g., max 64 hops) and returning `Err(ParseError::CompressionLoop)` immediately upon detecting a cycle or out-of-bounds offset",
+          "By disabling recursion only on UDP port 53 while allowing unbounded pointer chasing on TCP streams, which are assumed to come from trusted resolvers",
+          "By trusting that remote peers never transmit self-referential compression pointers, since the protocol specification forbids them for conforming servers"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "When wrapping an uninitialized byte buffer passed from C for output initialization in Rust, which standard wrapper type prevents immediate Undefined Behavior from reading or forming references to uninitialized memory?",
+        "options": [
+          "`Box<dyn Any>`",
+          "`&mut [u8]` cast directly via `transmute`",
+          "`std::mem::MaybeUninit<T>`",
+          "`Option<u8>`"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "What exact empirical trade-off did Cloudflare report for its Rust-based **FL2 (Oxy)** edge proxy architecture compared to legacy Nginx/LuaJIT FL1?",
+        "options": [
+          "Less than half the memory and roughly half the CPU consumption relative to Nginx/LuaJIT FL1 alongside elimination of memory-safety vulnerability classes",
+          "Complete inability to handle HTTP/3 or TLS 1.3, which forced operators to keep the legacy Nginx/LuaJIT stack for all modern client connections",
+          "Triple the memory consumption in exchange for safety, because the Rust runtime embeds a conservative collector that retains every request buffer longer, as measured in a lab",
+          "Identical resource usage with mandatory 100 ms garbage-collection pauses, which was accepted as the price of eliminating undefined behavior in the proxy"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "In Rust's `#[repr(C)]` attribute applied to structs shared across `chu-wire-ffi`, what guarantee does `#[repr(C)]` provide over Rust's default `#[repr(Rust)]` layout?",
+        "options": [
+          "It automatically zero-initializes all struct fields on every read, which prevents uninitialized padding bytes from leaking across the FFI boundary, on every platform",
+          "It fixes field ordering, alignment, and padding to match the platform C ABI rather than allowing `rustc` to reorder fields freely across compiler versions",
+          "It forces 1-byte unaligned packing identical to `#[repr(packed)]`, so every field may be read directly from a network buffer without copying",
+          "It disables borrow checking for the struct, so C code and Rust code may hold overlapping mutable references to the same field without violations"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "Why does `PRG-122`'s Litigate governance memo pair `#![forbid(unsafe_code)]` core crates with **SLSA v1.2 Source L4 (Two-party review)** specifically for audited `unsafe` FFI airlocks?",
+        "options": [
+          "Because concentrating all `unsafe` code into tiny, isolated FFI modules lets two independent trusted reviewers verify every `// SAFETY:` proof obligation and lock scope, preventing `CVE-2025-68260`-class slips",
+          "Because Source L4 was eliminated in SLSA v1.2, leaving Source L3 continuous technical controls as the highest assurance level available for protected branches, making review by a second party redundant for kernel drivers",
+          "Because SLSA v1.2 forbids Rust code outside `unsafe` blocks, so every function must be reviewed by two parties regardless of memory-safety proofs",
+          "Because `cargo-fuzz` cannot run unless Source L4 is disabled, so audited `unsafe` modules must be fuzzed in a separate unreviewed repository fork"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Why does indexing a Rust slice with `buf[i]` pose an availability risk inside a network edge parser, and what idiomatic zero-panic alternative replaces it?",
+        "options": [
+          "`buf[i]` is illegal in `no_std` crates because indexing requires the standard library; use `core::slice::get_unchecked` for every access instead, as documented",
+          "`buf[i]` causes a silent buffer overflow in release builds; use raw pointer arithmetic instead to guarantee a defined result for every offset",
+          "`buf[i]` allocates on the heap on every access so that out-of-bounds reads become impossible; use a pre-sized `Vec` with `push` calls instead",
+          "`buf[i]` panics and aborts/unwinds on out-of-bounds indices; `buf.get(i)` returns `Option<&u8>` handled gracefully via `Result` without panicking"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "What exact failure happened in `CVE-2025-68260` (`rust_binder`) when Thread A dropped the `death_list` lock after moving list entries onto a local stack list while Thread B invoked `death_list.remove(self)`?",
+        "options": [
+          "A TLS certificate verification bypass that allowed a peer to present an unverified Binder node, corrupting kernel memory through a forged handshake while the kernel was still in early boot",
+          "A stack overflow from recursive JSON decoding inside the driver, which overwrote the death notification list pointers and crashed the kernel",
+          "Both threads concurrently mutated intrusive raw `prev`/`next` list pointers without synchronization, corrupting kernel memory and triggering a kernel Oops crash (`CWE-366`)",
+          "A silent cryptographic hash collision in the node registry, which caused two distinct Binder nodes to share a lock and corrupted the list state"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "What does the compiler attribute `#![no_std]` guarantee for the `chu-wire-parse` core crate?",
+        "options": [
+          "It requires linking against glibc so the standard allocator is available, which guarantees the parser can allocate buffers when run in user space",
+          "It forbids all arithmetic operators outside `core::num`, which is why wrapping and checked operations must be used for every integer calculation",
+          "It removes dependency on the OS-backed standard library (`std`), linking only against `core` so the zero-copy parser runs identically in user space, embedded basebands, or kernel space without hidden heap allocations",
+          "It automatically turns off bounds checking for slices in the crate, which is acceptable because the parser is audited and only handles trusted input, provided that every caller constructs only slices shorter than the page size of the target machine"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "numeric",
+        "prompt": "On a standard 64-bit platform (8-byte pointers and `usize`), compute `std::mem::size_of::<Option<&[u8]>>()` in bytes (accounting for Rust's non-null pointer niche optimization on fat slice references). Enter the exact integer."
+      },
+      {
+        "id": "e16",
+        "type": "numeric",
+        "prompt": "On a standard 64-bit platform, compute `std::mem::size_of::<Option<std::ptr::NonNull<u8>>>()` in bytes. Enter the exact integer."
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "According to *The Rust Programming Language* and *The Rustonomicon*, how many exact additional operations (\"unsafe superpowers\") are unlocked inside an `unsafe` block? Enter the exact integer."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Compute the exact unsigned 8-bit integer value returned by `3u8.wrapping_sub(10u8)` in Rust. Enter the exact integer."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "Compute `std::mem::size_of::<Frame>()` in bytes for the C-ABI struct `#[repr(C)] struct Frame { tag: u8, len: u32, flags: u8 }` on a standard 64-bit System V platform (including internal and trailing alignment padding). Enter the exact integer."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A zero-copy Rust ring buffer allocates a single 4,096-byte page starting with a 24-byte aligned header. How many exact payload bytes remain usable in the page? Enter the exact integer."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Zero-Copy Network Protocol Parser & Unsafe/FFI Soundness Audit Crucible",
+    "brief": "Build, prove, audit, harden, and report on the complete PRG-122 Zero-Copy Network Protocol Parser & `unsafe`/FFI Soundness Audit Crucible in Rust inside an isolated local or Foundry workspace (note that this codebase also serves as the live artifact interrogated in Qualifying Gate I). First, construct a two-crate workspace: (1) `chu-wire-parse`, a `#![no_std]`, `#![forbid(unsafe_code)]` zero-copy binary parser for a didactic DNS+TLV wire format operating directly on `&'a [u8]` slices with checked arithmetic, type-state transitions, bounded compression-pointer hop caps, and zero `unwrap()`/`expect()` panics; and (2) `chu-wire-ffi`, a minimal audited `extern \"C\"` FFI airlock (`<= 25` `unsafe` LoC) exposing a `#[repr(C)]` C header with null/alignment/`isize::MAX` validation and `std::panic::catch_unwind`. Second, author `UNSAFE-AUDIT.md` proving `#![forbid(unsafe_code)]` core isolation, line-by-line `// SAFETY:` preconditions, zero Miri Tree Borrows UB diagnostics, and \\(O(n)\\) bounded parsing termination. Third, reproduce three synthetic Break soundness defects in isolated test modules: a synthetic `CVE-2025-68260`-class `rust_binder` lock-drop data race on an `unsafe` intrusive list, an unsound lifetime-widening safe wrapper triggered by safe callers under Miri, and `slice::from_raw_parts(NULL, 0)` / compression-loop fuzzing defects. Fourth, fix the lock scope and FFI guards and pass Miri (`-Zmiri-tree-borrows`) plus 5M-iteration `cargo-fuzz` cleanly. Finally, write an executive memory-safety migration and SLSA v1.2 Source L4 `unsafe` governance brief referencing Linux kernel Rust (Dec 2025), `CVE-2025-68260`, and EU CRA Annex I.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "UNSAFE-AUDIT.md",
+      "crates/chu-wire-parse/src/lib.rs",
+      "crates/chu-wire-ffi/src/lib.rs",
+      "tests/test_miri_and_race.rs"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build: panic-free #![no_std] #![forbid(unsafe_code)] zero-copy parser and minimal audited extern C FFI airlock",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove: airtight UNSAFE-AUDIT.md // SAFETY: proofs, clean Miri Tree Borrows run, and O(n) loop-termination proof",
+        "weight": 25
+      },
+      {
+        "criterion": "Break: reproducible synthetic CVE-2025-68260 lock-drop race, unsound lifetime trap, and null-slice/fuzz discovery",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend: safe lock-scope redesign, null-safe FFI guards, catch_unwind fence, and clean fuzzing/Miri regression pass",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate: realistic memory-safety migration memo (Linux Rust / CVE-2025-68260), SLSA Source L4, and EU CRA brief",
+        "weight": 10
+      }
+    ]
+  }
+}

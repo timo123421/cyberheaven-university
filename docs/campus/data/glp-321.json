@@ -1,0 +1,388 @@
+{
+  "code": "GLP-321",
+  "title": "Geopolitics, Dual-Use Controls & Epistemic Security",
+  "program": "bsc",
+  "semester": 6,
+  "discipline": "GLP",
+  "track": null,
+  "ects": 5,
+  "us_ch": 2.5,
+  "ai_tier": "Tier 0/1",
+  "course_page": "../../../bsc/year-3/glp-321/",
+  "practice": [
+    {
+      "id": "p1",
+      "type": "mcq",
+      "prompt": "What does a valid C2PA Content Credential establish about a media asset?",
+      "options": [
+        "That the asset is copyright free",
+        "A cryptographically signed history of claimed provenance and edits, which shows who signed which claims and whether the asset changed since signing, but not that the content is truthful",
+        "That the depicted event is true",
+        "A guarantee that the depicted scene is real, since the manifest is signed by a trusted camera or editing tool whose certificate chain proves the creator is honest and the events were captured as shown"
+      ],
+      "answer": 1,
+      "explanation": "Provenance is not truth: C2PA binds claims and hard bindings to an asset and a signer identity; a false scene can be validly signed."
+    },
+    {
+      "id": "p2",
+      "type": "mcq",
+      "prompt": "Under the EU AI Act Digital Omnibus Regulation (EU) 2026/1744, which dates apply to the Article 50 transparency obligations?",
+      "options": [
+        "Art. 50 from 2 August 2026 and Art. 50(2) machine-readable marking from 2 December 2026",
+        "Art. 50 from 2 August 2028 together with Annex I, and Art. 50(2) marking from 2 December 2027 together with Annex III high-risk obligations",
+        "Art. 50 from 2 August 2028",
+        "Both from 11 September 2026"
+      ],
+      "answer": 0,
+      "explanation": "The Omnibus sets Article 50 on 2 August 2026 and the Article 50(2) marking duty on 2 December 2026."
+    },
+    {
+      "id": "p3",
+      "type": "mcq",
+      "prompt": "What distinguishes the EU Dual-Use Regulation (EU) 2021/821 Annex I list control from the Article 4 catch-all?",
+      "options": [
+        "Annex I covers services only",
+        "Annex I controls only services and technical assistance, whereas the catch-all covers every physical item, so a company needs an Article 4 authorisation for any shipment regardless of the exporter's knowledge of end-use",
+        "Catch-all only covers food",
+        "Annex I controls listed items, while the catch-all can require authorization for non-listed items when the exporter is informed of or aware of specified end-uses such as military or WMD end-use"
+      ],
+      "answer": 3,
+      "explanation": "Listed items need authorization by classification; the catch-all arises from end-use and awareness triggers."
+    },
+    {
+      "id": "p4",
+      "type": "mcq",
+      "prompt": "When does the replacement Annex I of Regulation (EU) 2021/821 take effect according to the course timeline?",
+      "options": [
+        "11 December 2027",
+        "1 January 2022",
+        "2 December 2027, together with Annex III",
+        "20 November 2026"
+      ],
+      "answer": 3,
+      "explanation": "The updated Annex I replaces the previous list on 20 November 2026, so classification tables must be refreshed."
+    },
+    {
+      "id": "p5",
+      "type": "mcq",
+      "prompt": "What is the function of an Internal Compliance Programme (ICP) for an exporter of technology?",
+      "options": [
+        "Technical debt tracking",
+        "A documented set of procedures for classification, screening, end-use checks, record-keeping, and escalation to prevent unauthorized exports",
+        "Legal advertising",
+        "Marketing and customer-relations guidance that explains how the company positions its products to foreign buyers, and which is reviewed by the licensing authority at the time of each export application"
+      ],
+      "answer": 1,
+      "explanation": "An ICP operationalizes compliance: classify, screen, assess end-use, decide, and keep records."
+    },
+    {
+      "id": "p6",
+      "type": "mcq",
+      "prompt": "Why is epistemic security a security concern and not only a media-literacy concern?",
+      "options": [
+        "Because it concerns only encryption",
+        "It is not a security concern, because misinformation harms individual beliefs rather than institutional decisions, so defensive controls should be limited to media-literacy training for the public and employees",
+        "Adversaries can degrade decision-making of institutions by manipulating information, so crisis authentication and verification procedures are defensive controls",
+        "Because it is about hardware"
+      ],
+      "answer": 2,
+      "explanation": "Manipulated information can trigger harmful decisions; defenders use authentication, provenance, and out-of-band confirmation as controls."
+    },
+    {
+      "id": "p7",
+      "type": "mcq",
+      "prompt": "In a hack-and-leak scenario, what is a sound first step in assessing the authenticity of a published email archive?",
+      "options": [
+        "Assume all emails are authentic",
+        "Share the archive widely with a warning label so that independent researchers can test the emails in public, since crowd-sourced verification is the fastest route to detect forged items among genuine ones",
+        "Verify independently through technical artifacts such as DKIM signatures where available, internal records, and corroboration, while treating forgeries seeded among authentic items as likely",
+        "Assume all are fake"
+      ],
+      "answer": 2,
+      "explanation": "Authentic material can be blended with forgeries, so verification should be per item and evidence-based."
+    },
+    {
+      "id": "p8",
+      "type": "mcq",
+      "prompt": "Which international law source is the main non-binding but influential academic study on how existing international law applies to cyber operations?",
+      "options": [
+        "The Geneva menu",
+        "The Basel accord",
+        "The Tallinn Manual 2.0",
+        "The Kyoto protocol"
+      ],
+      "answer": 2,
+      "explanation": "Tallinn Manual 2.0 offers rules and commentary, for example on sovereignty and due diligence, but it is not itself a treaty."
+    },
+    {
+      "id": "p9",
+      "type": "mcq",
+      "prompt": "How is a hard binding in a C2PA manifest used?",
+      "options": [
+        "It encrypts the asset",
+        "It cryptographically ties the manifest to the exact bytes of the asset through a hash, so any modification invalidates the binding",
+        "It stores the image on a server",
+        "It deletes metadata"
+      ],
+      "answer": 1,
+      "explanation": "The hash assertion lets a validator detect modifications made after signing."
+    },
+    {
+      "id": "p10",
+      "type": "mcq",
+      "prompt": "What is the status of Annex III point 5(c) of the EU AI Act under the Digital Omnibus?",
+      "options": [
+        "It covers risk assessment and pricing in life and health insurance for natural persons, applying from 2 December 2027",
+        "It covers cyber-insurance only",
+        "It covers all insurance",
+        "It is repealed"
+      ],
+      "answer": 0,
+      "explanation": "Annex III 5(c) is limited to life and health insurance and applies from 2 December 2027."
+    }
+  ],
+  "exam": {
+    "pass_mark": 0.7,
+    "item_count": 20,
+    "items": [
+      {
+        "id": "e1",
+        "type": "mcq",
+        "prompt": "A news site republishes a photo with a valid C2PA manifest from a newly created signer identity unknown to your trust list. How should a verifier treat it?",
+        "options": [
+          "As copyright cleared",
+          "As true, because a valid manifest from any signer chained to a recognised certificate authority means the content has been verified by the news site and the depicted scene has been independently confirmed",
+          "As fake, because any signer absent from the local trust list implies that the image was fabricated by the publisher",
+          "As cryptographically intact but of unknown provenance trust, needing independent corroboration, since validity of a signature does not establish signer trustworthiness or truth"
+        ]
+      },
+      {
+        "id": "e2",
+        "type": "mcq",
+        "prompt": "A tool strips metadata from images in a social platform pipeline, removing Content Credentials. What does a missing manifest imply?",
+        "options": [
+          "Only that no verifiable provenance is attached; it neither proves nor disproves authenticity",
+          "That the image is authentic",
+          "That the user is malicious",
+          "That the image has been manipulated, because Content Credentials are always embedded in genuine photographs and their absence indicates that an editing tool removed them deliberately"
+        ]
+      },
+      {
+        "id": "e3",
+        "type": "mcq",
+        "prompt": "A company wants to ship a network-monitoring product to a third country. Which sequence is the correct compliance flow?",
+        "options": [
+          "Only ask the customer",
+          "Classify against Annex I as in force, screen destination and end-user, assess catch-all risk, obtain authorization if required, and record the decision",
+          "Only check the price",
+          "Ship the product and file the authorisation request afterwards if the customer is later found to be on a sanctions list, since the catch-all applies only after the goods have crossed the border"
+        ]
+      },
+      {
+        "id": "e4",
+        "type": "mcq",
+        "prompt": "Why does the course advise legal-counsel review for intrusion-software related items in the dual-use context, including the Wassenaar December 2025 caveat?",
+        "options": [
+          "Because definitions of intrusion software and exclusions for vulnerability disclosure and defensive tools are nuanced, and misclassification risks both violations and chilling legitimate security research",
+          "Because it is automatic",
+          "Because it is irrelevant",
+          "Because the definitions are simple and settled across the EU and Wassenaar lists, so counsel review is needed only for hardware items, while software and technology controls are applied mechanically by the exporter without interpretation"
+        ]
+      },
+      {
+        "id": "e5",
+        "type": "mcq",
+        "prompt": "An executive receives a voice message that sounds like the CEO requesting an urgent transfer. Which control best resists the attack?",
+        "options": [
+          "Deleting the message",
+          "An out-of-band callback or cryptographic challenge to a pre-registered channel before any high-value action, plus dual approval",
+          "Trusting the voice",
+          "Replying quickly with a short confirmation to keep the executive's trust, then verifying the transfer afterwards through normal accounts-payable checks since voice recognition is reliable"
+        ]
+      },
+      {
+        "id": "e6",
+        "type": "mcq",
+        "prompt": "Under Tallinn Manual 2.0, which concept covers a state failing to stop known harmful cyber operations from its territory?",
+        "options": [
+          "Neutrality only",
+          "Sovereign immunity only",
+          "Due diligence",
+          "Reprisal only"
+        ]
+      },
+      {
+        "id": "e7",
+        "type": "mcq",
+        "prompt": "A synthetic leaked archive contains 2,000 emails. A forensic check shows several emails lack valid DKIM despite the sending domain signing mail at that date. What does this imply?",
+        "options": [
+          "All items are fake, because any missing DKIM signature proves forgery and the entire archive must therefore be treated as fabricated by the adversary",
+          "DKIM is irrelevant",
+          "Those items are suspect and should be separately examined, though absence of DKIM alone is not proof of forgery",
+          "All are authentic"
+        ]
+      },
+      {
+        "id": "e8",
+        "type": "mcq",
+        "prompt": "Which approach best meets AI Act Art. 50(2) expectations for a generative system that outputs synthetic images, from 2 December 2026?",
+        "options": [
+          "A terms of service line only",
+          "Machine-readable marking and detectability of outputs as artificially generated, using robust technical measures where technically feasible",
+          "A visible watermark applied to each image on request by the user, with no metadata or detection mechanism, because Article 50(2) concerns only user-facing labels and not machine-readable marking",
+          "Visible watermark only on request"
+        ]
+      },
+      {
+        "id": "e9",
+        "type": "mcq",
+        "prompt": "Which element in the C2PA trust model determines whether a verifier accepts a signer certificate?",
+        "options": [
+          "A trust list or policy of accepted certificate authorities and signers",
+          "The image resolution",
+          "The file size and the number of edits recorded in the manifest, since larger files are signed by cameras and smaller files are signed by editing software",
+          "The number of edits"
+        ]
+      },
+      {
+        "id": "e10",
+        "type": "mcq",
+        "prompt": "A defender wants to counter a coordinated disinformation burst that targets incident response during a crisis. Which measure belongs to epistemic security?",
+        "options": [
+          "Deleting accounts without review",
+          "Hiding evidence",
+          "Silence on public channels until the full forensic report is complete, to avoid amplifying the false narrative, with no pre-agreed verification procedures or authoritative channels prepared in advance",
+          "Pre-agreed authoritative channels, verification procedures, and rapid, evidence-linked public corrections"
+        ]
+      },
+      {
+        "id": "e11",
+        "type": "mcq",
+        "prompt": "What is a limitation of using AI-generated content detectors as the main defense against synthetic media?",
+        "options": [
+          "They are slow only",
+          "They are illegal in the EU after 2 December 2026, because Article 50(2) prohibits detectors that classify content as AI-generated without the consent of its creator",
+          "They have error rates, are brittle to adversarial changes, and should complement provenance and corroboration rather than replace them",
+          "They are perfect"
+        ]
+      },
+      {
+        "id": "e12",
+        "type": "mcq",
+        "prompt": "Under NIS2 as implemented in the Netherlands (Cyberbeveiligingswet) from 15 August 2026, which preparatory step is appropriate for an essential entity?",
+        "options": [
+          "Ignoring supply chain",
+          "Relying on luck",
+          "Only buying a firewall",
+          "Maintaining risk management measures, incident reporting capacity, and supply chain security practices"
+        ]
+      },
+      {
+        "id": "e13",
+        "type": "mcq",
+        "prompt": "Which description best characterizes the role of a Moot Court exercise in this course?",
+        "options": [
+          "Testing legal and technical arguments adversarially so that teams defend classification, attribution, and compliance positions against opposing counsel",
+          "Entertainment",
+          "Replacing law",
+          "Selecting prices"
+        ]
+      },
+      {
+        "id": "e14",
+        "type": "mcq",
+        "prompt": "A team argues that because a hash assertion validates, the content of an image must be accurate. What is wrong?",
+        "options": [
+          "Nothing: the hash assertion already guarantees that the scene is real, so no further corroboration is required about the depicted event",
+          "A validated hash shows the bytes match what was signed, not that the scene is real or that signed claims are true",
+          "Hashes are illegal",
+          "Hashes are not used"
+        ]
+      },
+      {
+        "id": "e15",
+        "type": "mcq",
+        "prompt": "Why is attribution of a cyber operation to a state a political and legal judgment as well as a technical one?",
+        "options": [
+          "It is arbitrary",
+          "It is only technical",
+          "It is only legal",
+          "Evidence thresholds, confidence levels, and the legal consequences of attribution differ, so technical findings are combined with intelligence and policy considerations"
+        ]
+      },
+      {
+        "id": "e16",
+        "type": "mcq",
+        "prompt": "How should a firm treat software that is publicly available open source when considering dual-use controls?",
+        "options": [
+          "Always controlled",
+          "Ignored, because open-source status removes any item from the scope of every control list regardless of the entry",
+          "Check the relevant exclusions and control entries carefully because public-domain or open-source status may have specific treatment depending on the control entry and jurisdiction, with counsel review for edge cases",
+          "Always uncontrolled"
+        ]
+      },
+      {
+        "id": "e17",
+        "type": "numeric",
+        "prompt": "Compute the number of calendar months from EU AI Act Article 50 application (2 August 2026) to Annex III high-risk application (2 December 2027) (exact integer)."
+      },
+      {
+        "id": "e18",
+        "type": "numeric",
+        "prompt": "Compute the number of calendar months from EU AI Act Article 50 application (2 August 2026) to Annex I application (2 August 2028) (exact integer)."
+      },
+      {
+        "id": "e19",
+        "type": "numeric",
+        "prompt": "A C2PA verification record stores one SHA-256 digest (\\(32\\) bytes) for the root manifest and one for each of \\(5\\) ingredient bindings. Compute the total digest bytes (exact integer)."
+      },
+      {
+        "id": "e20",
+        "type": "numeric",
+        "prompt": "A hack-and-leak archive contains \\(2{,}000\\) emails, and \\(5\\%\\) were forged. Compute the number of forged emails (exact integer)."
+      }
+    ]
+  },
+  "assignment": {
+    "title": "Sovereign Dual-Use Compliance, C2PA Provenance Pipeline, and Hybrid-Crisis Moot Court",
+    "brief": "Build, validate, challenge, harden, and legally defend a governance and provenance toolkit for a synthetic organization, working inside an isolated Foundry sandbox and Moot Court with synthetic data and fictional parties only. In Build, deliver an automated C2PA provenance verification gateway that checks manifests, hard bindings, ingredient chains, and a configurable signer trust list and reports the AI Act Article 50(2) marking status; an EU Dual-Use Regulation (EU) 2021/821 Internal Compliance Programme with a decision engine covering classification against the Annex I replacement taking effect on 20 November 2026, end-use and destination screening, catch-all assessment, and record keeping; and an out-of-band executive crisis authentication protocol. In Prove, pass positive and negative C2PA test vectors, classify twelve benchmark scenarios correctly, and show exact legal citation traceability to the Tallinn Manual 2.0 and the EU instruments. In Break, face a synthetic hack-and-leak archive with seeded forgeries, a deepfake crisis call, and an ambiguous dual-use shipment. In Defend, revise your gateway, controls, and ICP using the failures found. In Litigate, argue your classification and attribution positions in Moot Court, emphasizing that provenance is not truth.",
+    "deliverables": [
+      "README.md",
+      "report.md",
+      "gateway/c2pa_verifier",
+      "icp/dual_use_decision_engine",
+      "crisis/out_of_band_protocol.md",
+      "moot/argument_brief.md"
+    ],
+    "report_headings": [
+      "## Build",
+      "## Prove",
+      "## Break",
+      "## Defend",
+      "## Litigate"
+    ],
+    "min_report_words": 800,
+    "rubric": [
+      {
+        "criterion": "Build C2PA gateway, dual-use ICP engine, and crisis protocol",
+        "weight": 25
+      },
+      {
+        "criterion": "Prove test vectors, classification accuracy, and citation traceability",
+        "weight": 25
+      },
+      {
+        "criterion": "Break hack-and-leak, deepfake, and ambiguous shipment analysis",
+        "weight": 20
+      },
+      {
+        "criterion": "Defend revisions and measured improvement",
+        "weight": 20
+      },
+      {
+        "criterion": "Litigate Moot Court argument quality and legal precision",
+        "weight": 10
+      }
+    ]
+  }
+}
