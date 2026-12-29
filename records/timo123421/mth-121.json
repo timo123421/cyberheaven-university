@@ -1,0 +1,33 @@
+{
+  "assignment": {
+    "accepted": false,
+    "accepted_at": null,
+    "issue_number": null,
+    "repo_commit_sha": null,
+    "repo_url": null,
+    "report_words": 0
+  },
+  "certificate_id": null,
+  "consent_public_record": true,
+  "course_code": "MTH-121",
+  "course_title": "Number Theory, Abstract Algebra & Applied Crypto Math",
+  "display_name": "CHU Self-Test",
+  "exam": {
+    "attempts": [
+      {
+        "correct": 0,
+        "issue_number": 1,
+        "passed": false,
+        "score_pct": 0,
+        "timestamp": "2026-12-29T05:29:58Z",
+        "total": 20
+      }
+    ],
+    "best_score_pct": 0,
+    "pass_mark_pct": 70,
+    "passed": false,
+    "passed_at": null
+  },
+  "github_login": "timo123421",
+  "schema_version": 1
+}
